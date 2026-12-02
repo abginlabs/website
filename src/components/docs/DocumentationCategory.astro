@@ -1,0 +1,46 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocumentationBreadcrumbs from "./DocumentationBreadcrumbs.astro";
+import DocumentationReadingLinks from "./DocumentationReadingLinks.astro";
+import type { DocumentationVersionChoice } from "../../../scripts/documentation-routes.mjs";
+import type { DocumentationIndex, DocumentationModel } from "../../lib/documentation";
+import { searchMetadata } from "../../lib/search-metadata";
+
+interface Props {
+  section: DocumentationIndex;
+  documentation: DocumentationModel;
+  versions: readonly DocumentationVersionChoice[];
+}
+
+const { section, documentation, versions } = Astro.props;
+const articles = documentation.entries.filter(({ category }) => category === section.category);
+const version = versions.find(({ selected }) => selected);
+if (!version) throw new Error("Missing selected documentation context for " + section.route);
+---
+
+<DocsLayout title={section.title} description={section.description} {documentation} {versions}>
+  <article
+    class="docs-article"
+    data-category={section.category}
+    {...searchMetadata(section.title, section.category, version.id)}
+  >
+    <DocumentationBreadcrumbs {documentation} />
+    <h1 class="page-title" data-pagefind-body>
+      {section.title}
+    </h1>
+    <p data-pagefind-body>{section.description}</p>
+    <ul class="guide-list" data-pagefind-body data-pagefind-weight="0.25">
+      {articles.map(({ title, route, description }) => (
+        <li class="guide-row">
+          <h2 class="guide-title">
+            <a class="link" href={route}>
+              {title}
+            </a>
+          </h2>
+          <p>{description}</p>
+        </li>
+      ))}
+    </ul>
+    <DocumentationReadingLinks {documentation} />
+  </article>
+</DocsLayout>

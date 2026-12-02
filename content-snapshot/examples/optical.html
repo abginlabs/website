@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Background and optical Navbar with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/background.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/optical.css" />
+    <script type="module" src="./src/catalog/optical.ts"></script>
+  </head>
+  <body>
+    <main id="optical-example">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">All examples</a></li>
+          <li><a href="./optical.html" aria-current="page">Background and optical Navbar</a></li>
+        </ol>
+      </nav>
+      <h1>Background and optical Navbar</h1>
+      <p>
+        Compare the same Navbar in Standard, CSS Glass, and optical Glass. The local image and the Navbar scroll with
+        the same scene.
+      </p>
+      <section id="background" class="background background-cover optical-example-scene" aria-label="Background scene">
+        <img
+          class="background-media"
+          src="./assets/optical-background.png"
+          alt=""
+          width="480"
+          height="240"
+          data-backdrop-source
+        />
+        <div class="background-content">
+          <nav id="navbar" class="navbar navbar-floating" aria-label="Example navigation" data-glass-motion="none">
+            <a href="./index.html" class="navbar-brand">Abgin examples</a>
+            <div class="navbar-end">
+              <a href="./reading.html" class="navbar-link">Reading</a>
+            </div>
+          </nav>
+        </div>
+      </section>
+      <fieldset class="field" id="optical-controls" disabled>
+        <legend class="field-label">Rendering</legend>
+        <div class="example-row">
+          <button type="button" class="btn btn-outline" data-mode="standard" aria-pressed="true">Standard</button>
+          <button type="button" class="btn btn-outline" data-mode="glass" aria-pressed="false">CSS Glass</button>
+          <button type="button" class="btn btn-primary" data-mode="optical" aria-pressed="false">
+            Enable optical Glass
+          </button>
+        </div>
+        <div class="example-row optical-conditions">
+          <label><input id="optical-scrim" class="checkbox" type="checkbox" /> Add a scrim</label>
+          <label><input id="optical-reduce" class="checkbox" type="checkbox" /> Reduce transparency</label>
+          <label><input id="optical-fail" class="checkbox" type="checkbox" /> Use an unavailable image</label>
+        </div>
+      </fieldset>
+      <p id="optical-status" role="status">Standard</p>
+      <noscript><p>JavaScript enables the renderer controls. Standard navigation remains available.</p></noscript>
+      <section aria-labelledby="optical-checks">
+        <h2 id="optical-checks">What to try</h2>
+        <ol>
+          <li>
+            Compare Standard and CSS Glass, then enable optical Glass. The status shows the available rendering path.
+          </li>
+          <li>Add a scrim to suspend the optical layer. Clear the scrim to let the renderer recover.</li>
+          <li>
+            Reduce transparency or switch to an unavailable image to see the fallback. Restore the image to retry it.
+          </li>
+          <li>Select Standard to release the renderer and its resources.</li>
+        </ol>
+      </section>
+    </main>
+  </body>
+</html>

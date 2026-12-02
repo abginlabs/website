@@ -1,0 +1,71 @@
+---
+import { buttonReference } from "../../lib/metadata";
+import ComponentMetadata from "./ComponentMetadata.astro";
+
+const variants = [
+  { label: "Soft", className: "btn-soft", disabled: false },
+  { label: "Outline", className: "btn-outline", disabled: false },
+  { label: "Disabled", className: "btn", disabled: true },
+];
+---
+
+<section class="prose prose-reading button-reference" aria-label="Button reference">
+  <h2 id="button-variants">Variants and states</h2>
+  <div class="prose-exclude button-variants">
+    <ul class="button-variant-list">
+      {variants.map(({ label, className, disabled }) => (
+        <li>
+          <button class:list={["btn", className !== "btn" && className]} type="button" {disabled}>
+            {label}
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <h2 id="button-api">Button API</h2>
+  <ComponentMetadata componentId="button" showHeading={false} regionLabel="Button API details" />
+  <div
+    class="table-scroll button-token-table"
+    role="region"
+    aria-label="Button example tokens"
+    tabindex="0"
+  >
+    <table class="table">
+      <caption>Theme tokens used by the example</caption>
+      <thead>
+        <tr>
+          <th scope="col">Token</th>
+          <th scope="col">Light</th>
+          <th scope="col">Dark</th>
+        </tr>
+      </thead>
+      <tbody>
+        {buttonReference.tokens.map(({ name, light, dark }) => (
+          <tr>
+            <th scope="row">
+              <code class="code-inline" dir="ltr">
+                {name}
+              </code>
+            </th>
+            <td>
+              <code class="code-inline" dir="ltr">
+                {light}
+              </code>
+            </td>
+            <td>
+              <code class="code-inline" dir="ltr">
+                {dark}
+              </code>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .button-token-table {
+    margin-block-start: 1rem;
+  }
+</style>

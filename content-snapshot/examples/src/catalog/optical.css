@@ -1,0 +1,31 @@
+.optical-example-scene {
+  --ab-background-color: var(--ab-color-base-300);
+  min-block-size: clamp(11rem, 24vi, 17rem);
+}
+
+.optical-example-scene[data-demo-scrim] {
+  --ab-background-scrim: linear-gradient(90deg, transparent, rgb(15 31 50 / 40%));
+}
+
+.optical-example-scene > .background-content {
+  padding: clamp(0.75rem, 3vi, 1.5rem);
+}
+
+.optical-example-scene .navbar {
+  inline-size: min(100%, 38rem);
+}
+
+.optical-example-scene .navbar-brand,
+.optical-example-scene .navbar-link {
+  white-space: normal;
+}
+
+.optical-conditions {
+  margin-block-start: 0.75rem;
+}
+
+.optical-conditions label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}

@@ -1,0 +1,49 @@
+<button
+  class="btn btn-ghost btn-sm appearance-toggle"
+  type="button"
+  aria-label="Appearance"
+  title="Appearance"
+  popovertarget="appearance-settings"
+  disabled
+>
+  <span class="appearance-icon" aria-hidden="true">
+    ◐
+  </span>
+  <span class="appearance-label">Appearance</span>
+</button>
+<div
+  id="appearance-settings"
+  class="popover popover-md appearance-settings"
+  role="group"
+  aria-label="Appearance settings"
+  data-placement="bottom end"
+  popover
+>
+  <div>
+    <label for="appearance-select">Appearance</label>
+    <select class="select select-sm" id="appearance-select">
+      <option value="standard">Standard</option>
+      <option value="glass" selected>
+        CSS Glass
+      </option>
+      <option value="optical">Optical Glass</option>
+    </select>
+  </div>
+  <div>
+    <label for="theme-select">Theme</label>
+    <select class="select select-sm" id="theme-select">
+      <option value="auto">System</option>
+      <option value="light">Light</option>
+      <option value="dark">Dark</option>
+    </select>
+  </div>
+  <p class="appearance-status" id="site-appearance-status" role="status" hidden>
+    CSS Glass
+  </p>
+</div>
+
+<style>
+  .appearance-toggle:disabled {
+    visibility: hidden;
+  }
+</style>

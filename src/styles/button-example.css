@@ -1,0 +1,50 @@
+@import "@abgin/css/layers.css";
+@import "@abgin/css/components/tabs.css";
+@import "@abgin/css/glass/button.css";
+@import "@abgin/css/glass/tabs.css";
+
+.button-reference {
+  margin-block-start: 2.4rem;
+}
+
+.button-reference .table-scroll + .table-scroll {
+  margin-block-start: 1rem;
+}
+
+.button-preview,
+.optical-preview {
+  max-inline-size: 69ch;
+}
+
+.button-preview .example-preview {
+  --ab-card-bg: var(--site-canvas);
+  --ab-card-border: var(--site-rule);
+}
+
+.button-preview .example-preview .card-body {
+  min-block-size: clamp(6.25rem, 13vi, 7.5rem);
+  justify-content: center;
+  align-items: center;
+}
+
+.button-preview .example-preview .card-actions {
+  justify-content: center;
+  margin-block-start: 0;
+}
+
+.copy-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.8rem;
+  margin-block-start: 0.7rem;
+}
+
+.copy-actions p {
+  margin: 0;
+  min-block-size: 1.5em;
+}
+
+.optical-controls .select {
+  inline-size: min(100%, 14rem);
+}

@@ -1,0 +1,150 @@
+---
+import type { DocumentationContext } from "../../lib/documentation-context";
+
+interface Props {
+  context: Pick<DocumentationContext, "id" | "label" | "status" | "docsNamespace">;
+}
+
+const { context } = Astro.props;
+const status = context.status.charAt(0).toUpperCase() + context.status.slice(1);
+const development = import.meta.env.DEV;
+---
+
+<dialog
+  class="modal modal-lg documentation-search"
+  id="site-search"
+  aria-labelledby="site-search-title"
+  closedby="any"
+  data-pagefind-ignore
+  data-documentation-search
+  data-search-context={context.id}
+  data-search-namespace={context.docsNamespace}
+  data-search-development={development || undefined}
+>
+  <div class="modal-box search-panel">
+    <div class="search-heading">
+      <div>
+        <h2 class="modal-title" id="site-search-title">
+          Search documentation
+        </h2>
+        <p class="search-version">
+          <span class="badge badge-outline">{context.label}</span>
+          <span>{status}</span>
+        </p>
+      </div>
+      <form method="dialog">
+        <button class="btn btn-ghost btn-sm search-close" value="close" data-search-close>
+          Close
+        </button>
+      </form>
+    </div>
+
+    <div class="search-controls">
+      <label class="search-input-label" for="site-search-input">
+        Search terms
+      </label>
+      <div class="search-input-wrap">
+        <span class="search-icon" aria-hidden="true"></span>
+        <input
+          class="input"
+          id="site-search-input"
+          type="search"
+          autocomplete="off"
+          autocapitalize="off"
+          spellcheck="false"
+          enterkeyhint="search"
+          dir="auto"
+          placeholder="Components, classes, and APIs"
+          data-search-input
+          autofocus
+        />
+      </div>
+      <fieldset class="search-scopes">
+        <legend class="search-sr-only">Search scope</legend>
+        <label>
+          <input
+            class="radio radio-sm"
+            type="radio"
+            name="site-search-scope"
+            value="documentation"
+            data-search-scope
+            checked
+          />{" "}
+          Documentation
+        </label>
+        <label>
+          <input
+            class="radio radio-sm"
+            type="radio"
+            name="site-search-scope"
+            value="changelog"
+            data-search-scope
+          />{" "}
+          Changelog
+        </label>
+      </fieldset>
+    </div>
+
+    <p class="search-sr-only" role="status" aria-atomic="true" data-search-live></p>
+    <div class="search-content">
+      <div class="search-message" data-search-state="initial">
+        <p>Try a component name, a class, or a package path.</p>
+      </div>
+      <div
+        class="search-message search-loading"
+        data-search-state="loading"
+        aria-hidden="true"
+        hidden
+      >
+        <span class="spinner spinner-sm" aria-hidden="true"></span>
+        <span>Searching…</span>
+      </div>
+      <div class="search-message" data-search-state="empty" hidden>
+        <p>
+          <strong>No results found.</strong>
+        </p>
+        <p>Check the spelling or try a component name.</p>
+      </div>
+      <div class="alert alert-error alert-soft search-error" data-search-state="failure" hidden>
+        <div>
+          <p>
+            <strong>Search is unavailable.</strong>
+          </p>
+          {development && <p>Build and preview the site to use search.</p>}
+          <a class="link" href={context.docsNamespace}>
+            Browse the documentation
+          </a>
+        </div>
+        <button class="btn btn-outline btn-sm" type="button" data-search-retry hidden={development}>
+          Retry
+        </button>
+      </div>
+      <ul class="menu search-results" aria-label="Search results" data-search-results hidden></ul>
+      <div class="search-more">
+        <button class="btn btn-outline btn-sm" type="button" data-search-more hidden>
+          Show more
+        </button>
+      </div>
+    </div>
+
+    <div class="search-keys" role="group" aria-label="Keyboard shortcuts">
+      <span>
+        <span class="kbd-group" dir="ltr" role="group" aria-label="Arrow Up and Arrow Down">
+          <kbd class="kbd kbd-sm" aria-hidden="true">
+            ↑
+          </kbd>{" "}
+          <kbd class="kbd kbd-sm" aria-hidden="true">
+            ↓
+          </kbd>
+        </span>{" "}
+        Navigate
+      </span>
+      <span>
+        <kbd class="kbd kbd-sm">Enter</kbd> Open
+      </span>
+      <span>
+        <kbd class="kbd kbd-sm">Esc</kbd> Close
+      </span>
+    </div>
+  </div>
+</dialog>

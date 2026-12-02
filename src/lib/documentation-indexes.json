@@ -1,0 +1,32 @@
+[
+  {
+    "route": "/docs/",
+    "title": "Documentation",
+    "description": "Install Abgin, browse its components, and find configuration and API references.",
+    "category": "Documentation"
+  },
+  {
+    "route": "/docs/styling/",
+    "title": "Styling and customization",
+    "description": "Find Abgin stylesheets and tokens, and style articles and long-form documentation with Prose.",
+    "category": "Styling and customization"
+  },
+  {
+    "route": "/docs/glass/",
+    "title": "Glass and rendering",
+    "description": "Set up a Background and use Abgin's optical renderer on supported surfaces.",
+    "category": "Glass and rendering"
+  },
+  {
+    "route": "/docs/integrations/",
+    "title": "Integrations",
+    "description": "Use the standalone distribution or select Abgin components and tokens in a Tailwind CSS project.",
+    "category": "Integrations"
+  },
+  {
+    "route": "/docs/api/",
+    "title": "API reference",
+    "description": "Find package entry points, configuration options, optional stylesheets, tokens, and events.",
+    "category": "API reference"
+  }
+]

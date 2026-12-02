@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Tooltips and drawers with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <script type="module" src="./src/catalog/overlays.ts"></script>
+  </head>
+  <body>
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">All examples</a></li>
+          <li><a href="./overlays.html" aria-current="page">Tooltips and drawers</a></li>
+        </ol>
+      </nav>
+      <h1>Tooltips and drawers</h1>
+
+      <section id="tooltip" aria-labelledby="tooltip-title">
+        <h2 id="tooltip-title">Add a control description</h2>
+        <p>Focus the checkbox or hover over it to see its description. Escape hides the tooltip.</p>
+        <label class="field-inline">
+          <input class="checkbox" type="checkbox" aria-describedby="draft-tip" />
+          <span class="field-label">Include draft notes</span>
+        </label>
+        <span class="tooltip" role="tooltip" popover="manual" id="draft-tip" data-placement="block-end center">
+          Draft notes are included in the exported review.
+        </span>
+        <noscript
+          ><p>The native checkbox still works. Its description stays available to assistive technology.</p></noscript
+        >
+      </section>
+
+      <section id="drawer" aria-labelledby="drawer-title">
+        <h2 id="drawer-title">Open review details</h2>
+        <p>The notes drawer is modal. The filters drawer leaves the rest of the page available.</p>
+        <div class="example-row">
+          <button type="button" class="btn btn-primary" command="show-modal" commandfor="review-notes">
+            Open review notes
+          </button>
+          <button type="button" class="btn btn-outline" popovertarget="review-filters">Open review filters</button>
+        </div>
+        <dialog class="drawer drawer-sm" id="review-notes" aria-labelledby="review-notes-title" closedby="any">
+          <h3 id="review-notes-title">Review notes</h3>
+          <p dir="auto">Check that the summary describes the change in plain language.</p>
+          <div class="example-row">
+            <label class="field-inline">
+              <input class="checkbox" type="checkbox" aria-describedby="reviewer-tip" />
+              <span class="field-label">Include reviewer initials</span>
+            </label>
+            <span class="tooltip" role="tooltip" popover="manual" id="reviewer-tip">
+              Initials appear beside notes in the export.
+            </span>
+            <button type="button" class="btn btn-ghost btn-sm" command="close" commandfor="review-notes" autofocus>
+              Close review notes
+            </button>
+          </div>
+        </dialog>
+        <div
+          class="drawer drawer-sm drawer-end"
+          popover
+          id="review-filters"
+          role="group"
+          aria-labelledby="filters-title"
+        >
+          <h3 id="filters-title">Review filters</h3>
+          <div class="example-row">
+            <label class="field-inline">
+              <input class="checkbox" type="checkbox" />
+              <span class="field-label">Show resolved notes</span>
+            </label>
+            <button
+              type="button"
+              class="btn btn-ghost btn-sm"
+              popovertarget="review-filters"
+              popovertargetaction="hide"
+            >
+              Close review filters
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

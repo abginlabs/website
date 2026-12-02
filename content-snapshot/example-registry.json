@@ -1,0 +1,444 @@
+{
+  "version": 1,
+  "componentCount": 33,
+  "examples": [
+    {
+      "id": "reading",
+      "page": "reading.html",
+      "sources": [
+        "src/catalog.css"
+      ],
+      "components": {
+        "accordion": {
+          "anchor": "accordion",
+          "interaction": "native"
+        },
+        "badge": {
+          "anchor": "badge",
+          "interaction": "static"
+        },
+        "button": {
+          "anchor": "button",
+          "interaction": "native"
+        },
+        "card": {
+          "anchor": "release-card",
+          "interaction": "static"
+        },
+        "divider": {
+          "anchor": "divider",
+          "interaction": "static"
+        },
+        "link": {
+          "anchor": "link",
+          "interaction": "native"
+        },
+        "menu": {
+          "anchor": "menu",
+          "interaction": "native"
+        }
+      },
+      "features": {
+        "prose": "prose"
+      },
+      "imports": [
+        "@abgin/css/abgin.css",
+        "@abgin/css/components/code.css",
+        "@abgin/css/components/kbd.css",
+        "@abgin/css/prose.css"
+      ]
+    },
+    {
+      "id": "navigation",
+      "page": "navigation.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/navigation.ts"
+      ],
+      "components": {
+        "breadcrumbs": {
+          "anchor": "breadcrumbs",
+          "interaction": "native"
+        },
+        "dropdown": {
+          "anchor": "dropdown",
+          "interaction": "enhanced"
+        },
+        "join": {
+          "anchor": "join",
+          "interaction": "native"
+        },
+        "modal": {
+          "anchor": "modal",
+          "interaction": "enhanced"
+        },
+        "pagination": {
+          "anchor": "pagination",
+          "interaction": "native"
+        },
+        "popover": {
+          "anchor": "popover",
+          "interaction": "enhanced"
+        },
+        "tabs": {
+          "anchor": "tabs",
+          "interaction": "enhanced"
+        },
+        "toolbar": {
+          "anchor": "toolbar",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/ui/dropdown",
+        "@abgin/ui/modal",
+        "@abgin/ui/popover",
+        "@abgin/ui/tabs",
+        "@abgin/ui/toolbar"
+      ]
+    },
+    {
+      "id": "page-two",
+      "page": "navigation-next.html",
+      "sources": [
+        "src/catalog.css"
+      ],
+      "components": {
+        "pagination": {
+          "anchor": "pagination",
+          "interaction": "native"
+        }
+      },
+      "imports": [
+        "@abgin/css/abgin.css"
+      ]
+    },
+    {
+      "id": "data-entry",
+      "page": "data-entry.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/data-entry.ts"
+      ],
+      "components": {
+        "checkbox": {
+          "anchor": "checkbox",
+          "interaction": "native"
+        },
+        "field": {
+          "anchor": "field",
+          "interaction": "enhanced"
+        },
+        "input": {
+          "anchor": "input",
+          "interaction": "native"
+        },
+        "radio": {
+          "anchor": "radio",
+          "interaction": "native"
+        },
+        "range": {
+          "anchor": "range",
+          "interaction": "native"
+        },
+        "select": {
+          "anchor": "select",
+          "interaction": "native"
+        },
+        "table": {
+          "anchor": "table",
+          "interaction": "enhanced"
+        },
+        "textarea": {
+          "anchor": "textarea",
+          "interaction": "native"
+        },
+        "toggle": {
+          "anchor": "toggle",
+          "interaction": "native"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css"
+      ]
+    },
+    {
+      "id": "overlays",
+      "page": "overlays.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/overlays.ts"
+      ],
+      "components": {
+        "drawer": {
+          "anchor": "drawer",
+          "interaction": "enhanced"
+        },
+        "tooltip": {
+          "anchor": "tooltip",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/ui/drawer",
+        "@abgin/ui/tooltip"
+      ]
+    },
+    {
+      "id": "feedback",
+      "page": "feedback.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/feedback.ts"
+      ],
+      "components": {
+        "alert": {
+          "anchor": "alert",
+          "interaction": "static"
+        },
+        "progress": {
+          "anchor": "progress",
+          "interaction": "enhanced"
+        },
+        "spinner": {
+          "anchor": "spinner",
+          "interaction": "enhanced"
+        },
+        "toast": {
+          "anchor": "toast",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/ui/toast"
+      ]
+    },
+    {
+      "id": "code",
+      "page": "code.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/code.ts"
+      ],
+      "components": {
+        "code": {
+          "anchor": "code",
+          "interaction": "static"
+        },
+        "kbd": {
+          "anchor": "kbd",
+          "interaction": "static"
+        }
+      },
+      "features": {
+        "clipboard": "code"
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/css/components/code.css",
+        "@abgin/css/components/kbd.css",
+        "@abgin/ui/clipboard"
+      ]
+    },
+    {
+      "id": "optical",
+      "page": "optical.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/optical.ts",
+        "src/catalog/optical.css",
+        "assets/optical-background.png"
+      ],
+      "components": {
+        "navbar": {
+          "anchor": "navbar",
+          "interaction": "optical"
+        }
+      },
+      "features": {
+        "background": "background"
+      },
+      "imports": [
+        "@abgin/core/config",
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/css/background.css",
+        "@abgin/css/surfaces.json",
+        "@abgin/glass",
+        "@abgin/glass/loader",
+        "@abgin/glass/webgl"
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "examples/documentation/assets/optical-background.png",
+      "gitObject": "42c5f7e0c2bd506853f0cb7b31a79a954a234c31",
+      "sha256": "0fac7d5ae3e47eeb268ae57c36cfd930233335994a75d07a29985764100c2ece",
+      "bytes": 2119
+    },
+    {
+      "path": "examples/documentation/code.html",
+      "gitObject": "1bd1908363653396047a6693b156f23d24d2dcb7",
+      "sha256": "85d1f1127e674d4aa2f465e8730baedee2230e0cfcd28cf3a5b41b917f789126",
+      "bytes": 3409
+    },
+    {
+      "path": "examples/documentation/data-entry.html",
+      "gitObject": "f41ee119c1f1e871631d646fbd94a2b5d7137eaf",
+      "sha256": "5e8f052c566fc84e6a89512f5bd49cd7c1d46f44597d91ad7703d3c91bc50f0f",
+      "bytes": 4995
+    },
+    {
+      "path": "examples/documentation/examples.json",
+      "gitObject": "c807bde510714d4e84086dc8de460cab02cf754a",
+      "sha256": "bfe800eedd8040886f85695d23f9db3f0887ec08f4900c527605bcc4c3e2fe42",
+      "bytes": 3809
+    },
+    {
+      "path": "examples/documentation/feedback.html",
+      "gitObject": "227f8266a50f1ff99b870a1ef0b362d99060cc64",
+      "sha256": "b783c5590386a5c8243c50597eff177153843ca3168dc8756e50ac0f3f95782d",
+      "bytes": 2076
+    },
+    {
+      "path": "examples/documentation/index.html",
+      "gitObject": "20ac97cf24942798541fb6a743ea8eae7d85d074",
+      "sha256": "6664f42319ffbb0c03e2b01508271f782054e44d118e2b9143831335be2656f6",
+      "bytes": 1087
+    },
+    {
+      "path": "examples/documentation/navigation-next.html",
+      "gitObject": "a2f5daf0663251fae866dcbe30cd1a4639d0d461",
+      "sha256": "3dacdf0ad893f82091ca9b417a2ee308aba7696cd70675d104628b4fac94d99a",
+      "bytes": 1036
+    },
+    {
+      "path": "examples/documentation/navigation.html",
+      "gitObject": "d4049812aacb48900756b1a02e94956f10923a4c",
+      "sha256": "2a4e0f8eff9524ca36c3bb48228105c25871bce8d52b4d955ce72f917e66e3a6",
+      "bytes": 5082
+    },
+    {
+      "path": "examples/documentation/optical.html",
+      "gitObject": "8ba83c064242b8a4175a597c8c927b6ef8cab647",
+      "sha256": "ea53308577aecc9e8c84007835149b7ad33dfff88e19706146e07a0579e44628",
+      "bytes": 3572
+    },
+    {
+      "path": "examples/documentation/overlays.html",
+      "gitObject": "491078a1809f3d153a202fab2e9592ca813e573e",
+      "sha256": "faa0af37af339bc05fd3d0868597b001fd09dad8ce81339e340aa71ffdbd6073",
+      "bytes": 3714
+    },
+    {
+      "path": "examples/documentation/quick-start/enhanced.html",
+      "gitObject": "5f60282b5ea6b48f5d1d9dee92a72d817d234a94",
+      "sha256": "a48da830aa348b0fc1d3004e9864bb67b2b939ceffaf7f0a8da405d571e5667d",
+      "bytes": 1461
+    },
+    {
+      "path": "examples/documentation/quick-start/enhanced.js",
+      "gitObject": "1c05a9c8b23d68ddde7f73397eaec202b3ba5916",
+      "sha256": "820c2da892154c68a2b64a6cf9194be75c4a279f04c20129702f147924976e4b",
+      "bytes": 223
+    },
+    {
+      "path": "examples/documentation/quick-start/index.html",
+      "gitObject": "f1efacbc0a9d6b4ecbac84bd65a91a7c485dcf68",
+      "sha256": "25ede6e2c9aec6a33ca217e04b37b7f600b7fd2cfa08d50515e90632826a7c73",
+      "bytes": 638
+    },
+    {
+      "path": "examples/documentation/quick-start/package.json",
+      "gitObject": "fcde65260ae6dec0b75eedd0726c9cd1108cf0fa",
+      "sha256": "b8e9341130fe4750dd2effe170dde8e0d62e852c9aa6ae4f991fba53c867e7f8",
+      "bytes": 319
+    },
+    {
+      "path": "examples/documentation/quick-start/style.css",
+      "gitObject": "de94f412afb00ecc2b00c63e13c1984a634aa008",
+      "sha256": "dea07deeb61875a28e990dbb78501ef261dd02f871de8d27c5a9ac9b495fb5c8",
+      "bytes": 133
+    },
+    {
+      "path": "examples/documentation/reading.html",
+      "gitObject": "cccc5ce6b54c864e15e46f61bd8a8864d2e0dc85",
+      "sha256": "7248b03637dbcc764bcf68fd7a4f5c1545f2427f20bd6550cc18a533237c39fd",
+      "bytes": 4116
+    },
+    {
+      "path": "examples/documentation/src/catalog.css",
+      "gitObject": "a4dfb97b7f536338b0219ecb0833fe23a961d953",
+      "sha256": "b771e3818a6950d963a75609f68f15531f73ee2da804e10256afff1e86e6c0f0",
+      "bytes": 542
+    },
+    {
+      "path": "examples/documentation/src/catalog/code.ts",
+      "gitObject": "19fde07042e73773bab1d0f7efc5780b57103e70",
+      "sha256": "ab19d398e6a40a8ff74996b3cbadf9c04db6a828269199a925a883d3124eee93",
+      "bytes": 1317
+    },
+    {
+      "path": "examples/documentation/src/catalog/data-entry.ts",
+      "gitObject": "3260514ca95722ddc20fa8757276702261365f42",
+      "sha256": "66f40e82199d9aba3a80fde999f4a8ac7b1aa700b6db4d4aa3577092a5a08c84",
+      "bytes": 2161
+    },
+    {
+      "path": "examples/documentation/src/catalog/feedback.ts",
+      "gitObject": "fb205976dbb9a3783825bb1fb57a97ccd81d8e23",
+      "sha256": "6b5d315c97d1fb03eb5944cbdb2d716b7e0d5e0421134cf53a6b1d5af445104e",
+      "bytes": 2357
+    },
+    {
+      "path": "examples/documentation/src/catalog/navigation.ts",
+      "gitObject": "ed23eeb7de05e5d9f61e1e87d99a1cf7a22948c6",
+      "sha256": "a6661f4285ff76492105478af6b8e2091c60787c0f441cdb77023be4363da5e6",
+      "bytes": 1480
+    },
+    {
+      "path": "examples/documentation/src/catalog/optical.css",
+      "gitObject": "6cdbb72591f2379fcad2c7b7daab0a6cbfe26e7e",
+      "sha256": "38d4d8c0c5321de4df4c52ad4198fd78a991babc9fe97b92b6d634d10f07b33c",
+      "bytes": 661
+    },
+    {
+      "path": "examples/documentation/src/catalog/optical.ts",
+      "gitObject": "80b823009f84fb83f61b439a46b9b04bbf12dec8",
+      "sha256": "2bf701ac4ab15dea3ac2ff2f72e4ef32b06f36b6b0870226c6365fe182ef55fa",
+      "bytes": 6471
+    },
+    {
+      "path": "examples/documentation/src/catalog/overlays.ts",
+      "gitObject": "606d8d6643cf0429893f13c0427a4e2dd061d884",
+      "sha256": "adc64652fedec4f9b457fdc97b1a309e23f37a7686ae5f81fc1e7cbacfe4a77a",
+      "bytes": 453
+    }
+  ],
+  "quickStart": {
+    "pages": [
+      "quick-start/index.html",
+      "quick-start/enhanced.html"
+    ],
+    "sources": [
+      "quick-start/index.html",
+      "quick-start/enhanced.html",
+      "quick-start/enhanced.js",
+      "quick-start/style.css",
+      "quick-start/package.json"
+    ],
+    "imports": [
+      "@abgin/css/standard.css",
+      "@abgin/ui/tabs"
+    ]
+  }
+}

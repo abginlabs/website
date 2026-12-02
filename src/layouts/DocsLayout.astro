@@ -1,0 +1,87 @@
+---
+import DocumentationNav from "../components/docs/DocumentationNav.astro";
+import DocumentationOutline from "../components/docs/DocumentationOutline.astro";
+import DocumentationVersion from "../components/docs/DocumentationVersion.astro";
+import type { DocumentationVersionChoice } from "../../scripts/documentation-routes.mjs";
+import type { DocumentationModel } from "../lib/documentation";
+import SiteLayout from "./SiteLayout.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  documentation: DocumentationModel;
+  versions: readonly DocumentationVersionChoice[];
+  toc?: readonly { text: string; slug: string }[];
+}
+
+const { title, description, documentation, versions, toc = [] } = Astro.props;
+const searchContextId = versions.find(({ selected }) => selected)?.id;
+---
+
+<SiteLayout
+  {title}
+  {description}
+  documentationPath={documentation.overview.route}
+  {searchContextId}
+  pageClass="reading-page"
+>
+  <div class="docs-grid" id="documentation-layout">
+    <aside class="docs-sidebar" aria-label="Documentation sections">
+      <p class="rail-label">Documentation</p>
+      <DocumentationVersion {versions} />
+      <DocumentationNav items={documentation.navigation} />
+    </aside>
+    <div class="docs-body">
+      <div class="docs-page-tools">
+        <div class="docs-menu-tools">
+          <details class="docs-native-menu">
+            <summary class="btn btn-outline btn-sm docs-menu-summary">
+              Open documentation menu
+            </summary>
+            <DocumentationVersion {versions} />
+            <DocumentationNav items={documentation.navigation} />
+          </details>
+          <button
+            class="btn btn-outline btn-sm docs-drawer-toggle"
+            id="documentation-menu-trigger"
+            type="button"
+            command="show-modal"
+            commandfor="documentation-menu"
+            aria-controls="documentation-menu"
+            hidden
+          >
+            Open documentation menu
+          </button>
+        </div>
+        {toc.length > 0 && (
+          <details class="docs-inline-outline">
+            <summary class="btn btn-ghost btn-sm">On this page</summary>
+            <DocumentationOutline headings={toc} labelVisible={false} />
+          </details>
+        )}
+      </div>
+      <dialog class="drawer" id="documentation-menu" aria-label="Documentation menu" closedby="any">
+        <div class="docs-drawer-head">
+          <p class="rail-label">Documentation</p>
+          <button
+            class="btn btn-ghost btn-sm"
+            type="button"
+            command="close"
+            commandfor="documentation-menu"
+            autofocus
+          >
+            Close
+          </button>
+        </div>
+        <DocumentationVersion {versions} />
+        <DocumentationNav items={documentation.navigation} label="Documentation links" />
+      </dialog>
+      <slot />
+    </div>
+    {toc.length > 0 && (
+      <aside class="docs-toc" aria-label="Document outline">
+        <DocumentationOutline headings={toc} />
+      </aside>
+    )}
+  </div>
+</SiteLayout>

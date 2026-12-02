@@ -1,0 +1,89 @@
+---
+import "@abgin/css/background.css";
+---
+
+<section class="optical-preview" id="optical-glass" aria-labelledby="optical-glass-title">
+  <h2 id="optical-glass-title">Glass rendering</h2>
+  <p>Compare appearances on the same surface. The sample follows the Website theme.</p>
+  <div class="optical-controls" id="sample-appearance-settings" hidden>
+    <label for="sample-appearance-select">Sample appearance</label>
+    <select class="select select-sm" id="sample-appearance-select">
+      <option value="standard">Standard</option>
+      <option value="glass">CSS Glass</option>
+      <option value="optical">Optical Glass</option>
+    </select>
+  </div>
+
+  <div
+    class="background background-cover optical-scene"
+    id="optical-scene"
+    data-appearance="standard"
+    data-quality="balanced"
+  >
+    <div class="background-content optical-content">
+      <nav
+        class="navbar navbar-sm optical-surface"
+        id="optical-surface"
+        data-glass-motion="none"
+        aria-label="Glass preview"
+      >
+        <span class="navbar-brand">Material sample</span>
+        <div class="navbar-end">
+          <a class="navbar-link" href="#button-api">
+            Button API
+          </a>
+        </div>
+      </nav>
+    </div>
+  </div>
+  <p class="optical-status" id="optical-status" role="status">
+    Standard
+  </p>
+</section>
+
+<style>
+  .optical-preview {
+    margin-block: clamp(2rem, 8vi, 4.5rem);
+  }
+
+  .optical-preview h2 {
+    margin-block-end: 0.375rem;
+  }
+
+  .optical-preview p {
+    margin-block: 0.375rem 1rem;
+  }
+
+  .optical-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.45rem 0.7rem;
+    margin-block-end: 0.85rem;
+    font-size: 0.875rem;
+  }
+
+  .optical-scene {
+    --ab-background-color: var(--ab-color-base-200);
+    --ab-background-position: 56% 54%;
+  }
+
+  .optical-content {
+    display: grid;
+    align-items: end;
+    justify-items: start;
+    min-block-size: clamp(11rem, 31vi, 18rem);
+    padding: clamp(0.75rem, 4vi, 1.5rem);
+  }
+
+  .optical-surface {
+    --ab-navbar-radius: var(--ab-radius-pill);
+
+    inline-size: min(100%, 25rem);
+  }
+
+  .optical-status {
+    min-block-size: 1.5em;
+    font-size: 0.875rem;
+  }
+</style>

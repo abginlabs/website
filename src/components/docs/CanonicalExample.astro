@@ -1,0 +1,175 @@
+---
+import { Code } from "astro:components";
+import "../../styles/canonical-example.css";
+
+interface SourceFile {
+  name: string;
+  source: string;
+  sourceUrl: string;
+  language: string;
+}
+
+interface Props {
+  id: string;
+  title: string;
+  description?: string;
+  previewUrl?: string;
+  fullUrl?: string;
+  height?: number;
+  files: readonly SourceFile[];
+  imports?: readonly string[];
+}
+
+const {
+  id,
+  title,
+  description,
+  previewUrl,
+  fullUrl,
+  height = 416,
+  files,
+  imports = [],
+} = Astro.props;
+const titleId = id + "-title";
+const previewId = id + "-preview";
+type Syntax = "html" | "css" | "typescript" | "javascript" | "json" | "sh" | "plaintext";
+const formats = new Map<string, readonly [Syntax, string]>([
+  ["html", ["html", "HTML"]],
+  ["css", ["css", "CSS"]],
+  ["ts", ["typescript", "TypeScript"]],
+  ["typescript", ["typescript", "TypeScript"]],
+  ["js", ["javascript", "JavaScript"]],
+  ["javascript", ["javascript", "JavaScript"]],
+  ["json", ["json", "JSON"]],
+  ["sh", ["sh", "Shell"]],
+]);
+const filesWithIds = files.map((file, index) => {
+  const [syntax, label] =
+    formats.get(file.language.toLowerCase()) ?? (["plaintext", "Text"] as const);
+  return { ...file, syntax, label, panelId: id + "-file-" + (index + 1) };
+});
+const defaultFile = previewUrl ? undefined : filesWithIds[0];
+const themes = { light: "github-light-high-contrast", dark: "github-dark-high-contrast" } as const;
+---
+
+<section class="canonical-example" {id} aria-labelledby={titleId} data-canonical-example>
+  <header class="canonical-example-heading">
+    <h2 id={titleId}>{title}</h2>
+    {description && <p>{description}</p>}
+  </header>
+  <div class="tabs tabs-soft tabs-sm" data-canonical-tabs>
+    <div class="tabs-list" role="tablist" aria-labelledby={titleId} hidden>
+      {previewUrl && (
+        <button
+          id={previewId + "-tab"}
+          class="tab"
+          type="button"
+          role="tab"
+          aria-controls={previewId}
+          aria-selected="true"
+        >
+          Preview
+        </button>
+      )}
+      {filesWithIds.map((file) => (
+        <button
+          id={file.panelId + "-tab"}
+          class="tab"
+          type="button"
+          role="tab"
+          aria-controls={file.panelId}
+          aria-selected={file === defaultFile ? "true" : "false"}
+          dir="ltr"
+        >
+          {file.name}
+        </button>
+      ))}
+    </div>
+    {previewUrl && (
+      <div class="tabs-panel" id={previewId} data-canonical-panel>
+        <div class="card card-outline canonical-preview">
+          <iframe
+            data-canonical-preview={previewUrl}
+            title={title + " preview"}
+            {height}
+            loading="lazy"
+            tabindex="-1"
+            hidden
+          />
+          <noscript>
+            <iframe src={previewUrl} title={title + " preview"} {height} loading="lazy" />
+          </noscript>
+        </div>
+        {fullUrl && (
+          <p class="canonical-example-full">
+            <a class="link" href={fullUrl}>
+              Open full example
+            </a>
+          </p>
+        )}
+      </div>
+    )}
+    {filesWithIds.map(({ name, source, sourceUrl, syntax, label, panelId }) => (
+      <div class="tabs-panel" id={panelId} data-canonical-panel>
+        <figure class="code-block">
+          <figcaption class="code-caption" id={panelId + "-caption"}>
+            <span dir="ltr">{name}</span>
+            <span class="code-label" dir="ltr">
+              {label}
+            </span>
+          </figcaption>
+          <Code
+            code={source}
+            lang={syntax}
+            {themes}
+            defaultColor={false}
+            wrap={null}
+            class="code-scroll canonical-source-code"
+            dir="ltr"
+            role="region"
+            tabindex="0"
+            aria-labelledby={panelId + "-caption"}
+          />
+        </figure>
+        <div class="canonical-source-actions">
+          <div class="canonical-copy" data-canonical-copy hidden>
+            <span id={panelId + "-text"} data-canonical-text={encodeURIComponent(source)} hidden />
+            <button
+              type="button"
+              class="btn btn-outline btn-sm"
+              data-copy-from={panelId + "-text"}
+              data-copy-status={panelId + "-status"}
+              aria-label={"Copy code from " + name}
+            >
+              Copy code
+            </button>
+            <p id={panelId + "-status"} role="status" aria-atomic="true" dir="auto" />
+          </div>
+          <a class="link" href={sourceUrl} aria-label={"View source in Core for " + name}>
+            View source in Core
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+  {imports.length > 0 && (
+    <div class="accordion accordion-sm canonical-example-setup">
+      <details class="accordion-item">
+        <summary>Package imports used by this example</summary>
+        <ul>
+          {imports.map((specifier) => (
+            <li>
+              <code class="code-inline" dir="ltr">
+                {specifier}
+              </code>
+            </li>
+          ))}
+        </ul>
+      </details>
+    </div>
+  )}
+</section>
+
+<script>
+  import "../../scripts/canonical-example";
+</script>

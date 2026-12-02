@@ -1,0 +1,27 @@
+---
+import type { DocumentationModel } from "../../lib/documentation";
+
+interface Props {
+  documentation: DocumentationModel;
+}
+
+const breadcrumbs = Astro.props.documentation.getBreadcrumbs(Astro.url.pathname);
+---
+
+{breadcrumbs.length > 1 && (
+  <nav class="breadcrumbs breadcrumbs-sm docs-breadcrumbs" aria-label="Breadcrumb">
+    <ol>
+      {breadcrumbs.map(({ title, route }, index) => (
+        <li>
+          {route ? (
+            <a href={route}>{title}</a>
+          ) : (
+            <span aria-current={index === breadcrumbs.length - 1 ? "page" : undefined}>
+              {title}
+            </span>
+          )}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}

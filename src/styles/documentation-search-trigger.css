@@ -1,0 +1,120 @@
+.site-navbar-end:has(.search-trigger:not([hidden])) {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 0.125rem;
+}
+
+.search-trigger-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.search-trigger-group:has(.search-trigger[hidden]) {
+  display: none;
+}
+
+.search-trigger {
+  min-inline-size: 2.75rem;
+  min-block-size: 2.75rem;
+  gap: 0.45rem;
+}
+
+.search-trigger-key {
+  position: absolute;
+  inset-inline-end: 0.62rem;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.search-icon {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  inline-size: 0.85rem;
+  block-size: 0.85rem;
+  margin-inline-end: 0.14rem;
+  border: 0.1rem solid currentColor;
+  border-radius: 50%;
+}
+
+.search-icon::after {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-end: 0;
+  inline-size: 0.4rem;
+  block-size: 0;
+  border-block-end: 0.1rem solid currentColor;
+  content: "";
+  transform: translate(72%, 95%) rotate(46deg);
+}
+
+.search-trigger-group:dir(rtl) .search-icon::after {
+  transform: translate(-72%, 95%) rotate(-46deg);
+}
+
+@media (width > 40rem) {
+  .site-header .site-navbar:has(.search-trigger:not([hidden])) {
+    grid-template-columns: minmax(max-content, 1fr) max-content minmax(max-content, 1fr);
+  }
+}
+
+@media (width > 46rem) {
+  .search-trigger {
+    padding-inline-end: 4.3rem;
+  }
+}
+
+@media (max-width: 46rem) {
+  .search-trigger-key {
+    display: none;
+  }
+}
+
+@media (max-width: 40rem) {
+  .site-navbar-end:has(.search-trigger:not([hidden])) .appearance-toggle {
+    min-inline-size: 2.75rem;
+    min-block-size: 2.75rem;
+  }
+
+  .site-navbar-end:has(.search-trigger:not([hidden])) .appearance-icon {
+    display: inline;
+  }
+
+  .site-navbar-end:has(.search-trigger:not([hidden])) .appearance-label,
+  .search-trigger-label {
+    display: none;
+  }
+}
+
+@media (max-width: 23rem) {
+  .site-header-inner:has(.search-trigger:not([hidden])) {
+    padding-inline: 0.25rem;
+  }
+
+  .site-header .site-navbar:has(.search-trigger:not([hidden])) {
+    grid-template-columns: auto minmax(0, 1fr) max-content;
+    gap: 0.12rem;
+    padding-inline: 0.37rem;
+  }
+
+  .site-navbar:has(.search-trigger:not([hidden])) .navbar-items {
+    flex-wrap: nowrap;
+    gap: 0.3rem;
+  }
+
+  .site-navbar:has(.search-trigger:not([hidden])) .site-wordmark {
+    font-size: 1.13rem;
+  }
+
+  .site-navbar:has(.search-trigger:not([hidden])) .navbar-link {
+    padding-inline: 0.12rem;
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .site-navbar:has(.search-trigger:not([hidden])) .navbar-link[aria-current]::after {
+    inset-inline: 0.12rem;
+  }
+}

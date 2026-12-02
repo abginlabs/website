@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Code and Clipboard with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code.css" />
+    <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+  </head>
+  <body>
+    <main>
+      <p><a class="link" href="./index.html">All examples</a></p>
+      <h1>Code and Clipboard</h1>
+      <section id="code" aria-labelledby="code-title">
+        <h2 id="code-title">Prepare a preview</h2>
+        <p>Run <code class="code-inline" dir="ltr">npm run preview</code> to check your build locally.</p>
+        <figure class="code-block code-block-numbered" id="annotated-source" hidden>
+          <figcaption class="code-caption" id="annotation-title">
+            Changes in <code class="code-inline" dir="ltr">preview.ts</code>
+            <span class="code-label" dir="ltr">TypeScript</span>
+          </figcaption>
+          <p id="annotation-description">The preview switches from Standard to Glass.</p>
+          <pre
+            class="code-scroll"
+            dir="ltr"
+            tabindex="0"
+            role="region"
+            aria-labelledby="annotation-title"
+            aria-describedby="annotation-description"
+          ><code id="annotated-lines"></code></pre>
+        </figure>
+        <figure class="code-block">
+          <figcaption class="code-caption" id="source-title">
+            Final <code class="code-inline" dir="ltr">preview.ts</code>
+            <span class="code-label" dir="ltr">TypeScript</span>
+          </figcaption>
+          <!-- prettier-ignore -->
+          <pre class="code-scroll" dir="ltr" tabindex="0" role="region" aria-labelledby="source-title"><code id="canonical-source">import { configure } from "@abgin/core/config";
+
+configure({
+  appearance: "glass",
+  theme: "auto",
+});
+// Use your system theme and keep the preview's appearance set to Glass.
+</code></pre>
+        </figure>
+        <div id="copy-controls" hidden>
+          <button
+            class="btn btn-primary"
+            type="button"
+            data-copy-from="canonical-source"
+            data-copy-status="copy-status"
+          >
+            Copy source
+          </button>
+        </div>
+        <p id="copy-status" role="status" aria-atomic="true" dir="auto"></p>
+        <p>Select the final code to copy it manually if your browser blocks Clipboard access.</p>
+      </section>
+      <section id="kbd" aria-labelledby="kbd-title">
+        <h2 id="kbd-title">Show a keyboard shortcut</h2>
+        <p>
+          In Visual Studio Code, press
+          <span class="kbd-group" dir="ltr"
+            ><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Shift</kbd> + <kbd class="kbd">P</kbd></span
+          >
+          to open the Command Palette on Windows or Linux.
+        </p>
+        <p lang="ar" dir="rtl">
+          لفتح لوحة الأوامر، اضغط على
+          <span class="kbd-group" dir="ltr"
+            ><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">Shift</kbd> + <kbd class="kbd">P</kbd></span
+          >.
+        </p>
+      </section>
+    </main>
+    <script type="module" src="./src/catalog/code.ts"></script>
+  </body>
+</html>

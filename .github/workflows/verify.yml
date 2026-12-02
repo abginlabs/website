@@ -1,0 +1,47 @@
+name: Verify Website
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v6
+      - name: Retrieve the approved Core handoff
+        env:
+          ABGIN_CANDIDATE_ARCHIVE_URL: ${{ secrets.ABGIN_CANDIDATE_ARCHIVE_URL }}
+        shell: bash
+        run: |
+          if [[ -z "$ABGIN_CANDIDATE_ARCHIVE_URL" ]]; then
+            echo "::error::Set ABGIN_CANDIDATE_ARCHIVE_URL to an approved, access-controlled copy of the pinned Core handoff ZIP."
+            exit 1
+          fi
+          curl --proto '=https' --proto-redir '=https' --location --fail --silent \
+            --output "$RUNNER_TEMP/abgin-candidate.zip" -- "$ABGIN_CANDIDATE_ARCHIVE_URL"
+          node scripts/framework.mjs prepare "$RUNNER_TEMP/abgin-candidate.zip"
+          node scripts/content.mjs verify
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare retained release contexts
+        env:
+          ABGIN_RELEASED_ARCHIVE_BASE_URL: ${{ vars.ABGIN_RELEASED_ARCHIVE_BASE_URL }}
+        run: node scripts/sync/released-packages.mjs prepare
+      - run: pnpm verify
+      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm test:browser --project chromium

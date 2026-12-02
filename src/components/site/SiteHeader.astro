@@ -1,0 +1,69 @@
+---
+import AppearanceSettings from "../docs/AppearanceSettings.astro";
+
+interface Props {
+  documentationPath: string;
+}
+const { documentationPath } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const documentation =
+  path === documentationPath ? "page" : path.startsWith(documentationPath) ? "location" : undefined;
+---
+
+<header class="site-header" data-controls>
+  <div class="site-width site-header-inner">
+    <nav
+      class="navbar navbar-floating site-navbar"
+      id="site-navbar"
+      aria-label="Main"
+      data-glass-motion="none"
+    >
+      <a
+        class="navbar-brand site-wordmark"
+        href="/"
+        aria-current={path === "/" ? "page" : undefined}
+      >
+        Abgin
+      </a>
+      <ul class="navbar-items">
+        <li>
+          <a class="navbar-link" href={documentationPath} aria-current={documentation}>
+            Documentation
+          </a>
+        </li>
+        <li>
+          <a
+            class="navbar-link"
+            href="/changelog/"
+            aria-current={path === "/changelog/" ? "page" : undefined}
+          >
+            Changelog
+          </a>
+        </li>
+      </ul>
+      <div class="navbar-end site-navbar-end">
+        <div class="search-trigger-group">
+          <button
+            class="btn btn-ghost btn-sm search-trigger"
+            id="documentation-search-trigger"
+            type="button"
+            aria-label="Search documentation"
+            aria-haspopup="dialog"
+            aria-controls="site-search"
+            aria-keyshortcuts="Control+K Meta+K"
+            title="Search documentation (Ctrl+K / Cmd+K)"
+            data-search-trigger
+            hidden
+          >
+            <span class="search-icon" aria-hidden="true"></span>
+            <span class="search-trigger-label">Search</span>
+          </button>
+          <kbd class="kbd kbd-sm search-trigger-key" data-search-shortcut aria-hidden="true">
+            Ctrl K
+          </kbd>
+        </div>
+        <AppearanceSettings />
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,25 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+---
+
+<SiteLayout
+  title="Page not found"
+  description="Find your way back to the Abgin documentation."
+  pageClass="status-shell"
+>
+  <div class="status-page">
+    <section class="card card-outline status-surface" aria-labelledby="not-found-title">
+      <div class="card-body">
+        <h1 class="page-title" id="not-found-title">
+          Page not found
+        </h1>
+        <p>Check the address or return to the documentation.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-pill" href="/docs/">
+            Documentation
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

@@ -1,0 +1,661 @@
+{
+  "frameworkVersion": "0.1.0",
+  "frameworkRef": "https://github.com/mrezdev/abgin.git#df47cf4d8c3b712479cf9a8bb80e629a9dfeaef5",
+  "commitSha": "df47cf4d8c3b712479cf9a8bb80e629a9dfeaef5",
+  "sourceRepository": "https://github.com/mrezdev/abgin.git",
+  "sourceTree": "04d7bfeaf7a629b2dd9b031ba8cdfea9308a5044",
+  "generatedAt": "2026-11-30T07:55:28.356Z",
+  "releaseStatus": "private development candidate",
+  "packageTarballs": {
+    "abgin": "package-candidates/abgin-0.1.0.tgz",
+    "@abgin/core": "package-candidates/abgin-core-0.1.0.tgz",
+    "@abgin/css": "package-candidates/abgin-css-0.1.0.tgz",
+    "@abgin/glass": "package-candidates/abgin-glass-0.1.0.tgz",
+    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.1.0.tgz",
+    "@abgin/ui": "package-candidates/abgin-ui-0.1.0.tgz"
+  },
+  "packageHashes": {
+    "abgin": {
+      "sha256": "fc4f5c6ea8fc5f1f1dccec49a0040059f456bae25138783832206c5ff3c5f2f2",
+      "sha512": "17321f7d5b4f2456b4251da8ef6618e2b61a6f11d61fec7a9682561f756b3031e2f0ac756c174bcd70bceb547661147a242f26e5a60033174307902d22c5a59c",
+      "integrity": "sha512-FzIffVtPJFa0JR2o72YY4rYabxHWH+x6loJWH3VrMDHi8Kx1bBdLzXC861R2YRR6JC8m5aYAMxdDB5AtIsWlnA=="
+    },
+    "@abgin/core": {
+      "sha256": "970048e4b46e72a4c1c065348c2a095583fcf82592693bb8f69e7c5c7c5e8ac5",
+      "sha512": "17339bed24459febba5cb66afc32a87ee469986f578e9d309addc81b0a0f521aecbe256c4b516d524e641462544f7aed60dabb690ecac25edfa0cc19bc358a5f",
+      "integrity": "sha512-FzOb7SRFn+u6XLZq/DKofuRpmG9Xjp0wmt3IGwoPUhrsviVsS1FtUk5kFGJUT3rtYNq7aQ7Kwl7foMwZvDWKXw=="
+    },
+    "@abgin/css": {
+      "sha256": "8f50036c078376bd53c8da39b5f569edcbeab32b4881ce4033eb01e265e7a46d",
+      "sha512": "06d12f9ceda49bf3f8e05737b95cdb802151de16d5371c3c717d2ddce979781105e80606ef7a2ba8e81b656733d08233583ecfd93bcbcdc6f7c2b2d979da4e5c",
+      "integrity": "sha512-BtEvnO2km/P44Fc3uVzbgCFR3hbVNxw8cX0t3Ol5eBEF6AYG73orqOgbZWcz0IIzWD7P2TvLzcb3wrLZedpOXA=="
+    },
+    "@abgin/glass": {
+      "sha256": "6e44510e4beff5b0a4fd4cb3553502da405ab2b13524317a2e49c4df6804b3b6",
+      "sha512": "b5a17d3077ce05cbd73e30fb405dfdf892d5e13dcb78d6ecb9668a72592e477f273337dae3d6c0979e5a42b8457ba4518011e1dc8396848728349a1c53b37e33",
+      "integrity": "sha512-taF9MHfOBcvXPjD7QF39+JLV4T3LeNbsuWaKclkuR38nMzfa49bAl55aQrhFe6RRgBHh3IOWhIcoNJocU7N+Mw=="
+    },
+    "@abgin/tailwind": {
+      "sha256": "ab8bf359a0c290ec626f2d897b7963f71d755882fc2656f4a4d6124848c6167c",
+      "sha512": "96c8e61f5f35f65bb948acfdc3b3ff20e56b88d85233fd13f85c3593f8315c2e3fe9005df5ebc03082bce4024e25a5d2f0cf966b6de74d4b9e2d22849dc17258",
+      "integrity": "sha512-lsjmH1819lu5SKz9w7P/IOVriNhSM/0T+Fw1k/gxXC4/6QBd9evAMIK85AJOJaXS8M+Wa23nTUueLSKEncFyWA=="
+    },
+    "@abgin/ui": {
+      "sha256": "94f5ead47bbf263901d2ff714316f1974887ead0394f91e6f2c0a046d7633059",
+      "sha512": "ddd300896249b956e481fdcc134735e13633a69191251c580a7055e852718830cdacf7a25e20e7fda1f2077a47f6404d2e9252f87c3c6f4781233f70b787f3e3",
+      "integrity": "sha512-3dMAiWJJuVbkgf3ME0c14TYzppGRJRxYCnBV6FJxiDDNrPeiXiDn/aHyB3pH9kBNLpJS+Hw8b0eBIz9wt4fz4w=="
+    }
+  },
+  "packages": {
+    "abgin": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/abgin/package.json",
+      "private": true,
+      "bytes": 366873,
+      "dependencies": {},
+      "peerDependencies": {},
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/abgin.js"
+        },
+        "./abgin.css": "./dist/css/abgin.css",
+        "./standard.css": "./dist/css/standard.css",
+        "./glass.css": "./dist/css/glass.css",
+        "./tokens.css": "./dist/css/tokens.css",
+        "./base.css": "./dist/css/base.css",
+        "./prose.css": "./dist/css/prose.css",
+        "./background.css": "./dist/css/background.css",
+        "./utilities.css": "./dist/css/utilities.css",
+        "./layers.css": "./dist/css/layers.css",
+        "./themes/*.css": "./dist/css/themes/*.css",
+        "./components/*.css": "./dist/css/components/*.css",
+        "./glass/*.css": "./dist/css/glass/*.css",
+        "./manifest.json": "./dist/manifest.json",
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": [
+        "abgin/abgin.css",
+        "abgin/standard.css",
+        "abgin/glass.css",
+        "abgin/tokens.css",
+        "abgin/base.css",
+        "abgin/prose.css",
+        "abgin/background.css",
+        "abgin/utilities.css",
+        "abgin/layers.css",
+        "abgin/themes/*.css",
+        "abgin/components/*.css",
+        "abgin/glass/*.css"
+      ]
+    },
+    "@abgin/core": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/core/package.json",
+      "private": true,
+      "bytes": 23453,
+      "dependencies": {},
+      "peerDependencies": {},
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./config": {
+          "types": "./dist/config.d.ts",
+          "default": "./dist/config.js"
+        },
+        "./lifecycle": {
+          "types": "./dist/lifecycle.d.ts",
+          "default": "./dist/lifecycle.js"
+        },
+        "./features": {
+          "types": "./dist/features.d.ts",
+          "default": "./dist/features.js"
+        },
+        "./scheduler": {
+          "types": "./dist/scheduler.d.ts",
+          "default": "./dist/scheduler.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": []
+    },
+    "@abgin/css": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/css/package.json",
+      "private": true,
+      "bytes": 119718,
+      "dependencies": {},
+      "peerDependencies": {},
+      "exports": {
+        ".": "./dist/abgin.css",
+        "./abgin.css": "./dist/abgin.css",
+        "./standard.css": "./dist/standard.css",
+        "./layers.css": "./dist/layers.css",
+        "./tokens.css": "./dist/tokens.css",
+        "./themes/*.css": "./dist/themes/*.css",
+        "./base.css": "./dist/base.css",
+        "./prose.css": "./dist/prose.css",
+        "./background.css": "./dist/background.css",
+        "./utilities.css": "./dist/utilities.css",
+        "./components/*.css": "./dist/components/*.css",
+        "./glass.css": "./dist/glass.css",
+        "./glass/*.css": "./dist/glass/*.css",
+        "./select": {
+          "types": "./dist/select.d.ts",
+          "default": "./dist/select.js"
+        },
+        "./classes.json": "./dist/classes.json",
+        "./components.json": "./dist/components.json",
+        "./surfaces.json": "./dist/surfaces.json",
+        "./tokens.json": "./dist/tokens.json",
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": [
+        "@abgin/css",
+        "@abgin/css/abgin.css",
+        "@abgin/css/standard.css",
+        "@abgin/css/layers.css",
+        "@abgin/css/tokens.css",
+        "@abgin/css/themes/*.css",
+        "@abgin/css/base.css",
+        "@abgin/css/prose.css",
+        "@abgin/css/background.css",
+        "@abgin/css/utilities.css",
+        "@abgin/css/components/*.css",
+        "@abgin/css/glass.css",
+        "@abgin/css/glass/*.css"
+      ]
+    },
+    "@abgin/glass": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/glass/package.json",
+      "private": true,
+      "bytes": 316236,
+      "dependencies": {
+        "@abgin/core": "0.1.0"
+      },
+      "peerDependencies": {},
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./loader": {
+          "types": "./dist/loader.d.ts",
+          "default": "./dist/loader.js"
+        },
+        "./components": {
+          "types": "./dist/components.d.ts",
+          "default": "./dist/components.js"
+        },
+        "./diagnostic": {
+          "types": "./dist/diagnostic.d.ts",
+          "default": "./dist/diagnostic.js"
+        },
+        "./webgl": {
+          "types": "./dist/webgl.d.ts",
+          "default": "./dist/webgl.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": []
+    },
+    "@abgin/tailwind": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/tailwind/package.json",
+      "private": true,
+      "bytes": 34979,
+      "dependencies": {},
+      "peerDependencies": {
+        "tailwindcss": "^4.3.5"
+      },
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": []
+    },
+    "@abgin/ui": {
+      "version": "0.1.0",
+      "sourceManifest": "packages/ui/package.json",
+      "private": true,
+      "bytes": 80925,
+      "dependencies": {
+        "@abgin/core": "0.1.0"
+      },
+      "peerDependencies": {},
+      "exports": {
+        "./announce": {
+          "types": "./dist/announce.d.ts",
+          "default": "./dist/announce.js"
+        },
+        "./auto": {
+          "types": "./dist/auto.d.ts",
+          "default": "./dist/auto.js"
+        },
+        "./behavior": {
+          "types": "./dist/behavior.d.ts",
+          "default": "./dist/behavior.js"
+        },
+        "./clipboard": {
+          "types": "./dist/clipboard.d.ts",
+          "default": "./dist/clipboard.js"
+        },
+        "./direction": {
+          "types": "./dist/direction.d.ts",
+          "default": "./dist/direction.js"
+        },
+        "./drawer": {
+          "types": "./dist/drawer.d.ts",
+          "default": "./dist/drawer.js"
+        },
+        "./dropdown": {
+          "types": "./dist/dropdown.d.ts",
+          "default": "./dist/dropdown.js"
+        },
+        "./focus": {
+          "types": "./dist/focus.d.ts",
+          "default": "./dist/focus.js"
+        },
+        "./keyboard": {
+          "types": "./dist/keyboard.d.ts",
+          "default": "./dist/keyboard.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./modal": {
+          "types": "./dist/modal.d.ts",
+          "default": "./dist/modal.js"
+        },
+        "./overlay": {
+          "types": "./dist/overlay.d.ts",
+          "default": "./dist/overlay.js"
+        },
+        "./popover": {
+          "types": "./dist/popover.d.ts",
+          "default": "./dist/popover.js"
+        },
+        "./position": {
+          "types": "./dist/position.d.ts",
+          "default": "./dist/position.js"
+        },
+        "./tabs": {
+          "types": "./dist/tabs.d.ts",
+          "default": "./dist/tabs.js"
+        },
+        "./toast": {
+          "types": "./dist/toast.d.ts",
+          "default": "./dist/toast.js"
+        },
+        "./toolbar": {
+          "types": "./dist/toolbar.d.ts",
+          "default": "./dist/toolbar.js"
+        },
+        "./tooltip": {
+          "types": "./dist/tooltip.d.ts",
+          "default": "./dist/tooltip.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "cssEntryPoints": []
+    }
+  },
+  "documentationSourcePaths": {
+    "projectOverview": "README.md",
+    "gettingStarted": "docs/INSTALLATION.md",
+    "installationAndConfiguration": "docs/INSTALLATION.md",
+    "componentCatalog": "docs/components/README.md",
+    "componentPages": "docs/components/",
+    "prose": "docs/PROSE.md",
+    "background": "docs/BACKGROUND.md",
+    "releaseStatus": "docs/RELEASE_READINESS.md",
+    "projectContext": ["docs/PROJECT_BRIEF.md", "docs/ROADMAP.md", "docs/DECISIONS.md"],
+    "versionAndMigrationPolicy": "docs/RELEASING.md",
+    "draftReleaseNotes": "docs/RELEASE_NOTES.md",
+    "componentContract": "docs/spec/COMPONENT_STANDARD.md",
+    "designTokens": "docs/spec/DESIGN_TOKENS.md",
+    "distribution": "docs/spec/BUILD_AND_DISTRIBUTION.md",
+    "renderingAndBrowserSupport": "docs/spec/RENDERING_STRATEGY.md",
+    "accessibility": "docs/spec/ACCESSIBILITY.md",
+    "frameworkArchitecture": "docs/spec/ARCHITECTURE.md",
+    "packageGuides": [
+      "packages/abgin/README.md",
+      "packages/core/README.md",
+      "packages/css/README.md",
+      "packages/glass/README.md",
+      "packages/tailwind/README.md",
+      "packages/ui/README.md"
+    ]
+  },
+  "changelogSourcePath": "CHANGELOG.md",
+  "publicApiSourcePath": "docs/public-api.json",
+  "examplesSourcePaths": [
+    "examples/README.md",
+    "examples/html/",
+    "examples/vite-ts/",
+    "examples/tailwind/",
+    "examples/documentation/",
+    "examples/react/",
+    "examples/vue/",
+    "examples/laravel/",
+    "examples/django/"
+  ],
+  "metadataExports": [
+    "@abgin/css/components.json",
+    "@abgin/css/classes.json",
+    "@abgin/css/tokens.json",
+    "@abgin/css/surfaces.json",
+    "abgin/manifest.json"
+  ],
+  "documentationRevision": "4801cc967f7b6130c397e1062ae667cdd5338b8d",
+  "handoffArchive": {
+    "filename": "abgin-phase-14-01-a.zip",
+    "sha256": "58e0df7649cf0cd85ec51af48f47a2b89c2c6b02d20eb028b102e1253cb8ca80"
+  },
+  "documentationSourceObjects": {
+    "CHANGELOG.md": {
+      "gitObject": "8df115c59d843556adab9986bbcd078db8d1ac9c",
+      "kind": "blob"
+    },
+    "README.md": {
+      "gitObject": "0b9696112845639b597d40f9dc53be3f688d5571",
+      "kind": "blob"
+    },
+    "apps/playground/compositions.html": {
+      "gitObject": "91e5833a05fef0c902e4a285becae2265afc808c",
+      "kind": "blob"
+    },
+    "apps/playground/docs-glass.html": {
+      "gitObject": "52e51013120439ceff2532a19af319618ebc1b1a",
+      "kind": "blob"
+    },
+    "apps/playground/docs-standard.html": {
+      "gitObject": "eec2335fccb617c5949cb9d79a6d274b4bbe0646",
+      "kind": "blob"
+    },
+    "docs/BACKGROUND.md": {
+      "gitObject": "c44240b26806e27edb693915cc325499cb2f6653",
+      "kind": "blob"
+    },
+    "docs/DECISIONS.md": {
+      "gitObject": "f3f911d9a9ead42ed0320e97f18517abc5d6fde2",
+      "kind": "blob"
+    },
+    "docs/INSTALLATION.md": {
+      "gitObject": "e03373090e2028f658c649e61bd4e1b20ed763d7",
+      "kind": "blob"
+    },
+    "docs/PROJECT_BRIEF.md": {
+      "gitObject": "68f7ac438d739c5623e522c41cd9f156a6234531",
+      "kind": "blob"
+    },
+    "docs/PROSE.md": {
+      "gitObject": "c792ce38509c06cb76efde61646f4997b85db6d9",
+      "kind": "blob"
+    },
+    "docs/RELEASE_NOTES.md": {
+      "gitObject": "1e0946c147c266ea31be6d9ae47d34d20973b022",
+      "kind": "blob"
+    },
+    "docs/RELEASE_READINESS.md": {
+      "gitObject": "bde178cbda3e33f50b410b95f543f2edc562b4bf",
+      "kind": "blob"
+    },
+    "docs/RELEASING.md": {
+      "gitObject": "9f5cefe54c476b1d68a109610a3919591503d225",
+      "kind": "blob"
+    },
+    "docs/ROADMAP.md": {
+      "gitObject": "b8b0e2ce469a701a9ec0bb3b7fdfb951828dbbb5",
+      "kind": "blob"
+    },
+    "docs/components/": {
+      "gitObject": "4cf0349391bb42a698236192c7bc4f336faa8f3a",
+      "kind": "tree"
+    },
+    "docs/components/README.md": {
+      "gitObject": "30dcd5b08b3a84044e81153dfed59ad8fc9fc218",
+      "kind": "blob"
+    },
+    "docs/components/button.md": {
+      "gitObject": "28727a1365f790422ae32b89f1efee5ee60e714d",
+      "kind": "blob"
+    },
+    "docs/public-api.json": {
+      "gitObject": "f87d747cc36054de79f184f28f9714f3d825bd72",
+      "kind": "blob"
+    },
+    "docs/spec/ACCESSIBILITY.md": {
+      "gitObject": "c3689ffa9bb9523d2d3cbbbba8b41ab6be0b6316",
+      "kind": "blob"
+    },
+    "docs/spec/ARCHITECTURE.md": {
+      "gitObject": "e7ee5de46a74dcf1714d4db51b179b85e692791f",
+      "kind": "blob"
+    },
+    "docs/spec/BUILD_AND_DISTRIBUTION.md": {
+      "gitObject": "f348d6d73b782ae043127aa7dfe4ec2b5585ad37",
+      "kind": "blob"
+    },
+    "docs/spec/COMPONENT_STANDARD.md": {
+      "gitObject": "3738c95627a6f7970978bdbd91f1203f23d9a766",
+      "kind": "blob"
+    },
+    "docs/spec/DESIGN_TOKENS.md": {
+      "gitObject": "15a37b14614a6d46d72ca4c8569460ec18b4a2fe",
+      "kind": "blob"
+    },
+    "docs/spec/RENDERING_STRATEGY.md": {
+      "gitObject": "8e49db152cc20e8bc28ec2d25e14ecec234caf9e",
+      "kind": "blob"
+    },
+    "examples/README.md": {
+      "gitObject": "681351cb14a1fc901b639fef847d8db33185cc9c",
+      "kind": "blob"
+    },
+    "examples/django/": {
+      "gitObject": "48dd39bcfc54f242f1a14718ce1148d2a85622ba",
+      "kind": "tree"
+    },
+    "examples/documentation/": {
+      "gitObject": "81e7b0f19a7d4fb411010dfdbb28f6152ae79b94",
+      "kind": "tree"
+    },
+    "examples/documentation/assets/optical-background.png": {
+      "gitObject": "42c5f7e0c2bd506853f0cb7b31a79a954a234c31",
+      "kind": "blob"
+    },
+    "examples/documentation/code.html": {
+      "gitObject": "1bd1908363653396047a6693b156f23d24d2dcb7",
+      "kind": "blob"
+    },
+    "examples/documentation/data-entry.html": {
+      "gitObject": "f41ee119c1f1e871631d646fbd94a2b5d7137eaf",
+      "kind": "blob"
+    },
+    "examples/documentation/examples.json": {
+      "gitObject": "c807bde510714d4e84086dc8de460cab02cf754a",
+      "kind": "blob"
+    },
+    "examples/documentation/feedback.html": {
+      "gitObject": "227f8266a50f1ff99b870a1ef0b362d99060cc64",
+      "kind": "blob"
+    },
+    "examples/documentation/index.html": {
+      "gitObject": "20ac97cf24942798541fb6a743ea8eae7d85d074",
+      "kind": "blob"
+    },
+    "examples/documentation/navigation-next.html": {
+      "gitObject": "a2f5daf0663251fae866dcbe30cd1a4639d0d461",
+      "kind": "blob"
+    },
+    "examples/documentation/navigation.html": {
+      "gitObject": "d4049812aacb48900756b1a02e94956f10923a4c",
+      "kind": "blob"
+    },
+    "examples/documentation/optical.html": {
+      "gitObject": "8ba83c064242b8a4175a597c8c927b6ef8cab647",
+      "kind": "blob"
+    },
+    "examples/documentation/overlays.html": {
+      "gitObject": "491078a1809f3d153a202fab2e9592ca813e573e",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/enhanced.html": {
+      "gitObject": "5f60282b5ea6b48f5d1d9dee92a72d817d234a94",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/enhanced.js": {
+      "gitObject": "1c05a9c8b23d68ddde7f73397eaec202b3ba5916",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/index.html": {
+      "gitObject": "f1efacbc0a9d6b4ecbac84bd65a91a7c485dcf68",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/package.json": {
+      "gitObject": "fcde65260ae6dec0b75eedd0726c9cd1108cf0fa",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/style.css": {
+      "gitObject": "de94f412afb00ecc2b00c63e13c1984a634aa008",
+      "kind": "blob"
+    },
+    "examples/documentation/reading.html": {
+      "gitObject": "cccc5ce6b54c864e15e46f61bd8a8864d2e0dc85",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog.css": {
+      "gitObject": "a4dfb97b7f536338b0219ecb0833fe23a961d953",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/code.ts": {
+      "gitObject": "19fde07042e73773bab1d0f7efc5780b57103e70",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/data-entry.ts": {
+      "gitObject": "3260514ca95722ddc20fa8757276702261365f42",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/feedback.ts": {
+      "gitObject": "fb205976dbb9a3783825bb1fb57a97ccd81d8e23",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/navigation.ts": {
+      "gitObject": "ed23eeb7de05e5d9f61e1e87d99a1cf7a22948c6",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/optical.css": {
+      "gitObject": "6cdbb72591f2379fcad2c7b7daab0a6cbfe26e7e",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/optical.ts": {
+      "gitObject": "80b823009f84fb83f61b439a46b9b04bbf12dec8",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/overlays.ts": {
+      "gitObject": "606d8d6643cf0429893f13c0427a4e2dd061d884",
+      "kind": "blob"
+    },
+    "examples/html/": {
+      "gitObject": "46281f88ebe8010fe6e706d8c2303e035fe5bc45",
+      "kind": "tree"
+    },
+    "examples/laravel/": {
+      "gitObject": "633c869de137f71805a2b0be261c0cfa0afb2706",
+      "kind": "tree"
+    },
+    "examples/react/": {
+      "gitObject": "988e7f44c4a41839bc43344b68f166136c09f3a8",
+      "kind": "tree"
+    },
+    "examples/tailwind/": {
+      "gitObject": "696948df7850d0b828df9122dc1de35794f7ee30",
+      "kind": "tree"
+    },
+    "examples/vite-ts/": {
+      "gitObject": "f73db2563c459afa7cb4539e27c575fbae08e892",
+      "kind": "tree"
+    },
+    "examples/vue/": {
+      "gitObject": "f47442c93eb1b9dad39bcf8ed106b1dd9ece4184",
+      "kind": "tree"
+    },
+    "packages/abgin/README.md": {
+      "gitObject": "63004ab69013584fe377e98f0216f564574423ae",
+      "kind": "blob"
+    },
+    "packages/abgin/package.json": {
+      "gitObject": "bde247df43603040a634d0eb950af6dd4ba40892",
+      "kind": "blob"
+    },
+    "packages/abgin/scripts/build.ts": {
+      "gitObject": "268170668c40a6568389ee8c925cb3d413c4cd89",
+      "kind": "blob"
+    },
+    "packages/core/README.md": {
+      "gitObject": "ce627735a9e0d9b03a7da316a25c8cdeb888a134",
+      "kind": "blob"
+    },
+    "packages/core/package.json": {
+      "gitObject": "573b66d55a9bfd2b5b3f9ecb319270d18b821ee8",
+      "kind": "blob"
+    },
+    "packages/css/README.md": {
+      "gitObject": "81990b88a8bfb7e4482327762fe648cbd6ea6ab8",
+      "kind": "blob"
+    },
+    "packages/css/package.json": {
+      "gitObject": "fd619fbe4f208e14b0f9ec3ccda86280bcd4fe4e",
+      "kind": "blob"
+    },
+    "packages/css/scripts/build.ts": {
+      "gitObject": "c5cd269a35533288b7636c08f0cc3cd76d38f59e",
+      "kind": "blob"
+    },
+    "packages/css/src/components/": {
+      "gitObject": "b7780aa18127273ee976dd0d425e818a1097a6b2",
+      "kind": "tree"
+    },
+    "packages/css/tokens/": {
+      "gitObject": "baab463ce670e9b94bb7ed8247e8f13072e14162",
+      "kind": "tree"
+    },
+    "packages/glass/README.md": {
+      "gitObject": "70c1c4b7c68c47fe0d7f4c62488e1141d60de0b3",
+      "kind": "blob"
+    },
+    "packages/glass/package.json": {
+      "gitObject": "f7092bb73332d209f77c0f150843d9e3e50d3d92",
+      "kind": "blob"
+    },
+    "packages/tailwind/README.md": {
+      "gitObject": "18b05e2c29e0beaf0eaac7e688a34e44dffbd934",
+      "kind": "blob"
+    },
+    "packages/tailwind/package.json": {
+      "gitObject": "b33b7db12f6d5fea742ad7b0b8dc56e02df44d38",
+      "kind": "blob"
+    },
+    "packages/ui/README.md": {
+      "gitObject": "127350b02d402e1cea378df5c8b4cb9e29095e1f",
+      "kind": "blob"
+    },
+    "packages/ui/package.json": {
+      "gitObject": "ec590e2d2f5a78f0682623b38e7f86af88f6b9ab",
+      "kind": "blob"
+    },
+    "tools/check-api.ts": {
+      "gitObject": "871bca711479347fdc694420788567a0c6f4b04b",
+      "kind": "blob"
+    }
+  },
+  "documentationSourceTree": "bd6f60fabdaf80838c21b06112e5ffccf3caa9dd"
+}

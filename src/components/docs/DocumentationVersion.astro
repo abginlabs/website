@@ -1,0 +1,103 @@
+---
+import type { DocumentationVersionChoice } from "../../../scripts/documentation-routes.mjs";
+
+interface Props {
+  versions: readonly DocumentationVersionChoice[];
+}
+
+const { versions } = Astro.props;
+const current = versions.find(({ selected }) => selected);
+if (!current) throw new Error("Missing the selected documentation version.");
+
+const statusLabel = (status: string) => status.charAt(0).toUpperCase() + status.slice(1);
+---
+
+{versions.length === 1 ? (
+  <div class="docs-version docs-version-single" role="group" aria-label="Documentation version">
+    <span class="badge badge-outline docs-version-value">{current.label}</span>
+    <span class="docs-version-status">{statusLabel(current.status)}</span>
+  </div>
+) : (
+  <nav class="docs-version" aria-label="Documentation versions">
+    <ul class="menu docs-version-menu">
+      <li>
+        <details>
+          <summary class="menu-item docs-version-toggle">
+            <span class="docs-version-summary">
+              <span class="docs-version-label">Documentation version</span>
+              <span class="docs-version-value">{current.label}</span>
+              <span class="docs-version-status">{statusLabel(current.status)}</span>
+            </span>
+          </summary>
+          <ul class="menu docs-version-options">
+            {versions.map(({ href, label, selected, status, unavailableArticle }) => (
+              <li>
+                <a class="menu-item" {href} aria-current={selected ? "true" : undefined}>
+                  <span class="docs-version-option">
+                    <span class="docs-version-value">{label}</span>
+                    <span class="docs-version-status">{statusLabel(status)}</span>
+                    {unavailableArticle && (
+                      <span class="docs-version-status">
+                        {unavailableArticle} is unavailable. Browse this version instead.
+                      </span>
+                    )}
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </details>
+      </li>
+    </ul>
+  </nav>
+)}
+
+<style>
+  .docs-version {
+    min-inline-size: 0;
+    margin: 0.2rem 0.45rem 0.7rem;
+    border-block-end: 1px solid var(--site-rule);
+    padding-block: 0.35rem 0.7rem;
+  }
+
+  :global(.docs-hero-release) .docs-version {
+    max-inline-size: 26rem;
+    margin: 0;
+    border-block-end: 0;
+    padding-block: 0;
+  }
+
+  .docs-version-single {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.2rem 0.55rem;
+  }
+
+  .docs-version-value {
+    color: var(--site-ink);
+    font-weight: 650;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-version-status,
+  .docs-version-label {
+    color: var(--site-muted);
+    font-size: 0.875rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  .docs-version-menu {
+    --ab-menu-inset: 0;
+    --ab-menu-padding: 0.45rem;
+    --ab-color-primary: var(--site-accent);
+  }
+
+  .docs-version-summary,
+  .docs-version-option {
+    display: grid;
+    min-inline-size: 0;
+    gap: 0.15rem;
+  }
+</style>

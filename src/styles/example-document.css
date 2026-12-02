@@ -1,0 +1,24 @@
+/* A native link to another fragment restores the complete example document. */
+html[data-example-compact]:not(:has(:target:not([data-example-focus]))) {
+  body > main {
+    display: flex;
+    min-block-size: 100vh;
+    padding-block: 0.75rem;
+    box-sizing: border-box;
+    flex-direction: column;
+    justify-content: safe center;
+  }
+
+  :is(main, main :has([data-example-focus]))
+    > :not([data-example-focus], :has([data-example-focus])) {
+    display: none;
+  }
+
+  main :is(.card, .card-body, .prose-exclude):has([data-example-focus]) {
+    display: contents;
+  }
+
+  main :is([data-example-focus], :has([data-example-focus])) {
+    margin-block: 0;
+  }
+}

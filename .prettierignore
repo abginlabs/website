@@ -1,0 +1,10 @@
+.astro/
+.review/
+dist/
+package-candidates/
+content-snapshot/
+contracts/
+node_modules/
+playwright-report/
+test-results/
+pnpm-lock.yaml

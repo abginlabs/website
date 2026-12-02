@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Navigation and commands with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <script type="module" src="./src/catalog/navigation.ts"></script>
+  </head>
+  <body>
+    <main>
+      <nav class="breadcrumbs" id="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">All examples</a></li>
+          <li><a href="./navigation.html" aria-current="page">Navigation and commands</a></li>
+        </ol>
+      </nav>
+      <h1>Navigation and commands</h1>
+
+      <section id="join" aria-labelledby="navigation-join-title">
+        <h2 id="navigation-join-title">Browse the release</h2>
+        <div class="join join-sm" role="group" aria-label="Release links">
+          <a class="btn btn-outline join-item" href="./reading.html#release-card">Summary</a>
+          <a class="btn btn-outline join-item" href="#tabs">Updates</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="navigation-updates-title">
+        <h2 id="navigation-updates-title">Release updates</h2>
+        <div class="tabs tabs-soft" id="tabs">
+          <div class="tabs-list" role="tablist" aria-label="Updates by type">
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="updates-added-tab"
+              aria-controls="updates-added"
+              aria-selected="true"
+            >
+              Added
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              id="updates-fixed-tab"
+              aria-controls="updates-fixed"
+              aria-selected="false"
+            >
+              Fixed
+            </button>
+          </div>
+          <div class="tabs-panel" role="tabpanel" id="updates-added" aria-labelledby="updates-added-tab">
+            <p>Draft notes now include a summary for each release.</p>
+          </div>
+          <div class="tabs-panel" role="tabpanel" id="updates-fixed" aria-labelledby="updates-fixed-tab" hidden>
+            <p>Release links stay readable when the text wraps.</p>
+          </div>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="Update pages">
+          <ul>
+            <li><a role="link" aria-disabled="true">Previous</a></li>
+            <li><a href="./navigation.html#navigation-updates-title" aria-current="page" aria-label="Page 1">1</a></li>
+            <li><a href="./navigation-next.html" aria-label="Page 2">2</a></li>
+            <li><a href="./navigation-next.html">Next</a></li>
+          </ul>
+        </nav>
+      </section>
+
+      <section aria-labelledby="navigation-actions-title">
+        <h2 id="navigation-actions-title">Review commands</h2>
+        <div class="toolbar" role="toolbar" id="toolbar" aria-label="Review commands">
+          <div class="dropdown" id="dropdown">
+            <button type="button" class="btn" popovertarget="review-menu" aria-haspopup="menu">Review status</button>
+            <div class="dropdown-menu" popover id="review-menu" role="menu" aria-label="Review status">
+              <ul class="menu" role="none">
+                <li role="none"><button type="button" class="menu-item" role="menuitem">In review</button></li>
+                <li role="none"><button type="button" class="menu-item" role="menuitem">Reviewed</button></li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" class="btn" popovertarget="popover">Review criteria</button>
+          <div class="popover" popover id="popover" role="dialog" aria-labelledby="criteria-title">
+            <h3 id="criteria-title">Review criteria</h3>
+            <p>Check that each note describes a change the reader can see.</p>
+            <button type="button" class="btn btn-sm" popovertarget="popover" popovertargetaction="hide">
+              Close criteria
+            </button>
+          </div>
+          <button type="button" class="btn" command="show-modal" commandfor="modal">Reset review status</button>
+        </div>
+        <p id="review-status" role="status">Status: Draft</p>
+        <dialog
+          id="modal"
+          class="modal"
+          aria-labelledby="reset-review-title"
+          aria-describedby="reset-review-description"
+        >
+          <form method="dialog" class="modal-box">
+            <h3 class="modal-title" id="reset-review-title">Reset the review status?</h3>
+            <p id="reset-review-description">The status will return to Draft on this page.</p>
+            <div class="modal-actions">
+              <button type="submit" class="btn" value="cancel" autofocus>Cancel</button>
+              <button type="submit" class="btn btn-primary" value="reset">Reset status</button>
+            </div>
+          </form>
+        </dialog>
+      </section>
+    </main>
+  </body>
+</html>

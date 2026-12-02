@@ -1,0 +1,126 @@
+---
+import { getComponentReference } from "../../lib/metadata";
+import ReferenceTable from "./ReferenceTable.astro";
+
+interface Props {
+  componentId: string;
+  reference?: ReturnType<typeof getComponentReference>;
+  headingId?: string;
+  title?: string;
+  showHeading?: boolean;
+  regionLabel?: string;
+}
+const {
+  componentId,
+  headingId = "component-reference",
+  title = "Reference details",
+  showHeading = true,
+  regionLabel = title,
+  reference = getComponentReference(componentId),
+} = Astro.props;
+---
+
+<div
+  class:list={[showHeading && "prose prose-reading component-reference"]}
+  data-reference-component={reference.componentId}
+  data-pagefind-body
+>
+  {showHeading && <h2 id={headingId}>{title}</h2>}
+  <ReferenceTable caption="Component metadata" headers={["Property", "Value"]} label={regionLabel}>
+    <tr>
+      <th scope="row">Base class</th>
+      <td>
+        <code class="code-inline" dir="ltr">
+          {reference.baseClass}
+        </code>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row">Native elements</th>
+      <td>{reference.native}</td>
+    </tr>
+    {reference.surfaces.length > 0 && (
+      <tr>
+        <th scope="row">{reference.surfaces.length === 1 ? "Surface role" : "Surface roles"}</th>
+        <td>
+          {reference.surfaces.map((surface) => (
+            <div>
+              {surface.role}
+              {reference.surfaces.length > 1 && (
+                <>
+                  {" "}
+                  <code class="code-inline" dir="ltr">
+                    {surface.selector}
+                  </code>
+                </>
+              )}
+              {"layer" in surface && surface.layer === false && " (CSS only)"}
+            </div>
+          ))}
+        </td>
+      </tr>
+    )}
+    <tr>
+      <th scope="row">Standard stylesheet</th>
+      <td>
+        <code class="code-inline" dir="ltr">
+          {reference.stylesheets.standard}
+        </code>
+      </td>
+    </tr>
+    {reference.stylesheets.glass && (
+      <tr>
+        <th scope="row">Glass stylesheet</th>
+        <td>
+          <code class="code-inline" dir="ltr">
+            {reference.stylesheets.glass}
+          </code>
+        </td>
+      </tr>
+    )}
+    {!reference.bundled && (
+      <tr>
+        <th scope="row">Availability</th>
+        <td>Optional stylesheet</td>
+      </tr>
+    )}
+    {reference.behaviorModule && (
+      <tr>
+        <th scope="row">JavaScript</th>
+        <td>
+          {reference.javascript === "required" ? "Required" : "Optional"}
+          <code class="code-inline" dir="ltr">
+            {reference.behaviorModule}
+          </code>
+        </td>
+      </tr>
+    )}
+    {showHeading && reference.customProperties.length > 0 && (
+      <tr>
+        <th scope="row">CSS custom properties</th>
+        <td>
+          <ul class="reference-items">
+            {reference.customProperties.map((property: string) => (
+              <li>
+                <code class="code-inline" dir="ltr">
+                  {property}
+                </code>
+              </li>
+            ))}
+          </ul>
+        </td>
+      </tr>
+    )}
+  </ReferenceTable>
+</div>
+
+<style>
+  .component-reference {
+    margin-block-start: 2rem;
+  }
+
+  .reference-items {
+    margin: 0;
+    padding-inline-start: 1.2em;
+  }
+</style>

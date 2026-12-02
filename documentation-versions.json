@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "default": "candidate",
+  "development": "candidate",
+  "versions": [
+    { "id": "candidate", "label": "0.1.0", "status": "development candidate", "root": "." }
+  ]
+}

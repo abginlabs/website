@@ -1,0 +1,77 @@
+---
+import { buttonExample } from "../../lib/metadata";
+import "../../styles/button-example.css";
+---
+
+<section
+  class="prose prose-reading button-preview"
+  id="button-example"
+  aria-labelledby="button-example-title"
+>
+  <h2 id="button-example-title">Try Button</h2>
+  <div class="prose-exclude">
+    <div class="tabs tabs-soft" id="button-example-tabs">
+      <div class="tabs-list" role="tablist" aria-label="Button example" hidden>
+        <button
+          class="tab"
+          id="button-preview-tab"
+          type="button"
+          role="tab"
+          aria-controls="button-preview"
+          aria-selected="true"
+        >
+          Preview
+        </button>
+        <button
+          class="tab"
+          id="button-code-tab"
+          type="button"
+          role="tab"
+          aria-controls="button-code"
+          aria-selected="false"
+        >
+          Code
+        </button>
+      </div>
+      <div class="tabs-panel" id="button-preview" data-example-panel="button-preview-tab">
+        <div class="card card-outline example-preview">
+          <div class="card-body">
+            <div class="card-actions">
+              <button class={buttonExample.className} type="button">
+                {buttonExample.text}
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabs-panel" id="button-code" data-example-panel="button-code-tab">
+        <figure class="code-block">
+          <figcaption class="code-caption" id="button-source-caption">
+            Button markup{" "}
+            <span class="code-label" dir="ltr">
+              HTML
+            </span>
+          </figcaption>
+          <pre
+            class="code-scroll"
+            role="region"
+            aria-labelledby="button-source-caption"
+            tabindex="0"
+            dir="ltr"
+          ><code id="button-example-source">{buttonExample.markup}</code></pre>
+        </figure>
+        <div class="copy-actions" id="button-copy-actions" hidden>
+          <button
+            class="btn btn-outline btn-sm"
+            type="button"
+            data-copy-from="button-example-source"
+            data-copy-status="button-copy-status"
+          >
+            Copy example
+          </button>
+          <p id="button-copy-status" role="status" aria-atomic="true" dir="auto"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

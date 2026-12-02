@@ -1,0 +1,224 @@
+---
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import DocumentationBreadcrumbs from "./DocumentationBreadcrumbs.astro";
+import DocumentationReadingLinks from "./DocumentationReadingLinks.astro";
+import ReferenceTable from "./ReferenceTable.astro";
+import { createReferenceMetadata } from "../../../scripts/reference-metadata.mjs";
+import { pinnedCoreUrl } from "../../../scripts/content-links.mjs";
+import { documentationPage } from "../../lib/documentation-context";
+import { searchMetadata } from "../../lib/search-metadata";
+
+interface Props {
+  versionId: string;
+}
+const { versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+const { lock: framework } = context;
+const { title, description } = documentation.apiOverview;
+const metadata = createReferenceMetadata(context).getApiReference();
+const articleRoute = (id: string) => documentation.entries.find((entry) => entry.id === id)?.route;
+const catalog = articleRoute("components");
+const configuration = articleRoute("configuration");
+const behaviors = articleRoute("behaviors");
+const toc = [
+  { text: "Package entry points", slug: "package-entry-points" },
+  { text: "TypeScript signatures", slug: "typescript-signatures" },
+  { text: "Configuration attributes", slug: "configuration-attributes" },
+  { text: "Optional stylesheets", slug: "optional-stylesheets" },
+  { text: "Theme tokens", slug: "theme-tokens" },
+  { text: "Events", slug: "events" },
+];
+const optionalGuides: Record<string, string | undefined> = {
+  "@abgin/css/prose.css": articleRoute("prose"),
+  "@abgin/css/background.css": articleRoute("background"),
+};
+const source = pinnedCoreUrl(framework, framework.publicApiSourcePath);
+---
+
+<DocsLayout {title} {description} {toc} {documentation} {versions}>
+  <article
+    class="docs-article"
+    data-document="api-reference"
+    {...searchMetadata(title, documentation.apiOverview.category, context.id)}
+  >
+    <DocumentationBreadcrumbs {documentation} />
+    <div class="prose prose-reading source-article" data-pagefind-body>
+      <h1>{title}</h1>
+      <p>
+        Find the public imports and values available in Abgin {framework.frameworkVersion}.
+        {catalog && (
+          <>
+            {" "}
+            See the <a href={catalog}>component catalog</a> for markup and component-specific
+            classes.
+          </>
+        )}
+      </p>
+
+      <h2 id="package-entry-points">Package entry points</h2>
+      <ReferenceTable caption="Public package imports" headers={["Package", "Entry points"]}>
+        {metadata.packages.map(({ name, entryPoints }) => (
+          <tr>
+            <th scope="row">
+              <code class="code-inline" dir="ltr">
+                {name}
+              </code>
+            </th>
+            <td>
+              <ul class="reference-items">
+                {entryPoints.map((entryPoint) => (
+                  <li>
+                    <code class="code-inline" dir="ltr">
+                      {entryPoint}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        ))}
+      </ReferenceTable>
+
+      <h2 id="typescript-signatures">TypeScript signatures</h2>
+      {(configuration || behaviors) && (
+        <ul>
+          {configuration && (
+            <li>
+              <a href={configuration}>Configuration</a>
+            </li>
+          )}
+          {behaviors && (
+            <li>
+              <a href={behaviors}>UI behaviors</a>
+            </li>
+          )}
+        </ul>
+      )}
+      <ReferenceTable
+        caption="Selected shipped TypeScript functions"
+        headers={["Import", "Declaration"]}
+      >
+        {metadata.signatures.map(({ entryPoint, declaration }) => (
+          <tr>
+            <th scope="row">
+              <code class="code-inline" dir="ltr">
+                {entryPoint}
+              </code>
+            </th>
+            <td>
+              <code class="code-inline" dir="ltr">
+                {declaration}
+              </code>
+            </td>
+          </tr>
+        ))}
+      </ReferenceTable>
+
+      <h2 id="configuration-attributes">Configuration attributes</h2>
+      <ReferenceTable caption="Public attributes and values" headers={["Attribute", "Values"]}>
+        {metadata.attributes.map(({ name, values }) => (
+          <tr>
+            <th scope="row">
+              <code class="code-inline" dir="ltr">
+                {name}
+              </code>
+            </th>
+            <td>
+              {values.split(/(`[^`]+`)/).map((part) =>
+                part.startsWith("`") ? (
+                  <code class="code-inline" dir="ltr">
+                    {part.slice(1, -1)}
+                  </code>
+                ) : (
+                  part
+                ),
+              )}
+            </td>
+          </tr>
+        ))}
+      </ReferenceTable>
+
+      <h2 id="optional-stylesheets">Optional stylesheets</h2>
+      <ReferenceTable caption="Additional reading and scene styles" headers={["Import", "Classes"]}>
+        {metadata.optionalStylesheets.map(({ entryPoint, classes }) => (
+          <tr>
+            <th scope="row">
+              {optionalGuides[entryPoint] ? (
+                <a href={optionalGuides[entryPoint]}>
+                  <code class="code-inline" dir="ltr">
+                    {entryPoint}
+                  </code>
+                </a>
+              ) : (
+                <code class="code-inline" dir="ltr">
+                  {entryPoint}
+                </code>
+              )}
+            </th>
+            <td>
+              <ul class="reference-items">
+                {classes.map((name) => (
+                  <li>
+                    <code class="code-inline" dir="ltr">
+                      {name}
+                    </code>
+                  </li>
+                ))}
+              </ul>
+            </td>
+          </tr>
+        ))}
+      </ReferenceTable>
+
+      <h2 id="theme-tokens">Theme tokens</h2>
+      <ReferenceTable
+        caption="Selected token values in the built-in themes"
+        headers={["Token", "Light", "Dark"]}
+      >
+        {metadata.tokens.map(({ name, light, dark }) => (
+          <tr>
+            <th scope="row">
+              <code class="code-inline" dir="ltr">
+                {name}
+              </code>
+            </th>
+            <td>
+              <code class="code-inline" dir="ltr">
+                {light}
+              </code>
+            </td>
+            <td>
+              <code class="code-inline" dir="ltr">
+                {dark}
+              </code>
+            </td>
+          </tr>
+        ))}
+      </ReferenceTable>
+
+      <h2 id="events">Events</h2>
+      <ul>
+        {metadata.events.map((event) => (
+          <li>
+            <code class="code-inline" dir="ltr">
+              {event}
+            </code>
+          </li>
+        ))}
+      </ul>
+    </div>
+    <p class="source-note">
+      <a class="link" href={source}>
+        View API source on GitHub
+      </a>
+    </p>
+    <DocumentationReadingLinks {documentation} />
+  </article>
+</DocsLayout>
+
+<style>
+  .reference-items {
+    margin: 0;
+    padding-inline-start: 1.2em;
+  }
+</style>

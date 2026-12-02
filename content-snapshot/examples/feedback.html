@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Task feedback with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <script type="module" src="./src/catalog/feedback.ts"></script>
+  </head>
+  <body>
+    <main>
+      <p><a class="link" href="./index.html">All examples</a></p>
+      <h1>Task progress and feedback</h1>
+      <div class="alert alert-info alert-soft" id="alert">
+        <span>This example uses a timer to demonstrate processing. It makes no network requests for the task.</span>
+      </div>
+      <section id="progress" aria-labelledby="task-title" aria-busy="false">
+        <h2 id="task-title">Check release files</h2>
+        <p>Use a value when you know the total. Leave it out while the amount of work is unknown.</p>
+        <div class="example-row">
+          <button type="button" class="btn btn-primary" id="known-total">Check four files</button>
+          <button type="button" class="btn btn-outline" id="unknown-total">Scan for files</button>
+        </div>
+        <div class="field">
+          <label for="task-progress" class="field-label">File check progress</label>
+          <progress class="progress progress-primary" id="task-progress" value="0" max="4"></progress>
+        </div>
+        <p id="spinner" class="example-row" hidden>
+          <span class="spinner spinner-sm" aria-hidden="true"></span><span id="activity">Working…</span>
+        </p>
+      </section>
+      <p id="task-result" role="status" aria-atomic="true">Ready to check the release.</p>
+
+      <section id="toast" aria-labelledby="toast-title">
+        <h2 id="toast-title">Send a completion notice</h2>
+        <p>A local notification can confirm a result without moving keyboard focus.</p>
+        <button type="button" class="btn" id="show-notice">Show completion notice</button>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+---
+import type { DocumentationModel } from "../../lib/documentation";
+
+interface Props {
+  documentation: DocumentationModel;
+}
+
+const { previous, next } = Astro.props.documentation.getNeighbors(Astro.url.pathname);
+const links = [
+  { direction: "prev", label: "Previous", entry: previous },
+  { direction: "next", label: "Next", entry: next },
+] as const;
+---
+
+{(previous || next) && (
+  <nav class="docs-reading-links" aria-label="Read next or previous">
+    {links.map(
+      ({ direction, label, entry }) =>
+        entry && (
+          <a class="link docs-reading-link" rel={direction} href={entry.route}>
+            <span class="docs-reading-label">{label}</span>
+            <span>{entry.title}</span>
+          </a>
+        ),
+    )}
+  </nav>
+)}

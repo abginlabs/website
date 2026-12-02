@@ -1,0 +1,7 @@
+@import "@abgin/css/standard.css";
+
+main {
+  inline-size: min(100% - 2rem, 40rem);
+  margin-inline: auto;
+  padding-block: 1.5rem;
+}

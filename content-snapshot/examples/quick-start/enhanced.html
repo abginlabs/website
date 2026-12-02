@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>My first Abgin behavior</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./enhanced.js"></script>
+  </head>
+  <body>
+    <main>
+      <h1>My first Abgin behavior</h1>
+      <div class="tabs tabs-outline" id="draft-tabs">
+        <div class="tabs-list" role="tablist" aria-label="Draft sections">
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id="draft-summary-tab"
+            aria-selected="true"
+            aria-controls="draft-summary"
+          >
+            Summary
+          </button>
+          <button
+            type="button"
+            class="tab"
+            role="tab"
+            id="draft-details-tab"
+            aria-selected="false"
+            aria-controls="draft-details"
+          >
+            Details
+          </button>
+        </div>
+        <div class="tabs-panel" role="tabpanel" id="draft-summary" aria-labelledby="draft-summary-tab">
+          <p>Three updates are ready for review.</p>
+        </div>
+        <div class="tabs-panel" role="tabpanel" id="draft-details" aria-labelledby="draft-details-tab" hidden>
+          <p>Open the draft notes to read the full list.</p>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

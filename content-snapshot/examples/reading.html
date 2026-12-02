@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Reading and layout with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/prose.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code.css" />
+    <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+  </head>
+  <body>
+    <main>
+      <p><a class="link" href="./index.html">All examples</a></p>
+      <h1>Reading and layout</h1>
+      <nav id="menu" aria-label="On this page">
+        <ul class="menu menu-sm">
+          <li><a class="menu-item" href="#prose">Preview the release</a></li>
+          <li>
+            <details>
+              <summary class="menu-item">Release resources</summary>
+              <ul class="menu">
+                <li><a class="menu-item" href="#release-card">Release summary</a></li>
+                <li><a class="menu-item" href="#accordion">Common questions</a></li>
+              </ul>
+            </details>
+          </li>
+        </ul>
+      </nav>
+      <article class="prose prose-reading" id="prose">
+        <h2>Preview the release</h2>
+        <p>Use a preview build to check the release before sharing it with your team.</p>
+        <blockquote>Check both the short summary and the full release notes.</blockquote>
+        <ol>
+          <li>Compare the files in the preview and current release.</li>
+          <li>Open the draft notes and confirm that the links work.</li>
+        </ol>
+        <p>Run <code>npm run preview</code> locally. The default preview is available on localhost.</p>
+        <p lang="ar" dir="rtl">
+          افتح نافذة الأوامر باستخدام
+          <span class="kbd-group" dir="ltr"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span> ثم اكتب
+          <code class="code-inline" dir="ltr">npm run preview</code>.
+        </p>
+        <table>
+          <caption>
+            Release checks
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Check</th>
+              <th scope="col">Where to look</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row">File list</th>
+              <td>Local preview</td>
+            </tr>
+            <tr>
+              <th scope="row">Notes</th>
+              <td>Release summary</td>
+            </tr>
+          </tbody>
+        </table>
+        <p id="link">Continue with the <a class="link" href="#release-card">release summary</a>.</p>
+        <div class="prose-exclude">
+          <article class="card card-outline" id="release-card" aria-labelledby="release-card-title">
+            <div class="card-body">
+              <h3 class="card-title" id="release-card-title">July release</h3>
+              <p><span class="badge badge-outline badge-warning" id="badge">Review pending</span></p>
+              <p>Three updates are ready for a final check.</p>
+              <div class="card-actions" id="button">
+                <a class="btn btn-primary" href="./navigation.html">Browse updates</a>
+                <button class="btn btn-outline" type="button" disabled>Publish</button>
+              </div>
+            </div>
+          </article>
+        </div>
+        <hr class="divider" id="divider" />
+        <h2>Common questions</h2>
+        <div class="prose-exclude">
+          <div class="accordion" id="accordion">
+            <details class="accordion-item" name="reading-release-faq" open>
+              <summary>Who can see the preview?</summary>
+              <p>Only people who can access your preview server.</p>
+            </details>
+            <details class="accordion-item" name="reading-release-faq">
+              <summary>When does the draft go live?</summary>
+              <p>The team publishes it after review.</p>
+            </details>
+          </div>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

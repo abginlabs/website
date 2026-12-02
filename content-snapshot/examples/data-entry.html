@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Form validation and table selection with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <script type="module" src="./src/catalog/data-entry.ts"></script>
+  </head>
+  <body>
+    <main>
+      <p><a class="link" href="./index.html">All examples</a></p>
+      <h1>Form validation and table selection</h1>
+      <form id="review-form" aria-labelledby="form-title">
+        <h2 id="form-title">Request a review</h2>
+        <div class="field" id="field">
+          <label for="input" class="field-label">Work email</label>
+          <input
+            id="input"
+            class="input"
+            name="email"
+            type="email"
+            required
+            aria-describedby="email-hint"
+            autocomplete="email"
+          />
+          <p id="email-hint" class="field-hint">Use a sample address for this demonstration.</p>
+          <div id="email-error-container" hidden>
+            <p id="email-error" class="field-error">Enter a complete email address, such as lee@example.com.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="select" class="field-label">Review area</label>
+          <select id="select" class="select" name="area">
+            <option value="content">Content</option>
+            <option value="design">Design</option>
+            <option value="accessibility">Accessibility</option>
+          </select>
+        </div>
+        <fieldset class="field" id="radio">
+          <legend class="field-label">Turnaround</legend>
+          <label class="field-inline"
+            ><input class="radio" type="radio" name="turnaround" value="week" checked /><span class="field-label"
+              >This week</span
+            ></label
+          >
+          <label class="field-inline"
+            ><input class="radio" type="radio" name="turnaround" value="next" /><span class="field-label"
+              >Next week</span
+            ></label
+          >
+        </fieldset>
+        <div class="field">
+          <label for="range" class="field-label">Preferred review length in minutes</label>
+          <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
+          <output for="range" id="review-length" class="field-hint">30 minutes</output>
+        </div>
+        <div class="field">
+          <label for="textarea" class="field-label">Notes</label>
+          <textarea id="textarea" class="textarea" name="notes" rows="3"></textarea>
+        </div>
+        <label class="field-inline"
+          ><input id="checkbox" class="checkbox" type="checkbox" name="include-draft" /><span class="field-label"
+            >Include the draft</span
+          ></label
+        >
+        <label class="field-inline"
+          ><input id="toggle" class="toggle" type="checkbox" role="switch" name="updates" /><span class="field-label"
+            >Send review updates</span
+          ></label
+        >
+        <p>This example confirms the request locally.</p>
+        <button class="btn btn-primary" type="submit">Request review</button>
+        <p id="form-status" role="status" aria-atomic="true"></p>
+      </form>
+
+      <section aria-labelledby="selection-title">
+        <h2 id="selection-title">Select reports</h2>
+        <p>Check a row to include it in the selection. Scroll within the table to see all its columns.</p>
+        <div class="table-scroll" role="region" aria-label="Scrollable reports table" tabindex="0">
+          <table class="table table-zebra example-wide-table" id="table">
+            <caption>
+              Release reports
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Select</th>
+                <th scope="col">Report</th>
+                <th scope="col">Owner</th>
+                <th scope="col">Review state</th>
+                <th scope="col">Updated</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><input type="checkbox" class="checkbox" aria-label="Select release summary" /></td>
+                <th scope="row">Release summary</th>
+                <td>Lee Park</td>
+                <td>Ready for review</td>
+                <td>July 21</td>
+              </tr>
+              <tr>
+                <td><input type="checkbox" class="checkbox" aria-label="Select accessibility notes" /></td>
+                <th scope="row">Accessibility notes</th>
+                <td>Robin Shah</td>
+                <td>Draft</td>
+                <td>July 18</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="selection-status" role="status" aria-atomic="true">0 reports selected</p>
+      </section>
+    </main>
+  </body>
+</html>

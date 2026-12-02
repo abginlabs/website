@@ -1,0 +1,1450 @@
+{
+  "schema": "abgin-public-api/1",
+  "packages": [
+    {
+      "name": "abgin",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/abgin.js"
+        },
+        "./abgin.css": "./dist/css/abgin.css",
+        "./background.css": "./dist/css/background.css",
+        "./base.css": "./dist/css/base.css",
+        "./components/*.css": "./dist/css/components/*.css",
+        "./glass.css": "./dist/css/glass.css",
+        "./glass/*.css": "./dist/css/glass/*.css",
+        "./layers.css": "./dist/css/layers.css",
+        "./manifest.json": "./dist/manifest.json",
+        "./package.json": "./package.json",
+        "./prose.css": "./dist/css/prose.css",
+        "./standard.css": "./dist/css/standard.css",
+        "./themes/*.css": "./dist/css/themes/*.css",
+        "./tokens.css": "./dist/css/tokens.css",
+        "./utilities.css": "./dist/css/utilities.css"
+      },
+      "declarations": {
+        ".": [
+          "Abgin",
+          "GlassStartOptions",
+          "StartOptions",
+          "Toast",
+          "ToastColor",
+          "ToastOptions",
+          "Toaster",
+          "ToasterOptions",
+          "start",
+          "version"
+        ]
+      }
+    },
+    {
+      "name": "@abgin/core",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./config": {
+          "types": "./dist/config.d.ts",
+          "default": "./dist/config.js"
+        },
+        "./features": {
+          "types": "./dist/features.d.ts",
+          "default": "./dist/features.js"
+        },
+        "./lifecycle": {
+          "types": "./dist/lifecycle.d.ts",
+          "default": "./dist/lifecycle.js"
+        },
+        "./package.json": "./package.json",
+        "./scheduler": {
+          "types": "./dist/scheduler.d.ts",
+          "default": "./dist/scheduler.js"
+        }
+      },
+      "declarations": {
+        ".": [
+          "APPEARANCES",
+          "Appearance",
+          "BUILT_IN_MATERIALS",
+          "BUILT_IN_THEMES",
+          "ConfigNode",
+          "ConfigTarget",
+          "ConfigureOptions",
+          "ConfigureTarget",
+          "DEFAULTS",
+          "Dimension",
+          "Direction",
+          "FrameScheduler",
+          "FrameSchedulerOptions",
+          "FrameTask",
+          "LifecycleDisposedError",
+          "MEDIA",
+          "MaterialName",
+          "MountRegistry",
+          "PREFERENCES",
+          "Preference",
+          "QUALITIES",
+          "Quality",
+          "Releasable",
+          "ResolveOptions",
+          "ResolvedConfig",
+          "Scope",
+          "SettleOptions",
+          "ThemeName",
+          "ancestry",
+          "assertPrefix",
+          "attributeName",
+          "clearFeatureCache",
+          "configure",
+          "createFrameScheduler",
+          "createMountRegistry",
+          "createScope",
+          "isDisposedError",
+          "matchesMedia",
+          "readPrefix",
+          "resolve",
+          "supportsBackdropFilter",
+          "supportsCSS",
+          "supportsMediaFeature"
+        ],
+        "./config": [
+          "APPEARANCES",
+          "Appearance",
+          "BUILT_IN_MATERIALS",
+          "BUILT_IN_THEMES",
+          "ConfigNode",
+          "ConfigTarget",
+          "ConfigureOptions",
+          "ConfigureTarget",
+          "DEFAULTS",
+          "Dimension",
+          "Direction",
+          "MEDIA",
+          "MaterialName",
+          "PREFERENCES",
+          "Preference",
+          "QUALITIES",
+          "Quality",
+          "ResolveOptions",
+          "ResolvedConfig",
+          "ThemeName",
+          "ancestry",
+          "assertPrefix",
+          "attributeName",
+          "configure",
+          "readPrefix",
+          "resolve"
+        ],
+        "./features": [
+          "clearFeatureCache",
+          "matchesMedia",
+          "supportsBackdropFilter",
+          "supportsCSS",
+          "supportsMediaFeature"
+        ],
+        "./lifecycle": [
+          "LifecycleDisposedError",
+          "MountRegistry",
+          "Releasable",
+          "Scope",
+          "SettleOptions",
+          "createMountRegistry",
+          "createScope",
+          "isDisposedError"
+        ],
+        "./scheduler": [
+          "FrameScheduler",
+          "FrameSchedulerOptions",
+          "FrameTask",
+          "createFrameScheduler"
+        ]
+      }
+    },
+    {
+      "name": "@abgin/css",
+      "exports": {
+        ".": "./dist/abgin.css",
+        "./abgin.css": "./dist/abgin.css",
+        "./background.css": "./dist/background.css",
+        "./base.css": "./dist/base.css",
+        "./classes.json": "./dist/classes.json",
+        "./components.json": "./dist/components.json",
+        "./components/*.css": "./dist/components/*.css",
+        "./glass.css": "./dist/glass.css",
+        "./glass/*.css": "./dist/glass/*.css",
+        "./layers.css": "./dist/layers.css",
+        "./package.json": "./package.json",
+        "./prose.css": "./dist/prose.css",
+        "./select": {
+          "types": "./dist/select.d.ts",
+          "default": "./dist/select.js"
+        },
+        "./standard.css": "./dist/standard.css",
+        "./surfaces.json": "./dist/surfaces.json",
+        "./themes/*.css": "./dist/themes/*.css",
+        "./tokens.css": "./dist/tokens.css",
+        "./tokens.json": "./dist/tokens.json",
+        "./utilities.css": "./dist/utilities.css"
+      },
+      "declarations": {
+        "./select": [
+          "CheckOptions",
+          "ClassManifest",
+          "Finding",
+          "SelectOptions",
+          "Selection",
+          "SourceText",
+          "checkMarkup",
+          "importCss",
+          "selectCss"
+        ]
+      }
+    },
+    {
+      "name": "@abgin/glass",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./components": {
+          "types": "./dist/components.d.ts",
+          "default": "./dist/components.js"
+        },
+        "./diagnostic": {
+          "types": "./dist/diagnostic.d.ts",
+          "default": "./dist/diagnostic.js"
+        },
+        "./loader": {
+          "types": "./dist/loader.d.ts",
+          "default": "./dist/loader.js"
+        },
+        "./package.json": "./package.json",
+        "./webgl": {
+          "types": "./dist/webgl.d.ts",
+          "default": "./dist/webgl.js"
+        }
+      },
+      "declarations": {
+        ".": [
+          "BackdropClass",
+          "BackendDescriptor",
+          "BackendHost",
+          "BackendShape",
+          "BackendSource",
+          "BackendState",
+          "BackendSurface",
+          "Classification",
+          "DEFAULT_OPTICS",
+          "Engine",
+          "EngineOptions",
+          "GlassController",
+          "GlassLoader",
+          "GlassLoaderState",
+          "GlassOptions",
+          "GlassStats",
+          "MOTION_TOKENS",
+          "MotionAnimateOptions",
+          "MotionController",
+          "MotionInfo",
+          "MotionPreset",
+          "MotionSpring",
+          "MotionSummary",
+          "MotionTargets",
+          "MotionTokenSpec",
+          "OPTICAL_PARAMETERS",
+          "OpticalParameterSpec",
+          "OpticalParameters",
+          "OpticalQuality",
+          "QualityLevel",
+          "RenderBackend",
+          "RenderPath",
+          "ScrollRelation",
+          "ShapeKind",
+          "SourceInfo",
+          "SourceKind",
+          "SourceRegion",
+          "SourceState",
+          "SpringParameters",
+          "SurfaceInfo",
+          "SurfaceManifest",
+          "SurfaceManifestEntry",
+          "SurfaceRole",
+          "createEngine",
+          "startGlass"
+        ],
+        "./components": [
+          "ComponentMotionOptions",
+          "componentMotion"
+        ],
+        "./diagnostic": [
+          "DiagnosticBackend",
+          "createDiagnosticBackend",
+          "diagnosticBackend"
+        ],
+        "./loader": [
+          "EngineHandle",
+          "EngineModule",
+          "GlassLoaderOptions",
+          "ProductionGlassLoader",
+          "createGlassLoader"
+        ],
+        "./webgl": [
+          "WebGLBackend",
+          "WebGLBackendOptions",
+          "WebGLBackendStats",
+          "WebGLOutput",
+          "createWebGLDescriptor",
+          "webglBackend"
+        ]
+      }
+    },
+    {
+      "name": "@abgin/tailwind",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "declarations": {
+        ".": [
+          "AbginTailwindOptions",
+          "Styles",
+          "default",
+          "selectComponents",
+          "styles",
+          "version"
+        ]
+      }
+    },
+    {
+      "name": "@abgin/ui",
+      "exports": {
+        "./announce": {
+          "types": "./dist/announce.d.ts",
+          "default": "./dist/announce.js"
+        },
+        "./auto": {
+          "types": "./dist/auto.d.ts",
+          "default": "./dist/auto.js"
+        },
+        "./behavior": {
+          "types": "./dist/behavior.d.ts",
+          "default": "./dist/behavior.js"
+        },
+        "./clipboard": {
+          "types": "./dist/clipboard.d.ts",
+          "default": "./dist/clipboard.js"
+        },
+        "./direction": {
+          "types": "./dist/direction.d.ts",
+          "default": "./dist/direction.js"
+        },
+        "./drawer": {
+          "types": "./dist/drawer.d.ts",
+          "default": "./dist/drawer.js"
+        },
+        "./dropdown": {
+          "types": "./dist/dropdown.d.ts",
+          "default": "./dist/dropdown.js"
+        },
+        "./focus": {
+          "types": "./dist/focus.d.ts",
+          "default": "./dist/focus.js"
+        },
+        "./keyboard": {
+          "types": "./dist/keyboard.d.ts",
+          "default": "./dist/keyboard.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./modal": {
+          "types": "./dist/modal.d.ts",
+          "default": "./dist/modal.js"
+        },
+        "./overlay": {
+          "types": "./dist/overlay.d.ts",
+          "default": "./dist/overlay.js"
+        },
+        "./package.json": "./package.json",
+        "./popover": {
+          "types": "./dist/popover.d.ts",
+          "default": "./dist/popover.js"
+        },
+        "./position": {
+          "types": "./dist/position.d.ts",
+          "default": "./dist/position.js"
+        },
+        "./tabs": {
+          "types": "./dist/tabs.d.ts",
+          "default": "./dist/tabs.js"
+        },
+        "./toast": {
+          "types": "./dist/toast.d.ts",
+          "default": "./dist/toast.js"
+        },
+        "./toolbar": {
+          "types": "./dist/toolbar.d.ts",
+          "default": "./dist/toolbar.js"
+        },
+        "./tooltip": {
+          "types": "./dist/tooltip.d.ts",
+          "default": "./dist/tooltip.js"
+        }
+      },
+      "declarations": {
+        "./announce": [
+          "AnnounceOptions",
+          "Announcer",
+          "createAnnouncer"
+        ],
+        "./auto": [
+          "Auto",
+          "AutoOptions",
+          "autoInit"
+        ],
+        "./behavior": [
+          "Behavior",
+          "BehaviorDefinition",
+          "defineBehavior"
+        ],
+        "./clipboard": [
+          "ClipboardOptions",
+          "mountClipboard"
+        ],
+        "./direction": [
+          "Direction",
+          "LogicalSide",
+          "PhysicalSide",
+          "directionOf",
+          "inlineSign",
+          "logicalSide",
+          "oppositeSide",
+          "physicalSide"
+        ],
+        "./drawer": [
+          "drawer"
+        ],
+        "./dropdown": [
+          "dropdown"
+        ],
+        "./focus": [
+          "FocusReturn",
+          "Roving",
+          "RovingOptions",
+          "isFocusable",
+          "isTabbable",
+          "rememberFocus",
+          "rovingFocus",
+          "tabbable"
+        ],
+        "./keyboard": [
+          "NavigationIntent",
+          "NavigationKey",
+          "NavigationOptions",
+          "Orientation",
+          "navigationIndex",
+          "navigationIntent",
+          "usesArrowKeys"
+        ],
+        "./menu": [
+          "MENU_ITEMS",
+          "Menu",
+          "MenuOptions",
+          "menuNavigation",
+          "typeaheadIndex"
+        ],
+        "./modal": [
+          "modal"
+        ],
+        "./overlay": [
+          "OverlaySession",
+          "OverlayWatch",
+          "Root",
+          "documentOf",
+          "isOpen",
+          "markExpanded",
+          "openFrom",
+          "triggersOf",
+          "watchOverlays"
+        ],
+        "./popover": [
+          "popover"
+        ],
+        "./position": [
+          "Align",
+          "AnchorOptions",
+          "Box",
+          "Placement",
+          "Position",
+          "PositionInput",
+          "anchorTo",
+          "computePosition",
+          "followOpener",
+          "parsePlacement",
+          "supportsAnchors"
+        ],
+        "./tabs": [
+          "TabSelectDetail",
+          "select",
+          "tabs"
+        ],
+        "./toast": [
+          "Toast",
+          "ToastColor",
+          "ToastOptions",
+          "Toaster",
+          "ToasterOptions",
+          "createToaster"
+        ],
+        "./toolbar": [
+          "toolbar"
+        ],
+        "./tooltip": [
+          "TooltipOptions",
+          "tooltip",
+          "tooltips"
+        ]
+      }
+    }
+  ],
+  "classes": {
+    "accordion": [
+      "accordion",
+      "accordion-item",
+      "accordion-lg",
+      "accordion-md",
+      "accordion-sm",
+      "accordion-xl",
+      "accordion-xs"
+    ],
+    "alert": [
+      "alert",
+      "alert-accent",
+      "alert-error",
+      "alert-info",
+      "alert-neutral",
+      "alert-outline",
+      "alert-primary",
+      "alert-secondary",
+      "alert-soft",
+      "alert-success",
+      "alert-warning"
+    ],
+    "badge": [
+      "badge",
+      "badge-accent",
+      "badge-error",
+      "badge-info",
+      "badge-lg",
+      "badge-md",
+      "badge-neutral",
+      "badge-outline",
+      "badge-primary",
+      "badge-secondary",
+      "badge-sm",
+      "badge-soft",
+      "badge-success",
+      "badge-warning",
+      "badge-xl",
+      "badge-xs"
+    ],
+    "breadcrumbs": [
+      "breadcrumbs",
+      "breadcrumbs-lg",
+      "breadcrumbs-md",
+      "breadcrumbs-sm",
+      "breadcrumbs-xl",
+      "breadcrumbs-xs"
+    ],
+    "button": [
+      "btn",
+      "btn-accent",
+      "btn-block",
+      "btn-circle",
+      "btn-error",
+      "btn-ghost",
+      "btn-info",
+      "btn-lg",
+      "btn-link",
+      "btn-md",
+      "btn-neutral",
+      "btn-outline",
+      "btn-pill",
+      "btn-primary",
+      "btn-secondary",
+      "btn-sm",
+      "btn-soft",
+      "btn-square",
+      "btn-success",
+      "btn-warning",
+      "btn-wide",
+      "btn-xl",
+      "btn-xs"
+    ],
+    "card": [
+      "card",
+      "card-actions",
+      "card-body",
+      "card-lg",
+      "card-md",
+      "card-media",
+      "card-outline",
+      "card-sm",
+      "card-soft",
+      "card-title",
+      "card-xl",
+      "card-xs"
+    ],
+    "checkbox": [
+      "checkbox",
+      "checkbox-accent",
+      "checkbox-error",
+      "checkbox-info",
+      "checkbox-lg",
+      "checkbox-md",
+      "checkbox-neutral",
+      "checkbox-primary",
+      "checkbox-secondary",
+      "checkbox-sm",
+      "checkbox-success",
+      "checkbox-warning",
+      "checkbox-xl",
+      "checkbox-xs"
+    ],
+    "code": [
+      "code-block",
+      "code-block-numbered",
+      "code-block-terminal",
+      "code-caption",
+      "code-inline",
+      "code-label",
+      "code-line",
+      "code-line-added",
+      "code-line-highlight",
+      "code-line-removed",
+      "code-scroll"
+    ],
+    "divider": [
+      "divider"
+    ],
+    "drawer": [
+      "drawer",
+      "drawer-block-end",
+      "drawer-end",
+      "drawer-lg",
+      "drawer-md",
+      "drawer-sm",
+      "drawer-xl",
+      "drawer-xs"
+    ],
+    "dropdown": [
+      "dropdown",
+      "dropdown-lg",
+      "dropdown-md",
+      "dropdown-menu",
+      "dropdown-sm",
+      "dropdown-xl",
+      "dropdown-xs"
+    ],
+    "field": [
+      "field",
+      "field-error",
+      "field-hint",
+      "field-inline",
+      "field-label",
+      "field-lg",
+      "field-md",
+      "field-sm",
+      "field-xl",
+      "field-xs"
+    ],
+    "input": [
+      "input",
+      "input-accent",
+      "input-error",
+      "input-ghost",
+      "input-info",
+      "input-lg",
+      "input-md",
+      "input-neutral",
+      "input-outline",
+      "input-primary",
+      "input-secondary",
+      "input-sm",
+      "input-success",
+      "input-warning",
+      "input-xl",
+      "input-xs"
+    ],
+    "join": [
+      "join",
+      "join-item",
+      "join-lg",
+      "join-md",
+      "join-sm",
+      "join-vertical",
+      "join-xl",
+      "join-xs"
+    ],
+    "kbd": [
+      "kbd",
+      "kbd-group",
+      "kbd-lg",
+      "kbd-sm"
+    ],
+    "link": [
+      "link",
+      "link-accent",
+      "link-error",
+      "link-info",
+      "link-neutral",
+      "link-primary",
+      "link-secondary",
+      "link-success",
+      "link-warning"
+    ],
+    "menu": [
+      "menu",
+      "menu-item",
+      "menu-lg",
+      "menu-md",
+      "menu-sm",
+      "menu-xl",
+      "menu-xs"
+    ],
+    "modal": [
+      "modal",
+      "modal-actions",
+      "modal-box",
+      "modal-lg",
+      "modal-md",
+      "modal-sm",
+      "modal-title",
+      "modal-xl",
+      "modal-xs"
+    ],
+    "navbar": [
+      "navbar",
+      "navbar-brand",
+      "navbar-end",
+      "navbar-floating",
+      "navbar-items",
+      "navbar-lg",
+      "navbar-link",
+      "navbar-md",
+      "navbar-sm",
+      "navbar-sticky",
+      "navbar-toggle",
+      "navbar-xl",
+      "navbar-xs"
+    ],
+    "pagination": [
+      "pagination",
+      "pagination-lg",
+      "pagination-md",
+      "pagination-sm",
+      "pagination-xl",
+      "pagination-xs"
+    ],
+    "popover": [
+      "popover",
+      "popover-lg",
+      "popover-md",
+      "popover-sm",
+      "popover-xl",
+      "popover-xs"
+    ],
+    "progress": [
+      "progress",
+      "progress-accent",
+      "progress-error",
+      "progress-info",
+      "progress-lg",
+      "progress-md",
+      "progress-neutral",
+      "progress-primary",
+      "progress-secondary",
+      "progress-sm",
+      "progress-success",
+      "progress-warning",
+      "progress-xl",
+      "progress-xs"
+    ],
+    "radio": [
+      "radio",
+      "radio-accent",
+      "radio-error",
+      "radio-info",
+      "radio-lg",
+      "radio-md",
+      "radio-neutral",
+      "radio-primary",
+      "radio-secondary",
+      "radio-sm",
+      "radio-success",
+      "radio-warning",
+      "radio-xl",
+      "radio-xs"
+    ],
+    "range": [
+      "range",
+      "range-accent",
+      "range-error",
+      "range-info",
+      "range-lg",
+      "range-md",
+      "range-neutral",
+      "range-primary",
+      "range-secondary",
+      "range-sm",
+      "range-success",
+      "range-warning",
+      "range-xl",
+      "range-xs"
+    ],
+    "select": [
+      "select",
+      "select-accent",
+      "select-error",
+      "select-ghost",
+      "select-info",
+      "select-lg",
+      "select-md",
+      "select-neutral",
+      "select-outline",
+      "select-primary",
+      "select-secondary",
+      "select-sm",
+      "select-success",
+      "select-warning",
+      "select-xl",
+      "select-xs"
+    ],
+    "spinner": [
+      "spinner",
+      "spinner-lg",
+      "spinner-md",
+      "spinner-sm",
+      "spinner-xl",
+      "spinner-xs"
+    ],
+    "table": [
+      "table",
+      "table-lg",
+      "table-md",
+      "table-scroll",
+      "table-sm",
+      "table-xl",
+      "table-xs",
+      "table-zebra"
+    ],
+    "tabs": [
+      "tab",
+      "tabs",
+      "tabs-indicator",
+      "tabs-lg",
+      "tabs-list",
+      "tabs-md",
+      "tabs-outline",
+      "tabs-panel",
+      "tabs-sm",
+      "tabs-soft",
+      "tabs-xl",
+      "tabs-xs"
+    ],
+    "textarea": [
+      "textarea",
+      "textarea-accent",
+      "textarea-error",
+      "textarea-ghost",
+      "textarea-info",
+      "textarea-lg",
+      "textarea-md",
+      "textarea-neutral",
+      "textarea-outline",
+      "textarea-primary",
+      "textarea-secondary",
+      "textarea-sm",
+      "textarea-success",
+      "textarea-warning",
+      "textarea-xl",
+      "textarea-xs"
+    ],
+    "toast": [
+      "toast",
+      "toast-accent",
+      "toast-body",
+      "toast-error",
+      "toast-info",
+      "toast-neutral",
+      "toast-primary",
+      "toast-region",
+      "toast-secondary",
+      "toast-success",
+      "toast-warning"
+    ],
+    "toggle": [
+      "toggle",
+      "toggle-accent",
+      "toggle-error",
+      "toggle-info",
+      "toggle-lg",
+      "toggle-md",
+      "toggle-neutral",
+      "toggle-primary",
+      "toggle-secondary",
+      "toggle-sm",
+      "toggle-success",
+      "toggle-warning",
+      "toggle-xl",
+      "toggle-xs"
+    ],
+    "toolbar": [
+      "toolbar",
+      "toolbar-lg",
+      "toolbar-md",
+      "toolbar-sm",
+      "toolbar-xl",
+      "toolbar-xs"
+    ],
+    "tooltip": [
+      "tooltip"
+    ]
+  },
+  "optionalStylesheets": {
+    "prose.css": [
+      "prose",
+      "prose-exclude",
+      "prose-reading"
+    ],
+    "background.css": [
+      "background",
+      "background-contain",
+      "background-content",
+      "background-cover",
+      "background-media",
+      "background-viewport"
+    ]
+  },
+  "utilities": [
+    "mirror-rtl",
+    "responsive",
+    "skip-link",
+    "visually-hidden"
+  ],
+  "attributes": [
+    {
+      "name": "data-theme",
+      "values": "`light`, `dark`, `auto`, or a custom name"
+    },
+    {
+      "name": "data-appearance",
+      "values": "`standard`, `glass`"
+    },
+    {
+      "name": "data-quality",
+      "values": "`lite`, `balanced`, `ultra`, `auto`"
+    },
+    {
+      "name": "data-material",
+      "values": "`regular`, `clear`, `frosted`, or a custom name"
+    },
+    {
+      "name": "data-transparency",
+      "values": "`auto`, `reduced`"
+    },
+    {
+      "name": "data-motion",
+      "values": "`auto`, `reduced`"
+    },
+    {
+      "name": "dir",
+      "values": "`ltr`, `rtl`, `auto` (standard HTML)"
+    },
+    {
+      "name": "data-surface",
+      "values": "`bar`, `control`, `overlay`, `container`"
+    },
+    {
+      "name": "data-backdrop-source",
+      "values": "(boolean)"
+    },
+    {
+      "name": "data-glass-group",
+      "values": "a name, or empty"
+    },
+    {
+      "name": "data-glass-merge",
+      "values": "`off`"
+    },
+    {
+      "name": "data-glass-shape",
+      "values": "`auto`, `rect`, `capsule`, `circle`, `squircle`"
+    },
+    {
+      "name": "data-glass-morph",
+      "values": "`circle`, `capsule`, `rect`, `squircle`"
+    },
+    {
+      "name": "data-glass-motion",
+      "values": "`snappy`, `smooth`, `bouncy`, `none`, or a custom name"
+    },
+    {
+      "name": "data-glass-drag",
+      "values": "`x`, `y`, `both` (or empty)"
+    },
+    {
+      "name": "data-glass-id",
+      "values": "string, unique within a group"
+    },
+    {
+      "name": "data-placement",
+      "values": "`<side> <align>` with side `block-start`, `block-end`, `inline-start`, or `inline-end` and alignment `start`, `center`, or `end`"
+    },
+    {
+      "name": "data-activation",
+      "values": "`manual`"
+    },
+    {
+      "name": "data-delay",
+      "values": "milliseconds"
+    },
+    {
+      "name": "data-copy-from",
+      "values": "literal element ID in the mounted document or shadow root"
+    },
+    {
+      "name": "data-copy-status",
+      "values": "optional literal element ID in the mounted document or shadow root"
+    }
+  ],
+  "customProperties": [
+    "--ab-accordion-font-size",
+    "--ab-accordion-padding-block",
+    "--ab-accordion-padding-inline",
+    "--ab-accordion-radius",
+    "--ab-alert-bg",
+    "--ab-alert-border",
+    "--ab-alert-color",
+    "--ab-alert-content",
+    "--ab-alert-fg",
+    "--ab-alert-radius",
+    "--ab-alert-text",
+    "--ab-background-color",
+    "--ab-background-image",
+    "--ab-background-position",
+    "--ab-background-scrim",
+    "--ab-background-tint",
+    "--ab-badge-bg",
+    "--ab-badge-border",
+    "--ab-badge-color",
+    "--ab-badge-content",
+    "--ab-badge-fg",
+    "--ab-badge-font-size",
+    "--ab-badge-height",
+    "--ab-badge-padding",
+    "--ab-badge-radius",
+    "--ab-badge-text",
+    "--ab-border-width",
+    "--ab-border-width-strong",
+    "--ab-breadcrumbs-font-size",
+    "--ab-breadcrumbs-gap",
+    "--ab-breakpoint-2xl",
+    "--ab-breakpoint-lg",
+    "--ab-breakpoint-md",
+    "--ab-breakpoint-sm",
+    "--ab-breakpoint-xl",
+    "--ab-btn-bg",
+    "--ab-btn-border",
+    "--ab-btn-color",
+    "--ab-btn-content",
+    "--ab-btn-fg",
+    "--ab-btn-font-size",
+    "--ab-btn-height",
+    "--ab-btn-padding",
+    "--ab-btn-radius",
+    "--ab-btn-target",
+    "--ab-btn-text",
+    "--ab-card-bg",
+    "--ab-card-border",
+    "--ab-card-gap",
+    "--ab-card-padding",
+    "--ab-card-radius",
+    "--ab-card-shadow",
+    "--ab-card-title-size",
+    "--ab-checkbox-bg",
+    "--ab-checkbox-border",
+    "--ab-checkbox-color",
+    "--ab-checkbox-content",
+    "--ab-checkbox-radius",
+    "--ab-checkbox-size",
+    "--ab-checkbox-target",
+    "--ab-checkbox-text",
+    "--ab-color-accent",
+    "--ab-color-accent-content",
+    "--ab-color-base-100",
+    "--ab-color-base-200",
+    "--ab-color-base-300",
+    "--ab-color-base-content",
+    "--ab-color-border",
+    "--ab-color-border-strong",
+    "--ab-color-error",
+    "--ab-color-error-content",
+    "--ab-color-focus",
+    "--ab-color-info",
+    "--ab-color-info-content",
+    "--ab-color-muted",
+    "--ab-color-neutral",
+    "--ab-color-neutral-content",
+    "--ab-color-primary",
+    "--ab-color-primary-content",
+    "--ab-color-scrim",
+    "--ab-color-secondary",
+    "--ab-color-secondary-content",
+    "--ab-color-success",
+    "--ab-color-success-content",
+    "--ab-color-warning",
+    "--ab-color-warning-content",
+    "--ab-contrast-border-width",
+    "--ab-control-height-lg",
+    "--ab-control-height-md",
+    "--ab-control-height-sm",
+    "--ab-control-height-xl",
+    "--ab-control-height-xs",
+    "--ab-control-padding-lg",
+    "--ab-control-padding-md",
+    "--ab-control-padding-sm",
+    "--ab-control-padding-xl",
+    "--ab-control-padding-xs",
+    "--ab-control-text-lg",
+    "--ab-control-text-md",
+    "--ab-control-text-sm",
+    "--ab-control-text-xl",
+    "--ab-control-text-xs",
+    "--ab-direction-sign",
+    "--ab-divider-color",
+    "--ab-divider-space",
+    "--ab-drawer-bg",
+    "--ab-drawer-border",
+    "--ab-drawer-padding",
+    "--ab-drawer-radius",
+    "--ab-drawer-scrim",
+    "--ab-drawer-shadow",
+    "--ab-drawer-size",
+    "--ab-dropdown-bg",
+    "--ab-dropdown-border",
+    "--ab-dropdown-fg",
+    "--ab-dropdown-max-size",
+    "--ab-dropdown-min-size",
+    "--ab-dropdown-offset",
+    "--ab-dropdown-radius",
+    "--ab-dropdown-shadow",
+    "--ab-duration-fast",
+    "--ab-duration-normal",
+    "--ab-duration-reduced",
+    "--ab-duration-slow",
+    "--ab-ease-emphasized",
+    "--ab-ease-standard",
+    "--ab-elevation-1",
+    "--ab-elevation-2",
+    "--ab-elevation-3",
+    "--ab-elevation-4",
+    "--ab-field-font-size",
+    "--ab-field-gap",
+    "--ab-fit",
+    "--ab-focus-color",
+    "--ab-focus-halo",
+    "--ab-focus-offset",
+    "--ab-focus-width",
+    "--ab-font-mono",
+    "--ab-font-sans",
+    "--ab-glass-corner-smoothing",
+    "--ab-glass-merge-distance",
+    "--ab-glass-merge-smoothness",
+    "--ab-glass-morph-height",
+    "--ab-glass-morph-progress",
+    "--ab-glass-morph-radius",
+    "--ab-glass-morph-width",
+    "--ab-glass-radius",
+    "--ab-input-bg",
+    "--ab-input-border",
+    "--ab-input-color",
+    "--ab-input-fg",
+    "--ab-input-font-size",
+    "--ab-input-height",
+    "--ab-input-padding",
+    "--ab-input-radius",
+    "--ab-input-target",
+    "--ab-input-text",
+    "--ab-inset",
+    "--ab-leading-normal",
+    "--ab-leading-relaxed",
+    "--ab-leading-tight",
+    "--ab-link-color",
+    "--ab-link-text",
+    "--ab-material-adaptivity",
+    "--ab-material-bar-fill",
+    "--ab-material-bar-thickness",
+    "--ab-material-blur",
+    "--ab-material-brightness",
+    "--ab-material-color-opacity",
+    "--ab-material-control-fill",
+    "--ab-material-control-thickness",
+    "--ab-material-dim",
+    "--ab-material-edge-strength",
+    "--ab-material-edge-width",
+    "--ab-material-fill-opaque",
+    "--ab-material-legibility-floor",
+    "--ab-material-legibility-floor-accent",
+    "--ab-material-legibility-floor-color",
+    "--ab-material-legibility-floor-error",
+    "--ab-material-legibility-floor-info",
+    "--ab-material-legibility-floor-neutral",
+    "--ab-material-legibility-floor-primary",
+    "--ab-material-legibility-floor-secondary",
+    "--ab-material-legibility-floor-soft",
+    "--ab-material-legibility-floor-success",
+    "--ab-material-legibility-floor-text",
+    "--ab-material-legibility-floor-warning",
+    "--ab-material-min-contrast",
+    "--ab-material-opacity",
+    "--ab-material-overlay-fill",
+    "--ab-material-overlay-thickness",
+    "--ab-material-saturation",
+    "--ab-material-text-contrast",
+    "--ab-material-text-fill",
+    "--ab-material-tint",
+    "--ab-menu-font-size",
+    "--ab-menu-height",
+    "--ab-menu-inset",
+    "--ab-menu-padding",
+    "--ab-modal-bg",
+    "--ab-modal-border",
+    "--ab-modal-padding",
+    "--ab-modal-radius",
+    "--ab-modal-scrim",
+    "--ab-modal-shadow",
+    "--ab-modal-size",
+    "--ab-motion-damping",
+    "--ab-motion-drag-elasticity",
+    "--ab-motion-drag-limit",
+    "--ab-motion-enabled",
+    "--ab-motion-glow",
+    "--ab-motion-mass",
+    "--ab-motion-merge",
+    "--ab-motion-morph",
+    "--ab-motion-press",
+    "--ab-motion-reduced-light",
+    "--ab-motion-scale",
+    "--ab-motion-stiffness",
+    "--ab-motion-stretch",
+    "--ab-navbar",
+    "--ab-navbar-bg",
+    "--ab-navbar-border",
+    "--ab-navbar-gap",
+    "--ab-navbar-height",
+    "--ab-navbar-radius",
+    "--ab-navbar-shadow",
+    "--ab-optics-bevel",
+    "--ab-optics-blur",
+    "--ab-optics-dispersion",
+    "--ab-optics-ior",
+    "--ab-optics-lens",
+    "--ab-optics-light-angle",
+    "--ab-optics-max-shift",
+    "--ab-optics-rim-light",
+    "--ab-optics-specular",
+    "--ab-optics-thickness",
+    "--ab-optics-tint",
+    "--ab-pagination-font-size",
+    "--ab-pagination-height",
+    "--ab-pagination-target",
+    "--ab-palette-amber-18",
+    "--ab-palette-amber-22",
+    "--ab-palette-amber-80",
+    "--ab-palette-amber-84",
+    "--ab-palette-blue-17",
+    "--ab-palette-blue-40",
+    "--ab-palette-blue-48",
+    "--ab-palette-blue-72",
+    "--ab-palette-blue-78",
+    "--ab-palette-blue-985",
+    "--ab-palette-gray-10",
+    "--ab-palette-gray-100",
+    "--ab-palette-gray-17",
+    "--ab-palette-gray-21",
+    "--ab-palette-gray-23",
+    "--ab-palette-gray-25",
+    "--ab-palette-gray-27",
+    "--ab-palette-gray-29",
+    "--ab-palette-gray-31",
+    "--ab-palette-gray-38",
+    "--ab-palette-gray-85",
+    "--ab-palette-gray-915",
+    "--ab-palette-gray-93",
+    "--ab-palette-gray-94",
+    "--ab-palette-gray-95",
+    "--ab-palette-gray-955",
+    "--ab-palette-gray-985",
+    "--ab-palette-gray-99",
+    "--ab-palette-green-17",
+    "--ab-palette-green-45",
+    "--ab-palette-green-76",
+    "--ab-palette-green-985",
+    "--ab-palette-red-17",
+    "--ab-palette-red-50",
+    "--ab-palette-red-72",
+    "--ab-palette-red-985",
+    "--ab-palette-sky-17",
+    "--ab-palette-sky-47",
+    "--ab-palette-sky-76",
+    "--ab-palette-sky-985",
+    "--ab-palette-teal-17",
+    "--ab-palette-teal-45",
+    "--ab-palette-teal-76",
+    "--ab-palette-teal-985",
+    "--ab-palette-violet-17",
+    "--ab-palette-violet-48",
+    "--ab-palette-violet-74",
+    "--ab-palette-violet-985",
+    "--ab-popover-bg",
+    "--ab-popover-border",
+    "--ab-popover-fg",
+    "--ab-popover-max-size",
+    "--ab-popover-offset",
+    "--ab-popover-padding",
+    "--ab-popover-radius",
+    "--ab-popover-shadow",
+    "--ab-prefix",
+    "--ab-progress-color",
+    "--ab-progress-fill",
+    "--ab-progress-radius",
+    "--ab-progress-size",
+    "--ab-progress-text",
+    "--ab-progress-track",
+    "--ab-radio-bg",
+    "--ab-radio-border",
+    "--ab-radio-color",
+    "--ab-radio-content",
+    "--ab-radio-radius",
+    "--ab-radio-size",
+    "--ab-radio-target",
+    "--ab-radio-text",
+    "--ab-radius-container",
+    "--ab-radius-control",
+    "--ab-radius-indicator",
+    "--ab-radius-outer",
+    "--ab-radius-pill",
+    "--ab-range-color",
+    "--ab-range-fill",
+    "--ab-range-size",
+    "--ab-range-target",
+    "--ab-range-text",
+    "--ab-range-thumb",
+    "--ab-range-track",
+    "--ab-range-track-size",
+    "--ab-scroll-gutter",
+    "--ab-select-bg",
+    "--ab-select-border",
+    "--ab-select-color",
+    "--ab-select-fg",
+    "--ab-select-font-size",
+    "--ab-select-height",
+    "--ab-select-padding",
+    "--ab-select-radius",
+    "--ab-select-target",
+    "--ab-select-text",
+    "--ab-space",
+    "--ab-spinner-size",
+    "--ab-spring-bouncy",
+    "--ab-spring-bouncy-damping",
+    "--ab-spring-bouncy-duration",
+    "--ab-spring-bouncy-response",
+    "--ab-spring-smooth",
+    "--ab-spring-smooth-damping",
+    "--ab-spring-smooth-duration",
+    "--ab-spring-smooth-response",
+    "--ab-spring-snappy",
+    "--ab-spring-snappy-damping",
+    "--ab-spring-snappy-duration",
+    "--ab-spring-snappy-response",
+    "--ab-state-active-mix",
+    "--ab-state-hover-mix",
+    "--ab-state-soft-mix",
+    "--ab-table-border",
+    "--ab-table-font-size",
+    "--ab-table-padding-block",
+    "--ab-table-padding-inline",
+    "--ab-tabs-bg",
+    "--ab-tabs-color",
+    "--ab-tabs-font-size",
+    "--ab-tabs-gap",
+    "--ab-tabs-height",
+    "--ab-tabs-indicator",
+    "--ab-tabs-padding",
+    "--ab-tabs-radius",
+    "--ab-target-coarse",
+    "--ab-target-min",
+    "--ab-text-2xl",
+    "--ab-text-lg",
+    "--ab-text-md",
+    "--ab-text-sm",
+    "--ab-text-xl",
+    "--ab-text-xs",
+    "--ab-textarea-bg",
+    "--ab-textarea-border",
+    "--ab-textarea-color",
+    "--ab-textarea-fg",
+    "--ab-textarea-font-size",
+    "--ab-textarea-height",
+    "--ab-textarea-padding",
+    "--ab-textarea-radius",
+    "--ab-textarea-target",
+    "--ab-textarea-text",
+    "--ab-toast-bg",
+    "--ab-toast-border",
+    "--ab-toast-color",
+    "--ab-toast-fg",
+    "--ab-toast-gap",
+    "--ab-toast-inset",
+    "--ab-toast-radius",
+    "--ab-toast-shadow",
+    "--ab-toast-text",
+    "--ab-toggle-bg",
+    "--ab-toggle-border",
+    "--ab-toggle-color",
+    "--ab-toggle-content",
+    "--ab-toggle-knob",
+    "--ab-toggle-radius",
+    "--ab-toggle-size",
+    "--ab-toggle-target",
+    "--ab-toggle-text",
+    "--ab-toolbar-bg",
+    "--ab-toolbar-border",
+    "--ab-toolbar-gap",
+    "--ab-toolbar-padding",
+    "--ab-toolbar-radius",
+    "--ab-toolbar-shadow",
+    "--ab-tooltip-bg",
+    "--ab-tooltip-border",
+    "--ab-tooltip-fg",
+    "--ab-tooltip-max-size",
+    "--ab-tooltip-offset",
+    "--ab-tooltip-radius",
+    "--ab-tooltip-shadow",
+    "--ab-weight-bold",
+    "--ab-weight-medium",
+    "--ab-weight-regular",
+    "--ab-weight-semibold"
+  ],
+  "events": [
+    "abgin:select"
+  ]
+}

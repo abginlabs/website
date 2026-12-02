@@ -1,0 +1,200 @@
+{
+  "assets": [
+    {
+      "filename": "estuary-light.avif",
+      "path": "public/art/estuary-light.avif",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 1440,
+        "height": 960,
+        "format": "avif",
+        "bytes": 163027
+      },
+      "appearance": "light",
+      "intendedUse": "Shared Website environment in Standard and CSS Glass",
+      "crop": "Wide derivative. Keep the central estuary turn or reflected shelf visible.",
+      "sha256": "665e23a468b72bc78a5cb6cfb0dfd91359f4c88d4acc9df8df6e8423977f8925"
+    },
+    {
+      "filename": "estuary-light.jpg",
+      "path": "public/art/estuary-light.jpg",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 1440,
+        "height": 960,
+        "format": "jpeg",
+        "bytes": 266042
+      },
+      "appearance": "light",
+      "intendedUse": "Shared environment JPEG fallback and optical source, and Button material sample",
+      "crop": "Wide derivative. Keep the central estuary turn or reflected shelf visible.",
+      "sha256": "b9d55fa1ff05013486d1697f25e2bb5af416df204ecf66c70699ce6785cb9c4f"
+    },
+    {
+      "filename": "estuary-light-compact.avif",
+      "path": "public/art/estuary-light-compact.avif",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 720,
+        "height": 480,
+        "format": "avif",
+        "bytes": 44376
+      },
+      "appearance": "light",
+      "intendedUse": "Shared Website environment in Standard and CSS Glass",
+      "crop": "Compact derivative. Centre the channel or shelf intersection.",
+      "sha256": "e331a37ed1adff850ec9ff6b8c347cce400d7eeb173963f3e2130a9109ce9973"
+    },
+    {
+      "filename": "estuary-light-compact.jpg",
+      "path": "public/art/estuary-light-compact.jpg",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 720,
+        "height": 480,
+        "format": "jpeg",
+        "bytes": 68016
+      },
+      "appearance": "light",
+      "intendedUse": "Shared environment JPEG fallback and optical source, and Button material sample",
+      "crop": "Compact derivative. Centre the channel or shelf intersection.",
+      "sha256": "f4b2c2ddcc79b51f3c8009f3e55dfe987639e5d4ccc5f05b50efe7d39c7ff8d6"
+    },
+    {
+      "filename": "estuary-dark.avif",
+      "path": "public/art/estuary-dark.avif",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 1440,
+        "height": 960,
+        "format": "avif",
+        "bytes": 139418
+      },
+      "appearance": "dark",
+      "intendedUse": "Shared Website environment in Standard and CSS Glass",
+      "crop": "Wide derivative. Keep the central estuary turn or reflected shelf visible.",
+      "sha256": "f1f78daa11b3f679f57baea2658c17192af4fab309c6c63fb736cbb68b6dbcc0"
+    },
+    {
+      "filename": "estuary-dark.jpg",
+      "path": "public/art/estuary-dark.jpg",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 1440,
+        "height": 960,
+        "format": "jpeg",
+        "bytes": 233390
+      },
+      "appearance": "dark",
+      "intendedUse": "Shared environment JPEG fallback and optical source, and Button material sample",
+      "crop": "Wide derivative. Keep the central estuary turn or reflected shelf visible.",
+      "sha256": "5bebd7c31c264db3d19f0c4c91cfdaffa380a89a47f4d0b6cafe30e11ef4d67e"
+    },
+    {
+      "filename": "estuary-dark-compact.avif",
+      "path": "public/art/estuary-dark-compact.avif",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 720,
+        "height": 480,
+        "format": "avif",
+        "bytes": 40898
+      },
+      "appearance": "dark",
+      "intendedUse": "Shared Website environment in Standard and CSS Glass",
+      "crop": "Compact derivative. Centre the channel or shelf intersection.",
+      "sha256": "1273255b33c5a0a548158335dfab5fdbe8387f18887d7442a9dd45da674368e6"
+    },
+    {
+      "filename": "estuary-dark-compact.jpg",
+      "path": "public/art/estuary-dark-compact.jpg",
+      "origin": "Original artwork generated for the Abgin Website",
+      "creationMethod": "Codex built-in ImageGen, then Sharp 0.35.6 sRGB resizing and encoding",
+      "creator": "Abgin project art direction with OpenAI ImageGen",
+      "license": "Project artwork. The account holder's output rights are governed by the applicable OpenAI service terms. No third-party source asset licence applies.",
+      "attribution": "Generation provenance is recorded here. No third-party attribution is required.",
+      "original": {
+        "width": 1536,
+        "height": 1024,
+        "format": "png"
+      },
+      "optimized": {
+        "width": 720,
+        "height": 480,
+        "format": "jpeg",
+        "bytes": 62395
+      },
+      "appearance": "dark",
+      "intendedUse": "Shared environment JPEG fallback and optical source, and Button material sample",
+      "crop": "Compact derivative. Centre the channel or shelf intersection.",
+      "sha256": "c312ea6cb004b6d4d1aed5b8eaba7d48eba786408fff3570316185b247ed021e"
+    }
+  ],
+  "fonts": {
+    "mode": "System font stacks",
+    "files": []
+  }
+}

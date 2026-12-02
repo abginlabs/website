@@ -1,0 +1,36 @@
+body > main {
+  inline-size: min(100% - 2rem, 68rem);
+  margin-inline: auto;
+  padding-block: 1.5rem 3rem;
+}
+
+main > * + *,
+main > section > * + *,
+main > form > * + * {
+  margin-block-start: 1rem;
+}
+
+main > section + section {
+  margin-block-start: 2rem;
+}
+
+main > form {
+  max-inline-size: 42rem;
+}
+
+.example-list {
+  display: grid;
+  gap: 0.5rem;
+  padding-inline-start: 1.5rem;
+}
+
+.example-row:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.example-wide-table {
+  min-inline-size: 39rem;
+}

@@ -1,0 +1,21 @@
+---
+import DocumentationNavItem from "./DocumentationNavItem.astro";
+import { normalizeDocumentationPath } from "../../../scripts/documentation-routes.mjs";
+import type { DocumentationNavItem as NavItem } from "../../lib/documentation";
+
+interface Props {
+  items: readonly NavItem[];
+  label?: string;
+}
+
+const { items, label = "Documentation" } = Astro.props;
+const path = normalizeDocumentationPath(Astro.url.pathname);
+---
+
+<nav aria-label={label}>
+  <ul class="menu docs-nav-list">
+    {items.map((item) => (
+      <DocumentationNavItem {item} {path} />
+    ))}
+  </ul>
+</nav>

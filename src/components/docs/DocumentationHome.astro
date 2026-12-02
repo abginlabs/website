@@ -1,0 +1,70 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import { documentationPage } from "../../lib/documentation-context";
+import { searchMetadata } from "../../lib/search-metadata";
+import DocumentationVersion from "./DocumentationVersion.astro";
+
+interface Props {
+  versionId: string;
+}
+const { versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+const { overview: documentationOverview } = documentation;
+const topics = documentation.getIndexLinks();
+const installation = documentation.entries.find(({ id }) => id === "installation")?.route;
+---
+
+<SiteLayout
+  title={documentationOverview.title}
+  description={documentationOverview.description}
+  pageClass="docs-index-page"
+  documentationPath={documentationOverview.route}
+  searchContextId={context.id}
+>
+  <div
+    class="docs-index"
+    {...searchMetadata(documentationOverview.title, documentationOverview.category, context.id)}
+  >
+    <section class="docs-hero" aria-labelledby="docs-title">
+      <div class="docs-hero-copy">
+        <div class="docs-hero-release">
+          <DocumentationVersion {versions} />
+        </div>
+        <h1 class="docs-hero-title" id="docs-title" data-pagefind-body>
+          Documentation
+        </h1>
+        <p class="docs-hero-lede" data-pagefind-body>
+          Build with Abgin's components, tokens, and Glass materials. Start with the distribution
+          that fits your project.
+        </p>
+        {installation && (
+          <div class="docs-hero-actions">
+            <a
+              class="btn btn-primary btn-pill"
+              href={installation + (context.configuredRoot === "." ? "#choose-a-package" : "")}
+            >
+              Getting started
+            </a>
+          </div>
+        )}
+      </div>
+    </section>
+    <section class="guide-section" aria-labelledby="docs-guides">
+      <p class="guide-section-title" id="docs-guides">
+        Explore the docs
+      </p>
+      <ul class="guide-list" data-pagefind-body data-pagefind-weight="0.25">
+        {topics.map(({ title, route, description }) => (
+          <li class="guide-row">
+            <h2 class="guide-title">
+              <a class="link" href={route}>
+                {title}
+              </a>
+            </h2>
+            <p>{description}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</SiteLayout>

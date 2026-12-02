@@ -1,0 +1,53 @@
+---
+import { readChangelog } from "../../scripts/changelog.mjs";
+import DocumentationBreadcrumbs from "../components/docs/DocumentationBreadcrumbs.astro";
+import DocsLayout from "../layouts/DocsLayout.astro";
+import { documentationPage, documentationVersions } from "../lib/documentation-context";
+import { searchMetadata } from "../lib/search-metadata";
+import "../styles/changelog.css";
+
+const { title, titleId, outline, html, source } = await readChangelog(documentationVersions);
+const primary = documentationVersions.default;
+const current = documentationVersions.changelog ?? primary;
+const changelogEntry = primary.documents.find(({ kind }) => kind === "changelog");
+if (!changelogEntry) throw new Error("Missing registered Changelog.");
+const { documentation, versions } = documentationPage(primary.id, Astro.url.pathname);
+const currentStatus: string = current.status;
+const status = currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1);
+---
+
+<DocsLayout
+  {title}
+  description="Framework changes and release notes for Abgin."
+  toc={outline}
+  {documentation}
+  {versions}
+>
+  <article
+    class="docs-article changelog-article"
+    data-document="changelog"
+    {...searchMetadata(title, changelogEntry.category)}
+  >
+    <DocumentationBreadcrumbs {documentation} />
+    <header class="changelog-head">
+      <h1 class="page-title" id={titleId} data-pagefind-body>
+        {title}
+      </h1>
+      <p class="changelog-deck">Framework changes and release notes for Abgin.</p>
+      <div class="changelog-current">
+        <span class="changelog-version">{current.lock.frameworkVersion}</span>
+        <span class="badge badge-outline">{status}</span>
+      </div>
+    </header>
+    <div
+      class="prose prose-reading source-article changelog-copy"
+      data-pagefind-body
+      set:html={html}
+    />
+    <p class="source-note">
+      <a class="link" href={source.href}>
+        View the source in Core
+      </a>
+    </p>
+  </article>
+</DocsLayout>

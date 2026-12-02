@@ -1,0 +1,32 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+<SiteLayout
+  title={title}
+  description={`The Abgin ${title.toLowerCase()} section is under construction.`}
+  pageClass="status-shell"
+>
+  <div class="status-page">
+    <section class="card card-outline status-surface" aria-labelledby="placeholder-title">
+      <div class="card-body">
+        <span class="badge badge-outline">Under construction</span>
+        <h1 class="page-title" id="placeholder-title">
+          {title}
+        </h1>
+        <p>Explore the documentation in the meantime.</p>
+        <div class="card-actions">
+          <a class="btn btn-primary btn-pill" href="/docs/">
+            Documentation
+          </a>
+        </div>
+      </div>
+    </section>
+  </div>
+</SiteLayout>

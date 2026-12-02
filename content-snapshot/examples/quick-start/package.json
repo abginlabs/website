@@ -1,0 +1,15 @@
+{
+  "name": "abgin-quick-start",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --port 4314 --strictPort",
+    "build": "vite build"
+  },
+  "dependencies": {
+    "@abgin/css": "file:./package-candidates/abgin-css-0.1.0.tgz"
+  },
+  "devDependencies": {
+    "vite": "8.3.8"
+  }
+}

@@ -1,0 +1,21 @@
+---
+interface Props {
+  headings: readonly { text: string; slug: string }[];
+  labelVisible?: boolean;
+}
+
+const { headings, labelVisible = true } = Astro.props;
+---
+
+<nav aria-label="On this page">
+  {labelVisible && <p class="rail-label">On this page</p>}
+  <ul class="menu menu-sm">
+    {headings.map(({ text, slug }) => (
+      <li>
+        <a class="menu-item" href={"#" + slug}>
+          {text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

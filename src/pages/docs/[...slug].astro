@@ -1,0 +1,68 @@
+---
+import type { GetStaticPaths } from "astro";
+import { createReferenceMetadata } from "../../../scripts/reference-metadata.mjs";
+import ComponentMetadata from "../../components/docs/ComponentMetadata.astro";
+import DocumentationApi from "../../components/docs/DocumentationApi.astro";
+import DocumentationButton from "../../components/docs/DocumentationButton.astro";
+import DocumentationCategory from "../../components/docs/DocumentationCategory.astro";
+import DocumentationHome from "../../components/docs/DocumentationHome.astro";
+import MarkdownPage from "../../layouts/MarkdownPage.astro";
+import { documentationPage, documentationVersions } from "../../lib/documentation-context";
+import type { DocumentationEntry, DocumentationIndex } from "../../lib/documentation";
+
+export const getStaticPaths = (() =>
+  documentationVersions.contexts.flatMap((context) => {
+    const { documentation } = documentationPage(context.id, context.docsNamespace);
+    const path = (route: string) => ({ slug: route.slice("/docs/".length, -1) || undefined });
+    return [
+      ...documentation.entries
+        .filter(({ kind }) => kind !== "changelog")
+        .map((entry) => ({ params: path(entry.route), props: { versionId: context.id, entry } })),
+      ...documentation.indexes.map((section) => ({
+        params: path(section.route),
+        props: { versionId: context.id, section },
+      })),
+    ];
+  })) satisfies GetStaticPaths;
+
+interface Props {
+  versionId: string;
+  entry?: DocumentationEntry;
+  section?: DocumentationIndex;
+}
+
+const { entry, section, versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+const componentId = entry?.componentId;
+const reference =
+  componentId && createReferenceMetadata(context).getComponentReference(componentId);
+const referenceHeadings = [{ text: "Reference details", slug: "component-reference" }];
+---
+
+{section ? (
+  section.route === documentation.overview.route ? (
+    <DocumentationHome {versionId} />
+  ) : section.route === documentation.apiOverview.route ? (
+    <DocumentationApi {versionId} />
+  ) : (
+    <DocumentationCategory {section} {documentation} {versions} />
+  )
+) : entry?.id === "installation" &&
+  context.lock.releaseStatus === "private development candidate" ? (
+  <MarkdownPage entryId={entry.id} {versionId}>
+    <div class="alert alert-info alert-soft installation-note" slot="controls">
+      <p>
+        Abgin is a private development candidate. Registry and CDN examples are for use after
+        publication.
+      </p>
+    </div>
+  </MarkdownPage>
+) : entry?.id === "button" && context.configuredRoot === "." ? (
+  <DocumentationButton {versionId} />
+) : entry && componentId && reference ? (
+  <MarkdownPage entryId={entry.id} {versionId} {referenceHeadings}>
+    <ComponentMetadata {componentId} {reference} slot="reference" />
+  </MarkdownPage>
+) : (
+  entry && <MarkdownPage entryId={entry.id} {versionId} />
+)}

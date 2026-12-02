@@ -1,0 +1,28 @@
+---
+import DocumentationNavItem from "./DocumentationNavItem.astro";
+import { navContains, type DocumentationNavItem as NavItem } from "../../lib/documentation";
+
+interface Props {
+  item: NavItem;
+  path: string;
+}
+
+const { item, path } = Astro.props;
+---
+
+<li>
+  {"route" in item ? (
+    <a class="menu-item" href={item.route} aria-current={path === item.route ? "page" : undefined}>
+      {item.title}
+    </a>
+  ) : (
+    <details open={navContains(item, path)}>
+      <summary class="menu-item">{item.title}</summary>
+      <ul class="menu">
+        {item.items.map((child) => (
+          <DocumentationNavItem item={child} {path} />
+        ))}
+      </ul>
+    </details>
+  )}
+</li>

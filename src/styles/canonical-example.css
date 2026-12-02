@@ -1,0 +1,100 @@
+@import "@abgin/css/components/accordion.css";
+@import "@abgin/css/components/tabs.css";
+@import "@abgin/css/glass/tabs.css";
+
+.canonical-example {
+  min-inline-size: 0;
+  margin-block: 2rem;
+}
+
+.canonical-example [hidden] {
+  display: none;
+}
+
+.canonical-example-heading {
+  margin-block-end: 0.9rem;
+}
+
+.canonical-example-heading h2 {
+  margin: 0;
+  color: var(--site-ink);
+  font-size: clamp(1.3rem, 3vi, 1.65rem);
+  line-height: 1.2;
+}
+
+.canonical-example-heading p {
+  margin: 0.45rem 0 0;
+  color: var(--site-muted);
+}
+
+.canonical-preview {
+  --ab-card-bg: var(--site-paper);
+  --ab-card-border: var(--site-rule);
+
+  overflow: clip;
+}
+
+.canonical-preview iframe {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 100%;
+  border: 0;
+}
+
+.canonical-preview iframe:focus-visible {
+  outline-offset: calc(-1 * var(--ab-focus-width));
+}
+
+.canonical-example-full,
+.canonical-example-setup {
+  margin-block: 0.65rem 0;
+}
+
+.canonical-example .canonical-source-code {
+  max-block-size: min(60vh, 30rem);
+  color: light-dark(
+    var(--shiki-light, var(--ab-color-base-content)),
+    var(--shiki-dark, var(--ab-color-base-content))
+  );
+  background-color: light-dark(
+    var(--shiki-light-bg, var(--ab-color-base-100)),
+    var(--shiki-dark-bg, var(--ab-color-base-100))
+  );
+}
+
+.canonical-example .canonical-source-code span {
+  color: light-dark(var(--shiki-light, inherit), var(--shiki-dark, inherit));
+}
+
+.canonical-source-actions,
+.canonical-copy {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+}
+
+.canonical-source-actions {
+  margin-block-start: 0.6rem;
+}
+
+.canonical-copy p {
+  margin: 0;
+}
+
+.canonical-source-actions .link {
+  overflow-wrap: anywhere;
+}
+
+.canonical-example-setup ul {
+  margin-block: 0;
+  padding-inline-start: 1.25rem;
+}
+
+@media (forced-colors: active) {
+  .canonical-example .canonical-source-code,
+  .canonical-example .canonical-source-code span {
+    color: CanvasText;
+    background-color: Canvas;
+  }
+}

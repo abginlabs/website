@@ -1,0 +1,30 @@
+---
+import ButtonExample from "./ButtonExample.astro";
+import ButtonReference from "./ButtonReference.astro";
+import OpticalScene from "./OpticalScene.astro";
+import MarkdownPage from "../../layouts/MarkdownPage.astro";
+
+interface Props {
+  versionId: string;
+}
+const { versionId } = Astro.props;
+
+const introHeadings = [
+  { text: "Try Button", slug: "button-example-title" },
+  { text: "Glass rendering", slug: "optical-glass-title" },
+];
+const referenceHeadings = [
+  { text: "Variants and states", slug: "button-variants" },
+  { text: "Button API", slug: "button-api" },
+];
+---
+
+<MarkdownPage entryId="button" {versionId} {introHeadings} {referenceHeadings}>
+  <ButtonExample slot="preview" />
+  <OpticalScene slot="optical" />
+  <ButtonReference slot="reference" />
+</MarkdownPage>
+
+<script>
+  import "../../scripts/button-example";
+</script>

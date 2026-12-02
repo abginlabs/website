@@ -687,7 +687,8 @@
   }
 }
 
-@media (max-width: 23rem) {
+/* Keep the compact grid until the controls fit in one flex row with system fonts. */
+@media (max-width: 26rem) {
   .site-header .site-navbar {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) 2.5rem;

@@ -88,7 +88,7 @@
   }
 }
 
-@media (max-width: 23rem) {
+@media (max-width: 26rem) {
   .site-header-inner:has(.search-trigger:not([hidden])) {
     padding-inline: 0.25rem;
   }

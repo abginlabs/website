@@ -91,13 +91,19 @@ test("the floating Navbar contains its wordmark and navigation links at narrow a
   const bar = page.locator("#site-navbar");
   await expect(bar).toBeVisible();
   await expect(bar.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
-  for (const width of [320, 390, 1440]) {
+  await expect(
+    bar.getByRole("button", { name: "Search documentation", exact: true }),
+  ).toBeVisible();
+  for (const width of [320, 369, 390, 416, 417, 1440]) {
     await page.setViewportSize({ width, height: 844 });
+    await expect.poll(() => page.evaluate(() => window.innerWidth)).toBe(width);
     const geometry = await bar.evaluate((element) => {
       const frame = element.getBoundingClientRect();
-      const controls = element.querySelectorAll(".navbar-brand, .navbar-link, .appearance-toggle");
-      const overflow = Array.from(controls, (control) => {
-        const box = control.getBoundingClientRect();
+      const controls = element.querySelectorAll(
+        ".navbar-brand, .navbar-link, .search-trigger, .appearance-toggle",
+      );
+      const controlBoxes = Array.from(controls, (control) => control.getBoundingClientRect());
+      const overflow = controlBoxes.map((box) => {
         return Math.max(
           0,
           frame.left - box.left,
@@ -113,13 +119,21 @@ test("the floating Navbar contains its wordmark and navigation links at narrow a
         const box = section.getBoundingClientRect();
         return box.top + box.height / 2;
       });
-      return { overflow, rowCenters };
+      return {
+        overflow,
+        rowCenters,
+        controlCenters: controlBoxes.map((box) => box.top + box.height / 2),
+      };
     });
-    expect(geometry.overflow).toHaveLength(4);
+    expect(geometry.overflow).toHaveLength(5);
     expect(Math.max(...geometry.overflow)).toBeLessThanOrEqual(1);
     expect(geometry.rowCenters).toHaveLength(3);
     expect(Math.max(...geometry.rowCenters) - Math.min(...geometry.rowCenters)).toBeLessThanOrEqual(
       6,
     );
+    expect(
+      Math.max(...geometry.controlCenters) - Math.min(...geometry.controlCenters),
+      `controls share one row at ${width}px`,
+    ).toBeLessThanOrEqual(6);
   }
 });

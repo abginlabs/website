@@ -1,5 +1,6 @@
 ---
 import { readChangelog } from "../../scripts/changelog.mjs";
+import { isRehearsalSourceReference } from "../../scripts/content-links.mjs";
 import DocumentationBreadcrumbs from "../components/docs/DocumentationBreadcrumbs.astro";
 import DocsLayout from "../layouts/DocsLayout.astro";
 import { documentationPage, documentationVersions } from "../lib/documentation-context";
@@ -46,7 +47,9 @@ const status = currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1);
     />
     <p class="source-note">
       <a class="link" href={source.href}>
-        View the source in Core
+        {isRehearsalSourceReference(source.href)
+          ? "Rehearsal source reference"
+          : "View the source in Core"}
       </a>
     </p>
   </article>

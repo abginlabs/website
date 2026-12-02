@@ -7,6 +7,7 @@ import {
   canonicalPreviewPresentation,
   isPackageImplementation,
   pinnedCoreUrl,
+  sourceLinkRepository,
 } from "./content-links.mjs";
 import { mapDocumentationRoute } from "./documentation-routes.mjs";
 import { readDocumentationVersions } from "./documentation-versions.mjs";
@@ -217,7 +218,6 @@ export function inspectSite(
   let pinned = 0;
   const externalDestinations = new Set();
   const localDestinations = new Set();
-  const repository = primary.lock.sourceRepository.replace(/\.git$/, "");
   for (const page of pages.values()) {
     const {
       route,
@@ -234,6 +234,9 @@ export function inspectSite(
     const owner = docsOwners.get(route) ?? exampleOwners.get(route);
     const context = owner ?? primary;
     const { lock, examples, exampleNamespace, docsNamespace } = context;
+    const repositories = (route === "/changelog/" ? contexts : [context]).map(({ lock }) =>
+      sourceLinkRepository(lock),
+    );
     const sequence = sequences.get(context);
     if (route.startsWith("/docs/") && !expected.has(route))
       recordError(route, "Unexpected documentation page");
@@ -329,10 +332,11 @@ export function inspectSite(
       if (target.error) recordError(route, target.error, href);
       else if (target.external) {
         const source = new URL(target.external);
-        if (
-          source.href.startsWith(repository + "/blob/") ||
-          source.href.startsWith(repository + "/tree/")
-        ) {
+        const repository = repositories.find(
+          (item) =>
+            source.href.startsWith(item + "/blob/") || source.href.startsWith(item + "/tree/"),
+        );
+        if (repository) {
           const [view, version, ...segments] = source.pathname
             .slice(new URL(repository).pathname.length + 1)
             .split("/");
@@ -343,11 +347,13 @@ export function inspectSite(
             recordError(route, "Invalid pinned Core source path", href);
           }
           const candidates = route === "/changelog/" ? contexts : [context];
-          const validSource = candidates.some((candidate) =>
-            isPackageImplementation(path ?? "") && candidate.findPackage
-              ? candidate.lock.commitSha === version && candidate.findPackage(path)?.kind === view
-              : candidate.lock.documentationRevision === version &&
-                candidate.find(path)?.kind === view,
+          const validSource = candidates.some(
+            (candidate) =>
+              sourceLinkRepository(candidate.lock) === repository &&
+              (isPackageImplementation(path ?? "") && candidate.findPackage
+                ? candidate.lock.commitSha === version && candidate.findPackage(path)?.kind === view
+                : candidate.lock.documentationRevision === version &&
+                  candidate.find(path)?.kind === view),
           );
           if (path && !validSource) {
             recordError(route, "Core link does not match the pinned object", href);

@@ -1,8 +1,8 @@
 import { createHash } from "node:crypto";
 import { setTimeout as sleep } from "node:timers/promises";
+import { coreRepository, coreRepositoryId } from "../repository-identity.mjs";
 
-export const coreRepository = "mrezdev/abgin";
-export const websiteRepository = "mrezdev/abgin-website";
+export { coreRepository, websiteRepository } from "../repository-identity.mjs";
 export const handoffEvent = "abgin-website-handoff";
 export const coreWorkflowPath = ".github/workflows/website-handoff.yml";
 export const handoffDownloadLimit = 100 * 1024 * 1024;
@@ -127,6 +127,7 @@ export function validateHostedTrust(value) {
     Number.isSafeInteger(trust.runAttempt) && trust.runAttempt > 0,
     "Trusted run attempt is invalid.",
   );
+  assert(trust.repositoryId === String(coreRepositoryId), "Trusted Core repository ID differs.");
   return {
     repositoryId: identifier(trust.repositoryId, githubId, "Trusted repository ID"),
     workflowId: identifier(trust.workflowId, githubId, "Trusted workflow ID"),
@@ -492,6 +493,7 @@ export async function retrieveHandoffArtifact({
     bytes: verifyDigest(bytes, trust.artifactSha256),
     source: {
       repository: coreRepository,
+      repositoryId: trust.repositoryId,
       runId: trust.runId,
       runAttempt: trust.runAttempt,
       artifactId: trust.artifactId,

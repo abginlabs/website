@@ -98,7 +98,7 @@ test("forms a deterministic isolated patch and reuses an equivalent proposal", (
     branch: "sync/candidate/" + digest("b"),
     pullRequest: {
       method: "POST",
-      url: "https://api.github.com/repos/mrezdev/abgin-website/pulls",
+      url: "https://api.github.com/repos/abginlabs/website/pulls",
     },
   });
   writeFileSync(join(out, "changes.patch"), "different");
@@ -130,7 +130,7 @@ function mockDelivery(proposal, baseTree, scenario = {}) {
   async function transport(item) {
     requests.push(item);
     const url = new URL(item.url);
-    const path = url.pathname.replace("/repos/mrezdev/abgin-website", "");
+    const path = url.pathname.replace("/repos/abginlabs/website", "");
     const status = (status, body) => ({ status, body });
     if (item.method === "GET") {
       if (path === "/git/ref/heads/main") {
@@ -196,6 +196,10 @@ test("constructs exact mock Git and pull requests, then reuses the owned branch 
     .filter(({ method }) => method === "POST")
     .map(({ url }) => new URL(url).pathname.split("/").at(-1));
   expect(posts).toEqual(["blobs", "trees", "commits", "refs", "pulls"]);
+  const pullLookup = mock.requests
+    .map(({ url }) => new URL(url))
+    .find(({ pathname, search }) => pathname.endsWith("/pulls") && search);
+  expect(pullLookup.searchParams.get("head")).toBe("abginlabs:" + proposal.branch);
   await expect(rehearseDelivery({ ...proposal }, mock.transport)).rejects.toThrow(
     /verified during this run/,
   );

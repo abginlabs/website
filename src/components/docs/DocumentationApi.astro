@@ -4,7 +4,7 @@ import DocumentationBreadcrumbs from "./DocumentationBreadcrumbs.astro";
 import DocumentationReadingLinks from "./DocumentationReadingLinks.astro";
 import ReferenceTable from "./ReferenceTable.astro";
 import { createReferenceMetadata } from "../../../scripts/reference-metadata.mjs";
-import { pinnedCoreUrl } from "../../../scripts/content-links.mjs";
+import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 
@@ -209,7 +209,9 @@ const source = pinnedCoreUrl(framework, framework.publicApiSourcePath);
     </div>
     <p class="source-note">
       <a class="link" href={source}>
-        View API source on GitHub
+        {isRehearsalSourceReference(source)
+          ? "Rehearsal API source reference"
+          : "View API source on GitHub"}
       </a>
     </p>
     <DocumentationReadingLinks {documentation} />

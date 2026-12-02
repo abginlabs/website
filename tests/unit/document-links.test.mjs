@@ -3,14 +3,18 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import { describe, expect, test } from "vitest";
-import { pinnedCoreUrl, resolveCoreLink } from "../../scripts/content-links.mjs";
+import {
+  pinnedCoreUrl,
+  resolveCoreLink,
+  sourceLinkRepository,
+} from "../../scripts/content-links.mjs";
 import { abginMarkdown, coreLinks, validateMarkdown } from "../../scripts/content-markdown.mjs";
 import { readContentLinkContext } from "../../scripts/content.mjs";
 import { inspectSite } from "../../scripts/validate-site.mjs";
 
 const context = readContentLinkContext();
 const { lock } = context;
-const core = lock.sourceRepository.replace(/\.git$/, "");
+const core = sourceLinkRepository(lock);
 const commit = lock.documentationRevision;
 
 test("repository-relative links keep queries and fragments and choose the verified object kind", () => {

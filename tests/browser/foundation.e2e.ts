@@ -5,6 +5,10 @@ import { openPreferences, opticalRequest, setSitePreference } from "./preference
 
 const installation = "/docs/installation/";
 const button = "/docs/components/button/";
+const rehearsal = "candidatePurpose" in framework && framework.candidatePurpose === "rehearsal";
+const sourceRepository = rehearsal
+  ? "https://local-rehearsal.invalid/abginlabs/abgin"
+  : framework.sourceRepository.replace(/\.git$/, "");
 const hasCanonicalExamples = Object.hasOwn(
   framework.documentationSourceObjects,
   "examples/documentation/examples.json",
@@ -92,12 +96,13 @@ test("the production routes provide documentation, a pinned changelog, and simpl
     "href",
     "/docs/components/menu/#expandable-navigation",
   );
-  await expect(page.locator(".source-note a")).toHaveAttribute(
+  const source = page.locator(".source-note a");
+  await expect(source).toHaveText(
+    rehearsal ? "Rehearsal source reference" : "View the source in Core",
+  );
+  await expect(source).toHaveAttribute(
     "href",
-    framework.sourceRepository.replace(/\.git$/, "") +
-      "/blob/" +
-      framework.documentationRevision +
-      "/CHANGELOG.md",
+    `${sourceRepository}/blob/${framework.documentationRevision}/CHANGELOG.md`,
   );
 
   for (const label of ["Playground", "Showcase", "Sponsors"]) {

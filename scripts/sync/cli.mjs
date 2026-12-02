@@ -11,6 +11,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { readFrameworkLock } from "../framework.mjs";
+import { coreRepository, coreRepositoryId } from "../repository-identity.mjs";
 import { extractHandoffArchive } from "./archive.mjs";
 import { previewDelivery } from "./delivery.mjs";
 import { privateSyncPath, requireSync, sha256, WEBSITE_REPOSITORY } from "./proposal.mjs";
@@ -66,6 +67,13 @@ function readApproved(path, trust) {
 
 async function receive(values) {
   requireSync(values.payload && values.trust && values.approval && values.bundle, usage);
+  const { readProductionVerifierPin } = await import("./verifier-pin.mjs");
+  readProductionVerifierPin();
+  const candidateLock = readFrameworkLock(join(website, "framework.lock.json"));
+  requireSync(
+    candidateLock.candidatePurpose === "official",
+    "Website synchronization requires the independently accepted official candidate lock.",
+  );
   const bundle = privateSyncPath(website, values.bundle);
   requireSync(!existsSync(bundle), "Use a new private retrieval directory.");
   const payload = validateDispatchPayload(readObject(values.payload));
@@ -76,7 +84,6 @@ async function receive(values) {
     trust,
     token: process.env.ABGIN_SYNC_CORE_READ_TOKEN,
   });
-  const candidateLock = readFrameworkLock(join(website, "framework.lock.json"));
   const candidate = await downloadTrustedArchive(
     process.env.ABGIN_CANDIDATE_ARCHIVE_URL,
     candidateLock.handoffArchive.sha256,
@@ -111,7 +118,9 @@ async function withVerifiedBundle(values, useVerified) {
   const payload = validateDispatchPayload(readObject(join(bundle, "payload.json")));
   const source = readObject(join(bundle, "source.json"));
   requireSync(
-    source.repository === "mrezdev/abgin" &&
+    source.repository === coreRepository &&
+      source.repositoryId === String(coreRepositoryId) &&
+      source.repositoryId === trust.repositoryId &&
       String(source.runId) === trust.runId &&
       source.runAttempt === trust.runAttempt &&
       String(source.artifactId) === trust.artifactId &&
@@ -232,6 +241,17 @@ async function main() {
       requireSync(values.proposal, usage);
       await checkHostedBase(readObject(values.proposal));
       break;
+    case "reviewed-verifier-revision": {
+      const { readProductionVerifierPin } = await import("./verifier-pin.mjs");
+      const pin = readProductionVerifierPin();
+      const lock = readFrameworkLock();
+      requireSync(
+        lock.candidatePurpose === "official",
+        "Website synchronization requires the independently accepted official candidate lock.",
+      );
+      console.log(pin.revision);
+      break;
+    }
     default:
       throw new Error(usage);
   }

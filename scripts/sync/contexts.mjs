@@ -10,10 +10,10 @@ import {
   readDocumentationVersions,
 } from "../documentation-versions.mjs";
 import { verifyCandidate } from "../framework.mjs";
+import { coreGitUrl as sourceRepository } from "../repository-identity.mjs";
 import { installReleasedPackages } from "./released-packages.mjs";
 export { prepareReleasedContexts } from "./released-packages.mjs";
 
-const sourceRepository = "https://github.com/mrezdev/abgin.git";
 const hash = /^[a-f0-9]{64}$/;
 const contextIdPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const receiptFile = "handoff-receipts.json";

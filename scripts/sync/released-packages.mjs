@@ -13,6 +13,13 @@ import {
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { isObjectId } from "../content-source.mjs";
+import {
+  coreGitUrl,
+  coreRepository,
+  historicalCoreGitUrl,
+  historicalWebsiteRepository,
+  websiteRepository,
+} from "../repository-identity.mjs";
 import { readDocumentationRegistry } from "../documentation-versions.mjs";
 import { readFrameworkLock, verifyCandidate, verifyPackageInstall } from "../framework.mjs";
 import { readRetainedArchive } from "./archive.mjs";
@@ -23,7 +30,6 @@ const digest = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const hash = /^[a-f0-9]{64}$/;
 const installedDirectories = ["package-candidates", "node_modules"];
 const releaseStatuses = ["stable", "prerelease"];
-const sourceRepository = "mrezdev/abgin";
 const releaseEvidenceName = "release-evidence.json";
 const json = (bytes) => JSON.parse(bytes.toString("utf8"));
 
@@ -138,6 +144,16 @@ function compareIndexed(manifest, path, bytes) {
 
 function readReleasedPackages(context, lock, retainedBytes) {
   const pin = releasePin(context, lock);
+  const isHistorical =
+    context.status === "archived" && lock.sourceRepository === historicalCoreGitUrl;
+  ok(
+    isHistorical || lock.sourceRepository === coreGitUrl,
+    "The retained publication has an unexpected Core repository.",
+  );
+  const sourceRepository = isHistorical
+    ? historicalCoreGitUrl.slice("https://github.com/".length, -4)
+    : coreRepository;
+  const targetRepository = isHistorical ? historicalWebsiteRepository : websiteRepository;
   const archive = readRetainedArchive(retainedBytes, {
     artifactSha256: pin.artifactSha256,
     packagePaths: Object.values(lock.packageTarballs),
@@ -177,7 +193,7 @@ function readReleasedPackages(context, lock, retainedBytes) {
       schemaVersion: 1,
       mode: "release",
       sourceRepository,
-      targetRepository: "mrezdev/abgin-website",
+      targetRepository,
       frameworkVersion: lock.frameworkVersion,
       intendedVersionContext: lock.frameworkVersion,
       releaseStatus: lock.releaseStatus,

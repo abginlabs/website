@@ -20,7 +20,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.repository == 'mrezdev/abgin-website' && github.ref == 'refs/heads/main'
+    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: website-sync-verification
@@ -37,6 +37,12 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
+      - name: Require the reviewed candidate and Core verifier pin
+        id: verifier
+        shell: bash
+        run: |
+          revision="$(node scripts/sync/cli.mjs reviewed-verifier-revision)"
+          echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Authenticate and retrieve the Core input
         env:
           ABGIN_SYNC_CORE_READ_TOKEN: ${{ secrets.ABGIN_SYNC_CORE_READ_TOKEN }}
@@ -64,8 +70,8 @@ jobs:
       - name: Check out the reviewed Core verification code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: mrezdev/abgin
-          ref: 0f463a9464c7c1343d0f7a6ad4c251dd78904851
+          repository: abginlabs/abgin
+          ref: ${{ steps.verifier.outputs.revision }}
           token: ${{ secrets.ABGIN_SYNC_CORE_READ_TOKEN }}
           path: .review/sync-core
           persist-credentials: false

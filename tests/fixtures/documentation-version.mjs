@@ -12,6 +12,7 @@ import {
   verifyCandidate,
   verifyPackageInstall,
 } from "../../scripts/framework.mjs";
+import { coreGitUrl, historicalCoreGitUrl } from "../../scripts/repository-identity.mjs";
 
 const websiteRoot = fileURLToPath(new URL("../../", import.meta.url));
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + "\n");
@@ -316,6 +317,11 @@ export function createSyntheticVersion(
   const lock = structuredClone(base.lock);
   lock.frameworkVersion = frameworkVersion;
   lock.releaseStatus = ["stable", "prerelease"].includes(status) ? status : candidateStatus;
+  lock.sourceRepository =
+    lock.releaseStatus === candidateStatus ? historicalCoreGitUrl : coreGitUrl;
+  delete lock.candidateId;
+  delete lock.candidatePurpose;
+  delete lock.sourceRepositoryId;
   syntheticPackages(base, destination, lock, search);
 
   const { files, rewrites } = syntheticSources(base, frameworkVersion, search);
@@ -342,7 +348,7 @@ export function createSyntheticVersion(
     const tag = `v${frameworkVersion}`;
     record.release = {
       tag,
-      url: `https://github.com/mrezdev/abgin/releases/tag/${encodeURIComponent(tag)}`,
+      url: `${coreGitUrl.slice(0, -4)}/releases/tag/${encodeURIComponent(tag)}`,
       prerelease: status === "prerelease",
       sourceRevision: lock.commitSha,
     };

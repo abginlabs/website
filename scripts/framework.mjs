@@ -14,6 +14,7 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { candidateStatus, isFrameworkVersion, readSourceIdentities } from "./content-source.mjs";
+import { coreGitUrl, coreRepositoryId } from "./repository-identity.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
@@ -35,7 +36,14 @@ export function readFrameworkLock(
   path = join(root, "framework.lock.json"),
   allowedStatuses = [candidateStatus],
 ) {
-  const lock = parseJson(readFileSync(path));
+  return validateFrameworkLock(parseJson(readFileSync(path)), allowedStatuses);
+}
+
+export function validateFrameworkLock(
+  lock,
+  allowedStatuses = [candidateStatus],
+  { rehearsal = false } = {},
+) {
   readSourceIdentities(lock);
   assert.equal(lock.frameworkRef, lock.sourceRepository + "#" + lock.commitSha);
   assert.ok(isFrameworkVersion(lock.frameworkVersion), "An exact framework version is required");
@@ -43,6 +51,25 @@ export function readFrameworkLock(
     allowedStatuses.includes(lock.releaseStatus),
     "The package release status differs from its approved context",
   );
+  if (lock.releaseStatus === candidateStatus && lock.sourceRepository === coreGitUrl) {
+    assert.equal(
+      lock.sourceRepositoryId,
+      coreRepositoryId,
+      "The candidate Core repository ID differs",
+    );
+    assert.equal(
+      lock.candidateId,
+      `abgin-${lock.frameworkVersion}-abginlabs-${lock.commitSha}`,
+      "The candidate identity differs from its immutable source",
+    );
+    assert.ok(
+      lock.candidatePurpose === "official" ||
+        (lock.candidatePurpose === "rehearsal" &&
+          !process.env.GITHUB_ACTIONS &&
+          (rehearsal || process.env.ABGIN_CANDIDATE_REHEARSAL === "1")),
+      "The candidate must be sealed. Rehearsal candidates are restricted to an explicit local build",
+    );
+  }
   assert.ok(isHex(lock.handoffArchive.sha256, 64), "The accepted handoff SHA-256 is required");
   for (const records of [lock.packages, lock.packageTarballs, lock.packageHashes]) {
     assert.deepEqual(
@@ -135,7 +162,7 @@ function readCandidates(lock, readBytes) {
 }
 
 function prepareCandidates(lock, path) {
-  assert.ok(path, "Pass the complete path to the accepted Phase 14.01-A ZIP");
+  assert.ok(path, "Pass the complete path to the accepted private candidate ZIP");
   const archive = resolve(path);
   assert.equal(
     sha("sha256", readFileSync(archive)),

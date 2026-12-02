@@ -1,5 +1,6 @@
 ---
 import { Code } from "astro:components";
+import { isRehearsalSourceReference } from "../../../scripts/content-links.mjs";
 import "../../styles/canonical-example.css";
 
 interface SourceFile {
@@ -145,8 +146,18 @@ const themes = { light: "github-light-high-contrast", dark: "github-dark-high-co
             </button>
             <p id={panelId + "-status"} role="status" aria-atomic="true" dir="auto" />
           </div>
-          <a class="link" href={sourceUrl} aria-label={"View source in Core for " + name}>
-            View source in Core
+          <a
+            class="link"
+            href={sourceUrl}
+            aria-label={
+              (isRehearsalSourceReference(sourceUrl)
+                ? "Rehearsal source reference for "
+                : "View source in Core for ") + name
+            }
+          >
+            {isRehearsalSourceReference(sourceUrl)
+              ? "Rehearsal source reference"
+              : "View source in Core"}
           </a>
         </div>
       </div>

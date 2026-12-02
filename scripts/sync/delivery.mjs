@@ -1,3 +1,4 @@
+import { websiteOwner } from "../repository-identity.mjs";
 import {
   proposalBranch,
   proposalContent,
@@ -64,7 +65,7 @@ function commitMessage(proposal) {
 
 export async function rehearseDelivery(proposal, transport) {
   verifyIdentity(proposal);
-  requireSync(!proposal.synthetic, "Synthetic release proposals are restricted to local review.");
+  requireSync(!proposal.synthetic, "Rehearsal proposals are restricted to local review.");
   const { contents } = proposalContent(proposal);
   requireSync(typeof transport === "function", "A mock delivery transport is required.");
   const send = async (item, ...statuses) => {
@@ -154,7 +155,7 @@ export async function rehearseDelivery(proposal, transport) {
   }
   const query = new URLSearchParams({
     state: "open",
-    head: "mrezdev:" + proposal.branch,
+    head: websiteOwner + ":" + proposal.branch,
     base: "main",
   });
   const { body: pulls } = await send(request("GET", "/pulls?" + query.toString()), 200);

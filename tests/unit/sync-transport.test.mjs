@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it, vi } from "vitest";
+import { coreRepositoryId } from "../../scripts/repository-identity.mjs";
 import {
   coreRepository,
   coreWorkflowPath,
@@ -14,7 +15,7 @@ const trustedDigest = createHash("sha256").update(bytes).digest("hex");
 const signedStorage =
   "https://productionresultsa0.blob.core.windows.net/artifacts/candidate?sig=mock";
 const trusted = {
-  repositoryId: "123",
+  repositoryId: String(coreRepositoryId),
   workflowId: "456",
   workflowRevision: "a".repeat(40),
   runId: "789",
@@ -39,14 +40,14 @@ const payload = {
 };
 const token = "github_pat_mock_core_reader_only";
 const now = () => Date.parse("2031-02-01T12:00:00Z");
-const api = "https://api.github.com/repos/mrezdev/abgin/actions";
+const api = "https://api.github.com/repos/abginlabs/abgin/actions";
 const urls = {
   run: `${api}/runs/789/attempts/2`,
   listing: `${api}/runs/789/artifacts?name=website-handoff-789-2&per_page=2`,
   metadata: `${api}/artifacts/987`,
   archive: `${api}/artifacts/987/zip`,
 };
-const repository = { id: 123, full_name: coreRepository, private: true };
+const repository = { id: coreRepositoryId, full_name: coreRepository, private: true };
 const run = {
   id: 789,
   run_attempt: 2,
@@ -70,8 +71,8 @@ const artifact = {
   digest: "sha256:" + trustedDigest,
   workflow_run: {
     id: 789,
-    repository_id: 123,
-    head_repository_id: 123,
+    repository_id: coreRepositoryId,
+    head_repository_id: coreRepositoryId,
     head_branch: "main",
     head_sha: trusted.workflowRevision,
   },
@@ -110,6 +111,8 @@ describe("Core dispatch and protected input", () => {
     ["schemaVersion", 2],
     ["sourceRunId", "0"],
     ["sourceRepository", "some-other/core"],
+    ["sourceRepository", "mrezdev/abgin"],
+    ["sourceRepository", "abginlabs/website"],
     ["mode", "publish"],
     ["handoffId", "A".repeat(64)],
     ["manifestDigest", "b".repeat(64) + "\n"],
@@ -128,6 +131,12 @@ describe("Core dispatch and protected input", () => {
       validateHostedTrust({ ...trusted, approvalSha256: "provided by dispatch" }),
     ).toThrow(/digest/);
   });
+
+  it("requires the verified numeric Core repository identity", () => {
+    expect(() => validateHostedTrust({ ...trusted, repositoryId: "123" })).toThrow(
+      "Trusted Core repository ID differs",
+    );
+  });
 });
 
 describe("read-only hosted artifact retrieval", () => {
@@ -138,6 +147,7 @@ describe("read-only hosted artifact retrieval", () => {
       bytes,
       source: {
         repository: coreRepository,
+        repositoryId: String(coreRepositoryId),
         runId: "789",
         runAttempt: 2,
         artifactId: "987",

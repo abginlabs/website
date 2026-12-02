@@ -94,6 +94,7 @@ function nextCandidate(root, marker) {
   };
 }
 
+// The fixture revalidates the installed file set and tree proofs across two complete updates.
 test("applies a portable candidate handoff and records safe retries across later updates", async () => {
   const root = mkdtempSync(join(tmpdir(), "abgin-sync-context-test-"));
   try {
@@ -155,7 +156,7 @@ test("applies a portable candidate handoff and records safe retries across later
   } finally {
     rmSync(root, { recursive: true, force: true });
   }
-}, 60_000);
+}, 180_000);
 
 test("requires explicit release registration policy independently of the manifest", () => {
   const release = { manifest: { mode: "release" }, packageProofs: [] };

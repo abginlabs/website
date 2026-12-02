@@ -2,14 +2,14 @@
 
 The Website is the documentation application for Abgin. It generates static HTML with Astro, TypeScript, Content Collections, and Markdown. Abgin provides the interface, and Shiki highlights code during the build. Vitest and Playwright verify the application.
 
-Core owns the documentation, examples, changelog, public API, and packages. This repository owns the routes, layouts, navigation, and presentation. [Contribution guide](CONTRIBUTING.md)
+[Abgin Core](https://github.com/abginlabs/abgin) owns the documentation, examples, changelog, public API, and packages. This repository owns the routes, layouts, navigation, and presentation. [Contribution guide](CONTRIBUTING.md)
 
 ## Set up a checkout
 
-Use Node.js `26.13.1` from `.nvmrc` and pnpm `12.21.0` from `package.json`. Obtain the accepted `abgin-phase-14-01-a.zip` from an authorized maintainer or approved private artifact store. Keep the archive outside `public/`. Bootstrap requires Windows `tar` or the `unzip` command on Linux and macOS.
+Use Node.js `26.13.1` from `.nvmrc` and pnpm `12.21.0` from `package.json`. Obtain the accepted private candidate ZIP named in `framework.lock.json` from an authorized maintainer or approved private artifact store. Keep the archive outside `public/`. Bootstrap requires Windows `tar` or the `unzip` command on Linux and macOS.
 
 ```sh
-node scripts/framework.mjs prepare "<path-to-accepted-abgin-phase-14-01-a.zip>"
+node scripts/framework.mjs prepare "<path-to-accepted-candidate.zip>"
 pnpm install --frozen-lockfile
 pnpm candidate:verify-installed
 pnpm dev --host 127.0.0.1 --port 0

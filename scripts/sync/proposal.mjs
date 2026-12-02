@@ -11,8 +11,12 @@ import {
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
+import {
+  coreRepository,
+  websiteRepository as WEBSITE_REPOSITORY,
+} from "../repository-identity.mjs";
 
-export const WEBSITE_REPOSITORY = "mrezdev/abgin-website";
+export { WEBSITE_REPOSITORY };
 const hash = /^[a-f0-9]{64}$/;
 const oid = /^[a-f0-9]{40}$/;
 const contextPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
@@ -180,7 +184,7 @@ function description(manifest, info) {
   if (info.source) {
     lines.push(
       "",
-      `[Core preparation run](https://github.com/mrezdev/abgin/actions/runs/${info.source.runId}/attempts/${info.source.runAttempt})`,
+      `[Core preparation run](https://github.com/${coreRepository}/actions/runs/${info.source.runId}/attempts/${info.source.runAttempt})`,
     );
   }
   if (manifest.mode === "release")

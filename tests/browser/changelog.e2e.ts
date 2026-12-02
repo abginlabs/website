@@ -2,6 +2,11 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 import framework from "../../framework.lock.json" with { type: "json" };
 
+const rehearsal = "candidatePurpose" in framework && framework.candidatePurpose === "rehearsal";
+const sourceRepository = rehearsal
+  ? "https://local-rehearsal.invalid/abginlabs/abgin"
+  : framework.sourceRepository.replace(/\.git$/, "");
+
 test("the verified release outline reaches the current candidate by keyboard", async ({
   browser,
   baseURL,
@@ -36,7 +41,7 @@ test("the verified release outline reaches the current candidate by keyboard", a
     await expect(candidate).toHaveAttribute("data-release-status", "candidate");
     await expect(candidate.getByRole("link", { name: "draft release notes" })).toHaveAttribute(
       "href",
-      `${framework.sourceRepository.replace(/\.git$/, "")}/blob/${framework.documentationRevision}/docs/RELEASE_NOTES.md`,
+      `${sourceRepository}/blob/${framework.documentationRevision}/docs/RELEASE_NOTES.md`,
     );
     await expect(candidate.locator('a[href*="/releases/tag/"]')).toHaveCount(0);
     await expect(candidate.locator("time")).toHaveCount(0);

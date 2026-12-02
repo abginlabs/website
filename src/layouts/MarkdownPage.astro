@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import { articleIntroMarker } from "../../scripts/content-markdown.mjs";
-import { pinnedCoreUrl } from "../../scripts/content-links.mjs";
+import { isRehearsalSourceReference, pinnedCoreUrl } from "../../scripts/content-links.mjs";
 import CanonicalExample from "../components/docs/CanonicalExample.astro";
 import DocumentationBreadcrumbs from "../components/docs/DocumentationBreadcrumbs.astro";
 import DocumentationReadingLinks from "../components/docs/DocumentationReadingLinks.astro";
@@ -95,7 +95,9 @@ const toc = splitArticle
     <slot name="reference" />
     <p class="source-note">
       <a class="link" href={sourceUrl}>
-        View the source in Core
+        {isRehearsalSourceReference(sourceUrl)
+          ? "Rehearsal source reference"
+          : "View the source in Core"}
       </a>
     </p>
     <DocumentationReadingLinks {documentation} />

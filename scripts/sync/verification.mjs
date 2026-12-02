@@ -1,51 +1,23 @@
 import { deepStrictEqual } from "node:assert";
-import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { lstatSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { serialize } from "node:v8";
 import Ajv from "ajv";
+import { coreRepository, coreRepositoryId } from "../repository-identity.mjs";
+import {
+  readPinnedVerifierFiles,
+  readProductionVerifierPin,
+  validateVerifierPin,
+} from "./verifier-pin.mjs";
 
-export const coreVerifierRevision = "0f463a9464c7c1343d0f7a6ad4c251dd78904851";
-const coreRepositoryUrl = /^https:\/\/github\.com\/mrezdev\/abgin(?:\.git)?$/;
-const coreRepository = "mrezdev/abgin";
 const schemaPath = "docs/website-handoff/handoff-schema.json";
 const maxArtifactBytes = 96 * 1024 * 1024;
 const digestPattern = /^[a-f0-9]{64}$/;
 const verifierModules = "tools/website-handoff";
 const receiverRoot = fileURLToPath(new URL("../../", import.meta.url));
 const verifiedHandoffs = new WeakMap();
-
-// Each digest covers the exact committed bytes. The local Core worktree and the handoff supply no executable input.
-const verifierFiles = {
-  [schemaPath]: "d776d9283638277783b7c72f2148a172fba55eac1ae1fd57e2914641899a9487",
-  "tools/documentation-inventory.ts":
-    "a0ad65319d16b7788ea91f59edd66fed79fd3961cef586b25ddb9ce2f8ba761a",
-  "tools/package-tarball.ts": "3ec2e98d89a1de25c8dbbb549bd65f294472c7cab316738e482e673751be4bc5",
-  "tools/website-handoff/approval.ts":
-    "2909aec5000aac9c8d317a25255427d17505a100c62073e2310c7a4f39313ca7",
-  "tools/website-handoff/artifact.ts":
-    "e406f8d10fe9a67214e4de30b735e25832fcacadbae1a4614823617b73d0ab29",
-  "tools/website-handoff/contract.ts":
-    "b1fd501e8bbf4ad206e1995ff66974258b602e3042a14e3cabb2c34e1e1b797d",
-  "tools/website-handoff/dispatch.ts":
-    "c01285f6f58be8e0ad3938d7cd56886d95cc7946776262ab5c406c35256b6e9d",
-  "tools/website-handoff/maintenance-scope.ts":
-    "78d7e75cbdaf1106713234b21385d7317074c47a1e3c991921c2a3954ee69928",
-  "tools/website-handoff/packages.ts":
-    "b51c71d63c3992cba9f292af156f0863b414e73192162a1f11e62d179ad5a9ba",
-  "tools/website-handoff/release.ts":
-    "205460748d19353cd5ba181f31b3c0317cf3cde58219addaf81fc2f90ceb00c8",
-  "tools/website-handoff/retained-publication.ts":
-    "36097f629d2fae291a00fce279627fead8afc8141fa60ee0a1d79d79a970eb1c",
-  "tools/website-handoff/source.ts":
-    "a9a44ab74f7569b4996cd28fce09e0bedcd6ca2903c649afc589d9ef992917b6",
-  "tools/website-handoff/source-compatibility.ts":
-    "8f7d85ecbad7004b45967481b3566a6d73c5fcb3b5bc9232666085b3cec957e5",
-  "tools/website-handoff/source-proof.ts":
-    "fc0a177fcdced8bec7cefcda234f8740427ea2323447c2eab83ff1bb81ae0f5e",
-};
 
 function digest(bytes) {
   return createHash("sha256").update(bytes).digest("hex");
@@ -67,57 +39,8 @@ function json(bytes) {
   return JSON.parse(new TextDecoder("utf-8", { fatal: true }).decode(bytes));
 }
 
-function pinnedGitReader(repository) {
-  const systemNames =
-    /^(?:PATH|PATHEXT|SYSTEMROOT|WINDIR|TMP|TEMP|TMPDIR|LANG|LC_ALL|HOME|USERPROFILE)$/i;
-  const env = Object.fromEntries(
-    Object.entries(process.env).filter(([name]) => systemNames.test(name)),
-  );
-  env.GIT_NO_LAZY_FETCH = "1";
-  env.GIT_TERMINAL_PROMPT = "0";
-  return (args) => {
-    try {
-      return execFileSync(
-        "git",
-        ["--no-optional-locks", "--no-replace-objects", "-C", repository, ...args],
-        {
-          env,
-          windowsHide: true,
-          timeout: 15_000,
-          maxBuffer: 1024 * 1024,
-          stdio: ["ignore", "pipe", "ignore"],
-        },
-      );
-    } catch {
-      throw new Error(
-        "Cannot read the reviewed Core verifier revision from the supplied Git repository.",
-      );
-    }
-  };
-}
-
-async function withPinnedVerifier(repository, work) {
-  const git = pinnedGitReader(resolve(repository));
-  if (
-    !coreRepositoryUrl.test(
-      git(["config", "--local", "--get", "remote.origin.url"]).toString("utf8").trim(),
-    )
-  ) {
-    throw new Error("The Core verifier repository has an unexpected origin.");
-  }
-  const commit = git(["cat-file", "commit", coreVerifierRevision]);
-  const commitId = createHash("sha1")
-    .update(`commit ${commit.length}\0`)
-    .update(commit)
-    .digest("hex");
-  if (commitId !== coreVerifierRevision)
-    throw new Error("The Core verifier commit identity is invalid.");
-  const files = Object.entries(verifierFiles).map(([path, expected]) => {
-    const bytes = git(["cat-file", "blob", `${coreVerifierRevision}:${path}`]);
-    if (digest(bytes) !== expected)
-      throw new Error(`The reviewed Core verifier input changed at ${path}.`);
-    return [path, bytes];
-  });
+async function withPinnedVerifier(repository, pin, work) {
+  const files = readPinnedVerifierFiles(repository, pin);
   const parent = join(receiverRoot, ".review");
   mkdirSync(parent, { recursive: true, mode: 0o700 });
   if (!lstatSync(parent).isDirectory())
@@ -178,6 +101,7 @@ function matchSource(source, payload) {
     (!source ||
       typeof source !== "object" ||
       source.repository !== coreRepository ||
+      source.repositoryId !== String(coreRepositoryId) ||
       source.runId !== payload.sourceRunId ||
       source.artifactId !== payload.artifactReference.id ||
       !Number.isSafeInteger(source.runAttempt) ||
@@ -202,7 +126,7 @@ function verifiedReader(directory, manifest) {
   };
 }
 
-async function verify(options, releaseReader) {
+async function verify(options, { releaseReader, rehearsalPin } = {}) {
   const { directory, payload: incoming, authorization, candidate, retained, source } = options;
   if (
     !authorization ||
@@ -227,7 +151,11 @@ async function verify(options, releaseReader) {
   if (typeof options.coreRepository !== "string" || !options.coreRepository) {
     throw new Error("Supply the local Git repository containing the pinned Core verifier.");
   }
-  return withPinnedVerifier(options.coreRepository, async (verifier) => {
+  const pin = rehearsalPin
+    ? validateVerifierPin(rehearsalPin, "rehearsal")
+    : readProductionVerifierPin();
+  const candidatePurpose = rehearsalPin ? "rehearsal" : "official";
+  return withPinnedVerifier(options.coreRepository, pin, async (verifier) => {
     const payload = verifier.dispatch.validateDispatchPayload(incoming);
     matchSource(source, payload);
     const manifest = json(manifestBytes);
@@ -266,6 +194,7 @@ async function verify(options, releaseReader) {
       retained,
       publicationDigest: authorization.publicationSha256,
       releaseReader,
+      ...(rehearsalPin ? { candidatePurpose } : {}),
     });
     if (manifestDigest !== result.manifestDigest)
       throw new Error("The manifest changed during verification.");
@@ -287,7 +216,7 @@ async function verify(options, releaseReader) {
             manifest.packageArtifactReference.packages.map(({ name, path }) => [name, read(path)]),
           )
         : manifest.releaseStatus === "candidate"
-          ? verifier.packages.readCandidateArchives(candidate, approval.record)
+          ? verifier.packages.readCandidateArchives(candidate, approval.record, candidatePurpose)
           : verifier.retainedPublication.readRetainedPublication(
               retained,
               approval.record,
@@ -303,9 +232,9 @@ async function verify(options, releaseReader) {
       proof,
       packageProofs,
       packageInputs,
-      coreVerifierRevision,
+      coreVerifierRevision: pin.revision,
       source: source && { ...source },
-      synthetic: Boolean(releaseReader),
+      synthetic: Boolean(releaseReader || rehearsalPin),
     };
     freezeVerified(verified);
     verifiedHandoffs.set(verified, digest(serialize(verified)));
@@ -317,6 +246,13 @@ export function verifyIncomingHandoff(options) {
   return verify(options);
 }
 
+export function verifyRehearsalHandoff(options, pin) {
+  if (process.env.GITHUB_ACTIONS || options.source !== undefined || !pin) {
+    throw new Error("An offline handoff rehearsal requires an explicit rehearsal verifier pin.");
+  }
+  return verify(options, { rehearsalPin: pin });
+}
+
 export function assertVerifiedHandoff(result) {
   const expected = verifiedHandoffs.get(result);
   if (!expected || digest(serialize(result)) !== expected) {
@@ -326,11 +262,14 @@ export function assertVerifiedHandoff(result) {
 }
 
 // The receiver CLI never calls this entry point. Its results cannot be sent by a delivery adapter.
-export function verifySyntheticReleaseFixture(options, releaseReader) {
+export function verifySyntheticReleaseFixture(options, releaseReader, pin) {
   if (options.payload?.mode !== "release" || options.source !== undefined || !releaseReader) {
     throw new Error(
       "A synthetic release rehearsal requires a release payload and injected offline evidence.",
     );
   }
-  return verify(options, releaseReader);
+  if (!pin || process.env.GITHUB_ACTIONS) {
+    throw new Error("An offline release fixture requires an explicit rehearsal verifier pin.");
+  }
+  return verify(options, { releaseReader, rehearsalPin: pin });
 }

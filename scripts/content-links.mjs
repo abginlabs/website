@@ -39,8 +39,21 @@ function unsafeCharacters(value) {
   );
 }
 
-export function pinnedCoreUrl(lock, sourcePath, kind = "blob") {
+const rehearsalSourceOrigin = "https://local-rehearsal.invalid/";
+
+export function isRehearsalSourceReference(url) {
+  return url.startsWith(rehearsalSourceOrigin);
+}
+
+export function sourceLinkRepository(lock) {
   const repository = lock.sourceRepository.replace(/\.git$/, "");
+  return lock.candidatePurpose === "rehearsal"
+    ? repository.replace("https://github.com/", rehearsalSourceOrigin)
+    : repository;
+}
+
+export function pinnedCoreUrl(lock, sourcePath, kind = "blob") {
+  const repository = sourceLinkRepository(lock);
   const reference = lock.documentationRevision;
   const path =
     sourcePath === "." ? "" : "/" + sourcePath.split("/").map(encodeURIComponent).join("/");

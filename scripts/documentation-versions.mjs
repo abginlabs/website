@@ -12,10 +12,10 @@ import {
 } from "./content-source.mjs";
 import { documentationIndexRoutes, mapDocumentationRoute } from "./documentation-routes.mjs";
 import { readFrameworkLock, verifyPackageInstall } from "./framework.mjs";
+import { coreGitUrl, historicalCoreGitUrl } from "./repository-identity.mjs";
 
 const websiteRoot = fileURLToPath(new URL("../", import.meta.url));
 const filename = "documentation-versions.json";
-const sourceRepository = "https://github.com/mrezdev/abgin.git";
 const contextId = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const releaseStatuses = new Map([
   ["development candidate", [candidateStatus]],
@@ -69,7 +69,7 @@ function assertRelease(record, lock) {
   ) {
     throw new Error(`Missing or contradictory release metadata for ${record.id}.`);
   }
-  const releaseBase = sourceRepository.slice(0, -4) + "/releases/tag/";
+  const releaseBase = lock.sourceRepository.slice(0, -4) + "/releases/tag/";
   if (release.url !== releaseBase + encodeURIComponent(release.tag)) {
     throw new Error(`The release URL for ${record.id} must identify the verified Core tag.`);
   }
@@ -151,7 +151,16 @@ function readContextInputs(root, record) {
   const allowedStatuses = releaseStatuses.get(record.status);
   const lock = readSourceLock(readFrameworkLock(lockPath, allowedStatuses), allowedStatuses);
   const identities = readSourceIdentities(lock);
-  if (!identities.separated || lock.sourceRepository !== sourceRepository) {
+  const historicalContext =
+    lock.sourceRepository === historicalCoreGitUrl &&
+    ((record.root === "." &&
+      lock.releaseStatus === candidateStatus &&
+      lock.commitSha === "df47cf4d8c3b712479cf9a8bb80e629a9dfeaef5" &&
+      lock.sourceTree === "04d7bfeaf7a629b2dd9b031ba8cdfea9308a5044" &&
+      lock.handoffArchive.sha256 ===
+        "58e0df7649cf0cd85ec51af48f47a2b89c2c6b02d20eb028b102e1253cb8ca80") ||
+      record.status === "archived");
+  if (!identities.separated || (!historicalContext && lock.sourceRepository !== coreGitUrl)) {
     throw new Error(
       `Documentation context ${record.id} needs verifiable Core package and documentation commits.`,
     );

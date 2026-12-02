@@ -3,5 +3,23 @@
   "repository": "abginlabs/abgin",
   "repositoryId": 1480513076,
   "purpose": "official",
-  "status": "pending"
+  "status": "pinned",
+  "revision": "b3ce01bd20f81e5248087ecb26e4cf878f3a37f9",
+  "tree": "0312eaa1d4ed64dd296fbf21a69ae503837278a5",
+  "files": {
+    "docs/website-handoff/handoff-schema.json": "8e313117867573c23151ba4138c01c13a285af3f824def1790ef600e8ca5fe13",
+    "tools/documentation-inventory.ts": "a0ad65319d16b7788ea91f59edd66fed79fd3961cef586b25ddb9ce2f8ba761a",
+    "tools/package-tarball.ts": "3ec2e98d89a1de25c8dbbb549bd65f294472c7cab316738e482e673751be4bc5",
+    "tools/website-handoff/approval.ts": "2909aec5000aac9c8d317a25255427d17505a100c62073e2310c7a4f39313ca7",
+    "tools/website-handoff/artifact.ts": "2915fc8841f22f1633a95c1d7a4205c37edb094442a9975f6cb5fa981b285952",
+    "tools/website-handoff/contract.ts": "1f8488875ba8fa7171f9150b8baebde05ac113c5bdbe8ad790bf53d312de94c1",
+    "tools/website-handoff/dispatch.ts": "a336082465f157d0356bebd9417f16f67d8d27e9015dec1c8636865b369ba245",
+    "tools/website-handoff/maintenance-scope.ts": "00e0172a9f77475f3c7abe52310f66f07938902b3a364e326ae0e69975eb92f9",
+    "tools/website-handoff/packages.ts": "af882b2d2e20d603e22b10298d3cfd03f85f9083096441d8cd2abd75ff7003fe",
+    "tools/website-handoff/release.ts": "205460748d19353cd5ba181f31b3c0317cf3cde58219addaf81fc2f90ceb00c8",
+    "tools/website-handoff/retained-publication.ts": "f3bdb73db910575f62e7d460363f4e0008ffeb3e0790b56fdc1c652105694e7d",
+    "tools/website-handoff/source.ts": "ede9bf4b99f5a7f9d43294e02fdc01e5dd736438bba75055f70efe2602a82818",
+    "tools/website-handoff/source-compatibility.ts": "8f7d85ecbad7004b45967481b3566a6d73c5fcb3b5bc9232666085b3cec957e5",
+    "tools/website-handoff/source-proof.ts": "fc0a177fcdced8bec7cefcda234f8740427ea2323447c2eab83ff1bb81ae0f5e"
+  }
 }

@@ -258,25 +258,25 @@ importers:
 packages:
 
   '@abgin/core@file:package-candidates/abgin-core-0.1.0.tgz':
-    resolution: {integrity: sha512-FzOb7SRFn+u6XLZq/DKofuRpmG9Xjp0wmt3IGwoPUhrsviVsS1FtUk5kFGJUT3rtYNq7aQ7Kwl7foMwZvDWKXw==, tarball: file:package-candidates/abgin-core-0.1.0.tgz}
+    resolution: {integrity: sha512-WhZsLORG3YHlRMvVeJ9j97wHeUls/rWQJ0DR7Lqp4B94IzGA4NyRVw22ityr5appgXa2ERnu9f53RxM/3RR1iw==, tarball: file:package-candidates/abgin-core-0.1.0.tgz}
     version: 0.1.0
 
   '@abgin/css@file:package-candidates/abgin-css-0.1.0.tgz':
-    resolution: {integrity: sha512-BtEvnO2km/P44Fc3uVzbgCFR3hbVNxw8cX0t3Ol5eBEF6AYG73orqOgbZWcz0IIzWD7P2TvLzcb3wrLZedpOXA==, tarball: file:package-candidates/abgin-css-0.1.0.tgz}
+    resolution: {integrity: sha512-/zk7y3oMVkq2NdGVRHvyOvErWSrvirfLdaXq7GNgfAwVTVnjtOnQR1jroW29cYVjmfzArOqnAyPPM2G6VVJ7bw==, tarball: file:package-candidates/abgin-css-0.1.0.tgz}
     version: 0.1.0
 
   '@abgin/glass@file:package-candidates/abgin-glass-0.1.0.tgz':
-    resolution: {integrity: sha512-taF9MHfOBcvXPjD7QF39+JLV4T3LeNbsuWaKclkuR38nMzfa49bAl55aQrhFe6RRgBHh3IOWhIcoNJocU7N+Mw==, tarball: file:package-candidates/abgin-glass-0.1.0.tgz}
+    resolution: {integrity: sha512-xIoqGc3Bt5nkVUW3NBbDycAeo3yoMAMxtkMyNAspA/oRpUoaDn+YFPV8CmxDBrJHxcq4pdjzz/omSIKMeoj6UQ==, tarball: file:package-candidates/abgin-glass-0.1.0.tgz}
     version: 0.1.0
 
   '@abgin/tailwind@file:package-candidates/abgin-tailwind-0.1.0.tgz':
-    resolution: {integrity: sha512-lsjmH1819lu5SKz9w7P/IOVriNhSM/0T+Fw1k/gxXC4/6QBd9evAMIK85AJOJaXS8M+Wa23nTUueLSKEncFyWA==, tarball: file:package-candidates/abgin-tailwind-0.1.0.tgz}
+    resolution: {integrity: sha512-L9+w08RMSthfO7f1olF+7QqB45Ow1F3LFWKlvDVd/6go/KHPXPHPu/Mf8V6ofXVmXduQyK9gSoW7O9EJXB01yA==, tarball: file:package-candidates/abgin-tailwind-0.1.0.tgz}
     version: 0.1.0
     peerDependencies:
       tailwindcss: ^4.3.5
 
   '@abgin/ui@file:package-candidates/abgin-ui-0.1.0.tgz':
-    resolution: {integrity: sha512-3dMAiWJJuVbkgf3ME0c14TYzppGRJRxYCnBV6FJxiDDNrPeiXiDn/aHyB3pH9kBNLpJS+Hw8b0eBIz9wt4fz4w==, tarball: file:package-candidates/abgin-ui-0.1.0.tgz}
+    resolution: {integrity: sha512-JuoEIPQ22y22PO29TvEDsofgNSWKuK85q3VPSQl5unUt/Vr3dhTFI/BCoBEGr4+jtWCwlCHaitVs6U9yayhJvw==, tarball: file:package-candidates/abgin-ui-0.1.0.tgz}
     version: 0.1.0
 
   '@astrojs/astro2tsx@0.1.5':
@@ -1273,7 +1273,7 @@ packages:
     resolution: {integrity: sha512-KYSIHVmslkaCDyw013pphY+d7x1qV8IZupYfeIfzNA+nsaWHbn5uPuQRvdRFsa9zFzGeudPuoGoZ1Op4jrJXIQ==}
 
   abgin@file:package-candidates/abgin-0.1.0.tgz:
-    resolution: {integrity: sha512-FzIffVtPJFa0JR2o72YY4rYabxHWH+x6loJWH3VrMDHi8Kx1bBdLzXC861R2YRR6JC8m5aYAMxdDB5AtIsWlnA==, tarball: file:package-candidates/abgin-0.1.0.tgz}
+    resolution: {integrity: sha512-I6EpLaEUx07m/Ekofvjgu2qEHi1tnMzBkS2cYcg9xkZtvW3BaqC6PkETQjM4DGnwgvV33Pp6PWmH05SW55HY2g==, tarball: file:package-candidates/abgin-0.1.0.tgz}
     version: 0.1.0
 
   acorn-jsx@5.3.2:

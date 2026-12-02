@@ -8,7 +8,7 @@ category: "Components"
 group: "Form controls"
 order: 14
 sourcePath: "docs/components/toggle.md"
-sourceRevision: "4801cc967f7b6130c397e1062ae667cdd5338b8d"
+sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
 frameworkVersion: "0.1.0"
 releaseStatus: "private development candidate"
 componentId: "toggle"

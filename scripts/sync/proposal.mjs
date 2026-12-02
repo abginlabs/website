@@ -11,6 +11,7 @@ import {
   writeFileSync,
 } from "node:fs";
 import { basename, dirname, join, relative, resolve } from "node:path";
+import { tmpdir } from "node:os";
 import {
   coreRepository,
   websiteRepository as WEBSITE_REPOSITORY,
@@ -134,6 +135,121 @@ function changePaths(root, base) {
   return [...new Set((tracked + added).split("\0").filter(Boolean))].sort();
 }
 
+function proposalPatch(root, base) {
+  return gitBytes(root, [
+    "diff",
+    "--cached",
+    "--binary",
+    "--full-index",
+    "--no-ext-diff",
+    "--no-textconv",
+    "--no-renames",
+    "--src-prefix=a/",
+    "--dst-prefix=b/",
+    base,
+  ]);
+}
+
+export function reconstructProposal(root, proposal, patch) {
+  const { proposalDigest, ...fields } = proposal;
+  requireSync(
+    proposal.schemaVersion === 1 &&
+      proposal.repository === WEBSITE_REPOSITORY &&
+      proposal.baseBranch === "main" &&
+      proposal.mode === "documentation" &&
+      oid.test(proposal.base) &&
+      oid.test(proposal.tree) &&
+      sha256(JSON.stringify(fields)) === proposalDigest &&
+      sha256(patch) === proposal.patchSha256 &&
+      proposal.branch === proposalBranch(proposal.context, proposal.handoffId),
+    "The exported Website proposal identity or patch differs.",
+  );
+  const registry = JSON.parse(
+    gitText(root, "show", proposal.base + ":documentation-versions.json"),
+  );
+  const contextRoot = registry.versions.find(({ id }) => id === proposal.context)?.root;
+  requireSync(
+    contextRoot === "." || contextRoot === "documentation-contexts/" + proposal.context,
+    "The proposal context is absent from its approved Website base.",
+  );
+  requireSync(
+    Array.isArray(proposal.changes) &&
+      proposal.changes.length > 0 &&
+      proposal.changes.length <= 2048,
+    "The proposal changes are missing or exceed their limit.",
+  );
+  const paths = proposal.changes.map(({ path }) => path);
+  requireSync(
+    JSON.stringify(paths) === JSON.stringify([...new Set(paths)].sort()) &&
+      paths.every(
+        (path) => typeof path === "string" && allowedChange(path, contextRoot, "documentation"),
+      ),
+    "The proposal changes include an unauthorized Website path.",
+  );
+  const stage = mkdtempSync(join(realpathSync.native(tmpdir()), "abgin-proposal-index-"));
+  try {
+    // The patch applies to a clean index with read-only access to the base objects.
+    gitText(stage, "init", "--quiet");
+    const objects = gitText(root, "rev-parse", "--path-format=absolute", "--git-path", "objects");
+    requireSync(!/[\r\n]/.test(objects), "The Website Git object directory is invalid.");
+    writeFileSync(join(stage, ".git/objects/info/alternates"), objects + "\n", { flag: "wx" });
+    gitText(stage, "read-tree", proposal.base + "^{commit}");
+    gitBytes(stage, ["apply", "--cached", "--whitespace=nowarn", "-"], patch);
+    const actualPaths = gitBytes(stage, [
+      "diff",
+      "--cached",
+      "--name-only",
+      "--no-renames",
+      "-z",
+      proposal.base,
+    ])
+      .toString("utf8")
+      .split("\0")
+      .filter(Boolean)
+      .sort();
+    requireSync(
+      JSON.stringify(actualPaths) === JSON.stringify(paths),
+      "The proposal patch changes paths outside its exact file manifest.",
+    );
+    const contents = new Map();
+    for (const change of proposal.changes) {
+      const { path, sha256: expected, bytes: size } = change;
+      const prior = gitText(stage, "ls-tree", proposal.base, "--", path);
+      requireSync(
+        !prior || /^100644 blob [a-f0-9]{40}\t/.test(prior),
+        "The approved base contains a nonregular proposed file.",
+      );
+      const entry = gitText(stage, "ls-files", "--stage", "--", path);
+      if (expected === null) {
+        requireSync(
+          prior && !entry && size === 0,
+          "The proposal deletion does not match the approved base.",
+        );
+      } else {
+        requireSync(
+          hash.test(expected) && /^100644 [a-f0-9]{40} 0\t/.test(entry),
+          "The proposal contains a nonregular file or invalid digest.",
+        );
+        const content = gitBytes(stage, ["show", ":" + path]);
+        requireSync(
+          content.length === size && sha256(content) === expected,
+          "The proposal file bytes differ from the approved digest.",
+        );
+        contents.set(path, content);
+      }
+    }
+    requireSync(
+      gitText(stage, "write-tree") === proposal.tree &&
+        proposalPatch(stage, proposal.base).equals(patch),
+      "The proposed tree or canonical patch differs from the approved Website base.",
+    );
+    prepared.set(proposal, { contents, patch });
+    return proposal;
+  } finally {
+    rmSync(stage, { recursive: true, force: true });
+  }
+}
+
 export function validateProposalChanges(
   root,
   base,
@@ -228,15 +344,7 @@ export function createProposal(root, base, context, verified, checks, contextRoo
     contents.set(path, bytes);
     return { path, sha256: sha256(bytes), bytes: bytes.length };
   });
-  const patch = gitBytes(root, [
-    "diff",
-    "--cached",
-    "--binary",
-    "--full-index",
-    "--no-ext-diff",
-    "--no-renames",
-    base,
-  ]);
+  const patch = proposalPatch(root, base);
   const title =
     manifest.mode === "documentation"
       ? "Documentation-only update for " + context

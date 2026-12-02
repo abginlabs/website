@@ -4,44 +4,59 @@ on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 jobs:
-  verify:
-    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && (github.event_name == 'push' || github.event.pull_request.head.repo.full_name == github.repository)
+  public-source:
+    if: github.event_name == 'pull_request' && github.repository == 'abginlabs/website' && github.repository_id == '1480514377'
+    name: Check public contribution
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check the contribution diff without private dependencies
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        shell: bash
+        run: git diff --check --no-ext-diff --no-textconv "$BASE_SHA" HEAD
+
+  verify:
+    if: github.event_name != 'pull_request' && github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: website-sync-verification
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - uses: pnpm/action-setup@v6
-      - name: Retrieve the approved Core handoff
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - name: Retrieve the independently accepted Website inputs
         env:
-          ABGIN_CANDIDATE_ARCHIVE_URL: ${{ secrets.ABGIN_CANDIDATE_ARCHIVE_URL }}
+          ABGIN_ARTIFACT_READER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_READER_PRIVATE_KEY }}
+          ABGIN_CANDIDATE_REFERENCE_JSON: ${{ secrets.ABGIN_CANDIDATE_REFERENCE_JSON }}
+          ABGIN_RETAINED_REFERENCES_JSON: ${{ secrets.ABGIN_RETAINED_REFERENCES_JSON }}
+        shell: bash
+        run: node scripts/sync/cli.mjs site-inputs --bundle "$RUNNER_TEMP/site-inputs"
+      - name: Install verified candidate and toolchain without credentials
         shell: bash
         run: |
-          if [[ -z "$ABGIN_CANDIDATE_ARCHIVE_URL" ]]; then
-            echo "::error::Set ABGIN_CANDIDATE_ARCHIVE_URL to an approved, access-controlled copy of the pinned Core handoff ZIP."
-            exit 1
-          fi
-          curl --proto '=https' --proto-redir '=https' --location --fail --silent \
-            --output "$RUNNER_TEMP/abgin-candidate.zip" -- "$ABGIN_CANDIDATE_ARCHIVE_URL"
-          node scripts/framework.mjs prepare "$RUNNER_TEMP/abgin-candidate.zip"
-          node scripts/content.mjs verify
-      - run: pnpm install --frozen-lockfile
-      - name: Prepare retained release contexts
-        env:
-          ABGIN_RELEASED_ARCHIVE_BASE_URL: ${{ vars.ABGIN_RELEASED_ARCHIVE_BASE_URL }}
-        run: node scripts/sync/released-packages.mjs prepare
+          node scripts/framework.mjs prepare "$RUNNER_TEMP/site-inputs/candidate.zip"
+          pnpm install --frozen-lockfile --ignore-scripts
+          node scripts/sync/cli.mjs prepare-retained --bundle "$RUNNER_TEMP/site-inputs"
+          pnpm exec playwright install --with-deps chromium
       - run: pnpm verify
-      - run: pnpm exec playwright install --with-deps chromium
+      - run: pnpm search:verify
       - run: pnpm test:browser --project chromium

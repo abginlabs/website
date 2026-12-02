@@ -39,17 +39,23 @@ jobs:
           package-manager-cache: false
       - name: Require the reviewed candidate and Core verifier pin
         id: verifier
+        env:
+          ABGIN_SYNC_ENABLED: ${{ vars.ABGIN_SYNC_ENABLED }}
         shell: bash
         run: |
+          if [[ "$ABGIN_SYNC_ENABLED" != "true" ]]; then
+            echo "::error::Private synchronization is disabled in website-sync-verification."
+            exit 1
+          fi
           revision="$(node scripts/sync/cli.mjs reviewed-verifier-revision)"
           echo "revision=$revision" >> "$GITHUB_OUTPUT"
       - name: Authenticate and retrieve the Core input
         env:
-          ABGIN_SYNC_CORE_READ_TOKEN: ${{ secrets.ABGIN_SYNC_CORE_READ_TOKEN }}
+          ABGIN_ARTIFACT_READER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_READER_PRIVATE_KEY }}
           ABGIN_SYNC_TRUST_JSON: ${{ secrets.ABGIN_SYNC_TRUST_JSON }}
           ABGIN_SYNC_APPROVAL_JSON: ${{ secrets.ABGIN_SYNC_APPROVAL_JSON }}
-          ABGIN_CANDIDATE_ARCHIVE_URL: ${{ secrets.ABGIN_CANDIDATE_ARCHIVE_URL }}
-          ABGIN_SYNC_RETAINED_ARCHIVE_URL: ${{ secrets.ABGIN_SYNC_RETAINED_ARCHIVE_URL }}
+          ABGIN_CANDIDATE_REFERENCE_JSON: ${{ secrets.ABGIN_CANDIDATE_REFERENCE_JSON }}
+          ABGIN_RETAINED_REFERENCES_JSON: ${{ secrets.ABGIN_RETAINED_REFERENCES_JSON }}
         shell: bash
         run: |
           umask 077
@@ -72,7 +78,6 @@ jobs:
         with:
           repository: abginlabs/abgin
           ref: ${{ steps.verifier.outputs.revision }}
-          token: ${{ secrets.ABGIN_SYNC_CORE_READ_TOKEN }}
           path: .review/sync-core
           persist-credentials: false
       - name: Install the pinned Website toolchain
@@ -82,13 +87,11 @@ jobs:
           pnpm install --frozen-lockfile --ignore-scripts
           pnpm exec playwright install --with-deps chromium
       - name: Verify and prepare the isolated Website proposal
-        env:
-          ABGIN_RELEASED_ARCHIVE_BASE_URL: ${{ vars.ABGIN_RELEASED_ARCHIVE_BASE_URL }}
         shell: bash
         run: |
           pnpm sync:prepare --bundle "$RUNNER_TEMP/sync-input" \
             --core .review/sync-core --out "$RUNNER_TEMP/sync-proposal"
-      - name: Recheck the accepted Website base and preview delivery
+      - name: Recheck the accepted Website base
         env:
           ABGIN_SYNC_WEBSITE_READ_TOKEN: ${{ github.token }}
         shell: bash
@@ -96,20 +99,17 @@ jobs:
           proposal="$RUNNER_TEMP/sync-proposal/proposal.json"
           if [[ -f "$proposal" ]]; then
             node scripts/sync/cli.mjs check-base --proposal "$proposal"
-            pnpm sync:dry-run --proposal "$proposal" > "$RUNNER_TEMP/sync-proposal/dry-run.json"
-            echo 'Verified a Website review proposal. Delivery is a separate operation.' >> "$GITHUB_STEP_SUMMARY"
+            echo 'Verified a Website review proposal against the accepted main branch.' >> "$GITHUB_STEP_SUMMARY"
           else
             echo 'The exact handoff is already applied.' >> "$GITHUB_STEP_SUMMARY"
           fi
-      - name: Retain the verified review proposal in the private repository
-        if: github.event.repository.private == true && github.event.repository.visibility == 'private'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: website-proposal-${{ github.run_id }}-${{ github.run_attempt }}
-          path: |
-            ${{ runner.temp }}/sync-proposal/proposal.json
-            ${{ runner.temp }}/sync-proposal/changes.patch
-            ${{ runner.temp }}/sync-proposal/pull-request.md
-            ${{ runner.temp }}/sync-proposal/dry-run.json
-          if-no-files-found: ignore
-          retention-days: 7
+      - name: Retain a verified proposal in private storage
+        env:
+          ABGIN_SYNC_ENABLED: ${{ vars.ABGIN_SYNC_ENABLED }}
+          ABGIN_ARTIFACTS_RELEASE_ID: ${{ vars.ABGIN_ARTIFACTS_RELEASE_ID }}
+          ABGIN_ARTIFACT_WRITER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_WRITER_PRIVATE_KEY }}
+        shell: bash
+        run: |
+          if [[ -f "$RUNNER_TEMP/sync-proposal/proposal.json" ]]; then
+            node scripts/sync/cli.mjs store-proposal --proposal "$RUNNER_TEMP/sync-proposal" --out "$RUNNER_TEMP/sync-proposal-reference.json"
+          fi

@@ -1,6 +1,6 @@
 # Website synchronization
 
-The Website receiver accepts the Core `abgin-website-handoff` repository dispatch envelope at schema 1. The dispatch envelope and the handoff manifest are versioned separately. The receiver verifies documentation manifests at schemas 1 and 2, including schema 2 updates to an already verified stable, prerelease, or archived context. A schema 1 release manifest can enter the local synthetic fixture path only. Production release verification requires a separately approved live publication evidence adapter.
+The Website receiver accepts the Core `abgin-website-handoff` repository dispatch envelope at schema 2. The dispatch envelope and the handoff manifest are versioned separately. The receiver verifies documentation manifests at schemas 1 and 2, including schema 2 updates to an already verified stable, prerelease, or archived context. A schema 1 release manifest can enter the local synthetic fixture path only. Production release verification requires a separately approved live publication evidence adapter.
 
 The live pair is `abginlabs/abgin` (repository ID `1480513076`) and `abginlabs/website` (repository ID `1480514377`). Their Git histories start at their official initial commits. The existing private candidate lock preserves its recorded package, documentation and archive identities. It remains usable for local Website development until the replacement context is reviewed.
 
@@ -34,38 +34,32 @@ For an offline rehearsal, use `--mode rehearsal` in both preparation commands an
 
 ## Protected inputs
 
-Configure the `website-sync-verification` GitHub Actions environment for the Website repository with required maintainer review, restricted deployment branches, and self-review disabled where supported. The environment and its rules need to be configured and checked in GitHub before an authorized rehearsal.
+The Website verifies the exact successful `abginlabs/abgin` preparation run and its attempt independently of the object in private `abginlabs/artifacts` release storage. The approved payload binds the Core repository and workflow IDs, exact workflow revision, approval and manifest digests, and private asset ID, digest, size, and context. Hosted dispatch accepts documentation updates only.
 
-| Name                              | Location                                   | Value                                                                                                          |
-| --------------------------------- | ------------------------------------------ | -------------------------------------------------------------------------------------------------------------- |
-| `ABGIN_SYNC_CORE_READ_TOKEN`      | Environment secret                         | Short-lived credential scoped to `abginlabs/abgin` with Actions and Contents read access.                      |
-| `ABGIN_SYNC_TRUST_JSON`           | Environment secret                         | The independently approved exact JSON for this run, matching the fields below.                                 |
-| `ABGIN_SYNC_TRUST_SHA256`         | Environment variable                       | Lowercase SHA-256 of those exact trust record bytes, supplied through the protected maintainer process.        |
-| `ABGIN_SYNC_APPROVAL_JSON`        | Environment secret                         | Exact bytes of the approved Core approval record. The trust record pins their SHA-256 and the approval ID.     |
-| `ABGIN_CANDIDATE_ARCHIVE_URL`     | Environment secret and existing CI secret  | Read-only HTTPS location for the original private candidate ZIP pinned by the Website framework lock.          |
-| `ABGIN_SYNC_RETAINED_ARCHIVE_URL` | Environment secret when needed             | Read-only HTTPS location for the original publication ZIP independently bound to an existing released context. |
-| `ABGIN_RELEASED_ARCHIVE_BASE_URL` | Variable for verification jobs when needed | Durable HTTPS base URL for retained archives of registered released contexts.                                  |
+Set these inputs for the `website-sync-verification` environment on `main` and restrict access to reviewed runs.
 
-Use the protected Core approval process and independently verified Core workflow run data to assemble the Website trust record. Copy the original approval record without changing whitespace or line endings. Protect the record, its digest, and the approval bytes with maintainer-controlled configuration. The dispatch and uploaded artifact provide corroborating inputs.
+| Input                               | Type            | Purpose                                                                                      |
+| ----------------------------------- | --------------- | -------------------------------------------------------------------------------------------- |
+| `ABGIN_SYNC_ENABLED`                | Variable        | Explicit `true` enables private proposal preparation.                                        |
+| `ABGIN_ARTIFACTS_RELEASE_ID`        | Variable        | Numeric private storage release ID.                                                          |
+| `ABGIN_SYNC_TRUST_SHA256`           | Variable        | Independently approved SHA-256 of exact trust record bytes.                                  |
+| `ABGIN_SYNC_TRUST_JSON`             | Secret          | Exact generated trust record with schema version 2 and approved payload.                     |
+| `ABGIN_SYNC_APPROVAL_JSON`          | Secret          | Exact approved Core review record bytes.                                                     |
+| `ABGIN_CANDIDATE_REFERENCE_JSON`    | Secret          | Approved private candidate reference. Its SHA-256 must match the Website lock.               |
+| `ABGIN_RETAINED_REFERENCES_JSON`    | Optional secret | Map from retained archive SHA-256 to private reference for registered released contexts.     |
+| `ABGIN_ARTIFACT_READER_PRIVATE_KEY` | Secret          | Artifact Reader key. Retrieval mints separate Core Actions and private Contents read tokens. |
+| `ABGIN_ARTIFACT_WRITER_PRIVATE_KEY` | Secret          | Artifact Writer key. Only the storage step uses it after verification.                       |
 
-Required trust keys are `repositoryId`, `workflowId`, `workflowRevision`, `runId`, `runAttempt`, `artifactId`, `artifactSha256`, `manifestDigest`, `approvalId`, and `approvalSha256`. For released documentation, add `publicationSha256`. GitHub identifiers are decimal strings, the attempt is a positive integer, and the authorized workflow revision is a full lowercase commit SHA. The receiver verifies the Core workflow path and the exact successful workflow attempt against the GitHub API. Then it checks artifact ownership, expiration and digests before verifying the Core approval and portable source evidence. [GitHub workflow runs API](https://docs.github.com/en/rest/actions/workflow-runs) · [GitHub Actions artifacts API](https://docs.github.com/en/rest/actions/artifacts)
+Public pull requests run the credential-free contribution check. Full protected verification runs on official `main`. The trusted synchronization workflow also runs the full Website checks against the exact generated proposal before storing it. Reviewers should confirm the draft head still matches the privately approved tree. Additional changes require another independently verified proposal or an authorized maintainer verification on a trusted branch.
 
-The release-context registry also records each context's original publication identity. For builds and normal Website CI, store each retained ZIP at `<ABGIN_RELEASED_ARCHIVE_BASE_URL>/<sha256>.zip`, where the filename is the original approved ZIP SHA-256. The Website verifies the ZIP and the original manifest, evidence, and six package archives against the context lock. Keep durable storage access and historical build retention independent from the seven-day Core Actions artifact.
+## Review and deliver a stored proposal
 
-## Verification and review
-
-The hosted manual path accepts the exact Core dispatch JSON and runs the same protected retrieval and verification as repository dispatch. Keep the sender in its accepted dry-run mode during local development. Run the following only with a protected, independently pinned input bundle, the original private package archive held by that bundle, and the reviewed Core checkout. Set the approved trust digest in the environment. Store inputs and output in private directories outside the public Website paths.
+The `Prepare Website synchronization` workflow accepts the protected dispatch JSON in a manual run or receives it from the approved Dispatcher App. Its public log shows only the private asset and release IDs. Review the private proposal and its exact base. This helper produces a pending delivery record and prints its SHA-256, source run and proposed tree. Provide the authorized Artifact Reader key in the local review process and set `ABGIN_ARTIFACTS_RELEASE_ID` to the approved numeric release ID. The public Website run lookup works without a separate credential.
 
 ```sh
-pnpm sync:verify --bundle <private-input-directory> --core <reviewed-core-checkout>
-pnpm sync:prepare --bundle <private-input-directory> --core <reviewed-core-checkout> --out <new-private-proposal-directory>
-pnpm sync:dry-run --proposal <private-proposal-directory>/proposal.json
+node scripts/sync/cli.mjs review-proposal --asset-id <verified-private-asset-id> --out .review/proposed-delivery.json
 ```
 
-In the workflow, `sync:receive` prepares this bundle from an authenticated Core Actions run. Verify and prepare read exact immutable files from the independently pinned Core verifier revision and check every file digest before importing code. The current public repositories require approved private artifact storage before an authorized hosted rehearsal. Normal Website builds use the prepared content snapshot and its locked packages independently of the Core checkout.
+After independent acceptance, set `ABGIN_SYNC_DELIVERY_JSON` (secret) and `ABGIN_SYNC_DELIVERY_SHA256` (variable) to those exact bytes and digest in `website-sync-delivery`. Add the Artifact Reader key as `ABGIN_ARTIFACT_READER_PRIVATE_KEY` and the separate Website Bot key as `ABGIN_WEBSITE_BOT_PRIVATE_KEY`. Enable `ABGIN_SYNC_DELIVERY_ENABLED=true` only for authorized delivery. Run **Deliver Website synchronization draft** on `main` under its protected review gate.
 
-Review the patch, proposal metadata, and draft pull request description against the current Website base. Apply an approved patch only on a trusted review branch and run normal Website verification against the latest target branch. The current workflow prepares a private review artifact and a dry-run request description. The local delivery adapter accepts an injected test transport.
-
-For a future authorized delivery job, use a separate GitHub App installation limited to the Website repository with Contents write and Pull requests write. Scope installation tokens to branch and draft PR operations, and keep the delivery job separate from retrieval, installation, and build steps. Use a same-repository head branch so the existing `pull_request` workflow can access the approved candidate archive. Trigger subsequent runs through an authorized App where required and confirm the normal **Verify Website** check before merge. GitHub restricts workflow chaining from the default `GITHUB_TOKEN` and may require approval for workflow runs triggered by such a token on pull requests. [GitHub token and workflow events](https://docs.github.com/en/actions/concepts/security/github_token) · [GitHub pull requests API](https://docs.github.com/en/rest/pulls/pulls)
-
-Complete a separately authorized hosted rehearsal before enabling remote delivery. Confirm the protected environment rules, event identity, temporary artifact access, private proposal retention, stale-base rejection, and the normal pull request checks in GitHub.
+Delivery reads the private archive, verifies the successful Website preparation attempt, and reconstructs the exact proposed tree from its approved base without checking out or executing the proposal. The Website Bot may create the deterministic synchronization branch and its draft PR. If the operation is interrupted, review the existing branch and draft before retrying the same exact approved record. A changed base or conflicting branch requires a new reviewed proposal.

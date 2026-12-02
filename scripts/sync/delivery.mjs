@@ -1,4 +1,8 @@
-import { websiteOwner } from "../repository-identity.mjs";
+import { setTimeout as wait } from "node:timers/promises";
+import { gitObjectId } from "../content-source.mjs";
+import { websiteOwner, websiteRepositoryId } from "../repository-identity.mjs";
+import { boundedRequest, discardResponse, githubHeaders, readGitHubJson } from "./github-rest.mjs";
+import { isAuthorizedPrivateProposal } from "./proposal-archive.mjs";
 import {
   proposalBranch,
   proposalContent,
@@ -63,7 +67,7 @@ function commitMessage(proposal) {
   return `${proposal.title}\n\nHandoff: ${proposal.handoffId}\nProposal: ${proposal.proposalDigest}\n`;
 }
 
-export async function rehearseDelivery(proposal, transport) {
+async function deliver(proposal, transport, hosted) {
   verifyIdentity(proposal);
   requireSync(!proposal.synthetic, "Rehearsal proposals are restricted to local review.");
   const { contents } = proposalContent(proposal);
@@ -73,11 +77,11 @@ export async function rehearseDelivery(proposal, transport) {
     try {
       response = await transport(item);
     } catch {
-      throw new Error("The mock pull request transport failed.");
+      throw new Error("The pull request transport result is unknown.");
     }
     requireSync(
       statuses.includes(response?.status),
-      `Mock pull request request returned HTTP ${response?.status ?? "unknown"}.`,
+      `Pull request operation returned HTTP ${response?.status ?? "unknown"}.`,
     );
     return response;
   };
@@ -85,16 +89,23 @@ export async function rehearseDelivery(proposal, transport) {
     const { body } = await send(request("GET", "/git/ref/heads/main"), 200);
     requireSync(body?.object?.sha === proposal.base, "The Website base changed before delivery.");
   };
-  await requireCurrentBase();
-  const branch = await send(request("GET", "/git/ref/heads/" + proposal.branch), 200, 404);
-  let branchTip;
-  if (branch.status === 200) {
-    branchTip = branch.body?.object?.sha;
+  if (hosted) {
+    const { body: target } = await send(request("GET", ""), 200);
     requireSync(
-      typeof branchTip === "string" && oid.test(branchTip),
+      target?.id === websiteRepositoryId &&
+        target.full_name === WEBSITE_REPOSITORY &&
+        target.private === false,
+      "The GitHub delivery repository differs from the fixed Website identity.",
+    );
+  }
+  const lookupBranch = () => send(request("GET", "/git/ref/heads/" + proposal.branch), 200, 404);
+  const verifyBranch = async (result) => {
+    const tip = result.body?.object?.sha;
+    requireSync(
+      typeof tip === "string" && oid.test(tip),
       "Invalid existing synchronization branch.",
     );
-    const { body } = await send(request("GET", "/git/commits/" + branchTip), 200);
+    const { body } = await send(request("GET", "/git/commits/" + tip), 200);
     requireSync(
       body?.tree?.sha === proposal.tree &&
         body?.parents?.length === 1 &&
@@ -102,6 +113,13 @@ export async function rehearseDelivery(proposal, transport) {
         body.message === commitMessage(proposal),
       "The existing branch belongs to a different proposal.",
     );
+    return tip;
+  };
+  await requireCurrentBase();
+  const branch = await lookupBranch();
+  let branchTip;
+  if (branch.status === 200) {
+    branchTip = await verifyBranch(branch);
   } else {
     const { body: baseCommit } = await send(request("GET", "/git/commits/" + proposal.base), 200);
     requireSync(
@@ -124,7 +142,10 @@ export async function rehearseDelivery(proposal, transport) {
           }),
           201,
         );
-        requireSync(typeof body?.sha === "string" && oid.test(body.sha), "Invalid proposed blob.");
+        requireSync(
+          body?.sha === gitObjectId("blob", content),
+          "The returned Git blob differs from the verified proposal file.",
+        );
         blob = body.sha;
       }
       tree.push({ path: change.path, mode: "100644", type: "blob", sha: blob });
@@ -148,33 +169,121 @@ export async function rehearseDelivery(proposal, transport) {
     branchTip = commit?.sha;
     requireSync(typeof branchTip === "string" && oid.test(branchTip), "Invalid proposed commit.");
     await requireCurrentBase();
-    await send(
-      request("POST", "/git/refs", { ref: "refs/heads/" + proposal.branch, sha: branchTip }),
-      201,
-    );
+    try {
+      await send(
+        request("POST", "/git/refs", { ref: "refs/heads/" + proposal.branch, sha: branchTip }),
+        201,
+      );
+    } catch (error) {
+      if (!hosted) throw error;
+      const observed = await lookupBranch();
+      if (observed.status === 404) throw error;
+      branchTip = await verifyBranch(observed);
+    }
   }
   const query = new URLSearchParams({
-    state: "open",
+    state: hosted ? "all" : "open",
     head: websiteOwner + ":" + proposal.branch,
     base: "main",
   });
-  const { body: pulls } = await send(request("GET", "/pulls?" + query.toString()), 200);
-  requireSync(
-    Array.isArray(pulls) && pulls.length <= 1,
-    "Conflicting pull requests exist for this handoff.",
-  );
-  if (pulls.length) {
-    const [existing] = pulls;
+  const lookupPull = async () => {
+    const { body: pulls } = await send(request("GET", "/pulls?" + query.toString()), 200);
+    requireSync(
+      Array.isArray(pulls) && pulls.length <= 1,
+      "Conflicting pull requests exist for this handoff.",
+    );
+    return pulls[0];
+  };
+  const verifyPull = (existing) => {
     requireSync(
       existing?.head?.ref === proposal.branch &&
         existing.head.sha === branchTip &&
         existing.base?.ref === "main" &&
-        existing.body === proposal.body,
+        existing.body === proposal.body &&
+        (!hosted ||
+          (existing.title === proposal.title &&
+            existing.draft === true &&
+            existing.state === "open" &&
+            existing.base.sha === proposal.base &&
+            existing.head.repo?.id === websiteRepositoryId &&
+            existing.base.repo?.id === websiteRepositoryId &&
+            existing.user?.login === "abgin-website-bot[bot]" &&
+            Number.isSafeInteger(existing.number) &&
+            existing.number > 0)),
       "The existing pull request belongs to a different proposal.",
     );
-    return { reused: true, transport: "mock", delivered: false, branch: proposal.branch };
-  }
+    return existing.number;
+  };
+  const result = (reused, number) => ({
+    reused,
+    transport: hosted ? "github" : "mock",
+    delivered: hosted,
+    branch: proposal.branch,
+    ...(hosted && { pullRequestNumber: number }),
+  });
+  const existing = await lookupPull();
+  if (existing) return result(true, verifyPull(existing));
   await requireCurrentBase();
-  await send(pullRequest(proposal), 201);
-  return { reused: false, transport: "mock", delivered: false, branch: proposal.branch };
+  if (hosted) {
+    const observed = await lookupBranch();
+    requireSync(
+      observed.status === 200 && (await verifyBranch(observed)) === branchTip,
+      "The synchronization branch changed before opening the draft.",
+    );
+  }
+  let created;
+  try {
+    ({ body: created } = await send(pullRequest(proposal), 201));
+  } catch (error) {
+    if (!hosted) throw error;
+    // A lost response may have created the draft. Reconcile before any retry.
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const observed = await lookupPull();
+      if (observed) return result(true, verifyPull(observed));
+      if (attempt < 2) await wait(250 * (attempt + 1));
+    }
+    throw error;
+  }
+  return result(false, hosted ? verifyPull(created) : undefined);
+}
+
+export async function rehearseDelivery(proposal, transport) {
+  return deliver(proposal, transport, false);
+}
+
+export async function deliverPrivateProposal(proposal, { token, fetcher = globalThis.fetch }) {
+  requireSync(
+    isAuthorizedPrivateProposal(proposal),
+    "Hosted delivery requires independently approved and reconstructed preparation evidence.",
+  );
+  const headers = githubHeaders(token);
+  const transport = async ({ url, method, body }) => {
+    requireSync(
+      url === api || url.startsWith(api + "/"),
+      "The delivery destination is not the fixed Website API.",
+    );
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const response = await boundedRequest(fetcher, url, {
+        method,
+        headers: { ...headers, "Content-Type": "application/json" },
+        ...(body !== undefined && { body: JSON.stringify(body) }),
+      });
+      if (
+        method === "GET" &&
+        (!response || response.status === 429 || response.status >= 500) &&
+        attempt < 2
+      ) {
+        await discardResponse(response);
+        await wait(250 * (attempt + 1));
+        continue;
+      }
+      if (!response) return { status: 0 };
+      if (response.status < 200 || response.status >= 300) {
+        await discardResponse(response);
+        return { status: response.status };
+      }
+      return { status: response.status, body: await readGitHubJson(response) };
+    }
+  };
+  return deliver(proposal, transport, true);
 }

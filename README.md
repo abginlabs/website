@@ -100,6 +100,6 @@ integrations, API reference, and the Changelog. Playground, Showcase, and Sponso
 
 ## CI candidate access
 
-For trusted branches and pull requests in this repository, configure the GitHub Actions secret `ABGIN_CANDIDATE_ARCHIVE_URL` with a read-only HTTPS link to the approved private handoff ZIP. The workflow verifies its digest before extracting candidate packages. It uses the checked-in content snapshot and does not require Core checkout access. External fork pull requests lack private artifact access. Run the full validation on a trusted branch after review.
+Public pull requests run a credential-free source check. Full Website verification on the official `main` branch retrieves the approved private candidate with a scoped Artifact Reader token. The workflow verifies the archive digest before extracting candidate packages and uses the checked-in content snapshot. The protected synchronization workflow verifies generated proposals before delivery.
 
 See the [Website synchronization setup](docs/synchronization-setup.md) for verified Core handoffs, retained release artifacts, and the draft proposal review workflow.

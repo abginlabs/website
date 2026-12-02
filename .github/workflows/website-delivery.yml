@@ -1,0 +1,47 @@
+name: Deliver Website synchronization draft
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: website-synchronization-delivery
+  cancel-in-progress: false
+
+jobs:
+  deliver:
+    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: website-sync-delivery
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Reconstruct the approved tree and create or reuse its draft
+        env:
+          ABGIN_SYNC_DELIVERY_ENABLED: ${{ vars.ABGIN_SYNC_DELIVERY_ENABLED }}
+          ABGIN_SYNC_DELIVERY_SHA256: ${{ vars.ABGIN_SYNC_DELIVERY_SHA256 }}
+          ABGIN_SYNC_DELIVERY_JSON: ${{ secrets.ABGIN_SYNC_DELIVERY_JSON }}
+          ABGIN_ARTIFACT_READER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_READER_PRIVATE_KEY }}
+          ABGIN_WEBSITE_BOT_PRIVATE_KEY: ${{ secrets.ABGIN_WEBSITE_BOT_PRIVATE_KEY }}
+          ABGIN_SYNC_WEBSITE_READ_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          umask 077
+          node --input-type=module <<'JS'
+          import { writeFileSync } from "node:fs";
+          import { join } from "node:path";
+          writeFileSync(join(process.env.RUNNER_TEMP, "website-delivery.json"),
+            process.env.ABGIN_SYNC_DELIVERY_JSON, { flag: "wx" });
+          JS
+          node scripts/sync/cli.mjs deliver --approval "$RUNNER_TEMP/website-delivery.json"

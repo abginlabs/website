@@ -1,5 +1,8 @@
 import { unified } from "@astrojs/markdown-remark";
 import { defineConfig } from "astro/config";
+import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildExampleDocuments } from "./scripts/build-examples.mjs";
 import { abginMarkdown, coreLinks } from "./scripts/content-markdown.mjs";
@@ -10,6 +13,41 @@ if (origin) {
   const url = new URL(origin);
   if (url.protocol !== "https:" || url.origin !== origin) {
     throw new Error("ABGIN_SITE_ORIGIN must be an HTTPS origin, such as the approved site origin.");
+  }
+}
+
+const exampleRoute = "/examples/";
+const contentTypes = {
+  ".html": "text/html; charset=utf-8",
+  ".js": "text/javascript; charset=utf-8",
+  ".css": "text/css; charset=utf-8",
+  ".json": "application/json; charset=utf-8",
+  ".svg": "image/svg+xml",
+  ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".avif": "image/avif",
+  ".woff2": "font/woff2",
+};
+
+async function buildAllExamples(output) {
+  const versions = readDocumentationVersions(process.cwd());
+  await buildExampleDocuments(output, versions.default);
+  for (const context of versions.contexts) {
+    if (context.id !== versions.default.id) await buildExampleDocuments(output, context);
+  }
+}
+
+/** The built file for a request path, or nothing when the path leaves the folder or is missing. */
+function exampleFile(output, pathname) {
+  const root = resolve(output);
+  try {
+    let file = resolve(root, "." + decodeURIComponent(pathname));
+    if (file !== root && !file.startsWith(root + sep)) return undefined;
+    if (statSync(file).isDirectory()) file = join(file, "index.html");
+    return statSync(file).isFile() ? file : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -25,12 +63,32 @@ export default defineConfig({
       name: "abgin-canonical-examples",
       hooks: {
         "astro:build:done": async ({ dir }) => {
-          const versions = readDocumentationVersions(process.cwd());
-          const output = fileURLToPath(dir);
-          await buildExampleDocuments(output, versions.default);
-          for (const context of versions.contexts) {
-            if (context.id !== versions.default.id) await buildExampleDocuments(output, context);
-          }
+          await buildAllExamples(fileURLToPath(dir));
+        },
+        // `astro dev` has no build output, so every example frame would show "Page not found".
+        // Build the same verified example documents once into a temporary folder and serve them.
+        "astro:server:setup": ({ server, logger }) => {
+          const output = mkdtempSync(join(tmpdir(), "abgin-dev-examples-"));
+          const ready = buildAllExamples(output).then(
+            () => true,
+            (error) => {
+              logger.error(`The example previews could not be built: ${error.message}`);
+              return false;
+            },
+          );
+          server.httpServer?.once("close", () => rmSync(output, { recursive: true, force: true }));
+          server.middlewares.use(async (request, response, next) => {
+            const { pathname } = new URL(request.url ?? "/", "http://localhost");
+            if (!pathname.startsWith(exampleRoute) || !(await ready)) return next();
+            const file = exampleFile(output, pathname);
+            if (!file) return next();
+            response.setHeader(
+              "Content-Type",
+              contentTypes[extname(file)] ?? "application/octet-stream",
+            );
+            response.setHeader("Cache-Control", "no-store");
+            createReadStream(file).pipe(response);
+          });
         },
       },
     },

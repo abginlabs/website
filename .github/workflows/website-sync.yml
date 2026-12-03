@@ -32,7 +32,6 @@ jobs:
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version-file: .nvmrc
@@ -84,12 +83,12 @@ jobs:
         shell: bash
         run: |
           node scripts/framework.mjs prepare "$RUNNER_TEMP/sync-input/candidate.zip"
-          pnpm install --frozen-lockfile --ignore-scripts
-          pnpm exec playwright install --with-deps chromium
+          npm ci --ignore-scripts
+          npm exec -- playwright install --with-deps chromium
       - name: Verify and prepare the isolated Website proposal
         shell: bash
         run: |
-          pnpm sync:prepare --bundle "$RUNNER_TEMP/sync-input" \
+          npm run sync:prepare -- --bundle "$RUNNER_TEMP/sync-input" \
             --core .review/sync-core --out "$RUNNER_TEMP/sync-proposal"
       - name: Recheck the accepted Website base
         env:

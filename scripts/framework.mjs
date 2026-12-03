@@ -14,18 +14,16 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { candidateStatus, isFrameworkVersion, readSourceIdentities } from "./content-source.mjs";
-import { coreGitUrl, coreRepositoryId } from "./repository-identity.mjs";
+import { coreGitUrl, coreRepository, coreRepositoryId } from "./repository-identity.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
-const names = [
-  "@abgin/core",
-  "@abgin/css",
-  "@abgin/glass",
-  "@abgin/tailwind",
-  "@abgin/ui",
-  "abgin",
-];
+const scopedNames = ["@abgin/core", "@abgin/css", "@abgin/glass", "@abgin/tailwind", "@abgin/ui"];
+const legacyNames = [...scopedNames, "abgin"];
+const registryNames = ["@abgin/abgin", ...scopedNames, "@abgin/icons"].sort();
+const corePublicationWorkflowId = 439709868;
+const hasRegistryPublication = (lock) => Object.hasOwn(lock, "registryPublication");
+const packageNames = (lock) => (hasRegistryPublication(lock) ? registryNames : legacyNames);
 const sha = (algorithm, bytes, encoding = "hex") =>
   createHash(algorithm).update(bytes).digest(encoding);
 const parseJson = (bytes) => JSON.parse(bytes.toString("utf8"));
@@ -70,12 +68,31 @@ export function validateFrameworkLock(
       "The candidate must be sealed. Rehearsal candidates are restricted to an explicit local build",
     );
   }
-  assert.ok(isHex(lock.handoffArchive.sha256, 64), "The accepted handoff SHA-256 is required");
+  if (hasRegistryPublication(lock)) {
+    const publication = lock.registryPublication;
+    assert.ok(
+      lock.releaseStatus === "stable" &&
+        !lock.frameworkVersion.includes("-") &&
+        lock.sourceRepository === coreGitUrl &&
+        lock.sourceRepositoryId === coreRepositoryId &&
+        !Object.hasOwn(lock, "handoffArchive") &&
+        !Object.hasOwn(lock, "retainedPublication") &&
+        publication &&
+        Object.keys(publication).sort().join(",") === "receiptSha256,schemaVersion,tag" &&
+        publication.schemaVersion === 1 &&
+        publication.tag === `v${lock.frameworkVersion}` &&
+        isHex(publication.receiptSha256, 64),
+      "The stable release needs its exact Core registry publication receipt",
+    );
+  } else {
+    assert.ok(isHex(lock.handoffArchive.sha256, 64), "The accepted handoff SHA-256 is required");
+  }
+  const names = packageNames(lock);
   for (const records of [lock.packages, lock.packageTarballs, lock.packageHashes]) {
     assert.deepEqual(
       Object.keys(records).sort(),
       names,
-      "The lock must record the six Abgin packages",
+      `The lock must record the exact ${names.length} Abgin packages`,
     );
   }
   for (const name of names) {
@@ -129,7 +146,7 @@ function unpackTarball(bytes) {
       assert.ok(!members.has(member), "Duplicate tar member: " + member);
       members.set(member, tar.subarray(offset + 512, offset + 512 + size));
     } else {
-      assert.equal(type, "5", "Expected a regular file or directory in the pnpm tarball");
+      assert.equal(type, "5", "Expected a regular file or directory in the package tarball");
     }
     offset += 512 + Math.ceil(size / 512) * 512;
   }
@@ -154,7 +171,7 @@ export function verifyCandidate(lock, name, bytes) {
 }
 
 function readCandidates(lock, readBytes) {
-  return names.map((name) => {
+  return packageNames(lock).map((name) => {
     const path = lock.packageTarballs[name];
     const bytes = readBytes(path);
     return { name, path, bytes, ...verifyCandidate(lock, name, bytes) };
@@ -228,7 +245,7 @@ function verifiedInstall(installRoot, candidates) {
     );
   }
   function resolvePackage(specifier) {
-    const name = names.find(
+    const name = [...filesByPackage.keys()].find(
       (candidate) => specifier === candidate || specifier.startsWith(candidate + "/"),
     );
     assert.ok(name, "Unknown framework package import " + specifier);
@@ -243,7 +260,81 @@ function verifiedInstall(installRoot, candidates) {
   return { installed, packageRoots, resolvePackage };
 }
 
+function verifyRegistryPublication(installRoot, lock) {
+  const path = join(installRoot, "registry-publication.json");
+  assert.ok(
+    lstatSync(path).isFile() &&
+      relative(realpathSync(installRoot), realpathSync(path)) === "registry-publication.json",
+    "The registry publication receipt must be a regular file in the release root",
+  );
+  const bytes = readFileSync(path);
+  assert.equal(
+    sha("sha256", bytes),
+    lock.registryPublication.receiptSha256,
+    "Registry receipt SHA-256 mismatch",
+  );
+  const receipt = parseJson(bytes);
+  assert.deepEqual(
+    [
+      receipt.schemaVersion,
+      receipt.repository,
+      receipt.repositoryId,
+      receipt.tag,
+      receipt.version,
+      receipt.commit,
+      receipt.tree,
+      receipt.publishedAt,
+    ],
+    [
+      1,
+      coreRepository,
+      coreRepositoryId,
+      lock.registryPublication.tag,
+      lock.frameworkVersion,
+      lock.commitSha,
+      lock.sourceTree,
+      lock.generatedAt,
+    ],
+    "The registry receipt differs from the locked Core publication",
+  );
+  assert.ok(
+    Number.isSafeInteger(receipt.releaseId) &&
+      receipt.releaseId > 0 &&
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(receipt.publishedAt) &&
+      Number.isFinite(Date.parse(receipt.publishedAt)),
+    "The registry receipt must identify a dated Core release",
+  );
+  assert.ok(
+    receipt.run?.conclusion === "success" &&
+      receipt.run.workflowId === corePublicationWorkflowId &&
+      [receipt.run.id, receipt.run.attempt].every((id) => Number.isSafeInteger(id) && id > 0),
+    "The registry receipt must identify a successful publication run",
+  );
+  assert.deepEqual(
+    receipt.packages.map(({ name }) => name).sort(),
+    registryNames,
+    "The registry receipt must record all seven published packages",
+  );
+  for (const { name, version, latest, integrity, tarball } of receipt.packages) {
+    const basename = name.split("/")[1];
+    assert.deepEqual(
+      [version, latest, integrity, tarball],
+      [
+        lock.frameworkVersion,
+        lock.frameworkVersion,
+        lock.packageHashes[name].integrity,
+        `https://registry.npmjs.org/${name}/-/${basename}-${lock.frameworkVersion}.tgz`,
+      ],
+      `The registry receipt differs from the locked package ${name}`,
+    );
+  }
+}
+
 export function verifyPackageInstall(installRoot, lock) {
+  if (hasRegistryPublication(lock)) {
+    validateFrameworkLock(lock, ["stable"]);
+    verifyRegistryPublication(installRoot, lock);
+  }
   const artifacts = readCandidates(lock, (path) => {
     const archive = join(installRoot, path);
     assert.ok(
@@ -260,12 +351,13 @@ export function verifyPackageInstall(installRoot, lock) {
   return verifiedInstall(installRoot, artifacts);
 }
 
-async function verifyInstalled(candidates) {
-  const { installed } = verifiedInstall(root, candidates);
+async function verifyInstalled(candidates, lock) {
+  const { installed, resolvePackage } = verifiedInstall(root, candidates);
   const { configure } = await import("@abgin/core/config");
   const { tabs } = await import("@abgin/ui/tabs");
   const { createGlassLoader } = await import("@abgin/glass/loader");
-  const { start } = await import("abgin");
+  const umbrella = hasRegistryPublication(lock) ? "@abgin/abgin" : "abgin";
+  const { start } = await import(pathToFileURL(resolvePackage(umbrella)).href);
   assert.ok(
     [configure, tabs.mount, createGlassLoader, start].every((value) => typeof value === "function"),
   );
@@ -278,7 +370,7 @@ async function verifyInstalled(candidates) {
     "@abgin/css/classes.json",
     "@abgin/css/tokens.json",
     "@abgin/css/surfaces.json",
-    "abgin/manifest.json",
+    `${umbrella}/manifest.json`,
   ]) {
     assert.ok(existsSync(require.resolve(specifier)), specifier + " did not resolve");
   }
@@ -312,7 +404,12 @@ async function main([command, path]) {
     ["prepare", "verify", "verify-installed"].includes(command),
     "Use prepare <ZIP>, verify, or verify-installed",
   );
-  const lock = readFrameworkLock();
+  const lock = parseJson(readFileSync(join(root, "framework.lock.json")));
+  validateFrameworkLock(
+    lock,
+    command !== "prepare" && hasRegistryPublication(lock) ? ["stable"] : [candidateStatus],
+  );
+  if (hasRegistryPublication(lock)) verifyRegistryPublication(root, lock);
   const candidates =
     command === "prepare"
       ? prepareCandidates(lock, path)
@@ -324,13 +421,14 @@ async function main([command, path]) {
       name,
       path,
       version: manifest.version,
-      private: manifest.private,
+      private: manifest.private === true,
       exports: Object.keys(manifest.exports),
       size: bytes.length,
       ...lock.packageHashes[name],
     })),
   };
-  if (command === "verify-installed") Object.assign(results, await verifyInstalled(candidates));
+  if (command === "verify-installed")
+    Object.assign(results, await verifyInstalled(candidates, lock));
   console.log(JSON.stringify(results, null, 2));
 }
 

@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { applyContextUpdate, planContextUpdate, prepareReleasedContexts } from "./contexts.mjs";
 import { assertVerifiedHandoff } from "./verification.mjs";
 import {
@@ -28,6 +28,14 @@ const checks = [
 let nextPort = 4370;
 
 function runCommand(executable, args, { root, browserPort }) {
+  if (executable === "npm" && process.platform === "win32") {
+    const npm =
+      process.env.npm_execpath ??
+      join(dirname(process.execPath), "node_modules", "npm", "bin", "npm-cli.js");
+    requireSync(existsSync(npm), "Run Website synchronization through npm run.");
+    executable = process.execPath;
+    args = [npm, ...args];
+  }
   return execFileSync(executable, args, {
     cwd: root,
     env: commandEnv(browserPort ? { ABGIN_TEST_PORT: String(browserPort) } : {}),
@@ -116,13 +124,10 @@ export async function synchronizeHandoff({
       "prepare",
       resolve(candidate),
     ]);
-    await runStep("frozen install", "pnpm", [
-      "install",
-      "--frozen-lockfile",
+    await runStep("frozen install", "npm", [
+      "ci",
       "--ignore-scripts",
-      ...(offlineStore
-        ? ["--offline", "--trust-lockfile", "--store-dir", resolve(offlineStore)]
-        : []),
+      ...(offlineStore ? ["--offline", "--cache", resolve(offlineStore)] : []),
     ]);
     await prepareReleasedContexts(checkout, releasedArchiveBase, { bundles: retainedBundles });
     const plan = await planContextUpdate(checkout, verified, releasePolicy);
@@ -139,7 +144,7 @@ export async function synchronizeHandoff({
       plan.contextRoot,
     );
     for (const command of checks) {
-      await runStep(command, "pnpm", [command], command === "test:browser");
+      await runStep(command, "npm", ["run", command], command === "test:browser");
     }
     await observe?.({ checkout, plan });
     const proposal = createProposal(

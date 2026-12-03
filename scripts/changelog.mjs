@@ -45,10 +45,18 @@ function classifySection(title, contexts) {
   if (!isFrameworkVersion(version)) {
     throw new Error(`Invalid or ambiguous Changelog release heading ${title}.`);
   }
-  const context = contexts.find((context) => context.lock.frameworkVersion === version);
+  const candidate = authoredStatus === "candidate";
+  const versionContext = contexts.find((context) => context.lock.frameworkVersion === version);
+  // An explicitly authored historical release and its private candidate can share a version.
+  // Treat the historical section as unverified unless it has its own public release context.
+  const historicalRelease =
+    authoredStatus === "released" || (!authoredStatus && heading?.[1] && authoredDate);
+  const context =
+    historicalRelease && versionContext?.lock.releaseStatus === candidateStatus
+      ? undefined
+      : versionContext;
   const release = context?.release;
   const date = authoredDate && verifyDate(authoredDate);
-  const candidate = authoredStatus === "candidate";
   const candidateContext = context?.lock.releaseStatus === candidateStatus;
   if (
     (candidate && (release || (context && !candidateContext))) ||
@@ -60,9 +68,10 @@ function classifySection(title, contexts) {
       `Changelog release status or date conflicts with the approved context for ${version}.`,
     );
   }
+  const releaseId = candidate ? `release-${version}-candidate` : `release-${version}`;
   return {
     // Keep the published fragment used by the existing candidate page.
-    id: candidate && version === "0.1.0" ? "010-candidate" : `release-${version}`,
+    id: releaseId === "release-0.1.0-candidate" ? "010-candidate" : releaseId,
     version,
     status: candidate
       ? "candidate"
@@ -146,9 +155,10 @@ function parseStructure(tree, { sourceContext, contexts }) {
       const title = readText(node);
       const release = classifySection(title, contexts);
       if (release?.version) {
-        if (versions.has(release.version))
-          throw new Error(`Duplicate Changelog version ${release.version}.`);
-        versions.add(release.version);
+        const key =
+          release.status === "candidate" ? `${release.version} candidate` : release.version;
+        if (versions.has(key)) throw new Error(`Duplicate Changelog version ${release.version}.`);
+        versions.add(key);
       }
       const id = release?.id ?? slug(title);
       anchor(node, id);

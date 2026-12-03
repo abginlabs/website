@@ -102,7 +102,7 @@ export async function buildExampleDocuments(outDirectory, context) {
       resolve: {
         alias: [
           {
-            find: /^(?:abgin|@abgin\/(?:core|css|glass|tailwind|ui))(?:\/.*)?$/,
+            find: /^(?:abgin|@abgin\/(?:abgin|core|css|glass|icons|tailwind|ui))(?:\/.*)?$/,
             replacement: "$&",
             customResolver(id) {
               return resolvePackage(id);

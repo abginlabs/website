@@ -1,0 +1,96 @@
+name: Prepare Website npm release PR
+
+on:
+  repository_dispatch:
+    types: [abgin-npm-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: website-npm-release
+  queue: max
+
+jobs:
+  prepare:
+    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main' && github.event.sender.login == 'abgin-dispatcher[bot]'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    outputs:
+      updated: ${{ steps.project.outputs.updated }}
+      artifact-id: ${{ steps.seal.outputs.artifact-id }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Verify the Core publication and exact release revision
+        shell: bash
+        run: |
+          receipt="$RUNNER_TEMP/registry-publication.json"
+          node scripts/sync/verify-npm-publication.mjs "$GITHUB_EVENT_PATH" "$receipt"
+          revision="$(node -p 'require(process.argv[1]).commit' "$receipt")"
+          git init --quiet "$RUNNER_TEMP/core"
+          git -C "$RUNNER_TEMP/core" remote add origin https://github.com/abginlabs/abgin.git
+          git -C "$RUNNER_TEMP/core" fetch --no-tags --depth=1 origin "$revision"
+          git -C "$RUNNER_TEMP/core" checkout --detach FETCH_HEAD
+      - name: Prepare npm pins and tagged documentation together
+        id: project
+        shell: bash
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.2
+          test "$(npm --version)" = 12.2.2
+          node scripts/sync/registry-release.mjs prepare "$RUNNER_TEMP/registry-publication.json" "$RUNNER_TEMP/core"
+      - name: Build and verify the Website and Pagefind
+        if: steps.project.outputs.updated == 'true'
+        shell: bash
+        run: |
+          npm exec -- playwright install --with-deps chromium
+          npm run build
+          npm run search:verify
+          node scripts/sync/verify-release-search.mjs
+      - name: Record the exact verified Website tree
+        if: steps.project.outputs.updated == 'true'
+        shell: bash
+        run: |
+          mkdir "$RUNNER_TEMP/website-proposal"
+          node scripts/sync/deliver-npm-release.mjs prepare "$RUNNER_TEMP/registry-publication.json" "$RUNNER_TEMP/website-proposal"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        id: seal
+        if: steps.project.outputs.updated == 'true'
+        with:
+          name: website-npm-release-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/website-proposal/
+          if-no-files-found: error
+          retention-days: 7
+
+  deliver:
+    needs: prepare
+    if: needs.prepare.outputs.updated == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    environment: website-release-delivery
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          artifact-ids: ${{ needs.prepare.outputs.artifact-id }}
+          path: ${{ runner.temp }}/website-proposal
+      - name: Open or reuse the verified release PR
+        env:
+          ABGIN_WEBSITE_BOT_PRIVATE_KEY: ${{ secrets.ABGIN_WEBSITE_BOT_PRIVATE_KEY }}
+        shell: bash
+        run: node scripts/sync/deliver-npm-release.mjs deliver "$RUNNER_TEMP/website-proposal"

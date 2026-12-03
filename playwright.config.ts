@@ -40,7 +40,7 @@ export default defineConfig({
   use: { baseURL, trace: "retain-on-failure" },
   projects,
   webServer: {
-    command: "pnpm exec astro preview --host 127.0.0.1 --port " + port,
+    command: "npm run preview -- --host 127.0.0.1 --port " + port,
     url: baseURL,
     reuseExistingServer: false,
     timeout: 30_000,

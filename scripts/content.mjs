@@ -197,7 +197,7 @@ function verifyDirectory(
       exampleOptions,
     );
     if (!verifyFile(directory, exampleRegistryFile).equals(jsonBytes(examples))) {
-      throw new Error("The generated example registry differs. Run pnpm content:prepare.");
+      throw new Error("The generated example registry differs. Run npm run content:prepare.");
     }
   }
   const expectedFiles = new Set([
@@ -213,14 +213,14 @@ function verifyDirectory(
   }
   const registryBytes = verifyFile(directory, registryFile);
   if (!registryBytes.equals(jsonBytes(registry))) {
-    throw new Error("The generated documentation registry differs. Run pnpm content:prepare.");
+    throw new Error("The generated documentation registry differs. Run npm run content:prepare.");
   }
   for (const record of registry.documents) {
     const { snapshot, body } = snapshots.get(record.id);
     const expected = Buffer.concat([frontmatter(record), body]);
     if (!snapshot.equals(expected)) {
       throw new Error(
-        `Generated frontmatter differs for ${record.file}. Run pnpm content:prepare.`,
+        `Generated frontmatter differs for ${record.file}. Run npm run content:prepare.`,
       );
     }
   }

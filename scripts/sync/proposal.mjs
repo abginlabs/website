@@ -67,7 +67,6 @@ export function commandEnv(extra = {}) {
     "PLAYWRIGHT_BROWSERS_PATH",
     "ABGIN_TEST_BROWSERS",
     "ABGIN_TEST_PORT",
-    "pnpm_config_verify_deps_before_run",
     "XDG_CACHE_HOME",
     "XDG_CONFIG_HOME",
   ];

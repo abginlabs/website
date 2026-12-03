@@ -1,6 +1,6 @@
 # Website synchronization
 
-The Website receiver accepts the Core `abgin-website-handoff` repository dispatch envelope at schema 2. The dispatch envelope and the handoff manifest are versioned separately. The receiver verifies documentation manifests at schemas 1 and 2, including schema 2 updates to an already verified stable, prerelease, or archived context. A schema 1 release manifest can enter the local synthetic fixture path only. Production release verification requires a separately approved live publication evidence adapter.
+The private handoff receiver accepts the Core `abgin-website-handoff` repository dispatch envelope at schema 2. The dispatch envelope and the handoff manifest are versioned separately. The receiver verifies documentation manifests at schemas 1 and 2, including schema 2 updates to an already verified stable, prerelease, or archived context. A schema 1 release manifest can enter the local synthetic fixture path only. Public npm versions use the release workflow below.
 
 The live pair is `abginlabs/abgin` (repository ID `1480513076`) and `abginlabs/website` (repository ID `1480514377`). Their Git histories start at their official initial commits. The existing private candidate lock preserves its recorded package, documentation and archive identities. It remains usable for local Website development until the replacement context is reviewed.
 
@@ -13,19 +13,19 @@ node scripts/prepare-candidate.mjs --archive <candidate-zip> --sha256 <approved-
 node scripts/sync/verifier-pin.mjs --core <reviewed-core-checkout> --revision <approved-core-sha> --mode official --out .review/proposed-core-verifier.json
 ```
 
-These commands produce review inputs outside the active configuration. Review the lock, verifier closure digests and approval record before copying the proposed lock to `framework.lock.json` in the disposable checkout. Prepare the six exact tarballs from the ZIP and use the pinned pnpm version. Regenerate `pnpm-lock.yaml` for the changed tarball integrity and install with an empty `node_modules` and virtual store. The previous installation can contain different bytes at the same package version and path.
+These commands produce review inputs outside the active configuration. Review the lock, verifier closure digests and approval record before copying the proposed lock to `framework.lock.json` in the disposable checkout. Prepare the six exact tarballs from the ZIP and use the pinned npm version. Refresh `package-lock.json` and check its tarball integrity against `framework.lock.json`. If npm keeps an old integrity value for an unchanged tarball path, regenerate the npm lockfile in the disposable checkout and review the dependency changes. `npm ci` replaces the installed dependencies before verifying the new candidate.
 
 ```sh
-pnpm candidate:prepare <candidate-zip>
-pnpm install --lockfile-only --no-frozen-lockfile
-pnpm install --frozen-lockfile
-pnpm candidate:verify-installed
-pnpm content:prepare --core <reviewed-core-checkout>
-pnpm verify
-pnpm versions:verify
-pnpm changelog:verify
-pnpm search:verify
-pnpm test:browser --project chromium
+npm run candidate:prepare -- <candidate-zip>
+npm install --package-lock-only --ignore-scripts
+npm ci --ignore-scripts
+npm run candidate:verify-installed
+npm run content:prepare -- --core <reviewed-core-checkout>
+npm run verify
+npm run versions:verify
+npm run changelog:verify
+npm run search:verify
+npm run test:browser -- --project chromium
 ```
 
 Review the regenerated lock and snapshot together. Accept the new candidate only after confirming the verified archive and matching package, documentation, and source proof. Install the independently reviewed verifier record in `contracts/core-verifier.json` after that Core commit is accessible from the official GitHub repository. The hosted receiver checks the committed pin and the official candidate before retrieval. Subsequent documentation-only updates still require the exact approved predecessor and package identities.
@@ -63,3 +63,23 @@ node scripts/sync/cli.mjs review-proposal --asset-id <verified-private-asset-id>
 After independent acceptance, set `ABGIN_SYNC_DELIVERY_JSON` (secret) and `ABGIN_SYNC_DELIVERY_SHA256` (variable) to those exact bytes and digest in `website-sync-delivery`. Add the Artifact Reader key as `ABGIN_ARTIFACT_READER_PRIVATE_KEY` and the separate Website Bot key as `ABGIN_WEBSITE_BOT_PRIVATE_KEY`. Enable `ABGIN_SYNC_DELIVERY_ENABLED=true` only for authorized delivery. Run **Deliver Website synchronization draft** on `main` under its protected review gate.
 
 Delivery reads the private archive, verifies the successful Website preparation attempt, and reconstructs the exact proposed tree from its approved base without checking out or executing the proposal. The Website Bot may create the deterministic synchronization branch and its draft PR. If the operation is interrupted, review the existing branch and draft before retrying the same exact approved record. A changed base or conflicting branch requires a new reviewed proposal.
+
+## Public npm releases
+
+After Core publishes a stable version, its npm workflow checks the coordinated package set and sends
+`abgin-npm-release` to this repository. The Website verifies the successful publishing job, the
+annotated signed Core tag, and the registry identities. It pins the seven public packages and generates
+the documentation from the same commit, then builds the Website, verifies the Pagefind index, and tests
+search in Chromium. The Website Bot opens one pull request per version after these checks pass. The
+proposal includes the package lock and documentation sources. Pagefind is rebuilt from those sources.
+
+Initial GitHub setup uses the existing Dispatcher and Website Bot Apps. Create the Core
+`website-release-notification` environment with `ABGIN_DISPATCHER_PRIVATE_KEY` and restrict it to
+release tags matching `v*`. Create the Website `website-release-delivery` environment with
+`ABGIN_WEBSITE_BOT_PRIVATE_KEY` and restrict it to `main`. These two environments use automatic checks
+and have no required reviewers or wait timer. The private handoff environments have their own rules
+and credentials for private candidates.
+
+The public workflow keeps prior public versions registered and archives the private candidate sources
+on the first public adoption. A rerun reuses the release pull request or skips a version already
+represented by Website `main`.

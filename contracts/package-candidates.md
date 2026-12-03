@@ -1,8 +1,12 @@
 # Abgin package candidates
 
-The Website uses the six reviewed private candidates recorded in [the framework lock](../framework.lock.json).
-Fetch and verify the packages from the approved handoff before installing. The Website uses relative tarball
-paths and a pnpm override so UI and Glass resolve the same Core candidate. [Installation steps](../README.md#set-up-a-checkout)
+Documentation metadata, canonical examples, and private synchronization use the six reviewed private candidates recorded
+in [the framework lock](../framework.lock.json). Fetch and verify the packages from the approved handoff before installing.
+The Website uses relative tarball paths and an npm override that references the direct `@abgin/core` dependency using
+`$@abgin/core`. UI and Glass then resolve the same Core candidate. [Installation steps](../README.md#set-up-a-checkout)
+
+The Website shell uses the public `@abgin/css@0.1.0` and `@abgin/ui@0.1.0` releases through the npm aliases
+`@abgin/css-release` and `@abgin/ui-release` for its shell styles and behaviors.
 
 | Package | Tarball | Where to start |
 | --- | --- | --- |

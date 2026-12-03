@@ -26,8 +26,25 @@ jobs:
         shell: bash
         run: git diff --check --no-ext-diff --no-textconv "$BASE_SHA" HEAD
 
-  verify:
+  classify:
     if: github.event_name != 'pull_request' && github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      published: ${{ steps.profile.outputs.published }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Identify the locked framework source
+        id: profile
+        shell: bash
+        run: |
+          echo "published=$(node -p 'Object.hasOwn(require("./framework.lock.json"), "registryPublication")')" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: classify
+    if: needs.classify.outputs.published == 'false'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     environment: website-sync-verification
@@ -42,7 +59,6 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
       - name: Retrieve the independently accepted Website inputs
         env:
           ABGIN_ARTIFACT_READER_PRIVATE_KEY: ${{ secrets.ABGIN_ARTIFACT_READER_PRIVATE_KEY }}
@@ -54,9 +70,38 @@ jobs:
         shell: bash
         run: |
           node scripts/framework.mjs prepare "$RUNNER_TEMP/site-inputs/candidate.zip"
-          pnpm install --frozen-lockfile --ignore-scripts
+          npm ci --ignore-scripts
           node scripts/sync/cli.mjs prepare-retained --bundle "$RUNNER_TEMP/site-inputs"
-          pnpm exec playwright install --with-deps chromium
-      - run: pnpm verify
-      - run: pnpm search:verify
-      - run: pnpm test:browser --project chromium
+          npm exec -- playwright install --with-deps chromium
+      - run: npm run verify
+      - run: npm run search:verify
+      - run: npm run test:browser -- --project chromium
+
+  public-release:
+    needs: classify
+    if: needs.classify.outputs.published == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      ASTRO_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - name: Install only recorded public releases
+        shell: bash
+        run: |
+          npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.2
+          test "$(npm --version)" = 12.2.2
+          node scripts/sync/registry-release.mjs hydrate
+      - name: Verify the released Website and Pagefind
+        shell: bash
+        run: |
+          npm exec -- playwright install --with-deps chromium
+          npm run build
+          npm run search:verify
+          node scripts/sync/verify-release-search.mjs

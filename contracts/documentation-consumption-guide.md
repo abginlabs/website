@@ -5,13 +5,13 @@
 Start with `framework.lock.json` in the Website root. Its `documentationRevision` identifies the exact Core revision
 for documentation and example files. Resolve `documentationSourcePaths`, `publicApiSourcePath`, `changelogSourcePath`,
 and `examplesSourcePaths` from that revision's root. Resolve `packageTarballs` from the Website root. Verify the package
-digests before installing with pnpm. [Candidate setup](../README.md#set-up-a-checkout)
+digests before installing with npm. [Candidate setup](../README.md#set-up-a-checkout)
 
 Keep the reference, candidate artifacts, and the Website's package manager lockfile together for each versioned docs
 build. All six packages in this handoff use `0.1.0`, so identify the candidate by its Git SHA and tarball hashes as well as
 its version. A new build can have the same version and different bytes. Update the source revision, package artifacts,
-hashes, and lockfile together when adopting a new candidate. The Website owns the lockfile and can use a frozen install
-to check that the same package set resolves in a fresh checkout. Use public package imports for the running application.
+hashes, and lockfile together when adopting a new candidate. The Website owns `package-lock.json` and uses `npm ci` to
+reproduce the package set in a fresh checkout. Use public package imports for the running application.
 
 ## Read guides from the pinned revision
 

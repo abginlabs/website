@@ -25,7 +25,7 @@ Write plain English for developers trying to get something done. Technical expla
 3. For an additional standalone guide, add its source and presentation record to `scripts/content-registry.mjs`. For a
    component, add the guide and catalog entry in Core and ship matching metadata. Its route and navigation then follow
    from the verified catalog.
-4. Run `pnpm content:prepare --core <core-checkout>`, then `pnpm verify`. Commit the reproducible snapshot through the
+4. Run `npm run content:prepare -- --core <core-checkout>`, then `npm run verify`. Commit the reproducible snapshot through the
    normal review process. Keep private tarballs and credentials outside the served site.
 
 Add or update example associations in the Core inventory. The component and feature IDs connect examples to the relevant
@@ -46,7 +46,7 @@ Use the reviewed package artifacts to install the version in its own directory. 
 ```sh
 node scripts/documentation-versions.mjs prepare <id> --core <core-checkout>
 node scripts/documentation-versions.mjs verify
-pnpm verify
+npm run verify
 ```
 
 Preparing documentation uses the documentation commit in the selected lock. Add `--include-package-trees` when an article links to framework implementation files so those paths can be verified against the package commit. Each version resolves its own metadata and compiles examples with its own installed packages. Keep archival examples, assets and source links with their original context.
@@ -55,12 +55,12 @@ Core owns the wording of `CHANGELOG.md`. Use a document title and level-two head
 
 ## Verify documentation search
 
-Run `pnpm build` after preparing or registering verified content. The build validates the emitted HTML and generates the
+Run `npm run build` after preparing or registering verified content. The build validates the emitted HTML and generates the
 Pagefind index in `dist/pagefind/` from the approved article and reference regions. The global Changelog has its own search
 scope. Navigation, example previews and controls, and placeholder pages stay outside the indexed regions.
 
-Use `pnpm search:verify` to check the indexed routes and anchors against the production HTML. With production preview open,
+Use `npm run search:verify` to check the indexed routes and anchors against the production HTML. With production preview open,
 test a component name, an exact class or package path, and a Changelog section. Verify that archive results use their own
 route namespace. For a missing result, check the page's registered context, rendered searchable region, and heading ID before
 adjusting ranking. Keep technical terms in the verified source and rebuild the index with every content update.
-If preview serves stale results, rebuild and run `pnpm search:verify` to check the index against the current HTML.
+If preview serves stale results, rebuild and run `npm run search:verify` to check the index against the current HTML.

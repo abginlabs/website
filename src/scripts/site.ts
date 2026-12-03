@@ -1,8 +1,8 @@
 import { configure, MEDIA, resolve } from "@abgin/core/config";
 import { createScope, type Scope } from "@abgin/core/lifecycle";
-import { appbar } from "@abgin/ui/appbar";
-import { sheet } from "@abgin/ui/sheet";
-import { tabbar } from "@abgin/ui/tabbar";
+import { appbar } from "@abgin/ui-release/appbar";
+import { sheet } from "@abgin/ui-release/sheet";
+import { tabbar } from "@abgin/ui-release/tabbar";
 import { registerOpticalScene } from "./optical-scenes";
 import { mountDocumentationSearch } from "./search-controller";
 import {

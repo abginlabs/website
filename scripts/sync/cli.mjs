@@ -39,10 +39,10 @@ import { handoffDownloadLimit } from "./transport.mjs";
 const website = fileURLToPath(new URL("../../", import.meta.url));
 const [action, ...args] = process.argv.slice(2);
 const usage = [
-  "pnpm sync:receive --payload <file> --trust <file> --approval <file> --bundle <directory>",
-  "pnpm sync:verify --bundle <directory> --core <reviewed-core>",
-  "pnpm sync:prepare --bundle <directory> --core <reviewed-core> --out <directory>",
-  "pnpm sync:dry-run --proposal <proposal.json>",
+  "npm run sync:receive -- --payload <file> --trust <file> --approval <file> --bundle <directory>",
+  "npm run sync:verify -- --bundle <directory> --core <reviewed-core>",
+  "npm run sync:prepare -- --bundle <directory> --core <reviewed-core> --out <directory>",
+  "npm run sync:dry-run -- --proposal <proposal.json>",
   "node scripts/sync/cli.mjs store-proposal --proposal <directory> --out <new reference.json>",
   "node scripts/sync/cli.mjs review-proposal --asset-id <ID> --out <new delivery.json>",
   "node scripts/sync/cli.mjs deliver --approval <protected delivery.json>",

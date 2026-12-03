@@ -1,7 +1,0 @@
-overrides:
-  "@abgin/core": file:./package-candidates/abgin-core-0.1.0.tgz
-
-# These packages ship prebuilt platform binaries.
-allowBuilds:
-  esbuild: false
-  sharp: false

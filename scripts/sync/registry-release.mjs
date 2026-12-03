@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { readChangelog, verifyChangelogAdvancement } from "../changelog.mjs";
@@ -86,11 +86,22 @@ export function newerStable(version, base) {
   return difference !== -1 && parts[difference] > current[difference];
 }
 
-function verifyCore(core, receipt) {
+function documentationSource(core, receipt, revision = receipt.commit) {
   const text = (args) => git(core, args).toString().trim();
+  assert(oid.test(revision), "An exact documentation commit is required");
   assert(isOfficialCoreOrigin(text(["remote", "get-url", "origin"])));
-  assert.equal(text(["rev-parse", "HEAD"]), receipt.commit);
-  assert.equal(text(["rev-parse", "HEAD^{tree}"]), receipt.tree);
+  assert.equal(text(["rev-parse", "HEAD"]), revision);
+  assert.equal(text(["rev-parse", `${receipt.commit}^{tree}`]), receipt.tree);
+  const tree = text(["rev-parse", `${revision}^{tree}`]);
+  if (revision !== receipt.commit) {
+    git(core, ["merge-base", "--is-ancestor", receipt.commit, revision]);
+    assert.equal(
+      text(["rev-parse", `${revision}:packages`]),
+      text(["rev-parse", `${receipt.commit}:packages`]),
+      "The documentation update must preserve the published package sources",
+    );
+  }
+  return { revision, tree };
 }
 
 function sourceObjects(core, commit) {
@@ -130,6 +141,9 @@ function pinPackages(root, version) {
     delete manifest.overrides["@abgin/core"];
     if (!Object.keys(manifest.overrides).length) delete manifest.overrides;
   }
+  const preparePackages = "node scripts/sync/registry-release.mjs hydrate --use-root-install";
+  for (const script of ["dev", "build", "verify"])
+    manifest.scripts[`pre${script}`] = preparePackages;
   manifest.scripts.build = manifest.scripts.build.replace(
     "node scripts/content.mjs verify && ",
     "",
@@ -221,13 +235,10 @@ function archiveSource(root, old) {
   assert(!existsSync(destination), "The current documentation context already has an archive");
   mkdirSync(destination, { recursive: true });
   for (const file of ["framework.lock.json", "content-snapshot"]) {
-    renameSync(join(root, file), join(destination, file));
+    cpSync(join(root, file), join(destination, file), { recursive: true });
   }
   if (old.status === "stable") {
-    renameSync(
-      join(root, "registry-publication.json"),
-      join(destination, "registry-publication.json"),
-    );
+    cpSync(join(root, "registry-publication.json"), join(destination, "registry-publication.json"));
     const original = readJson(join(root, "package.json"));
     writeJson(join(destination, "package.json"), {
       name: `abgin-docs-${old.id}`,
@@ -241,16 +252,16 @@ function archiveSource(root, old) {
   return archived;
 }
 
-async function installPublishedContext(root) {
+async function installPublishedContext(root, install) {
   const { receipt } = publication(join(root, "registry-publication.json"));
   verifyNpmLock(root, receipt);
   await downloadPackages(root, receipt);
-  npm(root, "ci");
+  if (install) npm(root, "ci");
   const lock = readFrameworkLock(join(root, "framework.lock.json"), ["stable"]);
   verifyPackageInstall(root, lock);
 }
 
-async function hydrate(root, includeRoot = true) {
+async function hydrate(root, { includeRoot = true, useRootInstall = false } = {}) {
   const { versions } = readDocumentationRegistry(root);
   for (const entry of versions) {
     if (entry.status !== "stable" && entry.status !== "archived") continue;
@@ -260,13 +271,15 @@ async function hydrate(root, includeRoot = true) {
       existsSync(join(context, "registry-publication.json")),
       "The public context has no exact npm receipt",
     );
-    await installPublishedContext(context);
+    const install =
+      !useRootInstall || (entry.root !== "." && !existsSync(join(context, "node_modules")));
+    await installPublishedContext(context, install);
   }
 }
 
-async function prepare(root, receiptPath, core) {
+async function prepare(root, receiptPath, core, documentationRevision) {
   const { receipt, bytes } = publication(receiptPath);
-  verifyCore(core, receipt);
+  const documentation = documentationSource(core, receipt, documentationRevision);
   const registry = readDocumentationRegistry(root);
   const old = registry.versions.find(({ root: path }) => path === ".");
   const previous = readJson(join(root, "framework.lock.json"));
@@ -276,7 +289,7 @@ async function prepare(root, receiptPath, core) {
   if (old.status === "stable") {
     await verifyChangelogAdvancement(
       readPriorChangelog(root, previous),
-      git(core, ["show", `${receipt.commit}:${changelog}`]).toString("utf8"),
+      git(core, ["show", `${documentation.revision}:${changelog}`]).toString("utf8"),
       receipt.version,
     );
   }
@@ -301,9 +314,9 @@ async function prepare(root, receiptPath, core) {
     sourceRepository: coreGitUrl,
     sourceRepositoryId: coreRepositoryId,
     sourceTree: receipt.tree,
-    documentationRevision: receipt.commit,
-    documentationSourceTree: receipt.tree,
-    documentationSourceObjects: sourceObjects(core, receipt.commit),
+    documentationRevision: documentation.revision,
+    documentationSourceTree: documentation.tree,
+    documentationSourceObjects: sourceObjects(core, documentation.revision),
     generatedAt: receipt.publishedAt,
     releaseStatus: "stable",
     changelogSourcePath: changelog,
@@ -373,13 +386,13 @@ async function prepare(root, receiptPath, core) {
       },
     ],
   });
-  await hydrate(root, false);
+  await hydrate(root, { includeRoot: false });
   const { releases } = await readChangelog(readDocumentationVersions(root));
   assert.equal(
     releases.filter(({ version, status }) => version === receipt.version && status === "released")
       .length,
     1,
-    "The signed Core tree needs one matching Changelog release section",
+    "The Core documentation needs one matching Changelog release section",
   );
   return true;
 }
@@ -387,11 +400,19 @@ async function prepare(root, receiptPath, core) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [action, ...args] = process.argv.slice(2);
   const root = process.cwd();
-  if (action === "hydrate" && !args.length) await hydrate(root);
-  else if (action === "prepare" && args.length === 2) {
-    const updated = await prepare(root, resolve(args[0]), resolve(args[1]));
+  if (
+    action === "hydrate" &&
+    (!args.length || (args.length === 1 && args[0] === "--use-root-install"))
+  ) {
+    await hydrate(root, { useRootInstall: args.length > 0 });
+  } else if (action === "prepare" && (args.length === 2 || args.length === 3)) {
+    const updated = await prepare(root, resolve(args[0]), resolve(args[1]), args[2]);
     if (process.env.GITHUB_OUTPUT)
       writeFileSync(process.env.GITHUB_OUTPUT, `updated=${updated}\n`, { flag: "a" });
     if (!updated) console.log("Website main already represents this or a newer version.");
-  } else throw new Error("Run hydrate or prepare <verified receipt> <Core checkout>.");
+  } else {
+    throw new Error(
+      "Run hydrate [--use-root-install] or prepare <verified receipt> <Core checkout> [documentation commit].",
+    );
+  }
 }

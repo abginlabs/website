@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Phone app with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/vivid.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/tabbar.css" />
+    <script type="module" src="./src/catalog/tabbar.ts"></script>
+  </head>
+  <body class="tabbar-example-page">
+    <header id="appbar" class="appbar">
+      <div class="appbar-leading">
+        <a class="appbar-button" href="./index.html" aria-label="All examples">
+          <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+        </a>
+      </div>
+      <h1 class="appbar-title">Listen now</h1>
+      <div class="appbar-trailing">
+        <div class="appbar-group">
+          <button class="appbar-button" type="button" aria-label="Share">
+            <span class="icon" data-icon="share" aria-hidden="true"></span>
+          </button>
+          <button class="appbar-button" type="button" aria-label="More">
+            <span class="icon" data-icon="more" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <h2 class="appbar-large-title" aria-hidden="true">Listen now</h2>
+      <form id="search" class="search tabbar-example-search" role="search">
+        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+        <input
+          class="search-input"
+          type="search"
+          name="q"
+          placeholder="Artists, songs, and mixes"
+          aria-label="Search"
+        />
+        <button class="search-clear" type="reset" aria-label="Clear search">
+          <span data-icon="clear" aria-hidden="true"></span>
+        </button>
+      </form>
+      <p>
+        Scroll down: the large title hands over to the bar at the top, and the tab bar shrinks to the current tab, with
+        the accessory beside it. Scroll up, or tap the small bar, and it comes back. Switch to Glass to see the content
+        through the bars.
+      </p>
+      <div class="example-row" role="group" aria-label="Appearance">
+        <button type="button" class="btn btn-outline" data-appearance-choice="standard" aria-pressed="true">
+          Standard
+        </button>
+        <button type="button" class="btn btn-outline" data-appearance-choice="glass" aria-pressed="false">Glass</button>
+      </div>
+      <div class="tabbar-example-grid">
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 1</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 2</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 3</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 4</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 5</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 6</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 7</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 8</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 9</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 10</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 11</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+        <article class="card tabbar-example-card">
+          <div class="card-body">
+            <h2 class="card-title">Mix 12</h2>
+            <p>Songs for a slow morning, picked for you.</p>
+          </div>
+        </article>
+      </div>
+    </main>
+    <div id="tabbar" class="tabbar-dock tabbar-fixed" data-minimize="scroll" data-material="vivid">
+      <div class="tabbar-accessory">
+        <span class="tabbar-example-art" aria-hidden="true"></span>
+        <span>Morning light</span>
+      </div>
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar-item" href="#tabbar" aria-current="page">
+          <span class="icon" data-icon="home" aria-hidden="true"></span>
+          <span class="tabbar-label">Listen now</span>
+        </a>
+        <a class="tabbar-item" href="#tabbar">
+          <span class="icon" data-icon="grid" aria-hidden="true"></span>
+          <span class="tabbar-label">Browse</span>
+        </a>
+        <a class="tabbar-item" href="#tabbar">
+          <span class="icon" data-icon="radio" aria-hidden="true"></span>
+          <span class="tabbar-label">Radio</span>
+        </a>
+        <a class="tabbar-item" href="#tabbar">
+          <span class="icon" data-icon="library" aria-hidden="true"></span>
+          <span class="tabbar-label">Library</span><span class="tabbar-badge">3</span>
+        </a>
+      </nav>
+      <a class="tabbar-search" href="#tabbar" aria-label="Search">
+        <span data-icon="search-thin" aria-hidden="true"></span>
+      </a>
+    </div>
+  </body>
+</html>

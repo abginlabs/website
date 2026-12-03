@@ -1,14 +1,29 @@
-import { readFileSync } from "node:fs";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { candidateStatus } from "../../scripts/content-source.mjs";
 import { validateFrameworkLock, verifyCandidate } from "../../scripts/framework.mjs";
 import { coreGitUrl, coreRepositoryId } from "../../scripts/repository-identity.mjs";
 
 function reference() {
-  const previous = JSON.parse(readFileSync(new URL("../../framework.lock.json", import.meta.url)));
+  const version = "0.1.0";
   const revision = "a".repeat(40);
   const tree = "b".repeat(40);
+  const names = [
+    "abgin",
+    "@abgin/core",
+    "@abgin/css",
+    "@abgin/glass",
+    "@abgin/tailwind",
+    "@abgin/ui",
+  ];
+  const sha512 = "c".repeat(128);
+  const hashes = {
+    sha256: "d".repeat(64),
+    sha512,
+    integrity: `sha512-${Buffer.from(sha512, "hex").toString("base64")}`,
+  };
   return {
-    ...previous,
+    frameworkVersion: version,
+    releaseStatus: candidateStatus,
     sourceRepository: coreGitUrl,
     sourceRepositoryId: coreRepositoryId,
     frameworkRef: coreGitUrl + "#" + revision,
@@ -16,8 +31,17 @@ function reference() {
     sourceTree: tree,
     documentationRevision: revision,
     documentationSourceTree: tree,
-    candidateId: "abgin-0.1.0-abginlabs-" + revision,
+    candidateId: `abgin-${version}-abginlabs-${revision}`,
     candidatePurpose: "official",
+    handoffArchive: { sha256: "e".repeat(64) },
+    packageTarballs: Object.fromEntries(
+      names.map((name) => [
+        name,
+        `package-candidates/${name.replace("@", "").replace("/", "-")}-${version}.tgz`,
+      ]),
+    ),
+    packageHashes: Object.fromEntries(names.map((name) => [name, hashes])),
+    packages: Object.fromEntries(names.map((name) => [name, { version, private: true }])),
   };
 }
 

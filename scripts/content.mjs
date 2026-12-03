@@ -14,9 +14,11 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { generateRegistry } from "./content-registry.mjs";
 import {
+  candidateStatus,
   captureSourceProof,
   gitObjectId,
   isSourcePath,
+  packageReleaseStatuses,
   readSourceIdentities,
   readSourceLock,
   readSourceProof,
@@ -42,7 +44,18 @@ export function gitBlobId(bytes) {
 }
 
 export function readContentLock(root = websiteRoot) {
-  return readSourceLock(JSON.parse(readFileSync(join(root, "framework.lock.json"), "utf8")));
+  return readSourceLock(
+    JSON.parse(readFileSync(join(root, "framework.lock.json"), "utf8")),
+    packageReleaseStatuses,
+  );
+}
+
+function exampleOptionsForLock(lock, options) {
+  return {
+    frameworkVersion: lock.frameworkVersion,
+    publicPackages: lock.releaseStatus !== candidateStatus,
+    ...options,
+  };
 }
 
 function frontmatter(record) {
@@ -194,7 +207,7 @@ function verifyDirectory(
           return bytes;
         },
       },
-      exampleOptions,
+      exampleOptionsForLock(lock, exampleOptions),
     );
     if (!verifyFile(directory, exampleRegistryFile).equals(jsonBytes(examples))) {
       throw new Error("The generated example registry differs. Run npm run content:prepare.");
@@ -387,7 +400,7 @@ export function generateSnapshot(
           find: proof.find,
           read: (path) => loadSource(path, undefined, path !== exampleInventory),
         },
-        exampleOptions,
+        exampleOptionsForLock(lock, exampleOptions),
       )
     : undefined;
   const files = new Map(

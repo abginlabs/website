@@ -1,0 +1,32 @@
+.sidebar-example-scene {
+  --ab-shell-height: 36rem;
+
+  block-size: 36rem;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(60% 80% at 15% 20%, oklch(0.75 0.19 60 / 0.9), transparent 70%),
+    radial-gradient(50% 70% at 70% 30%, oklch(0.55 0.25 330 / 0.85), transparent 70%),
+    radial-gradient(70% 90% at 60% 100%, oklch(0.45 0.2 280 / 0.9), transparent 70%), oklch(0.18 0.03 280);
+}
+
+.sidebar-example-logo {
+  inline-size: var(--ab-sidebar-brand-size);
+  block-size: var(--ab-sidebar-brand-size);
+  flex: none;
+  border-radius: var(--ab-radius-control);
+  background: linear-gradient(160deg, oklch(0.9 0.15 90), oklch(0.7 0.18 60) 55%, oklch(0.45 0.12 40));
+}
+
+.sidebar-example-content {
+  padding: 1rem 2rem 2rem;
+  color: white;
+}
+
+.sidebar-example-outline {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 2rem 1rem;
+  color: white;
+}

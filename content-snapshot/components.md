@@ -7,13 +7,13 @@ kind: "catalog"
 category: "Components"
 order: 3
 sourcePath: "docs/components/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # Components
 
-Abgin includes 31 required components and two optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and nine optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. For shared rules, see the [component standard](../spec/COMPONENT_STANDARD.md).
@@ -98,8 +98,17 @@ is `@abgin/css/components.json`.
 
 | Component | Base classes | Selective stylesheet |
 |---|---|---|
+| [App bar](appbar.md) | `appbar` | `@abgin/css/components/appbar.css`, `@abgin/css/glass/appbar.css`, and `@abgin/ui/appbar` |
+| [Application shell](shell.md) | `shell` | `@abgin/css/components/shell.css` |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |
+| [Icon](icon.md) | `icon` | `@abgin/css/components/icon.css`, with `@abgin/icons` for icon sets |
 | [Keyboard key](kbd.md) | `kbd` | `@abgin/css/components/kbd.css` |
+| [Grouped list](list.md) | `list` | `@abgin/css/components/list.css` |
+| [Search field](search.md) | `search` | `@abgin/css/components/search.css`, `@abgin/css/glass/search.css` |
+| [Segmented control](segmented.md) | `segmented` | `@abgin/css/components/segmented.css`, `@abgin/css/glass/segmented.css` |
+| [Sheet](sheet.md) | `sheet` | `@abgin/css/components/sheet.css`, `@abgin/css/glass/sheet.css`, and `@abgin/ui/sheet` |
+| [Tab bar](tabbar.md) | `tabbar-dock`, `tabbar` | `@abgin/css/components/tabbar.css`, `@abgin/css/glass/tabbar.css`, and `@abgin/ui/tabbar` |
+| [Sidebar](sidebar.md) | `sidebar` | `@abgin/css/components/sidebar.css`, `@abgin/css/glass/sidebar.css`, and `@abgin/ui/sidebar` |
 
 The [Prose stylesheet](../PROSE.md) styles scoped article content. The
 [Clipboard behavior](../../packages/ui/README.md#clipboard) can be mounted on pages with copy buttons.

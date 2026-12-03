@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Settings screen with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/sheet.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/settings.css" />
+    <script type="module" src="./src/catalog/settings.ts"></script>
+  </head>
+  <body class="settings-example-page">
+    <header id="appbar" class="appbar">
+      <div class="appbar-leading">
+        <a class="appbar-button" href="./index.html" aria-label="All examples">
+          <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+        </a>
+      </div>
+      <h1 class="appbar-title">Settings</h1>
+    </header>
+    <main>
+      <h2 class="appbar-large-title" aria-hidden="true">Settings</h2>
+      <form id="search" class="search settings-example-search" role="search">
+        <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+        <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search settings" />
+        <button class="search-clear" type="reset" aria-label="Clear search">
+          <span data-icon="clear" aria-hidden="true"></span>
+        </button>
+      </form>
+      <div id="list" class="settings-example">
+        <ul class="list" aria-label="Account">
+          <li>
+            <button class="list-item settings-example-profile" type="button" command="show-modal" commandfor="profile">
+              <span class="list-leading settings-example-avatar" aria-hidden="true">AB</span>
+              <span class="list-content">
+                <span class="list-title">Ava Brooks</span>
+                <span class="list-subtitle">Account, cloud, and purchases</span>
+              </span>
+              <span class="list-chevron" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+
+        <section class="list-section" aria-labelledby="connect-title">
+          <h2 id="connect-title" class="list-header">Connections</h2>
+          <ul class="list">
+            <li>
+              <label class="list-item"
+                ><span class="list-leading settings-tile-orange"
+                  ><span data-icon="airplane" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Airplane mode</span></span
+                ><span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span
+              ></label>
+            </li>
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"><span data-icon="wifi" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Wi-Fi</span></span
+                ><span class="list-trailing">Home</span><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Bluetooth</span></span
+                ><span class="list-trailing">On</span><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="list-section" aria-labelledby="general-title">
+          <h2 id="general-title" class="list-header">General</h2>
+          <ul class="list">
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-red"
+                  ><span data-icon="bell-bold" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Notifications</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-purple"><span data-icon="moon" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Focus</span></span
+                ><span class="list-trailing">Off</span><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-gray"><span data-icon="gear" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">General</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-gray"><span data-icon="lock" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Privacy and security</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+          </ul>
+        </section>
+
+        <section class="list-section" aria-labelledby="look-title">
+          <h2 id="look-title" class="list-header">Appearance</h2>
+          <ul class="list" role="radiogroup" aria-labelledby="look-title">
+            <li>
+              <label class="list-item"
+                ><span class="list-content"><span class="list-title">Light</span></span
+                ><input class="list-check" type="radio" name="theme" value="light"
+              /></label>
+            </li>
+            <li>
+              <label class="list-item"
+                ><span class="list-content"><span class="list-title">Dark</span></span
+                ><input class="list-check" type="radio" name="theme" value="dark"
+              /></label>
+            </li>
+            <li>
+              <label class="list-item"
+                ><span class="list-content"
+                  ><span class="list-title">Automatic</span><span class="list-subtitle">Follows your device</span></span
+                ><input class="list-check" type="radio" name="theme" value="auto" checked
+              /></label>
+            </li>
+          </ul>
+          <p class="list-footer">Choose a theme. The page switches as soon as you pick one.</p>
+        </section>
+
+        <section class="list-section" aria-labelledby="material-title">
+          <h2 id="material-title" class="list-header">Material</h2>
+          <ul class="list" role="radiogroup" aria-labelledby="material-title">
+            <li>
+              <label class="list-item"
+                ><span class="list-content"><span class="list-title">Standard</span></span
+                ><input class="list-check" type="radio" name="appearance" value="standard" checked
+              /></label>
+            </li>
+            <li>
+              <label class="list-item"
+                ><span class="list-content"><span class="list-title">Glass</span></span
+                ><input class="list-check" type="radio" name="appearance" value="glass"
+              /></label>
+            </li>
+          </ul>
+        </section>
+      </div>
+    </main>
+    <dialog id="profile" class="sheet sheet-medium" aria-labelledby="profile-title" closedby="any">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <div>
+          <button class="sheet-button" type="button" command="close" commandfor="profile" aria-label="Close">
+            <span data-icon="close" aria-hidden="true"></span>
+          </button>
+        </div>
+        <h2 id="profile-title" class="sheet-title">Account</h2>
+        <div>
+          <button class="sheet-button" type="submit" form="profile-form" aria-label="Done">
+            <span data-icon="done" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+      <form id="profile-form" class="sheet-body settings-example-sheet" method="dialog">
+        <span class="settings-example-avatar settings-example-avatar-large" aria-hidden="true">AB</span>
+        <p class="settings-example-name">Ava Brooks</p>
+        <ul class="list" aria-label="Account">
+          <li>
+            <div class="list-item">
+              <span class="list-content"><span class="list-title">Email</span></span>
+              <span class="list-trailing">ava@example.com</span>
+            </div>
+          </li>
+          <li>
+            <label class="list-item">
+              <span class="list-content"><span class="list-title">Show me in search</span></span>
+              <span class="list-trailing"
+                ><input class="toggle toggle-success" type="checkbox" role="switch" checked
+              /></span>
+            </label>
+          </li>
+          <li>
+            <label class="list-item">
+              <span class="list-content"><span class="list-title">Share my status</span></span>
+              <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span>
+            </label>
+          </li>
+        </ul>
+        <p class="list-footer">Pull the sheet up to see more, or down to close it.</p>
+        <ul class="list" aria-label="Devices">
+          <li>
+            <div class="list-item">
+              <span class="list-content"
+                ><span class="list-title">This phone</span><span class="list-subtitle">Signed in now</span></span
+              >
+            </div>
+          </li>
+          <li>
+            <div class="list-item">
+              <span class="list-content"
+                ><span class="list-title">Laptop</span><span class="list-subtitle">Yesterday</span></span
+              >
+            </div>
+          </li>
+          <li>
+            <div class="list-item">
+              <span class="list-content"
+                ><span class="list-title">Tablet</span><span class="list-subtitle">Last week</span></span
+              >
+            </div>
+          </li>
+          <li>
+            <div class="list-item">
+              <span class="list-content"
+                ><span class="list-title">Watch</span><span class="list-subtitle">Last month</span></span
+              >
+            </div>
+          </li>
+        </ul>
+      </form>
+    </dialog>
+  </body>
+</html>

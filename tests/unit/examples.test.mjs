@@ -13,7 +13,8 @@ const htmlPage = (content) =>
   `<!doctype html><html lang="en"><head><title>Fixture</title></head><body>${content}</body></html>`;
 const cssLink = (path) => `<link rel="stylesheet" href="${path}">`;
 
-function fixture() {
+function fixture({ publicPackages = false } = {}) {
+  const frameworkVersion = "0.1.0";
   const optional = components
     .filter(({ optional }) => optional)
     .map(({ css }) => cssLink(`@abgin/css/${css}`))
@@ -86,7 +87,11 @@ function fixture() {
         private: true,
         type: "module",
         scripts: { dev: "vite --host 127.0.0.1 --port 4314 --strictPort", build: "vite build" },
-        dependencies: { "@abgin/css": "file:./package-candidates/abgin-css-0.1.0.tgz" },
+        dependencies: {
+          "@abgin/css": publicPackages
+            ? frameworkVersion
+            : `file:./package-candidates/abgin-css-${frameworkVersion}.tgz`,
+        },
         devDependencies: { vite: "8.3.8" },
       }),
     ],
@@ -104,32 +109,38 @@ function fixture() {
         ...overrides.get(path.slice(root.length)),
       };
     };
-    return validateExamples({ read, find });
+    return validateExamples({ read, find }, { frameworkVersion, publicPackages });
   }
   return { files, inventory, overrides, run };
 }
 
-test("validates component and feature coverage with exact file proof and discovers Quick Start dependencies", () => {
-  const source = fixture();
-  source.files.set(
-    "quick-start/style.css",
-    '@import "@abgin/css/standard.css";\n@import "./layout/example.css";',
-  );
-  source.files.set("quick-start/layout/example.css", "main { padding-block-start: 1rem; }");
-  const result = source.run();
-  expect(result.componentCount).toBe(33);
-  expect(result.examples[0].features.clipboard).toBe("code");
-  expect(result.examples[0].imports).toContain("@abgin/glass/webgl");
-  expect(result.quickStart.sources).toContain("quick-start/layout/example.css");
-  expect(result.files).toContainEqual(
-    expect.objectContaining({
-      path: root + page,
-      gitObject: gitObjectId("blob", Buffer.from(source.files.get(page))),
-      sha256: expect.stringMatching(/^[a-f0-9]{64}$/),
-    }),
-  );
-  expect(source.run()).toEqual(result);
-});
+test.each([
+  ["candidate", false],
+  ["public", true],
+])(
+  "validates example coverage and resolves the %s Quick Start dependencies",
+  (_label, publicPackages) => {
+    const source = fixture({ publicPackages });
+    source.files.set(
+      "quick-start/style.css",
+      '@import "@abgin/css/standard.css";\n@import "./layout/example.css";',
+    );
+    source.files.set("quick-start/layout/example.css", "main { padding-block-start: 1rem; }");
+    const result = source.run();
+    expect(result.componentCount).toBe(components.length);
+    expect(result.examples[0].features.clipboard).toBe("code");
+    expect(result.examples[0].imports).toContain("@abgin/glass/webgl");
+    expect(result.quickStart.sources).toContain("quick-start/layout/example.css");
+    expect(result.files).toContainEqual(
+      expect.objectContaining({
+        path: root + page,
+        gitObject: gitObjectId("blob", Buffer.from(source.files.get(page))),
+        sha256: expect.stringMatching(/^[a-f0-9]{64}$/),
+      }),
+    );
+    expect(source.run()).toEqual(result);
+  },
+);
 
 test.each([
   [

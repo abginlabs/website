@@ -3,13 +3,22 @@ import { readFileSync } from "node:fs";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import { describe, expect, test, vi } from "vitest";
 import { parseChangelog, readChangelog } from "../../scripts/changelog.mjs";
+import { candidateStatus } from "../../scripts/content-source.mjs";
 import { readContentLinkContext } from "../../scripts/content.mjs";
+import { readDocumentationRegistry } from "../../scripts/documentation-versions.mjs";
 
+const registry = readDocumentationRegistry(process.cwd());
 const actual = {
   ...readContentLinkContext(),
+  ...registry.versions.find(({ id }) => id === registry.default),
+  docsNamespace: "/docs/",
+};
+const candidate = {
+  ...actual,
+  lock: { ...actual.lock, frameworkVersion: "0.1.0", releaseStatus: candidateStatus },
   status: "development candidate",
   label: "0.1.0",
-  docsNamespace: "/docs/",
+  release: undefined,
 };
 const archived = {
   ...actual,
@@ -47,6 +56,15 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
   });
   expect(changelog.outline).toEqual([
     { text: "Unreleased", slug: "unreleased" },
+    ...(current.release
+      ? [
+          {
+            text: `[${current.label}] - ${current.release.date}`,
+            slug: `release-${current.label}`,
+          },
+          { text: "[0.1.0] - 2026-12-03", slug: "release-0.1.0" },
+        ]
+      : []),
     { text: "0.1.0 candidate", slug: "010-candidate" },
   ]);
   expect(
@@ -58,6 +76,17 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
     })),
   ).toEqual([
     { status: "unreleased", date: undefined, releaseUrl: undefined, categories: [] },
+    ...(current.release
+      ? [
+          {
+            status: "released",
+            date: current.release.date,
+            releaseUrl: current.release.url,
+            categories: [],
+          },
+          { status: "unverified", date: "2026-12-03", releaseUrl: undefined, categories: [] },
+        ]
+      : []),
     { status: "candidate", date: undefined, releaseUrl: undefined, categories: [] },
   ]);
   expect(changelog.html.match(/<li>/g)?.length).toBe(bytes.toString("utf8").match(/^- /gm)?.length);
@@ -71,12 +100,17 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
   expect(changelog.html).toContain(
     "Fixed temporary low-contrast text in tabs, buttons, and text fields during theme and appearance changes.",
   );
-  expect(changelog.html).toContain('href="/docs/components/menu/#expandable-navigation"');
-  expect(changelog.html).toContain(
-    `/blob/${actual.lock.documentationRevision}/docs/RELEASE_NOTES.md`,
-  );
-  expect(changelog.html).toContain("draft release notes");
-  expect(changelog.html).not.toContain("/releases/tag/");
+  const blob = `/blob/${actual.lock.documentationRevision}/docs/`;
+  if (current.release) {
+    expect(changelog.html).toContain(`${blob}components/menu.md#expandable-navigation`);
+    expect(changelog.html).toContain(`${blob}RELEASING.md`);
+    expect(changelog.html).toContain(`href="${current.release.url}"`);
+  } else {
+    expect(changelog.html).toContain('href="/docs/components/menu/#expandable-navigation"');
+    expect(changelog.html).toContain(`${blob}RELEASE_NOTES.md`);
+    expect(changelog.html).toContain("draft release notes");
+    expect(changelog.html).not.toContain("/releases/tag/");
+  }
 });
 
 test("rejects Changelog bytes that do not match the authenticated source object", async () => {
@@ -208,7 +242,7 @@ describe("rejects malformed or contradictory Changelog content", () => {
   ])("%s", async (fixture, reason) => {
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
     try {
-      await expect(parse(fixture, [actual, archived])).rejects.toThrow(reason);
+      await expect(parse(fixture, [candidate, archived])).rejects.toThrow(reason);
     } finally {
       log.mockRestore();
     }

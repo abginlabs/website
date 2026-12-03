@@ -6,11 +6,11 @@ description: "Import @abgin/css/components/kbd.css or abgin/components/kbd.css a
 kind: "component"
 category: "Components"
 group: "Optional presentation components"
-order: 36
+order: 39
 sourcePath: "docs/components/kbd.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 componentId: "kbd"
 optional: true
 ---

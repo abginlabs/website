@@ -357,7 +357,7 @@ async function verifyInstalled(candidates, lock) {
   const { tabs } = await import("@abgin/ui/tabs");
   const { createGlassLoader } = await import("@abgin/glass/loader");
   const umbrella = hasRegistryPublication(lock) ? "@abgin/abgin" : "abgin";
-  const { start } = await import(pathToFileURL(resolvePackage(umbrella)).href);
+  const { start } = await import(/* @vite-ignore */ pathToFileURL(resolvePackage(umbrella)).href);
   assert.ok(
     [configure, tabs.mount, createGlassLoader, start].every((value) => typeof value === "function"),
   );

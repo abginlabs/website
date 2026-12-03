@@ -1,6 +1,7 @@
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
+import packedComponents from "@abgin/css/components.json" with { type: "json" };
 import { expect, test } from "vitest";
 import {
   gitBlobId,
@@ -9,7 +10,8 @@ import {
   verifySnapshot,
 } from "../../scripts/content.mjs";
 import { abginMarkdown } from "../../scripts/content-markdown.mjs";
-import { readSourceIdentities } from "../../scripts/content-source.mjs";
+import { articlePlan } from "../../scripts/content-registry.mjs";
+import { candidateStatus, readSourceIdentities } from "../../scripts/content-source.mjs";
 import { buttonExample, buttonReference } from "../../src/lib/metadata";
 
 function withSnapshot(check) {
@@ -23,7 +25,7 @@ function withSnapshot(check) {
   }
 }
 
-test("the portable snapshot authenticates all 33 component guides and every imported blob", () => {
+test("the portable snapshot authenticates every component guide and imported blob", () => {
   const { revision, sourceTree, componentTree, markdownDocuments, componentGuides, files } =
     verifySnapshot();
   const lock = readContentLock();
@@ -31,17 +33,24 @@ test("the portable snapshot authenticates all 33 component guides and every impo
   expect(revision).toBe(documentation.revision);
   expect(sourceTree).toBe(documentation.tree);
   expect(componentTree).toBe(lock.documentationSourceObjects["docs/components/"].gitObject);
-  expect(componentGuides).toBe(33);
-  expect(markdownDocuments).toBe(44);
+  expect(componentGuides).toBe(packedComponents.components.length);
+  expect(markdownDocuments).toBe(articlePlan.length + componentGuides);
   const { documents, find, examples } = readContentLinkContext();
   expect(files).toHaveLength(markdownDocuments + 1 + (examples?.files.length ?? 0));
   expect(new Set(files.map(({ gitObject }) => gitObject)).size).toBe(files.length);
   const componentRoutes = documents.filter(({ kind }) => kind === "component");
-  expect(new Set(componentRoutes.map(({ route }) => route)).size).toBe(33);
-  expect(componentRoutes.filter(({ optional }) => optional).map(({ id }) => id)).toEqual([
-    "code",
-    "kbd",
-  ]);
+  expect(new Set(componentRoutes.map(({ route }) => route)).size).toBe(componentGuides);
+  expect(
+    componentRoutes
+      .filter(({ optional }) => optional)
+      .map(({ id }) => id)
+      .sort(),
+  ).toEqual(
+    packedComponents.components
+      .filter(({ optional }) => optional)
+      .map(({ name }) => name)
+      .sort(),
+  );
   expect(documents.map(({ route }) => route)).toEqual(
     expect.arrayContaining([
       "/docs/installation/",
@@ -115,12 +124,17 @@ test("document frontmatter and route records are canonical generated data", () =
 test("the changelog body retains its original source headings, links, and bytes", () => {
   const snapshot = readFileSync("content-snapshot/changelog.md", "utf8");
   const body = snapshot.slice(snapshot.indexOf("\n---\n") + "\n---\n".length);
+  const lock = readContentLock();
   expect(gitBlobId(Buffer.from(body))).toBe(
-    readContentLock().documentationSourceObjects["CHANGELOG.md"].gitObject,
+    lock.documentationSourceObjects["CHANGELOG.md"].gitObject,
   );
   expect(body).toMatch(/^# Changelog\n\n## Unreleased\n/);
-  expect(body).toContain("## 0.1.0 candidate\n");
-  expect(body).toContain("[draft release notes](docs/RELEASE_NOTES.md)");
+  if (lock.releaseStatus === candidateStatus) {
+    expect(body).toContain(`## ${lock.frameworkVersion} candidate\n`);
+    expect(body).toContain("[draft release notes](docs/RELEASE_NOTES.md)");
+  } else {
+    expect(body).toContain(`## [${lock.frameworkVersion}]`);
+  }
 });
 
 test("the installed metadata supplies the example classes, surface role, and token values", () => {

@@ -7,9 +7,9 @@ kind: "guide"
 category: "Styling and customization"
 order: 1
 sourcePath: "docs/PROSE.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # Prose
 
@@ -22,7 +22,7 @@ import "@abgin/css/prose.css";
 ```
 
 For selective builds, load `@abgin/css/layers.css`, `@abgin/css/tokens.css`, and `@abgin/css/base.css` before Prose. With the standalone package,
-import `abgin/prose.css` or load `css/prose.css` from the copied distribution. Prose is an explicit import.
+import `@abgin/abgin/prose.css` or load `css/prose.css` from the copied distribution. Prose is an explicit import.
 It works with Standard and Glass themes and uses the background of the surrounding layout.
 
 Open the [release notes example](../examples/documentation/reading.html#prose) to see a list, quotation, native

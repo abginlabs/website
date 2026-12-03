@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "componentCount": 33,
+  "componentCount": 42,
   "examples": [
     {
       "id": "reading",
@@ -225,11 +225,16 @@
       "page": "code.html",
       "sources": [
         "src/catalog.css",
+        "src/catalog/icons.ts",
         "src/catalog/code.ts"
       ],
       "components": {
         "code": {
           "anchor": "code",
+          "interaction": "static"
+        },
+        "icon": {
+          "anchor": "icon",
           "interaction": "static"
         },
         "kbd": {
@@ -244,8 +249,117 @@
         "@abgin/core/lifecycle",
         "@abgin/css/abgin.css",
         "@abgin/css/components/code.css",
+        "@abgin/css/components/icon.css",
         "@abgin/css/components/kbd.css",
         "@abgin/ui/clipboard"
+      ]
+    },
+    {
+      "id": "sidebar",
+      "page": "sidebar.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/icons.ts",
+        "src/catalog/sidebar.ts",
+        "src/catalog/sidebar.css"
+      ],
+      "components": {
+        "segmented": {
+          "anchor": "segmented",
+          "interaction": "native"
+        },
+        "shell": {
+          "anchor": "shell",
+          "interaction": "native"
+        },
+        "sidebar": {
+          "anchor": "sidebar",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/css/components/icon.css",
+        "@abgin/css/components/segmented.css",
+        "@abgin/css/components/shell.css",
+        "@abgin/css/components/sidebar.css",
+        "@abgin/css/glass/segmented.css",
+        "@abgin/css/glass/sidebar.css",
+        "@abgin/ui/sidebar",
+        "@abgin/ui/tooltip"
+      ]
+    },
+    {
+      "id": "tabbar",
+      "page": "tabbar.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/icons.ts",
+        "src/catalog/tabbar.ts",
+        "src/catalog/tabbar.css"
+      ],
+      "components": {
+        "appbar": {
+          "anchor": "appbar",
+          "interaction": "enhanced"
+        },
+        "search": {
+          "anchor": "search",
+          "interaction": "native"
+        },
+        "tabbar": {
+          "anchor": "tabbar",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/css/components/appbar.css",
+        "@abgin/css/components/icon.css",
+        "@abgin/css/components/search.css",
+        "@abgin/css/components/tabbar.css",
+        "@abgin/css/glass/appbar.css",
+        "@abgin/css/glass/search.css",
+        "@abgin/css/glass/tabbar.css",
+        "@abgin/css/glass/vivid.css",
+        "@abgin/ui/appbar",
+        "@abgin/ui/tabbar"
+      ]
+    },
+    {
+      "id": "settings",
+      "page": "settings.html",
+      "sources": [
+        "src/catalog.css",
+        "src/catalog/icons.ts",
+        "src/catalog/settings.ts",
+        "src/catalog/settings.css"
+      ],
+      "components": {
+        "list": {
+          "anchor": "list",
+          "interaction": "native"
+        },
+        "sheet": {
+          "anchor": "profile",
+          "interaction": "enhanced"
+        }
+      },
+      "imports": [
+        "@abgin/core/lifecycle",
+        "@abgin/css/abgin.css",
+        "@abgin/css/components/appbar.css",
+        "@abgin/css/components/icon.css",
+        "@abgin/css/components/list.css",
+        "@abgin/css/components/search.css",
+        "@abgin/css/components/sheet.css",
+        "@abgin/css/glass/appbar.css",
+        "@abgin/css/glass/search.css",
+        "@abgin/css/glass/sheet.css",
+        "@abgin/ui/appbar",
+        "@abgin/ui/sheet"
       ]
     },
     {
@@ -287,9 +401,9 @@
     },
     {
       "path": "examples/documentation/code.html",
-      "gitObject": "1bd1908363653396047a6693b156f23d24d2dcb7",
-      "sha256": "85d1f1127e674d4aa2f465e8730baedee2230e0cfcd28cf3a5b41b917f789126",
-      "bytes": 3409
+      "gitObject": "93055b9efcef0478ee1caac996bd855f30efd7fd",
+      "sha256": "308ccca280f4642a921d4ea053151becfedf43f916f9cfb72efd842bda6b2796",
+      "bytes": 4423
     },
     {
       "path": "examples/documentation/data-entry.html",
@@ -299,9 +413,9 @@
     },
     {
       "path": "examples/documentation/examples.json",
-      "gitObject": "c807bde510714d4e84086dc8de460cab02cf754a",
-      "sha256": "bfe800eedd8040886f85695d23f9db3f0887ec08f4900c527605bcc4c3e2fe42",
-      "bytes": 3809
+      "gitObject": "ef559a044ebc4cd7deaafa951093edc46921037d",
+      "sha256": "38202d3b241a818390a73fb2d42b207bfd5caef2c7833a136fa167cbbe301529",
+      "bytes": 6346
     },
     {
       "path": "examples/documentation/feedback.html",
@@ -311,9 +425,9 @@
     },
     {
       "path": "examples/documentation/index.html",
-      "gitObject": "20ac97cf24942798541fb6a743ea8eae7d85d074",
-      "sha256": "6664f42319ffbb0c03e2b01508271f782054e44d118e2b9143831335be2656f6",
-      "bytes": 1087
+      "gitObject": "49d81337a0db8f55a628509e57b7aaeb1e30401b",
+      "sha256": "537ab2f5750baa8faaf7b11a0fd9ac11216d58041d3f92a454477417bb933746",
+      "bytes": 1357
     },
     {
       "path": "examples/documentation/navigation-next.html",
@@ -359,9 +473,9 @@
     },
     {
       "path": "examples/documentation/quick-start/package.json",
-      "gitObject": "fcde65260ae6dec0b75eedd0726c9cd1108cf0fa",
-      "sha256": "b8e9341130fe4750dd2effe170dde8e0d62e852c9aa6ae4f991fba53c867e7f8",
-      "bytes": 319
+      "gitObject": "3f9f2ce2550217e7aea395e980db4b449e420f38",
+      "sha256": "ab45e7b547b91003ba050803377d50f3f112d3c7e32b89d57faabb44891d0a55",
+      "bytes": 279
     },
     {
       "path": "examples/documentation/quick-start/style.css",
@@ -376,6 +490,18 @@
       "bytes": 4116
     },
     {
+      "path": "examples/documentation/settings.html",
+      "gitObject": "233f7c1d4134b72f12221daae8e0a4b9d3777c9c",
+      "sha256": "4dcf04548b8a2963f2bf9cdfeb6050a4a089a4f48e4620ed10848ab647c79389",
+      "bytes": 11088
+    },
+    {
+      "path": "examples/documentation/sidebar.html",
+      "gitObject": "5b33367e6993e503a247ae7a2e5e75e5d9282922",
+      "sha256": "2d1ff74038d1a82a85f7fd8c206394130a70998f0ba651821e48679baf6f097e",
+      "bytes": 6841
+    },
+    {
       "path": "examples/documentation/src/catalog.css",
       "gitObject": "a4dfb97b7f536338b0219ecb0833fe23a961d953",
       "sha256": "b771e3818a6950d963a75609f68f15531f73ee2da804e10256afff1e86e6c0f0",
@@ -383,9 +509,9 @@
     },
     {
       "path": "examples/documentation/src/catalog/code.ts",
-      "gitObject": "19fde07042e73773bab1d0f7efc5780b57103e70",
-      "sha256": "ab19d398e6a40a8ff74996b3cbadf9c04db6a828269199a925a883d3124eee93",
-      "bytes": 1317
+      "gitObject": "db61b34892a57d0d50723e25f0e8fd572563e7d8",
+      "sha256": "cfe7604c48590499ce870db7bb30b6d7779e05f0f1318552c24881568ac02baf",
+      "bytes": 1371
     },
     {
       "path": "examples/documentation/src/catalog/data-entry.ts",
@@ -398,6 +524,12 @@
       "gitObject": "fb205976dbb9a3783825bb1fb57a97ccd81d8e23",
       "sha256": "6b5d315c97d1fb03eb5944cbdb2d716b7e0d5e0421134cf53a6b1d5af445104e",
       "bytes": 2357
+    },
+    {
+      "path": "examples/documentation/src/catalog/icons.ts",
+      "gitObject": "d0579d274e7f9ce22dc512bf505c9a95569aa1a6",
+      "sha256": "9ff205e7067c4dbb036bd2bd180e4d54e3ac26908da3cf342a11db157fa2d1f9",
+      "bytes": 8135
     },
     {
       "path": "examples/documentation/src/catalog/navigation.ts",
@@ -422,6 +554,48 @@
       "gitObject": "606d8d6643cf0429893f13c0427a4e2dd061d884",
       "sha256": "adc64652fedec4f9b457fdc97b1a309e23f37a7686ae5f81fc1e7cbacfe4a77a",
       "bytes": 453
+    },
+    {
+      "path": "examples/documentation/src/catalog/settings.css",
+      "gitObject": "c4172ae29023f59c34570ac5e986b6d58fc4577f",
+      "sha256": "263b6fe99ba1eb3e6629ea832206ff583d0cd8073f745a6a2b1afcfb9d935f99",
+      "bytes": 2460
+    },
+    {
+      "path": "examples/documentation/src/catalog/settings.ts",
+      "gitObject": "a515a47e49546d2b05ed8c4484bc2c3b1a7f52f6",
+      "sha256": "2b7c9848c7992f2576b742f535d10e8ba6832aedf49658eb5ddc0a1ca80dfdfa",
+      "bytes": 1736
+    },
+    {
+      "path": "examples/documentation/src/catalog/sidebar.css",
+      "gitObject": "3634ae766427160ce87fabf481d3f047053c9599",
+      "sha256": "d50a4b7f3fed2505452d503ccf8743428a7514b410984138c5f13c7a9ddf25f9",
+      "bytes": 892
+    },
+    {
+      "path": "examples/documentation/src/catalog/sidebar.ts",
+      "gitObject": "552de2f5c341cac35f2d7ce0ff601419718b40af",
+      "sha256": "9ba37398eb4bf86417c218eb3833773b641db0ef041ab6aa3b7dd11dbe14d4b9",
+      "bytes": 1405
+    },
+    {
+      "path": "examples/documentation/src/catalog/tabbar.css",
+      "gitObject": "b1ee1485108e9aca1331aee98897fc3241dccae7",
+      "sha256": "d028919acf3da6d45413ea252264d42415b4d3ed70d7612fc6609c354b762196",
+      "bytes": 961
+    },
+    {
+      "path": "examples/documentation/src/catalog/tabbar.ts",
+      "gitObject": "2eff3233778893a6f8152d7fe7532904b35d3311",
+      "sha256": "4fcc0b8e7ac1c61ebab96fab20f29baf0bdf57a2c5d7abf2f3487d387c64cdf9",
+      "bytes": 2008
+    },
+    {
+      "path": "examples/documentation/tabbar.html",
+      "gitObject": "b81b6d29430d77aaf3628203fedd586136310c21",
+      "sha256": "d73f775b686ee0861f06be006878d99f6d8e6eaf2d809a3cffad30dc1e1066b9",
+      "bytes": 7149
     }
   ],
   "quickStart": {

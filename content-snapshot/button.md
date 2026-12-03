@@ -8,9 +8,9 @@ category: "Components"
 group: "Actions"
 order: 4
 sourcePath: "docs/components/button.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 componentId: "button"
 optional: false
 ---
@@ -53,6 +53,9 @@ Element: `<button>`, `<a>`. JavaScript: none.
 | Unavailable | `aria-disabled="true"` | Faded and still focusable. The application must suppress activation. |
 | Pressed | `aria-pressed="true"` | Darker, with a ring |
 | Busy | `aria-busy="true"` | A spinner before the label; in icon-only buttons in the place of the icon |
+
+To prevent duplicate form submissions, have the form's `submit` handler ignore new submissions while a request is pending.
+Set `aria-busy="true"` on the submit button during that request to show the spinner.
 
 ## Accessibility
 

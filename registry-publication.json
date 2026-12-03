@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "repository": "abginlabs/abgin",
+  "repositoryId": 1480513076,
+  "tag": "v0.1.2",
+  "version": "0.1.2",
+  "commit": "a0c6567eb55ef1699d74ff5039db19cb7818b29b",
+  "releaseId": 468242013,
+  "publishedAt": "2026-12-03T19:30:53Z",
+  "run": {
+    "id": 47185848693,
+    "attempt": 4,
+    "workflowId": 439709868,
+    "conclusion": "success"
+  },
+  "tree": "9f13384e5e674888859a538890b552ead512574b",
+  "packages": [
+    {
+      "name": "@abgin/abgin",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-fkDeHugOmG57dWtzFzuaMEEmB+tF58wfIV4M/oJ6bUCnrSS2LDeVW9HGxthfT6B12kldNL1QG8RUpRFFj3Gtfg==",
+      "tarball": "https://registry.npmjs.org/@abgin/abgin/-/abgin-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/core",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-YAfgpG90GjHvAaliGdpG7YkhJ2wJkzu4aUb8Ddz3GVAr/EA1dvRERxNDWUZPlhNJP3ITLfyuA75TfpkXJfed5A==",
+      "tarball": "https://registry.npmjs.org/@abgin/core/-/core-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/css",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-JMTqPBrMBJMd1zEIRlIBH7yIwNXoI8gAGx0jNILWw7QqgEy+XQ48BQ+TCit39LOqBoLgn90A+knPXi+s/4f7dA==",
+      "tarball": "https://registry.npmjs.org/@abgin/css/-/css-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/glass",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-lx5oIxmdO0ycnV7H6ZWz0vfoZ5bWg8qDX+78byCt4tq29Ooc/9cTgSmtdzLsRtdjw0QMIBnSBVg0yNp8DgfQ/w==",
+      "tarball": "https://registry.npmjs.org/@abgin/glass/-/glass-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/icons",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-U6dq9PSpXlxB82LUhNMyEDx0gAjeQK+xpTB+6MY6TLr1XXOp6ZU2aWbIuXl+kTBLwQRPbJXADohJbEjNZFntUA==",
+      "tarball": "https://registry.npmjs.org/@abgin/icons/-/icons-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/tailwind",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-il92duw975nNHHlfV5RpbHB/BWCcvGqWdHJe+1W/qoK6ibJw0jJrcaBcgD8LDFGZP6B5AlJ+LKNeI+4XP7CEDQ==",
+      "tarball": "https://registry.npmjs.org/@abgin/tailwind/-/tailwind-0.1.2.tgz"
+    },
+    {
+      "name": "@abgin/ui",
+      "version": "0.1.2",
+      "latest": "0.1.2",
+      "integrity": "sha512-+1LnAQESwZ8i658VbhT/adEWehEv19X/gidXTuFDC0HbKOhWamV2n99KQgCZIx4A4+ggOT5bkJmf0UjlGj7dYw==",
+      "tarball": "https://registry.npmjs.org/@abgin/ui/-/ui-0.1.2.tgz"
+    }
+  ],
+  "verificationSource": "Historical reconstruction from the public GitHub release, tag and successful publication run, with npm registry attestations and tarball hashes verified independently."
+}

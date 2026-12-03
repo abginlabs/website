@@ -7,33 +7,31 @@ kind: "guide"
 category: "Getting started"
 order: 0
 sourcePath: "docs/INSTALLATION.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # Installing and using Abgin
 
-Abgin `0.1.0` is a private development candidate. Use the reviewed tarballs to try it in an application.
-The public npm and CDN instructions below apply after publication. To build the source for development, follow
-the [repository setup](../README.md#setup).
+Install the standalone distribution with `npm install @abgin/abgin` or
+[choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
+follow the [repository setup](../README.md#setup).
 
-## Quick Start with the private candidate
+## Quick Start
 
-This example uses Node.js 24.15 or later, npm, and Vite. Create a directory outside an Abgin checkout. Save the
-complete [package.json](../examples/documentation/quick-start/package.json),
+This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
+24.15 or later and npm. Create a directory outside an Abgin checkout and save the complete
+[package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
-there. Obtain `abgin-css-0.1.0.tgz` from the reviewed candidate and compare its digest with the `package-hashes.json`
-supplied with the [candidate handoff](website-handoff/package-candidates.md).
+there. The manifest also pins Vite for the local server and build.
 
-Place the files in this arrangement. npm resolves the `file:` dependency from `package.json`.
+Place the files in this arrangement.
 
 ```text
 my-abgin-app/
   index.html
   package.json
   style.css
-  package-candidates/
-    abgin-css-0.1.0.tgz
 ```
 
 From `my-abgin-app`, run these commands.
@@ -46,36 +44,33 @@ npm run dev
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
 The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
 `data-appearance="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
-HTML and CSS in `dist/`. Keep `package-lock.json` and the relative tarball path together if you repeat the install
-with `npm ci`.
+HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
-[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Put the reviewed
-`abgin-ui-0.1.0.tgz` and `abgin-core-0.1.0.tgz` in `package-candidates/`. Run the following from the same directory.
+[enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Install `@abgin/ui` at
+the same version as `@abgin/css` in `package.json`. For `0.1.2`, run the following from the same directory.
 
 ```sh
-npm pkg set 'dependencies.@abgin/core=file:./package-candidates/abgin-core-0.1.0.tgz' 'dependencies.@abgin/ui=file:./package-candidates/abgin-ui-0.1.0.tgz' 'overrides.@abgin/core=$@abgin/core'
-npm install
+npm install --save-exact @abgin/ui@0.1.2
 npm run dev
 ```
 
 Open `http://127.0.0.1:4314/enhanced.html`. Tab to **Summary** and press Right Arrow to select **Details**.
-The page mounts just the Tabs behavior. The override resolves the UI package's Core dependency to the same
-local tarball. The minimal build command still builds `index.html`. Include `enhanced.html` as a Vite build input
-if you want to deploy the enhanced page as well.
+The page mounts just the Tabs behavior. npm installs the Core dependency required by `@abgin/ui`. The minimal
+build command builds `index.html`. Include `enhanced.html` as a Vite build input if you want to deploy the
+enhanced page as well.
 
-If npm reports a missing tarball, check the `package-candidates/` location and filename. If npm tries to fetch
-an Abgin package from the registry, check the local dependencies and the Core override. If the example looks
-unstyled, use the Vite server URL so it can resolve the package stylesheet.
+If the example looks unstyled, use the Vite server URL so it can resolve the package stylesheet.
 
 ## Choose a package
 
 | You have | Install | Use |
 |---|---|---|
-| A page without a build step (HTML, Blade, Django) | `abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
+| A page without a build step (HTML, Blade, Django) | `@abgin/abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
 | A bundler (Vite, webpack, Rollup) | `@abgin/css`, with `@abgin/ui` for behaviors | Bundled or selective CSS and behavior modules by name |
 | Tailwind CSS 4 | `@abgin/tailwind` (and `@abgin/ui` for behaviors) | `@plugin "@abgin/tailwind";` |
 | Glass beyond CSS | `@abgin/glass` | The loader, lazily (below) |
+| Accessible SVG icons | `@abgin/icons` | [Icon rendering and set adapters](../packages/icons/README.md) |
 
 The runtime modules use ESM and provide TypeScript declarations. Importing a runtime module in Node.js leaves the DOM
 untouched. Initialize behaviors in the browser. Supported Node.js versions can also load the Tailwind plugin through `require()`.
@@ -84,16 +79,17 @@ untouched. Initialize behaviors in the browser. Supported Node.js versions can a
 
 ### Public npm and CDN distribution
 
-After publication, install `@abgin/css@0.1.0` for a bundled application. Add `@abgin/ui@0.1.0` for behaviors.
-Install `@abgin/core@0.1.0` as a direct dependency if your application imports its configuration or lifecycle functions.
+Install `@abgin/css` for a bundled application. Add `@abgin/ui` for behaviors. Install `@abgin/core` as a
+direct dependency if your application imports its configuration or lifecycle functions. Use the same version
+for all Abgin packages in your application.
 
 ```sh
-npm install @abgin/css@0.1.0
+npm install @abgin/css
 ```
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/abgin@0.1.0/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.1.2/dist/css/standard.css">
 ```
 
 ```js
@@ -102,8 +98,8 @@ import "@abgin/css/standard.css";
 
 ### Standalone for plain HTML
 
-Extract the reviewed `abgin-0.1.0.tgz` and copy its entire `package/dist/` directory to `abgin/` beside your HTML.
-If you built from source, copy `packages/abgin/dist/` instead. Use `./abgin/css/standard.css` in a stylesheet link.
+Install `@abgin/abgin` and copy its entire `node_modules/@abgin/abgin/dist/` directory to `abgin/` beside your
+HTML. If you built from source, copy `packages/abgin/dist/`. Use `./abgin/css/standard.css` in a stylesheet link.
 Serve the page over HTTP to use `./abgin/abgin.js` and keep its `chunks/` directory beside the module.
 
 ### Selective CSS with a bundler
@@ -122,18 +118,16 @@ import "@abgin/css/components/modal.css";
 and the [Tailwind setup and compatibility policy](../packages/tailwind/README.md).
 
 Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, or `@abgin/css/prose.css` when you use
-those styles. The matching standalone imports are `abgin/components/code.css`, `abgin/components/kbd.css`, and
-`abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
+those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`, and
+`@abgin/abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
 from the distribution. Code and Kbd are selectable components. [Prose](PROSE.md) is always an explicit import.
 
-For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `abgin/background.css`.
+For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `@abgin/abgin/background.css`.
 With copied files, load `css/background.css` from the distribution. Background works without a script.
 
 ### Tailwind CSS 4
 
-Install `@abgin/tailwind` alongside Tailwind CSS 4. For the private candidate, use `abgin-tailwind-0.1.0.tgz`
-as a local dependency and install the public `tailwindcss` peer. Use the plugin instead of importing the standalone
-Abgin CSS bundle on the same page.
+Install `@abgin/tailwind` alongside its `tailwindcss` peer. Use the plugin to supply Abgin styles on your Tailwind page.
 
 ```css
 @import "tailwindcss";
@@ -207,7 +201,7 @@ await app.ready;
 - **React:** one effect at the root: create a scope, `autoInit(scope)`, dispose the scope in the cleanup (`examples/react`). Strict
   Mode runs it twice; components are mounted once. **Vue:** the same in `onMounted` and `onBeforeUnmount` (`examples/vue`).
 - **Server rendering:** render the markup on the server; start behaviors in the browser after hydration.
-- **Toasts:** `createToaster(scope)` from `@abgin/ui/toast`, or `await app.toaster()` with the `abgin` module.
+- **Toasts:** `createToaster(scope)` from `@abgin/ui/toast`, or `await app.toaster()` with the `@abgin/abgin` module.
 - **Clipboard:** Import `mountClipboard` from `@abgin/ui/clipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.
 
@@ -296,3 +290,8 @@ devices the application supports.
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
 | Dynamic classes are missing | Include complete component names in `selectCss`, or enumerate the Tailwind classes with `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
+
+## Quick Start with the private candidate
+
+The development candidate used private package archives. Select the development candidate in the
+documentation version menu to see its original installation steps.

@@ -6,32 +6,30 @@ The Website is the documentation application for Abgin. It generates static HTML
 
 ## Set up a checkout
 
-Use Node.js `26.13.1` from `.nvmrc` and npm `12.2.2` from `package.json`. Obtain the accepted private candidate ZIP named in `framework.lock.json` from an authorized maintainer or approved private artifact store. Keep the archive outside `public/`. Bootstrap requires Windows `tar` or the `unzip` command on Linux and macOS.
+Use Node.js `26.13.1` from `.nvmrc` and npm `12.2.2` from `package.json`.
 
 ```sh
-node scripts/framework.mjs prepare "<path-to-accepted-candidate.zip>"
 npm ci --ignore-scripts
-npm run candidate:verify-installed
-npm run dev -- --host 127.0.0.1 --port 0
+npm run dev
 ```
 
-Open the printed **Local** URL and go to `/docs/`. If you received the six tarballs with the Website review bundle, you can place its `package-candidates/` beside `package.json` and run `node scripts/framework.mjs verify` before installing. The artifacts stay Git-ignored locally and are outside the static output.
-
-The Website shell uses `@abgin/css@0.1.0` and `@abgin/ui@0.1.0` from npm through the `@abgin/css-release` and `@abgin/ui-release` aliases. These releases provide the shell styles and behaviors used by the site. Documentation metadata, canonical examples, and private synchronization use the accepted candidate archives pinned in `framework.lock.json`.
-
-To try the public standalone release, run `npm install @abgin/abgin@0.1.0` in a separate project.
+Open the printed **Local** URL and go to `/docs/`. The public checkout installs Abgin from npm, including
+`@abgin/abgin`. The dev and build scripts fetch the published archives they need for verification and check them against
+`framework.lock.json`. The downloaded files are Git-ignored and stay outside the static output. To reinstall and verify
+all registered public contexts in one step, run `node scripts/sync/registry-release.mjs hydrate`.
 
 ## Build and check
 
 ```sh
-npm run verify
+npm run build
 npm run search:verify
 npm exec -- playwright install chromium
-npm run test:browser -- --project chromium
+node scripts/sync/verify-release-search.mjs
 npm run preview -- --host 127.0.0.1 --port 0
 ```
 
-`npm run verify` checks the candidate, pinned content, Astro and TypeScript, lint, formatting, and unit tests, then runs the production build. The generated site is in `dist/`. The browser suite serves that directory with Astro Preview. Set `ABGIN_TEST_PORT` if the local test port is occupied.
+The build checks pinned content and package metadata, validates the generated site in `dist/`, and builds the Pagefind
+index. The release search check uses Chromium to verify that Quick Start and the current release are searchable.
 
 Set `ABGIN_SITE_ORIGIN` only when an approved HTTPS origin is available. The candidate pages carry `noindex,nofollow`.
 
@@ -52,9 +50,9 @@ preview prompt when search is opened. Ordinary documentation links remain availa
 `framework.lock.json` pins the package commit, package tree and archive digests. A documentation-only refresh has its own
 approved `documentationRevision` and `documentationSourceTree`. Its portable proof verifies both raw Git commit objects
 and authenticates the Markdown, API data and examples through the documentation tree. The documentation build uses the committed
-`content-snapshot/` and accepted package tarballs without a Core checkout.
+`content-snapshot/` and the verified npm packages without a Core checkout.
 
-`documentation-versions.json` selects the default documentation and records approved contexts. The current development candidate is
+`documentation-versions.json` selects the default documentation and records approved contexts. The current stable release is
 canonical at `/docs/`, with previews under `/examples/`. Additional contexts provide their own lock, verified snapshot and
 installed package artifacts. The build uses those inputs for source links, API metadata and example compilation. A separate
 development context uses `/docs/next/` when it is registered, and other non-default contexts use `/docs/<version>/`.
@@ -66,7 +64,7 @@ registry to generate articles, catalog links, navigation, breadcrumbs, and readi
 package metadata and selected shipped TypeScript signatures. Existing class tables stay in their Core articles.
 
 ```sh
-npm run content:prepare -- --core <core-checkout>
+node scripts/documentation-versions.mjs prepare <id> --core <core-checkout> --include-package-trees
 npm run content:verify
 npm run build
 npm run content:validate
@@ -74,7 +72,7 @@ npm run content:validate
 
 Preparation reads the pinned commit from Git and checks the replacement before changing the snapshot. Build validation
 examines the rendered HTML for missing routes, anchors, and incorrect source or reading links. See the [source inventory](contracts/documentation-source-inventory.md)
-and [contribution guide](CONTRIBUTING.md) to add a supported guide after candidate approval.
+and [contribution guide](CONTRIBUTING.md) to add a supported guide after approval.
 
 ## Changelog
 
@@ -99,11 +97,15 @@ The Code views highlight the verified source at build time. The Copy buttons use
 Readers can select the visible source with JavaScript disabled. Use `npm run build` then `npm run preview` to test the emitted
 preview routes and their dependencies.
 
-The Website includes all 33 component guides, the component catalog, Installation, optional presentation styles, Glass,
+The Website includes the component guides, component catalog, Installation, optional presentation styles, Glass,
 integrations, API reference, and the Changelog. Playground, Showcase, and Sponsors show Under Construction pages.
 
-## CI candidate access
+## CI and private candidates
 
-Public pull requests run a credential-free source check. Full Website verification on the official `main` branch retrieves the approved private candidate with a scoped Artifact Reader token. The workflow verifies the archive digest before extracting candidate packages and uses the checked-in content snapshot. The protected synchronization workflow verifies generated proposals before delivery.
+Public pull requests run a credential-free source check. On official `main`, the public release job installs the recorded
+npm releases and verifies the build and search. For a checkout pinned to a private development candidate, the protected job
+retrieves the approved archive with a scoped Artifact Reader token and verifies its digest before extracting the packages.
+To prepare such a checkout locally, obtain the approved ZIP and run `node scripts/framework.mjs prepare <candidate-zip>`
+before `npm ci --ignore-scripts`.
 
 See the [Website synchronization setup](docs/synchronization-setup.md) for verified Core handoffs, retained release artifacts, and the draft proposal review workflow.

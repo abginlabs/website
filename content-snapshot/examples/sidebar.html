@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-appearance="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sidebar navigation with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/components/shell.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sidebar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/sidebar.css" />
+    <link rel="stylesheet" href="@abgin/css/glass/segmented.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/sidebar.css" />
+    <script type="module" src="./src/catalog/sidebar.ts"></script>
+  </head>
+  <body>
+    <main>
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="./index.html">All examples</a></li>
+          <li><a href="./sidebar.html" aria-current="page">Sidebar navigation</a></li>
+        </ol>
+      </nav>
+      <h1>Sidebar navigation</h1>
+      <p>
+        Collapse the sidebar with the button next to the logo. In the rail, hover or focus an icon to see its label.
+        Switch to Glass to see the same markup as a frosted panel over the artwork. Make the window narrow and the
+        sidebar moves behind a menu button.
+      </p>
+      <div class="example-row" role="group" aria-label="Appearance">
+        <button type="button" class="btn btn-outline" data-appearance-choice="standard" aria-pressed="true">
+          Standard
+        </button>
+        <button type="button" class="btn btn-outline" data-appearance-choice="glass" aria-pressed="false">Glass</button>
+      </div>
+      <section id="sidebar" class="sidebar-example-scene" aria-label="Sidebar example" data-appearance="standard">
+        <div id="shell" class="shell shell-inset">
+          <nav
+            class="sidebar sidebar-floating shell-sidebar"
+            popover
+            id="example-sidebar"
+            aria-label="Workspace"
+            data-material="frosted"
+            data-persist="abgin-example-sidebar"
+          >
+            <div class="sidebar-header">
+              <a class="sidebar-brand" href="#sidebar">
+                <span class="sidebar-example-logo" aria-hidden="true"></span>
+                <span class="sidebar-label">Design awesome <small>Pro workspace</small></span>
+              </a>
+              <button
+                class="btn btn-ghost btn-square btn-sm sidebar-toggle"
+                type="button"
+                aria-label="Collapse sidebar"
+              >
+                <span class="icon" data-icon="collapse" aria-hidden="true"></span>
+              </button>
+            </div>
+            <a class="btn btn-primary sidebar-action" href="#sidebar">
+              <span class="icon" data-icon="plus-round" aria-hidden="true"></span>
+              <span class="sidebar-label">New project</span>
+            </a>
+            <ul class="sidebar-menu">
+              <li>
+                <a class="sidebar-item" href="#sidebar" aria-current="page">
+                  <span class="icon" data-icon="grid" aria-hidden="true"></span>
+                  <span class="sidebar-label">Templates</span>
+                </a>
+              </li>
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="video" aria-hidden="true"></span>
+                  <span class="sidebar-label">Ads maker</span>
+                </a>
+              </li>
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="folder" aria-hidden="true"></span>
+                  <span class="sidebar-label">Projects</span>
+                </a>
+              </li>
+            </ul>
+            <hr />
+            <p class="sidebar-title">Account</p>
+            <ul class="sidebar-menu">
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="bell-round" aria-hidden="true"></span>
+                  <span class="sidebar-label">Notifications</span>
+                </a>
+              </li>
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="people" aria-hidden="true"></span>
+                  <span class="sidebar-label">Members</span>
+                </a>
+              </li>
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="card" aria-hidden="true"></span>
+                  <span class="sidebar-label">Billing</span>
+                  <span class="badge badge-outline badge-success badge-sm sidebar-badge">Trial 7 days left</span>
+                </a>
+              </li>
+              <li>
+                <a class="sidebar-item" href="#sidebar">
+                  <span class="icon" data-icon="receipt" aria-hidden="true"></span>
+                  <span class="sidebar-label">Invoices</span>
+                </a>
+              </li>
+            </ul>
+          </nav>
+          <div class="shell-main sidebar-example-content">
+            <div class="shell-header">
+              <button
+                class="btn btn-ghost btn-square shell-toggle"
+                type="button"
+                popovertarget="example-sidebar"
+                aria-label="Menu"
+              >
+                <span class="icon" data-icon="menu" aria-hidden="true"></span>
+              </button>
+            </div>
+            <h2 id="templates">Templates</h2>
+            <p>Start from a layout your team already likes.</p>
+            <fieldset id="segmented" class="segmented" aria-label="Show templates as">
+              <label class="segmented-item"><input type="radio" name="template-view" value="grid" checked />Grid</label>
+              <label class="segmented-item"><input type="radio" name="template-view" value="list" />List</label>
+              <label class="segmented-item"><input type="radio" name="template-view" value="board" />Board</label>
+            </fieldset>
+            <h3 id="recent">Recently used</h3>
+            <p>The templates you opened this week.</p>
+          </div>
+          <aside class="shell-aside" aria-label="On this page">
+            <div class="sidebar-example-outline">
+              <a class="link" href="#templates">Templates</a>
+              <a class="link" href="#recent">Recently used</a>
+            </div>
+          </aside>
+        </div>
+      </section>
+      <noscript><p>Without JavaScript the sidebar is a list of links and stays expanded.</p></noscript>
+    </main>
+  </body>
+</html>

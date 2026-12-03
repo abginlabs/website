@@ -31,7 +31,11 @@ vi.setConfig({ testTimeout: 45_000 });
 function makeCheckout() {
   const root = mkdtempSync(join(realpathSync(tmpdir()), "abgin-version-test-"));
   roots.push(root);
-  return copyFixtureBase(root);
+  copyFixtureBase(root);
+  if (!readDocumentationVersions(root).development) {
+    createSyntheticVersion(root, { status: "development candidate", frameworkVersion: "0.1.99" });
+  }
+  return root;
 }
 
 function changeRegistry(root, change, check) {
@@ -73,28 +77,36 @@ afterAll(() => {
   }
 });
 
-test("keeps the accepted default candidate separate from public release metadata", () => {
+test("keeps private documentation separate from public release metadata", () => {
   const available = readDocumentationVersions();
+  const { development } = readDocumentationVersions(fixtureRoot);
   expect(available.contexts).toContain(available.default);
-  expect(available.development).toBe(available.default);
   expect(available.default).toMatchObject({
-    status: "development candidate",
     docsNamespace: "/docs/",
     exampleNamespace: "/examples/",
-    report: { componentGuides: 33 },
   });
-  expect(available.default.release).toBeUndefined();
+  expect(development.status).toBe("development candidate");
+  expect(development.release).toBeUndefined();
+  if (available.default.status === "stable") {
+    expect(available.latestStable).toBe(available.default);
+    expect(available.default.release?.tag).toBe(`v${available.default.lock.frameworkVersion}`);
+  } else {
+    expect(available.development).toBe(available.default);
+    expect(available.default.release).toBeUndefined();
+  }
   expect(documentationVersionReport(available).versions).toHaveLength(available.contexts.length);
 });
 
 test("isolates overlapping articles, example bytes, packed metadata, and the installed package path", () => {
   const versions = readDocumentationVersions(fixtureRoot);
-  const [active, archived] = versions.contexts;
+  const active = versions.default;
+  const archived = versions.contexts.find(({ id }) => id === fixture.id);
+  const componentGuides = active.report.componentGuides - 1;
   expect(archived).toMatchObject({
     status: "archived",
     docsNamespace: "/docs/0.0.9/",
     exampleNamespace: "/examples/fixture-archive/",
-    report: { componentGuides: 32 },
+    report: { componentGuides },
   });
   expect(archived.identities.documentation.revision).not.toBe(
     active.identities.documentation.revision,
@@ -111,7 +123,9 @@ test("isolates overlapping articles, example bytes, packed metadata, and the ins
   expect(() =>
     createReferenceMetadata(archived).getComponentReference(fixture.missingComponent),
   ).toThrow(/No packed Abgin/);
-  expect(verifyReferenceMetadata(archived.registry, archived).componentGuides).toBe(32);
+  expect(verifyReferenceMetadata(archived.registry, archived).componentGuides).toBe(
+    componentGuides,
+  );
   const archiveCss = archived.resolvePackage("@abgin/css/abgin.css");
   expect(archiveCss).not.toBe(active.resolvePackage("@abgin/css/abgin.css"));
   expect(readFileSync(archiveCss, "utf8")).toContain(fixture.cssMarker);
@@ -183,28 +197,28 @@ test.each([
   [
     "an example namespace collision",
     (config) => {
-      config.versions[1].id = "assets";
+      config.versions.find(({ id }) => id === fixture.id).id = "assets";
     },
     /Invalid documentation version/,
   ],
   [
     "an unsafe route identifier",
     (config) => {
-      config.versions[1].id = "../unverified";
+      config.versions.find(({ id }) => id === fixture.id).id = "../unverified";
     },
     /Invalid documentation version/,
   ],
   [
     "a portable root outside its identifier",
     (config) => {
-      config.versions[1].root = "../../abgin";
+      config.versions.find(({ id }) => id === fixture.id).root = "../../abgin";
     },
     /Invalid documentation version/,
   ],
   [
     "release metadata on a private candidate",
     (config) => {
-      config.versions[0].release = { tag: "v0.1.0" };
+      config.versions.find(({ id }) => id === config.development).release = { tag: "v0.1.0" };
     },
     /cannot carry public release metadata/,
   ],
@@ -233,8 +247,8 @@ test("rejects a missing version-specific tarball, snapshot, or a proof supplied 
 }, 60_000);
 
 test("rejects current installed CSS substituted into the archived installation", () => {
-  const { contexts } = readDocumentationVersions(fixtureRoot);
-  const [active, archived] = contexts;
+  const { contexts, default: active } = readDocumentationVersions(fixtureRoot);
+  const archived = contexts.find(({ id }) => id === fixture.id);
   const archivedCss = archived.resolvePackage("@abgin/css/abgin.css");
   const original = readFileSync(archivedCss);
   try {

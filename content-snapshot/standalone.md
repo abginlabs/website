@@ -2,23 +2,22 @@
 id: "standalone"
 route: "/docs/integrations/standalone/"
 title: "Standalone distribution"
-description: "Use abgin to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes minified stylesheets, a browser-ready ES module, and the chunks it loads on demand."
+description: "Use @abgin/abgin to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes minified stylesheets, a browser-ready ES module, and the chunks it loads on demand."
 kind: "guide"
 category: "Integrations"
-order: 39
+order: 48
 sourcePath: "packages/abgin/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
-# abgin
+# @abgin/abgin
 
-Use `abgin` to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes
+Use `@abgin/abgin` to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes
 minified stylesheets, a browser-ready ES module, and the chunks it loads on demand.
 
-To use the `0.1.0` release candidate, build the workspace with `pnpm run build` and copy
-`packages/abgin/dist/` to an `abgin/` directory beside your page. Serve both over HTTP.
-Public npm and CDN distribution require [release approval](../../docs/RELEASE_READINESS.md).
+Install the package with `npm install @abgin/abgin` and copy its `dist/` directory to an `abgin/` directory
+beside your page. For a build from source, use `packages/abgin/dist/`. Serve both over HTTP.
 
 ## Stylesheets
 
@@ -41,8 +40,8 @@ The CSS styles native elements such as popovers and dialogs. Use the
 behaviors, compatibility helpers, and toasts.
 
 Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, or `css/background.css` to opt in to
-those styles. The package exports the same files as `abgin/components/code.css`, `abgin/components/kbd.css`,
-`abgin/prose.css`, and `abgin/background.css`.
+those styles. The package exports the same files as `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
+`@abgin/abgin/prose.css`, and `@abgin/abgin/background.css`.
 
 ## The module
 
@@ -67,7 +66,7 @@ the code for each behavior from the neighboring `chunks/` directory when the pag
   `start({ glass: true })`. The engine starts when a visible surface and the device meet its loading conditions.
   Tests can opt in to software rendering with `start({ glass: { allowSoftware: true } })`.
 - A local [Background scene](../../docs/BACKGROUND.md#using-the-image-with-optical-glass) can use its visible image
-  or picture as a backdrop source. Load `abgin/background.css` explicitly and put `data-backdrop-source` on the
+  or picture as a backdrop source. Load `@abgin/abgin/background.css` explicitly and put `data-backdrop-source` on the
   media. Unsupported compositions use CSS Glass.
 - Keep `chunks/` beside `abgin.js` when copying or serving the distribution.
 

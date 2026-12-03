@@ -1,0 +1,110 @@
+/* As in iOS Settings: in light the page is gray and the rows white; in dark the page is the darkest and the rows a
+   step lighter. */
+.settings-example-page {
+  background-color: light-dark(
+    color-mix(in oklab, var(--ab-color-base-content) 6%, var(--ab-color-base-100)),
+    var(--ab-color-base-100)
+  );
+}
+
+.settings-example-page > main {
+  max-inline-size: 42rem;
+  margin-inline: auto;
+  padding-block: 0 6rem;
+}
+
+.settings-example-page .list {
+  --ab-list-bg: light-dark(
+    var(--ab-color-base-100),
+    color-mix(in oklab, var(--ab-color-base-content) 9%, var(--ab-color-base-100))
+  );
+}
+
+.settings-example {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+}
+
+.settings-example .list-section + .list-section {
+  margin-block-start: 0;
+}
+
+.settings-example-search {
+  --ab-search-bg: color-mix(in oklab, var(--ab-color-base-content) 11%, var(--ab-color-base-100));
+
+  margin-block-end: 1.5rem;
+}
+
+.settings-example-avatar {
+  --ab-list-leading-size: 3.75rem;
+  --ab-list-leading-radius: 50%;
+  --ab-list-leading-bg: linear-gradient(160deg, oklch(0.78 0.12 220), oklch(0.55 0.2 270));
+  --ab-list-leading-color: white;
+
+  background: var(--ab-list-leading-bg);
+  font-size: 1.375rem;
+  font-weight: 600;
+}
+
+.settings-example-profile {
+  --ab-private-list-rule: 5.75rem;
+}
+
+.settings-example-profile .list-title {
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.settings-example-sheet {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.settings-example-sheet .list {
+  --ab-list-bg: color-mix(in oklab, var(--ab-color-base-content) 6%, transparent);
+  --ab-list-radius: calc(var(--ab-sheet-radius) - var(--ab-sheet-padding));
+}
+
+.settings-example-avatar-large {
+  display: grid;
+  flex: none;
+  place-items: center;
+  align-self: center;
+  inline-size: 5.5rem;
+  block-size: 5.5rem;
+  border-radius: 50%;
+  background: linear-gradient(160deg, oklch(0.78 0.12 220), oklch(0.55 0.2 270));
+  color: white;
+  font-size: 2rem;
+  font-weight: 600;
+}
+
+.settings-example-name {
+  flex: none;
+  margin: 0 0 0.5rem;
+  font-size: 1.375rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.settings-tile-orange {
+  --ab-list-leading-bg: oklch(0.72 0.17 55);
+}
+
+.settings-tile-blue {
+  --ab-list-leading-bg: oklch(0.6 0.19 255);
+}
+
+.settings-tile-red {
+  --ab-list-leading-bg: oklch(0.63 0.22 25);
+}
+
+.settings-tile-purple {
+  --ab-list-leading-bg: oklch(0.55 0.2 285);
+}
+
+.settings-tile-gray {
+  --ab-list-leading-bg: oklch(0.6 0.02 260);
+}

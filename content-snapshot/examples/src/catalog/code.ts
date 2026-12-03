@@ -1,5 +1,8 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { mountClipboard } from "@abgin/ui/clipboard";
+import { drawIcons } from "./icons.ts";
+
+drawIcons();
 
 const scope = createScope();
 const source = document.querySelector<HTMLElement>("#canonical-source")!;

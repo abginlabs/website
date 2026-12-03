@@ -7,13 +7,13 @@ import { readChangelog, verifyChangelogAdvancement } from "../../scripts/changel
 import { gitObjectId } from "../../scripts/content-source.mjs";
 import { readDocumentationVersions } from "../../scripts/documentation-versions.mjs";
 import { applyContextUpdate, planContextUpdate } from "../../scripts/sync/contexts.mjs";
-import { copyFixtureBase } from "../fixtures/documentation-version.mjs";
+import { copyFixtureBase, createSyntheticVersion } from "../fixtures/documentation-version.mjs";
 
 const guide = "docs/INSTALLATION.md";
 const hash = (value) => createHash("sha256").update(value).digest("hex");
 
 function nextCandidate(root, marker) {
-  const { default: context } = readDocumentationVersions(root);
+  const { development: context } = readDocumentationVersions(root);
   const { lock, identities } = context;
   const proof = JSON.parse(readFileSync(join(context.snapshotRoot, "source-proof.json"), "utf8"));
   const sourceFiles = new Map([...context.articleSources, ...context.sources]);
@@ -87,7 +87,7 @@ function nextCandidate(root, marker) {
     sourceInventory: { documentationSourceObjects },
     proof,
     packageInputs: new Map(
-      packageReference.map(({ name, path }) => [name, readFileSync(join(root, path))]),
+      packageReference.map(({ name, path }) => [name, readFileSync(join(context.root, path))]),
     ),
     packageProofs,
     sourceFiles,
@@ -99,22 +99,31 @@ test("applies a portable candidate handoff and records safe retries across later
   const root = mkdtempSync(join(tmpdir(), "abgin-sync-context-test-"));
   try {
     copyFixtureBase(root);
+    if (!readDocumentationVersions(root).development) {
+      createSyntheticVersion(root, { status: "development candidate", frameworkVersion: "0.1.99" });
+    }
     const baseline = readDocumentationVersions(root);
     const registry = readFileSync(join(root, "documentation-versions.json"));
     const handoff = nextCandidate(root, "Document the isolated installation example.");
     const first = planContextUpdate(root, handoff);
-    expect(first).toMatchObject({ contextId: "candidate", contextRoot: ".", duplicate: false });
+    expect(first).toMatchObject({
+      contextId: baseline.development.id,
+      contextRoot: baseline.development.configuredRoot,
+      duplicate: false,
+    });
     expect(() =>
       planContextUpdate(root, handoff, { releaseContextId: "synthetic-release" }),
     ).toThrow(/cannot authorize/);
     await applyContextUpdate(root, handoff, first);
     const updated = readDocumentationVersions(root);
-    expect(updated.default.identities.package).toEqual(baseline.default.identities.package);
-    expect(updated.default.lock.handoffArchive).toEqual(baseline.default.lock.handoffArchive);
-    expect(updated.default.identities.documentation).toEqual(
+    expect(updated.development.identities.package).toEqual(baseline.development.identities.package);
+    expect(updated.development.lock.handoffArchive).toEqual(
+      baseline.development.lock.handoffArchive,
+    );
+    expect(updated.development.identities.documentation).toEqual(
       handoff.manifest.documentation.proposed,
     );
-    expect(updated.default.articleSources.get(guide)).toEqual(handoff.sourceFiles.get(guide));
+    expect(updated.development.articleSources.get(guide)).toEqual(handoff.sourceFiles.get(guide));
     expect(readFileSync(join(root, "documentation-versions.json"))).toEqual(registry);
     expect((await readChangelog(updated)).source.gitObject).toEqual(
       (await readChangelog(baseline)).source.gitObject,

@@ -5,18 +5,16 @@ title: "Configuration and lifecycle"
 description: "Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are safe to import during server rendering. Functions check or use browser capabilities when called."
 kind: "guide"
 category: "API reference"
-order: 41
+order: 50
 sourcePath: "packages/core/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # @abgin/core
 
 Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are
 safe to import during server rendering. Functions check or use browser capabilities when called.
-
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md).
 
 ## Entry points
 

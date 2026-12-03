@@ -2,36 +2,42 @@ import { readFileSync, writeFileSync, mkdtempSync, rmdirSync, rmSync } from "nod
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { candidateStatus } from "../../scripts/content-source.mjs";
 import { readFrameworkLock, verifyCandidate } from "../../scripts/framework.mjs";
 
-describe("accepted candidate", () => {
-  it("records the six private packages and validates each tarball", () => {
-    const lock = readFrameworkLock();
-    expect(Object.keys(lock.packages)).toHaveLength(6);
+const rootStatuses = [candidateStatus, "stable"];
+
+describe("accepted framework packages", () => {
+  it("records the approved package set and validates each tarball", () => {
+    const lock = readFrameworkLock(undefined, rootStatuses);
+    const privateCandidate = lock.releaseStatus === candidateStatus;
+    expect(Object.keys(lock.packages)).toHaveLength(privateCandidate ? 6 : 7);
     for (const [name, path] of Object.entries<string>(lock.packageTarballs)) {
-      const candidate = verifyCandidate(lock, name, readFileSync(path));
-      expect(candidate.manifest.private).toBe(true);
-      expect(candidate.manifest.name).toBe(name);
+      const { manifest } = verifyCandidate(lock, name, readFileSync(path));
+      expect(manifest.private === true).toBe(privateCandidate);
+      expect(manifest.name).toBe(name);
     }
   });
 
   it("rejects a separate documentation revision without its tree", () => {
-    const lock = readFrameworkLock();
+    const lock = readFrameworkLock(undefined, rootStatuses);
     const directory = mkdtempSync(join(tmpdir(), "abgin-lock-test-"));
     const file = join(directory, "framework.lock.json");
     try {
       const legacy = { ...lock, documentationRevision: "a".repeat(40) };
       delete legacy.documentationSourceTree;
       writeFileSync(file, JSON.stringify(legacy));
-      expect(() => readFrameworkLock(file)).toThrow(/requires documentationSourceTree/);
+      expect(() => readFrameworkLock(file, rootStatuses)).toThrow(
+        /requires documentationSourceTree/,
+      );
     } finally {
       rmSync(file);
       rmdirSync(directory);
     }
   });
 
-  it("rejects a modified candidate", () => {
-    const lock = readFrameworkLock();
+  it("rejects a modified tarball", () => {
+    const lock = readFrameworkLock(undefined, rootStatuses);
     const name = "@abgin/core";
     const bytes = readFileSync(lock.packageTarballs[name]);
     bytes[0] ^= 1;

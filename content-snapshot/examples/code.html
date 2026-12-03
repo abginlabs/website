@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/abgin.css" />
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
   </head>
   <body>
@@ -58,6 +59,27 @@ configure({
         </div>
         <p id="copy-status" role="status" aria-atomic="true" dir="auto"></p>
         <p>Select the final code to copy it manually if your browser blocks Clipboard access.</p>
+      </section>
+      <section id="icon" aria-labelledby="icon-title">
+        <h2 id="icon-title">Add icons from any set</h2>
+        <p>The same class sizes and colors an inline SVG, an image, or an icon font.</p>
+        <p>
+          <button class="btn btn-primary" type="button">
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>
+            New project
+          </button>
+          <a class="btn btn-ghost" href="./index.html">
+            All examples
+            <span class="icon icon-flip" data-icon="chevron-forward" aria-hidden="true"></span>
+          </a>
+          <button class="btn btn-ghost btn-square" type="button" aria-label="Notifications">
+            <span class="icon icon-lg" data-icon="bell" aria-hidden="true"></span>
+          </button>
+        </p>
+        <p>
+          <span class="icon icon-success" data-icon="check" aria-hidden="true"></span>
+          The build passed.
+        </p>
       </section>
       <section id="kbd" aria-labelledby="kbd-title">
         <h2 id="kbd-title">Show a keyboard shortcut</h2>

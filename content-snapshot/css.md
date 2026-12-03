@@ -7,17 +7,16 @@ kind: "guide"
 category: "Styling and customization"
 order: 2
 sourcePath: "packages/css/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # @abgin/css
 
 Design tokens, themes, base styles, component CSS, the CSS Glass material, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). The
-[component reference](../../docs/components/README.md) covers all 33 components.
+See the [component reference](../../docs/components/README.md) for bundled and selectable components.
 
 ## Entry points
 

@@ -8,9 +8,9 @@ category: "Components"
 group: "Form controls"
 order: 12
 sourcePath: "docs/components/select.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 componentId: "select"
 optional: false
 ---

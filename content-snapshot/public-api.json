@@ -2,7 +2,7 @@
   "schema": "abgin-public-api/1",
   "packages": [
     {
-      "name": "abgin",
+      "name": "@abgin/abgin",
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",
@@ -302,6 +302,45 @@
       }
     },
     {
+      "name": "@abgin/icons",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./element": {
+          "types": "./dist/element.d.ts",
+          "default": "./dist/element.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "declarations": {
+        ".": [
+          "FontAwesomeDefinition",
+          "IconAttributes",
+          "IconColor",
+          "IconData",
+          "IconNode",
+          "IconOptions",
+          "IconSet",
+          "IconSetOptions",
+          "IconSetPreset",
+          "IconSize",
+          "IconSource",
+          "createIconSet",
+          "fontAwesome",
+          "hugeicons",
+          "isIconData",
+          "lucide",
+          "renderIcon"
+        ],
+        "./element": [
+          "IconElementOptions",
+          "defineIconElement"
+        ]
+      }
+    },
+    {
       "name": "@abgin/tailwind",
       "exports": {
         ".": {
@@ -327,6 +366,10 @@
         "./announce": {
           "types": "./dist/announce.d.ts",
           "default": "./dist/announce.js"
+        },
+        "./appbar": {
+          "types": "./dist/appbar.d.ts",
+          "default": "./dist/appbar.js"
         },
         "./auto": {
           "types": "./dist/auto.d.ts",
@@ -381,6 +424,18 @@
           "types": "./dist/position.d.ts",
           "default": "./dist/position.js"
         },
+        "./sheet": {
+          "types": "./dist/sheet.d.ts",
+          "default": "./dist/sheet.js"
+        },
+        "./sidebar": {
+          "types": "./dist/sidebar.d.ts",
+          "default": "./dist/sidebar.js"
+        },
+        "./tabbar": {
+          "types": "./dist/tabbar.d.ts",
+          "default": "./dist/tabbar.js"
+        },
         "./tabs": {
           "types": "./dist/tabs.d.ts",
           "default": "./dist/tabs.js"
@@ -403,6 +458,9 @@
           "AnnounceOptions",
           "Announcer",
           "createAnnouncer"
+        ],
+        "./appbar": [
+          "appbar"
         ],
         "./auto": [
           "Auto",
@@ -490,6 +548,21 @@
           "parsePlacement",
           "supportsAnchors"
         ],
+        "./sheet": [
+          "SheetDetail",
+          "setExpanded",
+          "sheet"
+        ],
+        "./sidebar": [
+          "SidebarToggleDetail",
+          "setCollapsed",
+          "sidebar"
+        ],
+        "./tabbar": [
+          "TabbarDetail",
+          "setMinimized",
+          "tabbar"
+        ],
         "./tabs": [
           "TabSelectDetail",
           "select",
@@ -536,6 +609,16 @@
       "alert-soft",
       "alert-success",
       "alert-warning"
+    ],
+    "appbar": [
+      "appbar",
+      "appbar-button",
+      "appbar-group",
+      "appbar-large-title",
+      "appbar-leading",
+      "appbar-scrolled",
+      "appbar-title",
+      "appbar-trailing"
     ],
     "badge": [
       "badge",
@@ -665,6 +748,25 @@
       "field-xl",
       "field-xs"
     ],
+    "icon": [
+      "icon",
+      "icon-accent",
+      "icon-error",
+      "icon-flip",
+      "icon-info",
+      "icon-lg",
+      "icon-mask",
+      "icon-md",
+      "icon-neutral",
+      "icon-primary",
+      "icon-secondary",
+      "icon-sm",
+      "icon-spin",
+      "icon-success",
+      "icon-warning",
+      "icon-xl",
+      "icon-xs"
+    ],
     "input": [
       "input",
       "input-accent",
@@ -709,6 +811,21 @@
       "link-secondary",
       "link-success",
       "link-warning"
+    ],
+    "list": [
+      "list",
+      "list-check",
+      "list-chevron",
+      "list-content",
+      "list-footer",
+      "list-header",
+      "list-item",
+      "list-leading",
+      "list-plain",
+      "list-section",
+      "list-subtitle",
+      "list-title",
+      "list-trailing"
     ],
     "menu": [
       "menu",
@@ -809,6 +926,35 @@
       "range-xl",
       "range-xs"
     ],
+    "search": [
+      "search",
+      "search-clear",
+      "search-icon",
+      "search-input",
+      "search-lg",
+      "search-md",
+      "search-sm",
+      "search-xl",
+      "search-xs"
+    ],
+    "segmented": [
+      "segmented",
+      "segmented-accent",
+      "segmented-block",
+      "segmented-error",
+      "segmented-info",
+      "segmented-item",
+      "segmented-lg",
+      "segmented-md",
+      "segmented-neutral",
+      "segmented-primary",
+      "segmented-secondary",
+      "segmented-sm",
+      "segmented-success",
+      "segmented-warning",
+      "segmented-xl",
+      "segmented-xs"
+    ],
     "select": [
       "select",
       "select-accent",
@@ -827,6 +973,47 @@
       "select-xl",
       "select-xs"
     ],
+    "sheet": [
+      "sheet",
+      "sheet-body",
+      "sheet-button",
+      "sheet-expanded",
+      "sheet-grabber",
+      "sheet-header",
+      "sheet-medium",
+      "sheet-title"
+    ],
+    "shell": [
+      "shell",
+      "shell-aside",
+      "shell-header",
+      "shell-inset",
+      "shell-main",
+      "shell-sidebar",
+      "shell-toggle"
+    ],
+    "sidebar": [
+      "sidebar",
+      "sidebar-action",
+      "sidebar-badge",
+      "sidebar-brand",
+      "sidebar-collapsed",
+      "sidebar-floating",
+      "sidebar-footer",
+      "sidebar-group",
+      "sidebar-header",
+      "sidebar-item",
+      "sidebar-label",
+      "sidebar-lg",
+      "sidebar-md",
+      "sidebar-menu",
+      "sidebar-sm",
+      "sidebar-sticky",
+      "sidebar-title",
+      "sidebar-toggle",
+      "sidebar-xl",
+      "sidebar-xs"
+    ],
     "spinner": [
       "spinner",
       "spinner-lg",
@@ -834,6 +1021,17 @@
       "spinner-sm",
       "spinner-xl",
       "spinner-xs"
+    ],
+    "tabbar": [
+      "tabbar",
+      "tabbar-accessory",
+      "tabbar-badge",
+      "tabbar-dock",
+      "tabbar-fixed",
+      "tabbar-item",
+      "tabbar-label",
+      "tabbar-minimized",
+      "tabbar-search"
     ],
     "table": [
       "table",
@@ -1037,6 +1235,12 @@
     "--ab-alert-fg",
     "--ab-alert-radius",
     "--ab-alert-text",
+    "--ab-appbar-bg",
+    "--ab-appbar-button-size",
+    "--ab-appbar-edge",
+    "--ab-appbar-height",
+    "--ab-appbar-inset",
+    "--ab-appbar-shadow",
     "--ab-background-color",
     "--ab-background-image",
     "--ab-background-position",
@@ -1173,6 +1377,10 @@
     "--ab-glass-morph-radius",
     "--ab-glass-morph-width",
     "--ab-glass-radius",
+    "--ab-icon-align",
+    "--ab-icon-color",
+    "--ab-icon-size",
+    "--ab-icon-src",
     "--ab-input-bg",
     "--ab-input-border",
     "--ab-input-color",
@@ -1189,12 +1397,24 @@
     "--ab-leading-tight",
     "--ab-link-color",
     "--ab-link-text",
+    "--ab-list-bg",
+    "--ab-list-gap",
+    "--ab-list-leading-bg",
+    "--ab-list-leading-color",
+    "--ab-list-leading-radius",
+    "--ab-list-leading-size",
+    "--ab-list-padding",
+    "--ab-list-pressed",
+    "--ab-list-radius",
+    "--ab-list-row-height",
+    "--ab-list-separator",
     "--ab-material-adaptivity",
     "--ab-material-bar-fill",
     "--ab-material-bar-thickness",
     "--ab-material-blur",
     "--ab-material-brightness",
     "--ab-material-color-opacity",
+    "--ab-material-contrast",
     "--ab-material-control-fill",
     "--ab-material-control-thickness",
     "--ab-material-dim",
@@ -1351,6 +1571,20 @@
     "--ab-range-track",
     "--ab-range-track-size",
     "--ab-scroll-gutter",
+    "--ab-search-bg",
+    "--ab-search-font-size",
+    "--ab-search-height",
+    "--ab-search-radius",
+    "--ab-search-shadow",
+    "--ab-segmented-bg",
+    "--ab-segmented-color",
+    "--ab-segmented-content",
+    "--ab-segmented-font-size",
+    "--ab-segmented-height",
+    "--ab-segmented-inset",
+    "--ab-segmented-padding",
+    "--ab-segmented-radius",
+    "--ab-segmented-shadow",
     "--ab-select-bg",
     "--ab-select-border",
     "--ab-select-color",
@@ -1361,6 +1595,41 @@
     "--ab-select-radius",
     "--ab-select-target",
     "--ab-select-text",
+    "--ab-sheet-bg",
+    "--ab-sheet-button-bg",
+    "--ab-sheet-button-shadow",
+    "--ab-sheet-inset",
+    "--ab-sheet-medium",
+    "--ab-sheet-padding",
+    "--ab-sheet-radius",
+    "--ab-sheet-scrim",
+    "--ab-sheet-shadow",
+    "--ab-sheet-size",
+    "--ab-sheet-top",
+    "--ab-shell-aside-width",
+    "--ab-shell-gap",
+    "--ab-shell-height",
+    "--ab-shell-scrim",
+    "--ab-sidebar-badge-margin",
+    "--ab-sidebar-bg",
+    "--ab-sidebar-border",
+    "--ab-sidebar-brand-size",
+    "--ab-sidebar-current-bg",
+    "--ab-sidebar-current-fg",
+    "--ab-sidebar-fg",
+    "--ab-sidebar-font-size",
+    "--ab-sidebar-gap",
+    "--ab-sidebar-height",
+    "--ab-sidebar-icon-size",
+    "--ab-sidebar-inset",
+    "--ab-sidebar-item-bg",
+    "--ab-sidebar-item-radius",
+    "--ab-sidebar-muted",
+    "--ab-sidebar-padding",
+    "--ab-sidebar-radius",
+    "--ab-sidebar-rail-width",
+    "--ab-sidebar-shadow",
+    "--ab-sidebar-width",
     "--ab-space",
     "--ab-spinner-size",
     "--ab-spring-bouncy",
@@ -1378,6 +1647,20 @@
     "--ab-state-active-mix",
     "--ab-state-hover-mix",
     "--ab-state-soft-mix",
+    "--ab-tabbar-bg",
+    "--ab-tabbar-bottom",
+    "--ab-tabbar-current",
+    "--ab-tabbar-fg",
+    "--ab-tabbar-gap",
+    "--ab-tabbar-height",
+    "--ab-tabbar-icon-size",
+    "--ab-tabbar-inset",
+    "--ab-tabbar-label-size",
+    "--ab-tabbar-lens",
+    "--ab-tabbar-margin",
+    "--ab-tabbar-max-width",
+    "--ab-tabbar-mini-height",
+    "--ab-tabbar-shadow",
     "--ab-table-border",
     "--ab-table-font-size",
     "--ab-table-padding-block",

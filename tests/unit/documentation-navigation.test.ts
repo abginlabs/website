@@ -36,7 +36,7 @@ describe("documentation navigation", () => {
     expect(getDocumentationIndexLinks().map(({ route }) => route)).toContain("/docs/components/");
   });
 
-  it("keeps all 33 components in the seven catalog groups", () => {
+  it("keeps every registered component in the seven catalog groups", () => {
     const { navigation } = buildDocumentationNavigation(documentationEntries);
     const components = navigation.find((item) => item.title === "Components");
     if (!components || "route" in components) throw new Error("Missing component Menu");
@@ -51,7 +51,12 @@ describe("documentation navigation", () => {
         "Optional presentation components",
       ],
     );
-    expect(links(components.items)).toHaveLength(34);
+    const componentRoutes = documentationEntries
+      .filter(({ kind }) => kind === "component")
+      .map(({ route }) => route);
+    expect(links(components.items).toSorted()).toEqual(
+      ["/docs/components/", ...componentRoutes].toSorted(),
+    );
     expect(navContains(components, "/docs/components/tooltip/")).toBe(true);
     expect(navContains(components, "/docs/api/")).toBe(false);
   });

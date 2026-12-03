@@ -5,11 +5,11 @@ title: "Optical renderer"
 description: "The optional optical renderer for CSS Glass. It applies WebGL 2 refraction, magnification, and edge lighting over eligible image, video, and canvas sources. The engine tracks visibility, source content, and geometry. CSS Glass remains available on surfaces the renderer cannot draw."
 kind: "guide"
 category: "Glass and rendering"
-order: 38
+order: 47
 sourcePath: "packages/glass/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # @abgin/glass
 
@@ -18,8 +18,7 @@ over eligible image, video, and canvas sources. The engine tracks visibility, so
 CSS Glass remains available on surfaces the renderer cannot draw.
 
 The runtime depends only on `@abgin/core`. The WebGL backend creates a GPU context when an eligible surface needs one.
-The engine adapts material and rendering quality and loads motion only where used. This package is a `0.1.0`
-[release candidate](../../docs/RELEASE_READINESS.md).
+The engine adapts material and rendering quality and loads motion only where used.
 
 ## Entry points
 

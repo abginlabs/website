@@ -12,7 +12,11 @@ import {
   verifyCandidate,
   verifyPackageInstall,
 } from "../../scripts/framework.mjs";
-import { coreGitUrl, historicalCoreGitUrl } from "../../scripts/repository-identity.mjs";
+import {
+  coreGitUrl,
+  coreRepositoryId,
+  historicalCoreGitUrl,
+} from "../../scripts/repository-identity.mjs";
 
 const websiteRoot = fileURLToPath(new URL("../../", import.meta.url));
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + "\n");
@@ -53,13 +57,16 @@ export function copyFixtureBase(destination, source = websiteRoot) {
   const root = resolve(destination);
   assertIsolated(root);
   mkdirSync(root, { recursive: true });
-  for (const path of ["framework.lock.json", "content-snapshot", "package-candidates"]) {
-    cpSync(join(source, path), join(root, path), { recursive: true });
-  }
   const registry = JSON.parse(readFileSync(join(source, registryFile), "utf8"));
   const primary = registry.versions.find(({ root }) => root === ".");
-  if (!primary || primary.status !== "development candidate") {
-    throw new Error("The fixture needs the independently installed root candidate.");
+  if (!primary || !["development candidate", "stable"].includes(primary.status)) {
+    throw new Error("The fixture needs the independently installed root documentation context.");
+  }
+  const lock = readFrameworkLock(join(source, "framework.lock.json"), [candidateStatus, "stable"]);
+  cpSync(join(source, "framework.lock.json"), join(root, "framework.lock.json"));
+  cpSync(join(source, "content-snapshot"), join(root, "content-snapshot"), { recursive: true });
+  if (lock.registryPublication) {
+    cpSync(join(source, "registry-publication.json"), join(root, "registry-publication.json"));
   }
   save(
     root,
@@ -67,13 +74,14 @@ export function copyFixtureBase(destination, source = websiteRoot) {
     json({
       schemaVersion: registry.schemaVersion,
       default: primary.id,
-      development: primary.id,
+      ...(primary.status === "stable" ? { latestStable: primary.id } : { development: primary.id }),
       versions: [primary],
     }),
   );
-  const lock = readFrameworkLock(join(root, "framework.lock.json"));
   for (const [name, file] of Object.entries(lock.packageTarballs)) {
-    installMembers(root, name, verifyCandidate(lock, name, readFileSync(join(root, file))).members);
+    const bytes = readFileSync(join(source, file));
+    installMembers(root, name, verifyCandidate(lock, name, bytes).members);
+    save(root, file, bytes);
   }
   return root;
 }
@@ -108,9 +116,15 @@ function tarball(members) {
 }
 
 function syntheticPackages(base, destination, lock, search) {
-  for (const [name, path] of Object.entries(base.lock.packageTarballs)) {
+  lock.packageTarballs = {};
+  lock.packageHashes = {};
+  lock.packages = {};
+  for (const [sourceName, path] of Object.entries(base.lock.packageTarballs)) {
+    if (!lock.registryPublication && sourceName === "@abgin/icons") continue;
+    const name = !lock.registryPublication && sourceName === "@abgin/abgin" ? "abgin" : sourceName;
     const initial = readFileSync(join(base.root, path));
-    const { members, manifest } = verifyCandidate(base.lock, name, initial);
+    const { members, manifest } = verifyCandidate(base.lock, sourceName, initial);
+    manifest.name = name;
     manifest.version = lock.frameworkVersion;
     manifest.private = lock.releaseStatus === candidateStatus;
     members.set("package.json", json(manifest));
@@ -142,10 +156,7 @@ function syntheticPackages(base, destination, lock, search) {
     const artifact = tarball(members);
     const sha256 = digest("sha256", artifact);
     const sha512 = digest("sha512", artifact);
-    const file = path.replace(
-      `-${base.lock.frameworkVersion}.tgz`,
-      `-${lock.frameworkVersion}.tgz`,
-    );
+    const file = `package-candidates/${name.replace("@", "").replace("/", "-")}-${lock.frameworkVersion}.tgz`;
     lock.packageTarballs[name] = file;
     lock.packageHashes[name] = {
       sha256,
@@ -153,7 +164,7 @@ function syntheticPackages(base, destination, lock, search) {
       integrity: "sha512-" + Buffer.from(sha512, "hex").toString("base64"),
     };
     lock.packages[name] = {
-      ...lock.packages[name],
+      ...base.lock.packages[sourceName],
       version: manifest.version,
       private: manifest.private,
       bytes: artifact.length,
@@ -290,7 +301,9 @@ function syntheticProof(base, lock, rewrites) {
   lock.commitSha = packageCommit.id;
   lock.frameworkRef = lock.sourceRepository + "#" + lock.commitSha;
   lock.documentationRevision = docsCommit.id;
-  lock.handoffArchive.sha256 = digest("sha256", json(lock.packageHashes));
+  if (lock.handoffArchive) {
+    lock.handoffArchive.sha256 = digest("sha256", json(lock.packageHashes));
+  }
   return {
     version: 2,
     commits: Object.fromEntries(
@@ -303,6 +316,22 @@ function syntheticProof(base, lock, rewrites) {
   };
 }
 
+function saveSyntheticReceipt(base, destination, lock) {
+  const receipt = JSON.parse(readFileSync(join(base.root, "registry-publication.json")));
+  const { frameworkVersion: version, commitSha: commit, sourceTree: tree } = lock;
+  const tag = `v${version}`;
+  const packages = receipt.packages.map(({ name }) => ({
+    name,
+    version,
+    latest: version,
+    integrity: lock.packageHashes[name].integrity,
+    tarball: `https://registry.npmjs.org/${name}/-/${name.split("/")[1]}-${version}.tgz`,
+  }));
+  const bytes = json({ ...receipt, version, tag, commit, tree, packages });
+  lock.registryPublication = { schemaVersion: 1, tag, receiptSha256: digest("sha256", bytes) };
+  save(destination, "registry-publication.json", bytes);
+}
+
 export function createSyntheticVersion(
   directory,
   { status = "archived", frameworkVersion = "0.0.9", search = false } = {},
@@ -310,36 +339,50 @@ export function createSyntheticVersion(
   const root = resolve(directory);
   assertIsolated(root);
   const base = readDocumentationVersions(root).default;
-  const relativeRoot = `documentation-contexts/${fixtureId}`;
+  const development = status === "development candidate";
+  const id = development ? "candidate" : fixtureId;
+  const relativeRoot = `documentation-contexts/${id}`;
   const destination = join(root, relativeRoot);
   if (existsSync(destination))
     throw new Error("The test-only documentation context already exists.");
   const lock = structuredClone(base.lock);
   lock.frameworkVersion = frameworkVersion;
-  lock.releaseStatus = ["stable", "prerelease"].includes(status) ? status : candidateStatus;
-  lock.sourceRepository =
-    lock.releaseStatus === candidateStatus ? historicalCoreGitUrl : coreGitUrl;
+  lock.releaseStatus =
+    status === "archived" ? base.lock.releaseStatus : development ? candidateStatus : status;
+  const candidate = lock.releaseStatus === candidateStatus;
+  lock.sourceRepository = candidate && !development ? historicalCoreGitUrl : coreGitUrl;
   delete lock.candidateId;
   delete lock.candidatePurpose;
-  delete lock.sourceRepositoryId;
+  if (lock.releaseStatus !== "stable") delete lock.registryPublication;
+  if (!lock.registryPublication) {
+    lock.handoffArchive ??= { filename: "fixture.zip" };
+    delete lock.sourceRepositoryId;
+  }
   syntheticPackages(base, destination, lock, search);
 
   const { files, rewrites } = syntheticSources(base, frameworkVersion, search);
+  if (development) rewrites.set(sourcePrefix + "examples.json", null);
   const proof = syntheticProof(base, lock, rewrites);
+  if (development) {
+    lock.sourceRepositoryId = coreRepositoryId;
+    lock.candidateId = `abgin-${frameworkVersion}-abginlabs-${lock.commitSha}`;
+    lock.candidatePurpose = "official";
+  }
+  if (lock.registryPublication) saveSyntheticReceipt(base, destination, lock);
   const { resolvePackage } = verifyPackageInstall(destination, lock);
   const components = JSON.parse(readFileSync(resolvePackage("@abgin/css/components.json")));
   const classIndex = JSON.parse(readFileSync(resolvePackage("@abgin/css/classes.json")));
   const snapshot = generateSnapshot(lock, proof, (path) => rewrites.get(path) ?? files.get(path), {
     plan: articlePlan,
     metadata: components,
-    exampleOptions: { resolvePackage, components, classIndex, frameworkVersion },
+    exampleOptions: { resolvePackage, components, classIndex, requireFeatureExamples: false },
   });
   save(destination, "framework.lock.json", json(lock));
   for (const [file, bytes] of snapshot) save(destination, `content-snapshot/${file}`, bytes);
 
   const registry = JSON.parse(readFileSync(join(root, registryFile)));
   const record = {
-    id: fixtureId,
+    id,
     label: `${frameworkVersion} synthetic archive for verification`,
     status,
     root: relativeRoot,
@@ -349,15 +392,16 @@ export function createSyntheticVersion(
     record.release = {
       tag,
       url: `${coreGitUrl.slice(0, -4)}/releases/tag/${encodeURIComponent(tag)}`,
-      prerelease: status === "prerelease",
+      prerelease: lock.releaseStatus === "prerelease",
       sourceRevision: lock.commitSha,
     };
   }
   registry.versions.push(record);
-  if (status === "stable") registry.latestStable = fixtureId;
+  if (status === "stable") registry.latestStable = id;
+  if (development) registry.development = id;
   save(root, registryFile, json(registry));
   return {
-    id: fixtureId,
+    id,
     lock,
     sourceMarker,
     cssMarker,

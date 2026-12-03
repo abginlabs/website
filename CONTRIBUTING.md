@@ -16,7 +16,7 @@ Write plain English for developers trying to get something done. Technical expla
 1. Make technical corrections, add examples, and review public API changes in Core.
 2. Obtain the maintainer-approved documentation commit and its review manifest. Run the following to generate a proposed
    lock. It checks the full commit, reviewed tree, changed-file hashes, and example inventory. Review the output and update
-   `framework.lock.json` with the approved documentation fields. Package updates follow their own candidate review.
+   `framework.lock.json` with the approved documentation fields. Package updates follow the release or candidate workflow.
 
    ```sh
    node scripts/documentation-pin.mjs <core-checkout> <approved-commit> <review-manifest.json>
@@ -25,8 +25,9 @@ Write plain English for developers trying to get something done. Technical expla
 3. For an additional standalone guide, add its source and presentation record to `scripts/content-registry.mjs`. For a
    component, add the guide and catalog entry in Core and ship matching metadata. Its route and navigation then follow
    from the verified catalog.
-4. Run `npm run content:prepare -- --core <core-checkout>`, then `npm run verify`. Commit the reproducible snapshot through the
-   normal review process. Keep private tarballs and credentials outside the served site.
+4. Prepare the registered context from the approved Core checkout, then run `npm run build` and `npm run search:verify`.
+   Commit the reproducible snapshot through the normal review process. Keep private tarballs and credentials outside the
+   served site.
 
 Add or update example associations in the Core inventory. The component and feature IDs connect examples to the relevant
 articles. Keep complete source files, markup, ID relationships and dependencies in Core. Check the focused preview, the
@@ -39,14 +40,16 @@ indexes, or reference components, and let the next preparation regenerate the sn
 
 ## Register an approved documentation version
 
-`documentation-versions.json` selects the default documentation context and can identify the latest stable and development contexts. The current development candidate uses the Website root and its existing `framework.lock.json`. Approved additional contexts live under `documentation-contexts/<id>` with their own lock, tarballs, verified installation and snapshot. Register the reviewed status and supply the verified Core tag, release URL and package commit for a published release. A date is optional.
+`documentation-versions.json` selects the default documentation context and can identify the latest stable and development contexts. The current stable release uses the Website root and its `framework.lock.json`. Approved additional contexts live under `documentation-contexts/<id>` with their own lock, package verification inputs, installation and snapshot. Register the reviewed status and supply the verified Core tag, release URL and package commit for a published release. A date is optional.
 
-Use the reviewed package artifacts to install the version in its own directory. Prepare the version from the approved Core checkout, then verify every registered context.
+Run `node scripts/sync/registry-release.mjs hydrate` to install all registered public versions from npm. Use reviewed
+artifacts for private candidate contexts. Prepare the version from the approved Core checkout, then verify every
+registered context.
 
 ```sh
 node scripts/documentation-versions.mjs prepare <id> --core <core-checkout>
 node scripts/documentation-versions.mjs verify
-npm run verify
+npm run build
 ```
 
 Preparing documentation uses the documentation commit in the selected lock. Add `--include-package-trees` when an article links to framework implementation files so those paths can be verified against the package commit. Each version resolves its own metadata and compiles examples with its own installed packages. Keep archival examples, assets and source links with their original context.

@@ -5,19 +5,19 @@ title: "Interaction behaviors"
 description: "Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on @abgin/core. Import individual modules during server rendering and mount behaviors in the browser."
 kind: "guide"
 category: "API reference"
-order: 42
+order: 51
 sourcePath: "packages/ui/README.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # @abgin/ui
 
 Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on `@abgin/core`.
 Import individual modules during server rendering and mount behaviors in the browser.
 
-This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). See the
-[component reference](../../docs/components/README.md) and the [accessibility guide](../../docs/spec/ACCESSIBILITY.md).
+See the [component reference](../../docs/components/README.md) and the
+[accessibility guide](../../docs/spec/ACCESSIBILITY.md).
 
 ## Components
 
@@ -29,6 +29,7 @@ This package is a `0.1.0` [release candidate](../../docs/RELEASE_READINESS.md). 
 | `@abgin/ui/popover` | `aria-expanded` synchronization, fallback positioning, and cleanup when an opener or popover is removed | the document, once |
 | `@abgin/ui/tooltip` | Tooltips with configurable `delay` and `linger` in `tooltips(root, scope, options)` | the document, once |
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
+| `@abgin/ui/sheet` | Drag a sheet up to full height and down to close, `setExpanded(sheet)`, and `abgin:sheet` events, with the compatibility of the modal | the document, once |
 | `@abgin/ui/toast` | `createToaster(scope, options)` | created |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { expect, test } from "vitest";
+import { readContentLock } from "../../scripts/content.mjs";
 import {
   gitObjectId,
   readSourceIdentities,
@@ -141,12 +142,10 @@ test("rejects substituting a legacy tree proof or an unrelated documentation tre
   expect(() => readSourceProof(lock, { ...proof, trees })).toThrow(/missing tree/);
 });
 
-test("legacy locks still require a shared revision and verify existing snapshots unchanged", () => {
-  const lock = JSON.parse(readFileSync("framework.lock.json", "utf8"));
+test("verifies the active snapshot and requires a shared revision for legacy locks", () => {
+  const lock = readContentLock();
   const proof = JSON.parse(readFileSync("content-snapshot/source-proof.json", "utf8"));
-  expect(readSourceProof(readSourceLock(lock), proof).find("docs/INSTALLATION.md")?.kind).toBe(
-    "blob",
-  );
+  expect(readSourceProof(lock, proof).find("docs/INSTALLATION.md")?.kind).toBe("blob");
   const { lock: split } = fixture();
   const legacy = { ...split };
   delete legacy.documentationSourceTree;

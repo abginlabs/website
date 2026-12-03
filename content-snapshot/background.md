@@ -5,11 +5,11 @@ title: "Background"
 description: "Use Background to place decorative artwork behind ordinary content. Add the optional stylesheet alongside your Abgin styles."
 kind: "guide"
 category: "Glass and rendering"
-order: 37
+order: 46
 sourcePath: "docs/BACKGROUND.md"
-sourceRevision: "23792e7b4db4ccd6ee22dc3194f717eaf56fb970"
-frameworkVersion: "0.1.0"
-releaseStatus: "private development candidate"
+sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
+frameworkVersion: "0.1.2"
+releaseStatus: "stable"
 ---
 # Background
 
@@ -21,7 +21,7 @@ import "@abgin/css/background.css";
 ```
 
 With selective imports, start with `@abgin/css/layers.css`, `@abgin/css/tokens.css`, and `@abgin/css/base.css`. The standalone package exports
-`abgin/background.css`. Load `css/background.css` when serving files from the copied distribution. The stylesheet works
+`@abgin/abgin/background.css`. Load `css/background.css` when serving files from the copied distribution. The stylesheet works
 without JavaScript and stays outside the default bundles, class selection, and Tailwind's automatic output.
 In a Tailwind entry stylesheet, add `@import "@abgin/css/background.css";` with the other CSS imports.
 For prefixed builds, apply the same class prefix to this stylesheet. The custom property names stay the same.

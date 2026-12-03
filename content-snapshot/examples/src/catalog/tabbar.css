@@ -1,0 +1,44 @@
+.tabbar-example-page {
+  padding-block-end: 10rem;
+}
+
+.tabbar-example-page > main {
+  padding-block-start: 0;
+}
+
+.tabbar-example-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+
+.tabbar-example-card:nth-child(3n + 1) {
+  background: linear-gradient(160deg, oklch(0.75 0.17 30), oklch(0.55 0.22 350));
+  color: white;
+}
+
+.tabbar-example-card:nth-child(3n + 2) {
+  background: linear-gradient(160deg, oklch(0.7 0.15 250), oklch(0.45 0.2 290));
+  color: white;
+}
+
+.tabbar-example-card:nth-child(3n) {
+  background: linear-gradient(160deg, oklch(0.85 0.15 90), oklch(0.65 0.18 50));
+  color: oklch(0.2 0.03 60);
+}
+
+.tabbar-example-card {
+  min-block-size: 11rem;
+}
+
+.tabbar-example-art {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  flex: none;
+  border-radius: 0.5rem;
+  background: linear-gradient(160deg, oklch(0.8 0.16 60), oklch(0.55 0.22 20));
+}
+
+.tabbar-example-search {
+  margin-block-end: 1rem;
+}

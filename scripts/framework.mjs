@@ -298,8 +298,7 @@ function verifyRegistryPublication(installRoot, lock) {
     "The registry receipt differs from the locked Core publication",
   );
   assert.ok(
-    ["commit", "tag"].includes(receipt.tagType) &&
-      Number.isSafeInteger(receipt.releaseId) &&
+    Number.isSafeInteger(receipt.releaseId) &&
       receipt.releaseId > 0 &&
       /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(receipt.publishedAt) &&
       Number.isFinite(Date.parse(receipt.publishedAt)),

@@ -1,5 +1,9 @@
 import { createHash } from "node:crypto";
+import { mkdtempSync, rmdirSync, unlinkSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { expect, test } from "vitest";
+import { verifyPackageInstall } from "../../scripts/framework.mjs";
 import {
   isReleaseUpdatePath,
   matchesReleasePull,
@@ -138,6 +142,56 @@ function fetchReads(read) {
 test("the signed release and successful exact publish job bind all seven npm packages", async () => {
   const authenticated = await verifyPublicationEvent(dispatch(), fetchReads(observations()));
   expect(authenticated.receipt).toEqual(receipt());
+});
+
+test("the published receipt reaches artifact verification without copying tag API fields", async () => {
+  const { receipt: publication, receiptJson } = await verifyPublicationEvent(
+    dispatch(),
+    fetchReads(observations()),
+  );
+  const sourceRepository = `https://github.com/${core.full_name}.git`;
+  const lock = {
+    frameworkVersion: version,
+    releaseStatus: "stable",
+    sourceRepository,
+    sourceRepositoryId: core.id,
+    frameworkRef: `${sourceRepository}#${commit}`,
+    commitSha: commit,
+    sourceTree: tree,
+    documentationRevision: commit,
+    documentationSourceTree: tree,
+    generatedAt: date,
+    registryPublication: {
+      schemaVersion: 1,
+      tag,
+      receiptSha256: createHash("sha256").update(receiptJson).digest("hex"),
+    },
+    packageTarballs: Object.fromEntries(
+      names.map((name) => [`@abgin/${name}`, `package-candidates/abgin-${name}-${version}.tgz`]),
+    ),
+    packageHashes: Object.fromEntries(
+      publication.packages.map(({ name, integrity }) => [
+        name,
+        {
+          sha256: createHash("sha256").update(name).digest("hex"),
+          sha512: Buffer.from(integrity.slice("sha512-".length), "base64").toString("hex"),
+          integrity,
+        },
+      ]),
+    ),
+    packages: Object.fromEntries(
+      publication.packages.map(({ name }) => [name, { version, private: false }]),
+    ),
+  };
+  const directory = mkdtempSync(join(tmpdir(), "abgin-publication-receipt-"));
+  const receiptPath = join(directory, "registry-publication.json");
+  try {
+    writeFileSync(receiptPath, receiptJson, { flag: "wx" });
+    expect(() => verifyPackageInstall(directory, lock)).toThrow(/Missing package artifact/);
+  } finally {
+    unlinkSync(receiptPath);
+    rmdirSync(directory);
+  }
 });
 
 test("a modified dispatch, unknown sender or incomplete package set is rejected", () => {

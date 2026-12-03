@@ -1,70 +1,105 @@
 ---
-import SiteLayout from "../../layouts/SiteLayout.astro";
+import DocsLayout from "../../layouts/DocsLayout.astro";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
-import DocumentationVersion from "./DocumentationVersion.astro";
+import { topic } from "../../lib/topics";
+import Icon from "../site/Icon.astro";
 
 interface Props {
   versionId: string;
 }
 const { versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
-const { overview: documentationOverview } = documentation;
+const { overview } = documentation;
 const topics = documentation.getIndexLinks();
 const installation = documentation.entries.find(({ id }) => id === "installation")?.route;
+const start =
+  installation && installation + (context.configuredRoot === "." ? "#choose-a-package" : "");
+const version = versions.find(({ selected }) => selected);
+// Three places to begin, when the documentation has them.
+const starters = ["Installation", "Components", "Glass and rendering"]
+  .map((title) => topics.find((link) => link.title === title))
+  .filter((link) => link !== undefined);
+const components = topics.find(({ title }) => title === "Components")?.route;
 ---
 
-<SiteLayout
-  title={documentationOverview.title}
-  description={documentationOverview.description}
-  pageClass="docs-index-page"
-  documentationPath={documentationOverview.route}
-  searchContextId={context.id}
+<DocsLayout
+  title={overview.title}
+  description={overview.description}
+  {documentation}
+  {versions}
+  pageClass="docs-home-page"
 >
-  <div
-    class="docs-index"
-    {...searchMetadata(documentationOverview.title, documentationOverview.category, context.id)}
-  >
-    <section class="docs-hero" aria-labelledby="docs-title">
-      <div class="docs-hero-copy">
-        <div class="docs-hero-release">
-          <DocumentationVersion {versions} />
-        </div>
-        <h1 class="docs-hero-title" id="docs-title" data-pagefind-body>
-          Documentation
-        </h1>
-        <p class="docs-hero-lede" data-pagefind-body>
-          Build with Abgin's components, tokens, and Glass materials. Start with the distribution
-          that fits your project.
-        </p>
-        {installation && (
-          <div class="docs-hero-actions">
-            <a
-              class="btn btn-primary btn-pill"
-              href={installation + (context.configuredRoot === "." ? "#choose-a-package" : "")}
-            >
-              Getting started
-            </a>
-          </div>
-        )}
-      </div>
-    </section>
-    <section class="guide-section" aria-labelledby="docs-guides">
-      <p class="guide-section-title" id="docs-guides">
-        Explore the docs
+  <div class="docs-home" {...searchMetadata(overview.title, overview.category, context.id)}>
+    <header class="docs-home-hero">
+      <p class="docs-home-eyebrow">
+        <span class="site-brand-mark" aria-hidden="true"></span>
+        Abgin {version?.label ?? context.lock.frameworkVersion}
       </p>
-      <ul class="guide-list" data-pagefind-body data-pagefind-weight="0.25">
-        {topics.map(({ title, route, description }) => (
-          <li class="guide-row">
-            <h2 class="guide-title">
-              <a class="link" href={route}>
-                {title}
+      <h1 class="page-title" data-pagefind-body>
+        Documentation
+      </h1>
+      <p class="docs-home-lede" data-pagefind-body>
+        Build with Abgin's components, tokens, and Glass materials. Start with the distribution that
+        fits your project.
+      </p>
+      {(start || components) && (
+        <div class="site-actions">
+          {start && (
+            <a class="site-button site-button-primary" href={start}>
+              Getting started
+              <Icon name="arrow-right" />
+            </a>
+          )}
+          {components && (
+            <a class="site-button site-button-soft" href={components}>
+              Browse components
+            </a>
+          )}
+        </div>
+      )}
+    </header>
+    {starters.length > 0 && (
+      <section aria-labelledby="docs-start">
+        <h2 class="site-heading" id="docs-start">
+          Start here
+        </h2>
+        <ul class="docs-tiles">
+          {starters.map(({ title, route, description }) => (
+            <li>
+              <a class:list={["docs-tile", "tint-" + topic(title).tint]} href={route}>
+                <span class="symbol-tile">
+                  <Icon name={topic(title).icon} strokeWidth={1.8} />
+                </span>
+                <span class="docs-tile-title">{title}</span>
+                <span class="docs-tile-text">{description}</span>
+                <Icon name="arrow-right" class="docs-tile-arrow" />
               </a>
-            </h2>
-            <p>{description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <section aria-labelledby="docs-guides">
+      <h2 class="site-heading" id="docs-guides">
+        All topics
+      </h2>
+      <ul class="list docs-topics" data-pagefind-body data-pagefind-weight="0.25">
+        {topics.map(({ title, route, description }) => (
+          <li>
+            <a class:list={["list-item", "tint-" + topic(title).tint]} href={route}>
+              <span class="list-leading">
+                <Icon name={topic(title).icon} strokeWidth={1.8} />
+              </span>
+              <span class="list-content">
+                <span class="list-title">{title}</span>
+                <span class="list-subtitle">{description}</span>
+              </span>
+              <span class="list-chevron" aria-hidden="true"></span>
+            </a>
           </li>
         ))}
       </ul>
     </section>
   </div>
-</SiteLayout>
+</DocsLayout>

@@ -64,7 +64,8 @@ test("keeps Changelog results separate and renders highlights without inserting 
   await expect(results.first().locator("mark").first()).toBeVisible();
   await dialog.locator('[data-search-scope][value="changelog"]').check();
   await input.fill('"low-contrast text"');
-  await expect(results.first()).toHaveAttribute("href", "/changelog/#unreleased");
+  // The release, or the New, Improved, or Fixed group inside it.
+  await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#unreleased(?:-[a-z]+)?$/);
   await expect(dialog.locator('[data-search-results] a:not([href^="/changelog/"])')).toHaveCount(0);
 
   await input.fill('<img src=x onerror="window.abginSearchProbe=1">florpzmurk24719');
@@ -126,13 +127,17 @@ test("keeps search and documentation navigation usable without horizontal overfl
   await page.setViewportSize({ width: 320, height: 700 });
   await page.goto("/docs/installation/?theme=dark&appearance=glass");
   const { trigger, dialog, input, results } = controls(page);
-  const drawer = page.locator("#documentation-menu");
-  await page.locator("#documentation-menu-trigger").click();
-  await expect(drawer).toBeVisible();
+  const menu = page.locator("#docs-sidebar");
+  await page.getByRole("button", { name: "Open documentation menu" }).click();
+  await expect(menu).toBeVisible();
+  // The shortcut still reaches search, and the open menu steps aside for it.
   await page.keyboard.press("Control+k");
+  await expect(input).toBeFocused();
+  await expect(menu).toBeHidden();
+  await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  await drawer.locator("button[command=close]").click();
-  await expect(drawer).toBeHidden();
+  // On phones the search button sits beside the tab bar.
+  await expect(trigger).toHaveAttribute("data-search-open");
   await trigger.click();
   await expect(input).toBeFocused();
   await input.fill("@abgin/ui/modal");

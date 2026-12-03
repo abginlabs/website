@@ -84,56 +84,54 @@ test("pinned headings remain visible after a native outline jump", async ({ page
   expect(headingStart).toBeGreaterThanOrEqual(headerEnd - 1);
 });
 
-test("the floating Navbar contains its wordmark and navigation links at narrow and wide widths", async ({
+test("the app bar keeps its controls on one row inside the screen at narrow and wide widths", async ({
   page,
 }) => {
   await page.goto(docs);
-  const bar = page.locator("#site-navbar");
+  const bar = page.locator("[data-site-appbar]");
   await expect(bar).toBeVisible();
   await expect(bar.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
   await expect(
     bar.getByRole("button", { name: "Search documentation", exact: true }),
   ).toBeVisible();
-  for (const width of [320, 369, 390, 416, 417, 1440]) {
+  for (const width of [320, 369, 390, 416, 417, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: 844 });
     await expect.poll(() => page.evaluate(() => window.innerWidth)).toBe(width);
     const geometry = await bar.evaluate((element) => {
       const frame = element.getBoundingClientRect();
-      const controls = element.querySelectorAll(
-        ".navbar-brand, .navbar-link, .search-trigger, .appearance-toggle",
-      );
-      const controlBoxes = Array.from(controls, (control) => control.getBoundingClientRect());
-      const overflow = controlBoxes.map((box) => {
-        return Math.max(
-          0,
-          frame.left - box.left,
-          box.right - frame.right,
-          frame.top - box.top,
-          box.bottom - frame.bottom,
-        );
-      });
-      const sections = element.querySelectorAll(
-        ":scope > .navbar-brand, :scope > .navbar-items, :scope > .navbar-end",
-      );
-      const rowCenters = Array.from(sections, (section) => {
-        const box = section.getBoundingClientRect();
-        return box.top + box.height / 2;
-      });
+      const shown = (node: Element) =>
+        node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
+      const boxes = Array.from(element.querySelectorAll(".site-brand, .appbar-button"))
+        .filter(shown)
+        .map((node) => node.getBoundingClientRect());
       return {
-        overflow,
-        rowCenters,
-        controlCenters: controlBoxes.map((box) => box.top + box.height / 2),
+        count: boxes.length,
+        overflow: boxes.map((box) =>
+          Math.max(
+            0,
+            frame.left - box.left,
+            box.right - frame.right,
+            frame.top - box.top,
+            box.bottom - frame.bottom,
+            -box.left,
+            box.right - window.innerWidth,
+          ),
+        ),
+        centers: boxes.map((box) => box.top + box.height / 2),
       };
     });
-    expect(geometry.overflow).toHaveLength(5);
-    expect(Math.max(...geometry.overflow)).toBeLessThanOrEqual(1);
-    expect(geometry.rowCenters).toHaveLength(3);
-    expect(Math.max(...geometry.rowCenters) - Math.min(...geometry.rowCenters)).toBeLessThanOrEqual(
-      6,
-    );
+    // The menu or the brand, search or the outline, and Appearance at the least.
+    expect(geometry.count, `controls shown at ${width}px`).toBeGreaterThanOrEqual(2);
+    expect(Math.max(...geometry.overflow), `controls fit at ${width}px`).toBeLessThanOrEqual(1);
     expect(
-      Math.max(...geometry.controlCenters) - Math.min(...geometry.controlCenters),
+      Math.max(...geometry.centers) - Math.min(...geometry.centers),
       `controls share one row at ${width}px`,
     ).toBeLessThanOrEqual(6);
+    // Phones move the sections and search to the tab bar.
+    const phone = width < 768;
+    await expect(page.getByRole("navigation", { name: "Sections", exact: true })).toBeVisible({
+      visible: phone,
+    });
+    await expect(page.locator("#site-tabbar [data-search-open]")).toBeVisible({ visible: phone });
   }
 });

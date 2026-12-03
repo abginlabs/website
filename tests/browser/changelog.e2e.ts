@@ -57,7 +57,7 @@ test("the verified release outline reaches the current candidate by keyboard", a
     const heading = candidate.getByRole("heading", { level: 2 });
     await expect(heading).toBeInViewport();
     const headerBottom = await page
-      .locator("#site-navbar")
+      .locator("[data-site-appbar]")
       .evaluate((node) => node.getBoundingClientRect().bottom);
     const headingTop = await heading.evaluate((node) => node.getBoundingClientRect().top);
     expect(headingTop).toBeGreaterThanOrEqual(headerBottom - 1);
@@ -76,20 +76,22 @@ test.describe("JavaScript-free release history", () => {
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
     await page.goto("/changelog/");
     await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
-    const navigation = page.locator(".docs-native-menu");
-    await navigation.getByText("Open documentation menu", { exact: true }).press("Enter");
-    const version = navigation
+    await expect(page.locator(".changelog-version")).toContainText("0.1.0");
+    await page.getByRole("button", { name: "Open documentation menu" }).press("Enter");
+    const menu = page.locator("#docs-sidebar");
+    const version = menu
       .getByRole("group", { name: "Documentation version" })
-      .or(navigation.getByRole("navigation", { name: "Documentation versions" }));
+      .or(menu.getByRole("navigation", { name: "Documentation versions" }));
     await expect(version).toContainText("0.1.0");
-    await navigation.getByText("Open documentation menu", { exact: true }).press("Enter");
-    await page.locator(".docs-inline-outline summary").press("Enter");
-    await page
-      .locator(".docs-inline-outline")
-      .getByRole("link", { name: "Unreleased", exact: true })
-      .press("Enter");
+    await menu.getByRole("button", { name: "Close documentation menu" }).press("Enter");
+    await expect(menu).toBeHidden();
+    await page.getByRole("button", { name: "On this page", exact: true }).press("Enter");
+    const outline = page.getByRole("dialog", { name: "On this page" });
+    await outline.getByRole("link", { name: "Unreleased", exact: true }).press("Enter");
     await expect(page).toHaveURL(/#unreleased$/);
     await expect(page.getByRole("heading", { name: "Unreleased", level: 2 })).toBeInViewport();
+    await page.keyboard.press("Escape");
+    await expect(outline).toBeHidden();
     expect(await page.locator("html").evaluate((root) => root.scrollWidth)).toBe(320);
   });
 });

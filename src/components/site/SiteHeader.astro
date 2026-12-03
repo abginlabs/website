@@ -1,69 +1,90 @@
 ---
 import AppearanceSettings from "../docs/AppearanceSettings.astro";
+import Icon from "./Icon.astro";
 
 interface Props {
   documentationPath: string;
+  /** `docs` sits over the content column of the documentation shell; `site` is the bar of the other pages. */
+  variant?: "docs" | "site";
+  /** The small title shown on phones once the page title has scrolled under the bar. */
+  title?: string;
+  outline?: boolean;
 }
-const { documentationPath } = Astro.props;
+
+const { documentationPath, variant = "site", title, outline = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const documentation =
   path === documentationPath ? "page" : path.startsWith(documentationPath) ? "location" : undefined;
 ---
 
-<header class="site-header" data-controls>
-  <div class="site-width site-header-inner">
-    <nav
-      class="navbar navbar-floating site-navbar"
-      id="site-navbar"
-      aria-label="Main"
-      data-glass-motion="none"
-    >
-      <a
-        class="navbar-brand site-wordmark"
-        href="/"
-        aria-current={path === "/" ? "page" : undefined}
+<header class:list={["appbar", "site-appbar", `site-appbar-${variant}`]} data-site-appbar>
+  <div class="appbar-leading">
+    {variant === "docs" && (
+      <button
+        class="appbar-button site-menu-button"
+        type="button"
+        popovertarget="docs-sidebar"
+        aria-label="Open documentation menu"
       >
-        Abgin
-      </a>
-      <ul class="navbar-items">
-        <li>
-          <a class="navbar-link" href={documentationPath} aria-current={documentation}>
-            Documentation
-          </a>
-        </li>
-        <li>
-          <a
-            class="navbar-link"
-            href="/changelog/"
-            aria-current={path === "/changelog/" ? "page" : undefined}
-          >
-            Changelog
-          </a>
-        </li>
-      </ul>
-      <div class="navbar-end site-navbar-end">
-        <div class="search-trigger-group">
-          <button
-            class="btn btn-ghost btn-sm search-trigger"
-            id="documentation-search-trigger"
-            type="button"
-            aria-label="Search documentation"
-            aria-haspopup="dialog"
-            aria-controls="site-search"
-            aria-keyshortcuts="Control+K Meta+K"
-            title="Search documentation (Ctrl+K / Cmd+K)"
-            data-search-trigger
-            hidden
-          >
-            <span class="search-icon" aria-hidden="true"></span>
-            <span class="search-trigger-label">Search</span>
-          </button>
-          <kbd class="kbd kbd-sm search-trigger-key" data-search-shortcut aria-hidden="true">
-            Ctrl K
-          </kbd>
-        </div>
-        <AppearanceSettings />
-      </div>
-    </nav>
+        <Icon name="menu" />
+      </button>
+    )}
+    <a class="site-brand" href="/" aria-current={path === "/" ? "page" : undefined}>
+      <span class="site-brand-mark" aria-hidden="true"></span>
+      <span class="site-brand-name">Abgin</span>
+    </a>
+  </div>
+  {title && (
+    <span class="appbar-title site-appbar-title" aria-hidden="true">
+      {title}
+    </span>
+  )}
+  <nav class="appbar-group site-sections" aria-label="Main">
+    <a class="appbar-button site-section" href={documentationPath} aria-current={documentation}>
+      Documentation
+    </a>
+    <a
+      class="appbar-button site-section"
+      href="/changelog/"
+      aria-current={path === "/changelog/" ? "page" : undefined}
+    >
+      Changelog
+    </a>
+  </nav>
+  <div class="appbar-trailing">
+    <div class="appbar-group site-tools" id="site-navbar" data-glass-motion="none">
+      <button
+        class="appbar-button search-trigger"
+        id="documentation-search-trigger"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="site-search"
+        aria-keyshortcuts="Control+K Meta+K"
+        title="Search documentation (Ctrl+K / Cmd+K)"
+        data-search-trigger
+        hidden
+      >
+        <Icon name="search" />
+        <span class="search-trigger-label">
+          Search<span class="sr-only"> documentation</span>
+        </span>
+        <kbd class="kbd kbd-sm search-trigger-key" data-search-shortcut aria-hidden="true">
+          Ctrl K
+        </kbd>
+      </button>
+      {outline && (
+        <button
+          class="appbar-button site-outline-button"
+          type="button"
+          command="show-modal"
+          commandfor="docs-outline-sheet"
+          aria-label="On this page"
+          title="On this page"
+        >
+          <Icon name="outline" />
+        </button>
+      )}
+      <AppearanceSettings />
+    </div>
   </div>
 </header>

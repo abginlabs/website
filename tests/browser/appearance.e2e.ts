@@ -1,5 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { openPreferences, opticalRequest, setSitePreference } from "./preferences";
+import {
+  expectPreference,
+  openPreferences,
+  opticalRequest,
+  preferenceOption,
+  setSitePreference,
+} from "./preferences";
 
 const docs = "/docs/";
 const installation = "/docs/installation/";
@@ -37,8 +43,8 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
   await page.keyboard.press("Enter");
   const preferences = page.locator("#appearance-settings");
   await expect(preferences).toBeVisible();
-  await expect(preferences.getByLabel("Theme", { exact: true })).toHaveValue("auto");
-  await expect(preferences.getByLabel("Appearance", { exact: true })).toHaveValue("glass");
+  await expectPreference(preferences, "Theme", "auto");
+  await expectPreference(preferences, "Appearance", "glass");
   await page.keyboard.press("Escape");
   await expect(preferences).toBeHidden();
   await expect(trigger).toBeFocused();
@@ -55,10 +61,8 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
   const entered = await page.evaluate(() => Reflect.get(window, "__abginInitialMaterial"));
   expect(entered).toEqual({ theme: "dark", appearance: "standard" });
   const enteredPreferences = await openPreferences(page);
-  await expect(enteredPreferences.getByLabel("Theme", { exact: true })).toHaveValue("dark");
-  await expect(enteredPreferences.getByLabel("Appearance", { exact: true })).toHaveValue(
-    "standard",
-  );
+  await expectPreference(enteredPreferences, "Theme", "dark");
+  await expectPreference(enteredPreferences, "Appearance", "standard");
 
   await setSitePreference(page, "Theme", "light");
   await setSitePreference(page, "Appearance", "glass");
@@ -146,8 +150,8 @@ test("article text and its opaque reading surface retain AA contrast throughout 
   await page.goto(installation);
   await setSitePreference(page, "Theme", "light");
   const panel = await openPreferences(page);
-  const theme = panel.getByLabel("Theme", { exact: true });
-  const ratios = await theme.evaluate((element: HTMLSelectElement) => {
+  const dark = preferenceOption(panel, "Theme", "dark");
+  const ratios = await dark.evaluate((element: HTMLInputElement) => {
     const heading = document.querySelector("main h1");
     if (!heading) throw new Error("The reading heading is missing.");
     const canvas = document.createElement("canvas");
@@ -179,7 +183,7 @@ test("article text and its opaque reading surface retain AA contrast throughout 
       throw new Error("No opaque reading surface was found.");
     };
     const values = [measure()];
-    element.value = "dark";
+    element.checked = true;
     element.dispatchEvent(new Event("change", { bubbles: true }));
     values.push(measure());
     return new Promise<number[]>((resolve) => {
@@ -200,54 +204,51 @@ test("article text and its opaque reading surface retain AA contrast throughout 
   });
 });
 
-test("the narrow Installation Drawer preserves reading position and restores keyboard focus", async ({
+test("the narrow Installation menu keeps the reading position and restores keyboard focus", async ({
   page,
+  browser,
+  baseURL,
 }, info) => {
-  let releaseDrawer: () => void = () => {};
-  const startup = new Promise<void>((resolve) => {
-    releaseDrawer = resolve;
-  });
-  await page.route(/\/drawer[.-][^/]*\.js$/, async (route) => {
-    await startup;
-    await route.continue();
-  });
-  await page.setViewportSize({ width: 390, height: 844 });
-  const summary = page.locator(".docs-native-menu > summary");
-  const heading = page.getByRole("heading", { name: "Installing and using Abgin", level: 1 });
+  const viewport = { width: 390, height: 844 };
+  const heading = (target: typeof page) =>
+    target.getByRole("heading", { name: "Installing and using Abgin", level: 1 });
+
+  // The menu is a native popover, so the page is laid out the same before and after scripts run.
+  const plain = await browser.newContext({ baseURL, viewport, javaScriptEnabled: false });
   let before: number;
   try {
-    await page.goto(installation, { waitUntil: "domcontentloaded" });
-    await expect(summary).toBeVisible();
-    before = await heading.evaluate((element) => element.getBoundingClientRect().top);
+    const plainPage = await plain.newPage();
+    await plainPage.goto(installation);
+    await expect(plainPage.getByRole("button", { name: "Open documentation menu" })).toBeVisible();
+    before = await heading(plainPage).evaluate((element) => element.getBoundingClientRect().top);
   } finally {
-    releaseDrawer();
+    await plain.close();
   }
 
-  const trigger = page.locator("button#documentation-menu-trigger");
+  await page.setViewportSize(viewport);
+  await page.goto(installation);
+  const trigger = page.getByRole("button", { name: "Open documentation menu" });
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveAccessibleName("Open documentation menu");
-  await expect(summary).toBeHidden();
-  const after = await heading.evaluate((element) => element.getBoundingClientRect().top);
+  const after = await heading(page).evaluate((element) => element.getBoundingClientRect().top);
   expect(after).toBeCloseTo(before, 0);
-  await info.attach("drawer-layout-stability", {
-    body: JSON.stringify({
-      viewport: { width: 390, height: 844 },
-      headingTopBefore: before,
-      headingTopAfter: after,
-    }),
+  await info.attach("menu-layout-stability", {
+    body: JSON.stringify({ viewport, headingTopBefore: before, headingTopAfter: after }),
     contentType: "application/json",
   });
+
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const drawer = page.getByRole("dialog", { name: "Documentation menu" });
-  await expect(drawer).toBeVisible();
-  await expect(drawer.getByRole("link", { name: "Installation", exact: true })).toHaveAttribute(
+  const menu = page.locator("#docs-sidebar");
+  await expect(menu).toBeVisible();
+  await expect(menu.getByRole("link", { name: "Installation", exact: true })).toHaveAttribute(
     "aria-current",
     "page",
   );
-  await expect(drawer.getByRole("button", { name: "Close", exact: true })).toBeFocused();
+  // The popover follows its button in the tab order.
+  await page.keyboard.press("Tab");
+  expect(await menu.evaluate((element) => element.contains(document.activeElement))).toBe(true);
   await page.keyboard.press("Escape");
-  await expect(drawer).toBeHidden();
+  await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
 });
 
@@ -267,7 +268,7 @@ test("forced colors and reduced motion leave the shared CSS Glass shell readable
   expect(await trigger.evaluate((element) => element.matches(":focus-visible"))).toBe(true);
   await page.keyboard.press("Enter");
   const panel = page.locator("#appearance-settings");
-  await expect(panel.getByLabel("Appearance", { exact: true })).toHaveValue("glass");
+  await expectPreference(panel, "Appearance", "glass");
   await page.keyboard.press("Escape");
   await expect(trigger).toBeFocused();
 });

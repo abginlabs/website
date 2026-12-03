@@ -2,6 +2,8 @@
 import DocumentationNav from "../components/docs/DocumentationNav.astro";
 import DocumentationOutline from "../components/docs/DocumentationOutline.astro";
 import DocumentationVersion from "../components/docs/DocumentationVersion.astro";
+import Icon from "../components/site/Icon.astro";
+import SiteHeader from "../components/site/SiteHeader.astro";
 import type { DocumentationVersionChoice } from "../../scripts/documentation-routes.mjs";
 import type { DocumentationModel } from "../lib/documentation";
 import SiteLayout from "./SiteLayout.astro";
@@ -12,76 +14,96 @@ interface Props {
   documentation: DocumentationModel;
   versions: readonly DocumentationVersionChoice[];
   toc?: readonly { text: string; slug: string }[];
+  pageClass?: string;
 }
 
-const { title, description, documentation, versions, toc = [] } = Astro.props;
+const { title, description, documentation, versions, toc = [], pageClass } = Astro.props;
 const searchContextId = versions.find(({ selected }) => selected)?.id;
+const documentationPath = documentation.overview.route;
 ---
 
 <SiteLayout
   {title}
   {description}
-  documentationPath={documentation.overview.route}
+  {documentationPath}
   {searchContextId}
-  pageClass="reading-page"
+  pageClass={["reading-page", pageClass].filter(Boolean).join(" ")}
+  variant="docs"
 >
-  <div class="docs-grid" id="documentation-layout">
-    <aside class="docs-sidebar" aria-label="Documentation sections">
-      <p class="rail-label">Documentation</p>
+  <div class="shell shell-inset docs-shell" id="documentation-layout">
+    <nav
+      class="sidebar sidebar-floating shell-sidebar docs-sidebar"
+      id="docs-sidebar"
+      aria-label="Documentation sections"
+      data-material="vivid"
+      popover
+    >
+      <div class="sidebar-header docs-sidebar-header">
+        <a class="site-brand sidebar-brand" href="/">
+          <span class="site-brand-mark" aria-hidden="true"></span>
+          <span class="site-brand-name">Abgin</span>
+        </a>
+        <button
+          class="btn btn-ghost btn-circle btn-sm docs-sidebar-close"
+          type="button"
+          popovertarget="docs-sidebar"
+          popovertargetaction="hide"
+          aria-label="Close documentation menu"
+        >
+          <Icon name="close" />
+        </button>
+      </div>
       <DocumentationVersion {versions} />
       <DocumentationNav items={documentation.navigation} />
-    </aside>
-    <div class="docs-body">
-      <div class="docs-page-tools">
-        <div class="docs-menu-tools">
-          <details class="docs-native-menu">
-            <summary class="btn btn-outline btn-sm docs-menu-summary">
-              Open documentation menu
-            </summary>
-            <DocumentationVersion {versions} />
-            <DocumentationNav items={documentation.navigation} />
-          </details>
-          <button
-            class="btn btn-outline btn-sm docs-drawer-toggle"
-            id="documentation-menu-trigger"
-            type="button"
-            command="show-modal"
-            commandfor="documentation-menu"
-            aria-controls="documentation-menu"
-            hidden
-          >
-            Open documentation menu
-          </button>
-        </div>
-        {toc.length > 0 && (
-          <details class="docs-inline-outline">
-            <summary class="btn btn-ghost btn-sm">On this page</summary>
-            <DocumentationOutline headings={toc} labelVisible={false} />
-          </details>
-        )}
-      </div>
-      <dialog class="drawer" id="documentation-menu" aria-label="Documentation menu" closedby="any">
-        <div class="docs-drawer-head">
-          <p class="rail-label">Documentation</p>
-          <button
-            class="btn btn-ghost btn-sm"
-            type="button"
-            command="close"
-            commandfor="documentation-menu"
-            autofocus
-          >
-            Close
-          </button>
-        </div>
-        <DocumentationVersion {versions} />
-        <DocumentationNav items={documentation.navigation} label="Documentation links" />
-      </dialog>
-      <slot />
+    </nav>
+    <div class="shell-main docs-column">
+      <SiteHeader {documentationPath} variant="docs" {title} outline={toc.length > 0} />
+      <main class="docs-paper" id="main-content" tabindex="-1">
+        <slot />
+      </main>
     </div>
     {toc.length > 0 && (
-      <aside class="docs-toc" aria-label="Document outline">
+      <aside
+        class="shell-aside sidebar sidebar-floating docs-aside"
+        aria-label="Document outline"
+        data-material="vivid"
+      >
         <DocumentationOutline headings={toc} />
+        <a class="docs-back-to-top" href="#main-content">
+          <Icon name="arrow-up" />
+          Back to top
+        </a>
       </aside>
     )}
   </div>
+  {toc.length > 0 && (
+    <dialog
+      class="sheet sheet-medium docs-outline-sheet"
+      id="docs-outline-sheet"
+      aria-labelledby="docs-outline-sheet-title"
+      closedby="any"
+    >
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <div></div>
+        <p class="sheet-title" id="docs-outline-sheet-title">
+          On this page
+        </p>
+        <div>
+          <button
+            class="sheet-button"
+            type="button"
+            command="close"
+            commandfor="docs-outline-sheet"
+            aria-label="Close"
+          >
+            <Icon name="close" />
+          </button>
+        </div>
+      </div>
+      <div class="sheet-body">
+        <DocumentationOutline headings={toc} variant="list" />
+      </div>
+    </dialog>
+  )}
 </SiteLayout>

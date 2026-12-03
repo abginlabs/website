@@ -1,7 +1,13 @@
 ---
-import DocumentationNavItem from "./DocumentationNavItem.astro";
+import Icon from "../site/Icon.astro";
+import { topic } from "../../lib/topics";
 import { normalizeDocumentationPath } from "../../../scripts/documentation-routes.mjs";
-import type { DocumentationNavItem as NavItem } from "../../lib/documentation";
+import {
+  navContains,
+  type DocumentationGroup,
+  type DocumentationLink,
+  type DocumentationNavItem as NavItem,
+} from "../../lib/documentation";
 
 interface Props {
   items: readonly NavItem[];
@@ -10,12 +16,65 @@ interface Props {
 
 const { items, label = "Documentation" } = Astro.props;
 const path = normalizeDocumentationPath(Astro.url.pathname);
+
+const symbol = (title: string) => topic(title).icon;
+const isLink = (item: NavItem): item is DocumentationLink => "route" in item;
+const current = (route: string) => (path === route ? "page" : undefined);
+
+// Below a section, groups become headings over their links, and deeper groups fold into them.
+function flatten(group: DocumentationGroup): DocumentationLink[] {
+  return group.items.flatMap((item) => (isLink(item) ? [item] : flatten(item)));
+}
 ---
 
-<nav aria-label={label}>
-  <ul class="menu docs-nav-list">
-    {items.map((item) => (
-      <DocumentationNavItem {item} {path} />
-    ))}
+<nav class="docs-nav" aria-label={label}>
+  <ul class="sidebar-menu">
+    {items.map((item) =>
+      isLink(item) ? (
+        <li>
+          <a class="sidebar-item" href={item.route} aria-current={current(item.route)}>
+            <Icon name={symbol(item.title)} class={"tint-" + topic(item.title).tint} />
+            <span class="sidebar-label">{item.title}</span>
+          </a>
+        </li>
+      ) : (
+        <li>
+          <details class="sidebar-group" open={navContains(item, path)}>
+            <summary class="sidebar-item">
+              <Icon name={symbol(item.title)} class={"tint-" + topic(item.title).tint} />
+              <span class="sidebar-label">{item.title}</span>
+            </summary>
+            <ul class="sidebar-menu">
+              {item.items.map((child) =>
+                isLink(child) ? (
+                  <li>
+                    <a class="sidebar-item" href={child.route} aria-current={current(child.route)}>
+                      <span class="sidebar-label">{child.title}</span>
+                    </a>
+                  </li>
+                ) : (
+                  <li class="docs-nav-section">
+                    <p class="sidebar-title">{child.title}</p>
+                    <ul class="sidebar-menu">
+                      {flatten(child).map((link) => (
+                        <li>
+                          <a
+                            class="sidebar-item"
+                            href={link.route}
+                            aria-current={current(link.route)}
+                          >
+                            <span class="sidebar-label">{link.title}</span>
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ),
+              )}
+            </ul>
+          </details>
+        </li>
+      ),
+    )}
   </ul>
 </nav>

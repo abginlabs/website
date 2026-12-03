@@ -37,8 +37,9 @@
     "@abgin/css": "file:./package-candidates/abgin-css-0.1.0.tgz",
     "@abgin/glass": "file:./package-candidates/abgin-glass-0.1.0.tgz",
     "@abgin/ui": "file:./package-candidates/abgin-ui-0.1.0.tgz",
-    "astro": "7.4.13",
-    "@astrojs/markdown-remark": "7.3.10"
+    "@astrojs/markdown-remark": "7.3.10",
+    "@hugeicons/core-free-icons": "4.4.0",
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@abgin/tailwind": "file:./package-candidates/abgin-tailwind-0.1.0.tgz",

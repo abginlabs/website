@@ -6,22 +6,35 @@ interface Props {
 }
 
 const { previous, next } = Astro.props.documentation.getNeighbors(Astro.url.pathname);
-const links = [
-  { direction: "prev", label: "Previous", entry: previous },
-  { direction: "next", label: "Next", entry: next },
-] as const;
 ---
 
 {(previous || next) && (
   <nav class="docs-reading-links" aria-label="Read next or previous">
-    {links.map(
-      ({ direction, label, entry }) =>
-        entry && (
-          <a class="link docs-reading-link" rel={direction} href={entry.route}>
-            <span class="docs-reading-label">{label}</span>
-            <span>{entry.title}</span>
+    {previous && (
+      <ul class="list docs-reading-card">
+        <li>
+          <a class="list-item docs-reading-link" rel="prev" href={previous.route}>
+            <span class="list-chevron docs-reading-back" aria-hidden="true" />
+            <span class="list-content">
+              <span class="list-subtitle">Previous</span>
+              <span class="list-title">{previous.title}</span>
+            </span>
           </a>
-        ),
+        </li>
+      </ul>
+    )}
+    {next && (
+      <ul class="list docs-reading-card docs-reading-next">
+        <li>
+          <a class="list-item docs-reading-link" rel="next" href={next.route}>
+            <span class="list-content">
+              <span class="list-subtitle">Next</span>
+              <span class="list-title">{next.title}</span>
+            </span>
+            <span class="list-chevron" aria-hidden="true" />
+          </a>
+        </li>
+      </ul>
     )}
   </nav>
 )}

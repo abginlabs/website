@@ -122,6 +122,12 @@ test("finds guide content for developer tasks and keeps the Changelog in its sha
   ] as const) {
     const destinations = changelog[query];
     expect(destinations?.map(({ url }) => url)).toEqual(["/changelog/"]);
-    expect(destinations?.[0]?.sub_results.map(({ url }) => url)).toContain("/changelog/#" + anchor);
+    // A hit lands on the release or on its New, Improved, or Fixed group.
+    expect(
+      destinations?.[0]?.sub_results.some(({ url }) =>
+        new RegExp("^/changelog/#" + anchor + "(?:-[a-z]+)?$").test(url),
+      ),
+      query,
+    ).toBe(true);
   }
 });

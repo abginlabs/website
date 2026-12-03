@@ -67,7 +67,7 @@ export function createOpticalSession(scope: Scope) {
     } else if (!info.supported || info.stats?.backend.state === "failed") {
       setStatus("WebGL 2 is unavailable. CSS Glass is active.");
     } else {
-      setStatus("CSS Glass is active while the surface is ineligible for optical rendering.");
+      setStatus("Optical needs a still image behind the glass. CSS Glass is active here.");
     }
   }
 

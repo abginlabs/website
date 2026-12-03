@@ -3,6 +3,8 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const triggerSelector = "#documentation-search-trigger";
+// On phones search moves out of the app bar to the button beside the tab bar.
+const phoneTriggerSelector = "#site-tabbar [data-search-open]";
 const dialogSelector = "[data-documentation-search]";
 const routeManifest = "**/pagefind/routes.json";
 
@@ -143,7 +145,7 @@ test("search results and recovery pass WCAG axe checks at a narrow dark CSS Glas
     const auditPage = await context.newPage();
     await auditPage.goto(url);
     await expect(auditPage.locator("html")).toHaveAttribute("data-appearance", "glass");
-    await auditPage.locator(triggerSelector).click();
+    await auditPage.locator(phoneTriggerSelector).click();
     const dialog = auditPage.locator(dialogSelector);
     await dialog.getByRole("searchbox", { name: "Search terms" }).fill("btn-primary");
     await expect(dialog.locator("[data-search-results] a").first()).toHaveAttribute(
@@ -157,7 +159,7 @@ test("search results and recovery pass WCAG axe checks at a narrow dark CSS Glas
     const recoveryPage = await context.newPage();
     await recoveryPage.route(routeManifest, (route) => route.abort());
     await recoveryPage.goto(url);
-    await recoveryPage.locator(triggerSelector).click();
+    await recoveryPage.locator(phoneTriggerSelector).click();
     const recoveryDialog = recoveryPage.locator(dialogSelector);
     await recoveryDialog.getByRole("searchbox", { name: "Search terms" }).fill("Button");
     await expect(recoveryDialog.locator('[data-search-state="failure"]')).toBeVisible();

@@ -49,6 +49,11 @@ export function mountDocumentationSearch(scope: Scope) {
   };
 
   scope.listen(trigger, "click", () => open(trigger));
+  // Other openers, such as the search button of the tab bar on phones.
+  for (const opener of document.querySelectorAll<HTMLElement>("[data-search-open]")) {
+    scope.listen(opener, "click", () => open(opener));
+    opener.hidden = false;
+  }
   scope.listen(window, "keydown", (keydown) => {
     const event = keydown as KeyboardEvent;
     if (

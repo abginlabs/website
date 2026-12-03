@@ -1,0 +1,40 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  documentationPath: string;
+}
+
+const { documentationPath } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const components = documentationPath + "components/";
+const here = (route: string, exact = false) =>
+  (exact ? path === route : path.startsWith(route)) ? "page" : undefined;
+const inDocs = path.startsWith(documentationPath) && !path.startsWith(components);
+---
+
+<div class="tabbar-dock tabbar-fixed site-tabbar" id="site-tabbar" data-minimize="scroll">
+  <nav class="tabbar" aria-label="Sections">
+    <a class="tabbar-item" href={documentationPath} aria-current={inDocs ? "page" : undefined}>
+      <Icon name="book" />
+      <span class="tabbar-label">Docs</span>
+    </a>
+    <a class="tabbar-item" href={components} aria-current={here(components)}>
+      <Icon name="components" />
+      <span class="tabbar-label">Components</span>
+    </a>
+    <a class="tabbar-item" href="/changelog/" aria-current={here("/changelog/")}>
+      <Icon name="clock" />
+      <span class="tabbar-label">Changelog</span>
+    </a>
+  </nav>
+  <button
+    class="tabbar-search"
+    type="button"
+    aria-label="Search documentation"
+    data-search-open
+    hidden
+  >
+    <Icon name="search" />
+  </button>
+</div>

@@ -2,6 +2,8 @@
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import DocumentationBreadcrumbs from "./DocumentationBreadcrumbs.astro";
 import DocumentationReadingLinks from "./DocumentationReadingLinks.astro";
+import Icon from "../site/Icon.astro";
+import { topic } from "../../lib/topics";
 import type { DocumentationVersionChoice } from "../../../scripts/documentation-routes.mjs";
 import type { DocumentationIndex, DocumentationModel } from "../../lib/documentation";
 import { searchMetadata } from "../../lib/search-metadata";
@@ -25,19 +27,29 @@ if (!version) throw new Error("Missing selected documentation context for " + se
     {...searchMetadata(section.title, section.category, version.id)}
   >
     <DocumentationBreadcrumbs {documentation} />
-    <h1 class="page-title" data-pagefind-body>
-      {section.title}
-    </h1>
-    <p data-pagefind-body>{section.description}</p>
-    <ul class="guide-list" data-pagefind-body data-pagefind-weight="0.25">
+    <header class="docs-category-head">
+      <span
+        class:list={["symbol-tile", "docs-category-symbol", "tint-" + topic(section.title).tint]}
+      >
+        <Icon name={topic(section.title).icon} strokeWidth={1.8} />
+      </span>
+      <h1 class="page-title" data-pagefind-body>
+        {section.title}
+      </h1>
+      <p class="page-lede" data-pagefind-body>
+        {section.description}
+      </p>
+    </header>
+    <ul class="list docs-topics docs-articles" data-pagefind-body data-pagefind-weight="0.25">
       {articles.map(({ title, route, description }) => (
-        <li class="guide-row">
-          <h2 class="guide-title">
-            <a class="link" href={route}>
-              {title}
-            </a>
-          </h2>
-          <p>{description}</p>
+        <li>
+          <a class="list-item" href={route}>
+            <span class="list-content">
+              <span class="list-title">{title}</span>
+              <span class="list-subtitle">{description}</span>
+            </span>
+            <span class="list-chevron" aria-hidden="true"></span>
+          </a>
         </li>
       ))}
     </ul>

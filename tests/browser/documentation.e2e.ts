@@ -4,7 +4,7 @@ import registry from "../../content-snapshot/registry.json" with { type: "json" 
 const catalog = "/docs/components/";
 const guides = registry.documents.filter(({ kind }) => kind === "component");
 
-test("the complete catalog connects to generated pages and open navigation branches", async ({
+test("the complete catalog connects to generated pages and the open sidebar section", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
@@ -23,13 +23,13 @@ test("the complete catalog connects to generated pages and open navigation branc
   const navigation = sidebar.getByRole("navigation", { name: "Documentation", exact: true });
   const active = navigation.getByRole("link", { name: "Tabs", exact: true });
   await expect(active).toHaveAttribute("aria-current", "page");
+  // The Components section is open, and Tabs is listed under its Navigation heading.
   expect(
-    await active.evaluate((node) => {
-      const group = node.closest("details");
-      const parent = group?.parentElement?.closest("details");
-      return [group, parent].map((branch) => branch?.open);
-    }),
-  ).toEqual([true, true]);
+    await active.evaluate((node) => ({
+      open: node.closest("details")?.open,
+      heading: node.closest(".docs-nav-section")?.querySelector(".sidebar-title")?.textContent,
+    })),
+  ).toEqual({ open: true, heading: "Navigation" });
 
   const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
   await expect(breadcrumb.getByText("Navigation", { exact: true })).toBeVisible();
@@ -39,7 +39,7 @@ test("the complete catalog connects to generated pages and open navigation branc
   );
   await expect(breadcrumb.locator("[aria-current=page]")).toHaveText("Tabs");
 
-  const outline = page.locator(".docs-toc").getByRole("navigation", { name: "On this page" });
+  const outline = page.locator(".docs-aside").getByRole("navigation", { name: "On this page" });
   await outline.getByRole("link", { name: "Accessibility", exact: true }).click();
   await expect(page).toHaveURL(/#accessibility$/);
   await expect(page.locator("#accessibility")).toBeInViewport();
@@ -80,7 +80,7 @@ test("the API and long guide tables stay local and keyboard-scrollable", async (
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
 });
 
-test("a narrow JavaScript-free guide exposes nested navigation and a local outline", async ({
+test("a narrow JavaScript-free guide opens its menu and outline without scripts", async ({
   browser,
   baseURL,
 }) => {
@@ -92,25 +92,33 @@ test("a narrow JavaScript-free guide exposes nested navigation and a local outli
   try {
     const page = await context.newPage();
     await page.goto("/docs/components/kbd/");
-    const native = page.locator(".docs-native-menu");
-    await native.locator(":scope > summary").focus();
+    // The menu is a native popover and the outline a native dialog, so both open without scripts.
+    await page.getByRole("button", { name: "Open documentation menu" }).focus();
     await page.keyboard.press("Enter");
-    await expect(native).toHaveAttribute("open", "");
-    await expect(native.getByRole("link", { name: "Keyboard key", exact: true })).toHaveAttribute(
+    const menu = page.locator("#docs-sidebar");
+    await expect(menu).toBeVisible();
+    await expect(menu.getByRole("link", { name: "Keyboard key", exact: true })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    const menu = native.getByRole("navigation", { name: "Documentation" });
-    await expect(menu.getByText("Optional presentation components", { exact: true })).toBeVisible();
-    await native.locator(":scope > summary").click();
+    const navigation = menu.getByRole("navigation", { name: "Documentation", exact: true });
+    await expect(
+      navigation.getByText("Optional presentation components", { exact: true }),
+    ).toBeVisible();
+    await menu.getByRole("button", { name: "Close documentation menu" }).click();
+    await expect(menu).toBeHidden();
 
-    const outline = page.locator(".docs-inline-outline");
-    await outline.locator(":scope > summary").focus();
-    await page.keyboard.press("Enter");
+    await page.getByRole("button", { name: "On this page", exact: true }).click();
+    const outline = page.getByRole("dialog", { name: "On this page" });
+    await expect(outline).toBeVisible();
     await outline.getByRole("link", { name: "Accessibility", exact: true }).click();
     await expect(page).toHaveURL(/#accessibility$/);
     await expect(page.locator("#accessibility")).toBeInViewport();
-    await expect(page.locator("button#documentation-menu-trigger")).toBeHidden();
+    // Without scripts the sheet stays up until it is dismissed; it locks page scrolling meanwhile.
+    await page.keyboard.press("Escape");
+    await expect(outline).toBeHidden();
+    await expect(page.locator("[data-search-trigger]")).toBeHidden();
+    await expect(page.locator("[data-search-open]")).toBeHidden();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
   } finally {
     await context.close();

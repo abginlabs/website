@@ -72,13 +72,16 @@ test("the production routes provide documentation, a pinned changelog, and simpl
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Abgin documentation", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Abgin", level: 1 })).toBeVisible();
   const mainNavigation = page.getByRole("navigation", { name: "Main", exact: true });
   await mainNavigation.getByRole("link", { name: "Documentation", exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/$/);
   await expect(page.getByRole("heading", { name: "Documentation", level: 1 })).toBeVisible();
   await expect(page.getByRole("main")).toContainText("0.1.0");
-  await page.getByRole("heading", { name: "Installation", level: 2 }).getByRole("link").click();
+  await page
+    .getByRole("region", { name: "Start here" })
+    .getByRole("link", { name: /^Installation\b/ })
+    .click();
   await expect(page).toHaveURL(/\/docs\/installation\/$/);
   await expect(
     page.getByRole("heading", { name: "Installing and using Abgin", level: 1 }),
@@ -166,13 +169,14 @@ test.describe("reading without JavaScript", () => {
     await expect(table).toBeFocused();
     await expect(table.getByRole("columnheader", { name: "You have" })).toBeVisible();
 
-    const nativeMenu = page.locator(".docs-native-menu");
-    const menuSummary = nativeMenu.locator(":scope > summary");
-    await expect(menuSummary).toBeVisible();
-    await menuSummary.focus();
+    // The phone menu is a native popover, so it opens without scripts.
+    const menuButton = page.getByRole("button", { name: "Open documentation menu" });
+    await expect(menuButton).toBeVisible();
+    await menuButton.focus();
     await page.keyboard.press("Enter");
-    await expect(nativeMenu).toHaveAttribute("open", "");
-    const navigation = nativeMenu.getByRole("navigation", { name: "Documentation", exact: true });
+    const menu = page.locator("#docs-sidebar");
+    await expect(menu).toBeVisible();
+    const navigation = menu.getByRole("navigation", { name: "Documentation", exact: true });
     await expect(
       navigation.getByRole("link", { name: "Installation", exact: true }),
     ).toHaveAttribute("aria-current", "page");
@@ -193,16 +197,16 @@ test.describe("reading without JavaScript", () => {
     await page.evaluate(() => window.scrollTo(0, 0));
     await capture(page, info, "installation-mobile-no-javascript");
 
-    const actions = navigation.locator("summary").filter({ hasText: /^Actions$/ });
-    await actions.focus();
-    await page.keyboard.press("Enter");
+    // Inside a section, groups such as Actions are headings over their links.
+    await expect(navigation.getByText("Actions", { exact: true })).toBeVisible();
     await expect(navigation.getByRole("link", { name: "Button", exact: true })).toBeVisible();
     await navigation.getByRole("link", { name: "Button", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Button", level: 1 })).toBeVisible();
     await expect(page.locator("#button-example-source")).toContainText('class="btn btn-primary"');
     await expect(page.getByRole("button", { name: "Copy example" })).toHaveCount(0);
     await expect(page.getByRole("tab", { name: "Preview" })).toHaveCount(0);
-    await expect(page.locator("button#documentation-menu-trigger")).toBeHidden();
+    await expect(page.locator("[data-search-trigger]")).toBeHidden();
+    await expect(page.locator("[data-search-open]")).toBeHidden();
     await checkReflow(page);
     checkLocalAssets(page, evidence);
     expect(evidence.requests.filter((request) => request.type === "script")).toEqual([]);
@@ -327,40 +331,39 @@ test("Button renders Markdown and metadata and mounts accessible Tabs and Clipbo
   checkLocalAssets(page, evidence);
 });
 
-test("the narrow enhancement mounts the Abgin Drawer and restores keyboard focus", async ({
-  page,
-}, info) => {
+test("the phone menu works right to left and restores keyboard focus", async ({ page }, info) => {
   await page.setViewportSize({ width: 375, height: 820 });
   await page.goto(button + "?appearance=standard");
-  const trigger = page.locator("button#documentation-menu-trigger");
+  const trigger = page.getByRole("button", { name: "Open documentation menu" });
   await expect(trigger).toBeVisible();
-  await expect(trigger).toHaveAccessibleName("Open documentation menu");
   await page.locator("html").evaluate((root) => {
     root.setAttribute("dir", "rtl");
   });
   await trigger.focus();
   await page.keyboard.press("Enter");
-  const drawer = page.getByRole("dialog", { name: "Documentation menu" });
-  await expect(drawer).toBeVisible();
-  expect(await drawer.evaluate((element) => element.matches(":modal"))).toBe(true);
-  const close = drawer.getByRole("button", { name: "Close", exact: true });
-  await expect(close).toBeFocused();
-  const links = drawer.getByRole("navigation", { name: "Documentation links" });
+  const menu = page.locator("#docs-sidebar");
+  await expect(menu).toBeVisible();
+  expect(await menu.evaluate((element) => element.matches(":popover-open"))).toBe(true);
+  // Right to left, the menu comes in from the right edge.
+  const box = await menu.boundingBox();
+  expect((box?.x ?? 0) + (box?.width ?? 0)).toBeGreaterThan(375 - 24);
+  const close = menu.getByRole("button", { name: "Close documentation menu" });
+  const links = menu.getByRole("navigation", { name: "Documentation", exact: true });
   await expect(links.getByRole("link", { name: "Button", exact: true })).toHaveAttribute(
     "aria-current",
     "page",
   );
   await checkReflow(page);
-  await checkAccessibility(page, info, "mobile-rtl-drawer");
-  await capture(page, info, "button-mobile-drawer-rtl");
+  await checkAccessibility(page, info, "mobile-rtl-menu");
+  await capture(page, info, "button-mobile-menu-rtl");
   await page.keyboard.press("Escape");
-  await expect(drawer).toBeHidden();
+  await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
 
   await page.keyboard.press("Enter");
-  await expect(drawer).toBeVisible();
+  await expect(menu).toBeVisible();
   await close.click();
-  await expect(drawer).toBeHidden();
+  await expect(menu).toBeHidden();
   await expect(trigger).toBeFocused();
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(trigger).toBeHidden();

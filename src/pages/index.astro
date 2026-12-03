@@ -1,28 +1,115 @@
 ---
+import { readChangelog } from "../../scripts/changelog.mjs";
+import Icon from "../components/site/Icon.astro";
 import SiteLayout from "../layouts/SiteLayout.astro";
+import { presentChangelog } from "../lib/changelog-view";
+import { documentationVersions } from "../lib/documentation-context";
+import { topic } from "../lib/topics";
+
+const primary = documentationVersions.default;
+const docs = primary.docsNamespace;
+const version = primary.lock.frameworkVersion;
+const status: string = primary.status;
+
+// The newest additions from the Changelog, by the page each one links to.
+const { html } = await readChangelog(documentationVersions);
+const latest = presentChangelog(html).releases.find(({ groups }) => groups);
+const additions = (latest?.groups?.find(({ kind }) => kind === "new")?.entries ?? [])
+  .flatMap((entry) => {
+    const link = /<a href="(\/[^"]*)"[^>]*>([^<]+)<\/a>/.exec(entry);
+    return link ? [{ href: link[1] ?? "", label: link[2] ?? "" }] : [];
+  })
+  .slice(0, 5);
+
+const dock = [
+  { title: "Installation", label: "Install", href: docs + "installation/" },
+  { title: "Components", label: "Components", href: docs + "components/" },
+  { title: "Glass and rendering", label: "Glass", href: docs + "glass/" },
+  { title: "Changelog", label: "Changelog", href: "/changelog/" },
+];
 ---
 
 <SiteLayout
   title="Abgin documentation"
   description="Installation, components, and release notes for the Abgin UI framework."
-  pageClass="status-shell"
+  pageClass="home-page"
+  variant="home"
 >
-  <div class="status-page">
-    <section class="card card-outline status-surface" aria-labelledby="home-title">
-      <div class="card-body">
-        <h1 class="page-title" id="home-title">
-          Abgin documentation
-        </h1>
-        <p>Set up the Abgin UI framework, try a component, or see what changed.</p>
-        <div class="card-actions">
-          <a class="btn btn-primary btn-pill" href="/docs/">
-            Read the documentation
-          </a>
-          <a class="btn btn-outline btn-pill" href="/changelog/">
-            View the changelog
-          </a>
-        </div>
+  <div class="home">
+    <section
+      class="card home-hero"
+      data-surface="overlay"
+      data-material="vivid"
+      data-glass-motion="none"
+      data-site-surface
+      aria-labelledby="home-title"
+    >
+      <span class="home-icon" aria-hidden="true"></span>
+      <p class="home-eyebrow">
+        <span>Version {version}</span>
+        <span class="home-eyebrow-status">{status.charAt(0).toUpperCase() + status.slice(1)}</span>
+      </p>
+      <h1 class="home-title" id="home-title">
+        Abgin
+      </h1>
+      <p class="home-lede">
+        Components for the web in Standard and Glass. Light and dark, phone to desktop, from one set
+        of classes.
+      </p>
+      <div class="site-actions home-actions">
+        <a class="site-button site-button-primary" href={docs}>
+          Read the docs
+          <Icon name="arrow-right" />
+        </a>
+        <a class="site-button site-button-glass" href="/changelog/">
+          What's new
+        </a>
       </div>
     </section>
+
+    {additions.length > 0 && (
+      <section
+        class="card home-news"
+        data-surface="overlay"
+        data-material="vivid"
+        data-glass-motion="none"
+        aria-labelledby="home-news-title"
+      >
+        <h2 class="home-news-title" id="home-news-title">
+          <Icon name="sparkles" />
+          New in the next release
+        </h2>
+        <ul class="home-news-list">
+          {additions.map(({ href, label }) => (
+            <li>
+              <a class="home-chip" href={href}>
+                {label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav
+      class="card home-dock"
+      data-surface="overlay"
+      data-material="vivid"
+      data-glass-motion="none"
+      aria-label="Start here"
+    >
+      <ul class="home-dock-list">
+        {dock.map(({ title, label, href }) => (
+          <li>
+            <a class="home-app" href={href}>
+              <span class:list={["symbol-tile", "home-app-icon", "tint-" + topic(title).tint]}>
+                <Icon name={topic(title).icon} strokeWidth={1.7} />
+              </span>
+              <span class="home-app-label">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
   </div>
 </SiteLayout>

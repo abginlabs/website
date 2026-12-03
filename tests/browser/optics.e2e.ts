@@ -166,29 +166,31 @@ test("an unavailable image leaves CSS Glass and never requests the optical code"
 });
 
 const installation = "/docs/installation/?renderer=software";
+const home = "/?renderer=software";
 const sharedLayer = {
   loader: "running",
   surface: { path: "layer", classification: { class: "B1" }, scroll: "together" },
   stats: { backend: { name: "webgl2", state: "ready" } },
 };
 
-test("the Documentation Navbar uses genuine shared optical Glass and releases it offscreen", async ({
+test("the home page card uses genuine optical Glass, follows the theme, and releases it", async ({
   page,
   browserName,
 }, info) => {
   test.skip(browserName !== "chromium", "Real WebGL proof uses the Chromium projects.");
   const requests: string[] = [];
   page.on("request", (request) => requests.push(new URL(request.url()).pathname));
-  await page.setViewportSize({ width: 1440, height: 900 });
+  // Short enough that the home page scrolls.
+  await page.setViewportSize({ width: 1280, height: 600 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
-  await page.goto(installation);
+  await page.goto(home);
   const environment = page.locator("#site-environment");
-  const navbar = page.locator("#site-navbar");
+  const card = page.locator("[data-site-surface]");
   const read = () =>
     environment.evaluate((element) => (element as OpticalScene).inspectOptical?.());
-  await expect(navbar).toBeInViewport();
-  await expect(navbar).toHaveCSS("backdrop-filter", /blur\(/);
-  await expect(navbar.locator("canvas")).toHaveCount(0);
+  await expect(card).toBeInViewport();
+  await expect(card).toHaveCSS("backdrop-filter", /blur\(/);
+  await expect(card.locator("canvas")).toHaveCount(0);
   expect(requests.filter((path) => opticalRequest.test(path))).toEqual([]);
 
   await setSitePreference(page, "Appearance", "optical");
@@ -197,11 +199,11 @@ test("the Documentation Navbar uses genuine shared optical Glass and releases it
     ...sharedLayer,
     source: { state: "ready", url: expect.stringMatching(/estuary-light(?:-compact)?\.jpg$/) },
   });
-  await expect(navbar.locator("canvas[data-abgin-layer]")).toHaveCount(1);
+  await expect(card.locator("canvas[data-abgin-layer]")).toHaveCount(1);
   const light = await read();
-  const lightPath = info.outputPath("shared-optical-glass-light.png");
+  const lightPath = info.outputPath("home-optical-glass-light.png");
   await page.screenshot({ path: lightPath, animations: "disabled" });
-  await info.attach("shared-optical-glass-light", { path: lightPath, contentType: "image/png" });
+  await info.attach("home-optical-glass-light", { path: lightPath, contentType: "image/png" });
 
   await setSitePreference(page, "Theme", "dark");
   await expect.poll(read, { timeout: 12000 }).toMatchObject({
@@ -209,18 +211,19 @@ test("the Documentation Navbar uses genuine shared optical Glass and releases it
     source: { state: "ready", url: expect.stringMatching(/estuary-dark(?:-compact)?\.jpg$/) },
   });
   const dark = await read();
-  const darkPath = info.outputPath("shared-optical-glass-dark.png");
+  const darkPath = info.outputPath("home-optical-glass-dark.png");
   await page.screenshot({ path: darkPath, animations: "disabled" });
-  await info.attach("shared-optical-glass-dark", { path: darkPath, contentType: "image/png" });
+  await info.attach("home-optical-glass-dark", { path: darkPath, contentType: "image/png" });
 
-  const by = await navbar.boundingBox();
+  // The artwork scrolls with the card, so the layer stays on it.
+  const by = await card.boundingBox();
   await page.evaluate(() => window.scrollBy(0, 30));
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
   await expect.poll(read).toMatchObject(sharedLayer);
   const scrolled = await read();
-  const afterScroll = await navbar.boundingBox();
+  const afterScroll = await card.boundingBox();
   expect(afterScroll?.y).toBeLessThan(by?.y ?? 0);
-  const canvas = await navbar.locator("canvas[data-abgin-layer]").boundingBox();
+  const canvas = await card.locator("canvas[data-abgin-layer]").boundingBox();
   expect(canvas?.x).toBeCloseTo(afterScroll?.x ?? 0, 0);
   expect(canvas?.y).toBeCloseTo(afterScroll?.y ?? 0, 0);
 
@@ -230,26 +233,20 @@ test("the Documentation Navbar uses genuine shared optical Glass and releases it
   expect(afterIdle?.stats?.framesRequested).toBe(beforeIdle?.stats?.framesRequested);
   expect(afterIdle?.stats?.passes).toBe(beforeIdle?.stats?.passes);
 
-  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-  await expect(navbar).not.toBeInViewport();
-  await expect(navbar.locator("canvas")).toHaveCount(0);
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await expect.poll(read, { timeout: 12000 }).toMatchObject(sharedLayer);
-
   const savedInspection = await environment.evaluateHandle(
     (element) => (element as OpticalScene).inspectOptical,
   );
   await page.locator("html").evaluate((root) => root.setAttribute("data-transparency", "reduced"));
-  await expect(navbar).toHaveCSS("backdrop-filter", "none");
-  await expect(navbar.locator("canvas")).toHaveCount(0);
+  await expect(card).toHaveCSS("backdrop-filter", "none");
+  await expect(card.locator("canvas")).toHaveCount(0);
   await expect.poll(() => savedInspection.evaluate((inspect) => inspect?.().loader)).toBe("closed");
   await page.locator("html").evaluate((root) => root.removeAttribute("data-transparency"));
   await expect.poll(read, { timeout: 12000 }).toMatchObject(sharedLayer);
   await setSitePreference(page, "Appearance", "standard");
-  await expect(navbar.locator("canvas")).toHaveCount(0);
+  await expect(card.locator("canvas")).toHaveCount(0);
 
   expect(requests.filter((path) => /\/motion-scene[.-]/.test(path))).toEqual([]);
-  await info.attach("shared-optical-rendering", {
+  await info.attach("home-optical-rendering", {
     body: JSON.stringify({
       light,
       dark,
@@ -263,7 +260,7 @@ test("the Documentation Navbar uses genuine shared optical Glass and releases it
   });
 });
 
-test("the shell and component sample share the optical engine when both are visible", async ({
+test("the docs bar keeps CSS Glass while the component sample draws with the shared engine", async ({
   page,
   browserName,
 }) => {
@@ -272,7 +269,6 @@ test("the shell and component sample share the optical engine when both are visi
   page.on("request", (request) => requests.push(new URL(request.url()).pathname));
   await page.setViewportSize({ width: 1440, height: 2600 });
   await page.goto(button);
-  const shell = page.locator("#site-environment");
   const sample = page.locator("#optical-scene");
   const shellBar = page.locator("#site-navbar");
   const sampleBar = page.locator("#optical-surface");
@@ -280,21 +276,25 @@ test("the shell and component sample share the optical engine when both are visi
   const inspect = (selector: "#site-environment" | "#optical-scene") =>
     page.locator(selector).evaluate((element) => (element as OpticalScene).inspectOptical?.());
   await setSitePreference(page, "Appearance", "optical");
+  // The bar stays on screen while the page scrolls under it, so the engine keeps it on CSS Glass.
   await expect
     .poll(() => inspect("#site-environment"), { timeout: 12000 })
-    .toMatchObject(sharedLayer);
+    .toMatchObject({ loader: "running", surface: { path: "css" } });
+  await expect(shellBar).toHaveCSS("backdrop-filter", /blur\(/);
+  await expect(page.locator("#site-appearance-status")).toHaveText(
+    "Optical needs a still image behind the glass. CSS Glass is active here.",
+  );
   await expect(sampleSelect).toHaveValue("standard");
   await expect(sampleBar.locator("canvas")).toHaveCount(0);
-  await expect(shell).toBeInViewport();
   await expect(sample).toBeInViewport();
 
   await sampleSelect.selectOption("optical");
   await expect.poll(() => inspect("#optical-scene"), { timeout: 12000 }).toMatchObject(sharedLayer);
   const shellState = await inspect("#site-environment");
   const sampleState = await inspect("#optical-scene");
-  expect(shellState?.stats?.layers).toBe(2);
+  expect(sampleState?.stats?.layers).toBe(1);
   expect(sampleState?.stats).toEqual(shellState?.stats);
-  await expect(shellBar.locator("canvas")).toHaveCount(1);
+  await expect(shellBar.locator("canvas")).toHaveCount(0);
   await expect(sampleBar.locator("canvas")).toHaveCount(1);
   expect(requests.filter((path) => /\/engine[.-]/.test(path))).toHaveLength(1);
 
@@ -302,11 +302,7 @@ test("the shell and component sample share the optical engine when both are visi
   await expect(sampleBar.locator("canvas")).toHaveCount(0);
   await expect
     .poll(() => inspect("#site-environment"))
-    .toMatchObject({
-      ...sharedLayer,
-      stats: { ...sharedLayer.stats, layers: 1 },
-    });
-  await expect(shellBar.locator("canvas")).toHaveCount(1);
+    .toMatchObject({ loader: "running", surface: { path: "css" } });
 });
 
 test("blocked shared artwork retains CSS Glass without importing the optical modules", async ({
@@ -326,7 +322,7 @@ test("blocked shared artwork retains CSS Glass without importing the optical mod
   expect(requests.filter((path) => opticalRequest.test(path))).toEqual([]);
 });
 
-test("disabling the WebGL context leaves the shared Navbar on the CSS path", async ({
+test("disabling the WebGL context leaves the home page card on the CSS path", async ({
   page,
   browserName,
 }, info) => {
@@ -341,9 +337,9 @@ test("disabling the WebGL context leaves the shared Navbar on the CSS path", asy
       },
     });
   });
-  await page.goto(installation);
+  await page.goto(home);
   const environment = page.locator("#site-environment");
-  const navbar = page.locator("#site-navbar");
+  const navbar = page.locator("[data-site-surface]");
   const read = () =>
     environment.evaluate((element) => (element as OpticalScene).inspectOptical?.());
   await setSitePreference(page, "Appearance", "optical");

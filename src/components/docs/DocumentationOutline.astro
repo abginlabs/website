@@ -1,21 +1,40 @@
 ---
 interface Props {
   headings: readonly { text: string; slug: string }[];
+  /** `rail` is the outline beside the page; `list` is the grouped list in the sheet on smaller screens. */
+  variant?: "rail" | "list";
   labelVisible?: boolean;
 }
 
-const { headings, labelVisible = true } = Astro.props;
+const { headings, variant = "rail", labelVisible = true } = Astro.props;
 ---
 
-<nav aria-label="On this page">
-  {labelVisible && <p class="rail-label">On this page</p>}
-  <ul class="menu menu-sm">
-    {headings.map(({ text, slug }) => (
-      <li>
-        <a class="menu-item" href={"#" + slug}>
-          {text}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+{variant === "rail" ? (
+  <nav class="docs-outline" aria-label="On this page" data-outline>
+    {labelVisible && <p class="docs-outline-title">On this page</p>}
+    <ul class="docs-outline-list">
+      {headings.map(({ text, slug }) => (
+        <li>
+          <a class="docs-outline-link" href={"#" + slug}>
+            {text}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+) : (
+  <nav aria-label="On this page" data-outline>
+    <ul class="list docs-outline-sheet-list">
+      {headings.map(({ text, slug }) => (
+        <li>
+          <a class="list-item docs-outline-link" href={"#" + slug}>
+            <span class="list-content">
+              <span class="list-title">{text}</span>
+            </span>
+            <span class="list-chevron" aria-hidden="true" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+)}

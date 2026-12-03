@@ -2,10 +2,10 @@
 import "@abgin/css/background.css";
 import DocumentationSearchDialog from "../components/site/DocumentationSearchDialog.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
+import SiteTabBar from "../components/site/SiteTabBar.astro";
 import { documentationVersions } from "../lib/documentation-context";
 import initializeAppearance from "../scripts/initialize-appearance.js?raw";
 import "../styles/site.css";
-import "../styles/documentation-search-trigger.css";
 
 interface Props {
   title: string;
@@ -13,6 +13,11 @@ interface Props {
   pageClass?: string;
   documentationPath?: string;
   searchContextId?: string;
+  /**
+   * `site` draws the bar, a <main> around the page, and the footer. `docs` leaves the bar and the <main> to the
+   * documentation shell in the slot, so the bar can sit over the content column beside the sidebar.
+   */
+  variant?: "site" | "docs" | "home";
 }
 
 const {
@@ -21,33 +26,42 @@ const {
   pageClass,
   documentationPath = documentationVersions.default.docsNamespace,
   searchContextId = documentationVersions.default.id,
+  variant = "site",
 } = Astro.props;
 const searchContext = documentationVersions.contexts.find(({ id }) => id === searchContextId);
 if (!searchContext) throw new Error(`Unknown documentation search context ${searchContextId}.`);
 const pageTitle = title === "Abgin documentation" ? title : `${title} | Abgin`;
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
-const artworkSizes = "(max-width: 45rem) 100vw, (max-width: 64rem) 720px, 1440px";
+const artworkSizes = "(max-width: 45rem) 100vw, (max-width: 64rem) 1440px, 1440px";
 ---
 
 <!doctype html>
 <html lang="en" dir="ltr" data-theme="auto" data-appearance="glass">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#e9efea" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d1416" media="(prefers-color-scheme: dark)" />
     {canonical && <link rel="canonical" href={canonical} />}
     <script is:inline set:html={initializeAppearance}></script>
   </head>
-  <body class:list={["site-shell", pageClass]}>
+  <body class:list={["site-shell", `site-${variant}`, pageClass]}>
     <a class="btn skip-link" href="#main-content">
       Skip to content
     </a>
+    {/* The artwork behind every page. On the home page it is a local scene around the content, so the hero card
+    can be drawn with optical Glass; elsewhere it stays fixed behind the scrolling page. */}
     <div
-      class="background background-cover site-environment"
+      class:list={[
+        "background background-cover site-environment",
+        variant === "home" && "site-environment-scene",
+      ]}
       id="site-environment"
       data-artwork-sizes={artworkSizes}
+      aria-hidden={variant === "home" ? undefined : "true"}
     >
       <noscript>
         <picture id="site-artwork" class="background-media">
@@ -81,27 +95,42 @@ const artworkSizes = "(max-width: 45rem) 100vw, (max-width: 64rem) 720px, 1440px
         </picture>
       </noscript>
       <div class="background-content site-environment-content">
-        <SiteHeader {documentationPath} />
+        {variant === "home" && (
+          <>
+            <SiteHeader {documentationPath} />
+            <main class="site-main" id="main-content" tabindex="-1">
+              <slot />
+            </main>
+          </>
+        )}
       </div>
     </div>
-    <main class="site-width site-main" id="main-content" tabindex="-1">
-      <slot />
-    </main>
-    <footer class="site-footer">
-      <div class="site-width footer-content">
-        <a class="link footer-brand" href="/">
-          Abgin
-        </a>
-        <nav class="footer-links" aria-label="Footer">
-          <a class="link" href={documentationPath}>
-            Documentation
-          </a>
-          <a class="link" href="/changelog/">
-            Changelog
-          </a>
-        </nav>
-      </div>
-    </footer>
+    {variant === "site" && (
+      <>
+        <SiteHeader {documentationPath} />
+        <main class="site-main" id="main-content" tabindex="-1">
+          <slot />
+        </main>
+        <footer class="site-footer">
+          <div class="footer-content">
+            <a class="site-brand footer-brand" href="/">
+              <span class="site-brand-mark" aria-hidden="true"></span>
+              <span class="site-brand-name">Abgin</span>
+            </a>
+            <nav class="footer-links" aria-label="Footer">
+              <a class="link" href={documentationPath}>
+                Documentation
+              </a>
+              <a class="link" href="/changelog/">
+                Changelog
+              </a>
+            </nav>
+          </div>
+        </footer>
+      </>
+    )}
+    {variant === "docs" && <slot />}
+    {variant !== "home" && <SiteTabBar {documentationPath} />}
     <DocumentationSearchDialog context={searchContext} />
   </body>
 </html>

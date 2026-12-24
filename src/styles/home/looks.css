@@ -40,6 +40,8 @@
   --l: 0.88;
   --p: oklch(from var(--ab-color-primary) var(--l) calc(min(c, 0.17) * (1.12 - var(--l) * 0.62)) h);
   background: var(--p);
+  /* A layer of its own: when the ring passes, only the tiles that change are painted. */
+  will-change: opacity;
   transition:
     background-color 0.55s,
     scale 0.3s var(--home-ease),

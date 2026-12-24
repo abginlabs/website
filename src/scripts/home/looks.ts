@@ -2,6 +2,9 @@
 import { all, calm, find, onSeen } from "./page";
 
 const ROWS = 6;
+/** How long the ring takes from one switch to the next, and how many switches change in one frame at most. */
+const RING = 62;
+const AT_ONCE = 8;
 
 export function looks(section: HTMLElement) {
   const wall = find(section, "[data-wall]");
@@ -48,22 +51,31 @@ export function looks(section: HTMLElement) {
     day = on;
     everyone.textContent = on ? "Turn them all off" : "Turn them all on";
     const pace = wall.clientHeight > wall.clientWidth ? 1.1 : 1.5;
-    const rings = new Map<number, Tile[]>();
-    for (const tile of tiles) {
-      const far = Math.round(Math.hypot(tile.column - from.column, tile.row - from.row) * pace);
-      rings.set(far, [...(rings.get(far) ?? []), tile]);
-    }
-    const nightfall = Math.round(Math.max(...rings.keys()) * 0.55);
-    for (const [far, ring] of rings) {
-      const go = () => {
-        if (id !== turn) return;
-        for (const tile of ring) set(tile, on);
-        if (far === 0) show(from);
-        if (far === nightfall) section.toggleAttribute("data-off", !on);
-      };
-      if (calm.matches || far === 0) go();
-      else setTimeout(go, far * 62);
-    }
+    const ring = tiles
+      .map((tile) => ({
+        tile,
+        far: Math.round(Math.hypot(tile.column - from.column, tile.row - from.row) * pace),
+      }))
+      .sort((one, other) => one.far - other.far);
+    const nightfall = Math.round((ring.at(-1)?.far ?? 0) * 0.55);
+    show(from);
+
+    const began = performance.now();
+    let next = 0;
+    const step = () => {
+      if (id !== turn) return;
+      const reached = calm.matches ? Infinity : (performance.now() - began) / RING;
+      const last = calm.matches ? ring.length : next + AT_ONCE;
+      for (; next < last; next++) {
+        const place = ring[next];
+        if (!place || place.far > reached) break;
+        set(place.tile, on);
+      }
+      // The room follows once the ring has passed the middle of the wall.
+      if ((ring[next]?.far ?? Infinity) > nightfall) section.toggleAttribute("data-off", !on);
+      if (next < ring.length) requestAnimationFrame(step);
+    };
+    step();
   }
 
   wall.addEventListener("click", (event) => {

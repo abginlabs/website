@@ -1,5 +1,6 @@
 // One picture on one canvas, drawn by a fragment shader. The hall, the lens and the pool all use it.
 import { shaderColors } from "./color";
+import { nextFrame } from "./page";
 
 const everywhere = `#version 300 es
 in vec2 corner;
@@ -38,7 +39,7 @@ async function linked(gl: WebGL2RenderingContext, program: WebGLProgram, shaders
     !parallel ||
     gl.isContextLost() ||
     gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
-  while (!ready()) await new Promise(requestAnimationFrame);
+  while (!ready()) await nextFrame();
   if (gl.getProgramParameter(program, gl.LINK_STATUS) || gl.isContextLost()) return;
   const reasons = [...shaders.map((shader) => gl.getShaderInfoLog(shader)), "It did not link."];
   throw new Error(reasons.filter(Boolean).join("\n"));

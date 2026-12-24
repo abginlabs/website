@@ -19,6 +19,11 @@ export function all<T extends Element = HTMLElement>(root: ParentNode, selector:
   return [...root.querySelectorAll<T>(selector)];
 }
 
+/** Gives the browser time to show a frame before the work goes on. */
+export function nextFrame() {
+  return new Promise<number>((go) => requestAnimationFrame(go));
+}
+
 /** Says when an element comes into view and when it leaves. */
 export function onSeen(
   element: Element,

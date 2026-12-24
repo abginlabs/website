@@ -1,5 +1,5 @@
 // Brings the home page to life, section by section. What you see first starts first; a section with a heavy picture
-// loads its script when you come near it.
+// waits for a quiet moment.
 import { controls } from "./controls";
 import { hall } from "./hall";
 import { looks } from "./looks";
@@ -28,23 +28,31 @@ async function run(name: string, start: Section) {
     console.error(`The ${name} section did not start:`, error);
   }
 }
-/** Loads a section's script when it is about two screens away. */
+/** The sections that are started later, from the top of the page to the bottom. */
+const later: (() => Promise<void>)[] = [];
+/** Starts them one by one while the page has nothing else to do, so nothing heavy is left for when you scroll. */
+async function startLater() {
+  for (const start of later) {
+    await new Promise<void>((go) => {
+      // Safari does not say when it has nothing to do.
+      if (typeof requestIdleCallback === "function") requestIdleCallback(() => go());
+      else setTimeout(go, 1000);
+    });
+    await start();
+  }
+}
+/** Starts a section with a heavy picture in a quiet moment, or as soon as it is about two screens away. */
 function near(name: string, load: () => Promise<Section>) {
   const section = page?.querySelector<HTMLElement>(`[data-${name}]`);
   if (!section) return;
-  let asked = false;
-  onSeen(
-    section,
-    (seen) => {
-      if (!seen || asked) return;
-      asked = true;
-      load().then(
-        (start) => void run(name, start),
-        (error: unknown) => console.error(`The ${name} section did not load:`, error),
-      );
-    },
-    { margin: "200% 0px" },
-  );
+  let started: Promise<void> | undefined;
+  const start = () =>
+    (started ??= load().then(
+      (begin) => run(name, begin),
+      (error: unknown) => console.error(`The ${name} section did not load:`, error),
+    ));
+  later.push(start);
+  onSeen(section, (seen) => void (seen && start()), { margin: "200% 0px" });
 }
 
 if (page) {
@@ -64,4 +72,6 @@ if (page) {
   near("glass", async () => (await import("./glass")).glass);
   near("year", async () => (await import("./year")).year);
   near("abgineh", async () => (await import("./pool")).pool);
+  if (document.readyState === "complete") void startLater();
+  else addEventListener("load", () => void startLater(), { once: true });
 }

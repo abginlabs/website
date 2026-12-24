@@ -3,7 +3,7 @@ import { occasions } from "../../lib/home/occasions";
 import { createAir } from "./year/air";
 import { allDefs } from "./year/kit";
 import { back, bits, dress, hills, land, near } from "./year/scenes";
-import { all, calm, find, onSeen } from "./page";
+import { all, calm, find, nextFrame, onSeen } from "./page";
 
 const COUNT = occasions.length;
 /** Which occasion a turn stands for; the world goes round, so 6 is 0 again and -1 is the last one. */
@@ -28,16 +28,22 @@ function inDays(days: number) {
   return days === 1 ? "tomorrow" : `in ${days} days`;
 }
 
-export function year(section: HTMLElement) {
+export async function year(section: HTMLElement) {
   const world = find(section, "[data-world]");
   const wears = find(section, "[data-wears]");
-  world.innerHTML =
-    `<div class="year-skies">${occasions.map(back).join("")}</div>${occasions.map(hills).join("")}` +
-    `<canvas class="year-air"></canvas>${occasions.map(land).join("")}${occasions.map(near).join("")}` +
-    `<span class="year-deep"></span>`;
-  wears.innerHTML = occasions.map(dress).join("");
+  // One piece in a frame, so the page keeps scrolling while the world is built.
+  const add = async (html: string, place = world) => {
+    place.insertAdjacentHTML("beforeend", html);
+    await nextFrame();
+  };
+  await add(`<div class="year-skies">${occasions.map(back).join("")}</div>`);
+  await add(occasions.map(hills).join("") + `<canvas class="year-air"></canvas>`);
+  for (const [index, occasion] of occasions.entries()) await add(land(occasion, index));
+  await add(occasions.map(near).join("") + `<span class="year-deep"></span>`);
+  await add(occasions.map(dress).join(""), wears);
   // Last, because the drawings above are what fill the list of colors and prints.
-  world.insertAdjacentHTML("beforeend", bits() + allDefs());
+  await add(bits());
+  await add(allDefs());
 
   const days = occasions.map(({ date }) => daysUntil(date));
   all(world, "[data-until]").forEach((date, index) => {

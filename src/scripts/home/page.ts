@@ -34,27 +34,46 @@ export function onSeen(
   observer.observe(element);
 }
 
-type Scrolled = (height: number) => void;
-const scrolled: Scrolled[] = [];
+const written = new WeakMap<Element, Map<string, string>>();
+/** Writes a style value, but only when it is not there yet, so the browser has nothing to work out again. */
+export function setStyle(element: HTMLElement | SVGElement, name: string, value: string) {
+  let values = written.get(element);
+  if (!values) written.set(element, (values = new Map()));
+  if (values.get(name) === value) return;
+  values.set(name, value);
+  element.style.setProperty(name, value);
+}
+
+/** Looks at where an element is, and gives back what to change on the page, if anything. */
+type Measure = (box: DOMRect, height: number) => (() => void) | undefined;
+const scrolled: { element: Element; measure: Measure }[] = [];
 let waiting = false;
 
+/** First everyone measures, then everyone writes. The other way round, each one would make the browser start again. */
 function runScrolled() {
   waiting = false;
-  for (const run of scrolled) run(innerHeight);
+  const height = innerHeight;
+  const writes = scrolled.map(({ element, measure }) => {
+    const box = element.getBoundingClientRect();
+    // More than a screen away nobody sees it. It catches up before it comes into view.
+    const away = box.top > height * 2 || box.bottom < -height;
+    return away ? undefined : measure(box, height);
+  });
+  for (const write of writes) write?.();
 }
 function requestScrolled() {
   if (waiting) return;
   waiting = true;
   requestAnimationFrame(runScrolled);
 }
-/** Runs now, and once a frame while the page scrolls or changes size. */
-export function onScroll(run: Scrolled) {
+/** Runs now, and once a frame while the page scrolls or changes size and the element is near. */
+export function onScroll(element: Element, measure: Measure) {
   if (!scrolled.length) {
     addEventListener("scroll", requestScrolled, { passive: true });
     addEventListener("resize", requestScrolled);
   }
-  scrolled.push(run);
-  run(innerHeight);
+  scrolled.push({ element, measure });
+  measure(element.getBoundingClientRect(), innerHeight)?.();
 }
 
 /** A canvas the size of another one, to draw words on that a shader then bends. */

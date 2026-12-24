@@ -62,9 +62,9 @@ export function pool(section: HTMLElement) {
     paint();
   }).observe(section);
 
-  onScroll((view) => {
-    const { top } = section.getBoundingClientRect();
+  onScroll(section, ({ top }, view) => {
     still = calm.matches ? 1 : clamp((view * 0.72 - top) / (view * 0.72));
+    return undefined;
   });
   onSeen(section, (now) => {
     seen = now;

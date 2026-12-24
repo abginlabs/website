@@ -2,7 +2,7 @@
 // through them, and a slider moves the day to night.
 import shader from "../../shaders/hall.frag?raw";
 import { light, oklab, type Oklch, type Vector } from "./color";
-import { calm, clamp, find, mix, onScroll, onSeen } from "./page";
+import { calm, clamp, find, mix, onScroll, onSeen, setStyle } from "./page";
 import { createPace, createPainter } from "./painter";
 
 // The same numbers as in the shader: how deep each arch stands, how wide it is, how far the eye stands from the first.
@@ -106,6 +106,8 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   const dock = find(section, "[data-dock]");
   const name = find(section, "[data-name]");
   const slider = find<HTMLInputElement>(section, "[data-hour]");
+  /** The wall of switches slides over the hall. */
+  const cover = page.querySelector("[data-wall]");
   const painter = createPainter(canvas, shader);
   const tooHeavy = createPace();
 
@@ -122,6 +124,7 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   /** The sun comes up once, if the page opens at the top. */
   let rise = 1;
   let seen = true;
+  let covered = false;
   let frame = 0;
   let last = 0;
   let sharpness = clamp(devicePixelRatio || 1, 1.5, 2);
@@ -165,9 +168,9 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   function placeWall() {
     const scale = DISTANCE / Math.max(0.02, DISTANCE - walk * WAY);
     const visible = clamp((3.2 - scale) / 1.6);
-    wall.style.scale = scale > 1.0005 ? Math.min(scale, 8).toFixed(4) : "";
-    wall.style.opacity = String(visible);
-    wall.style.visibility = visible ? "" : "hidden";
+    setStyle(wall, "scale", scale > 1.0005 ? Math.min(scale, 8).toFixed(4) : "");
+    setStyle(wall, "opacity", String(visible));
+    setStyle(wall, "visibility", visible ? "" : "hidden");
   }
   function paintHall(now: number) {
     if (!painter) return;
@@ -218,10 +221,11 @@ export function hall(section: HTMLElement, page: HTMLElement) {
       fit();
     }
     const moving = walk !== walkTo || hour !== hourTo || rise < 1;
-    if (seen && (moving || (painter && !still))) request();
+    if (moving || (painter && !still)) request();
   }
+  /** Nothing is painted while nobody can see it. */
   function request() {
-    if (!frame) frame = requestAnimationFrame(draw);
+    if (!frame && seen && !covered) frame = requestAnimationFrame(draw);
   }
 
   function fit() {
@@ -254,17 +258,23 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   } else {
     section.setAttribute("data-still", "");
   }
-  onScroll(() => {
-    walkTo = painter ? clamp(-section.getBoundingClientRect().top / WALK) : 0;
-    dock.toggleAttribute("data-away", walkTo > 0.78);
+  onScroll(section, ({ top }) => {
+    walkTo = painter ? clamp(-top / WALK) : 0;
+    covered = cover ? cover.getBoundingClientRect().top <= 0 : false;
+    const away = walkTo > 0.78;
     if (calm.matches) walkTo = walkTo > 0.5 ? 1 : 0;
-    request();
+    return () => {
+      dock.toggleAttribute("data-away", away);
+      request();
+    };
   });
   onSeen(
     section,
     (now) => {
       seen = now;
       if (!seen) return;
+      // Whoever comes back finds the hall where the page is, not where it was.
+      walk = walkTo;
       last = performance.now();
       request();
     },

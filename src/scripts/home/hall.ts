@@ -3,7 +3,7 @@
 import shader from "../../shaders/hall.frag?raw";
 import { light, oklab, type Oklch, type Vector } from "./color";
 import { calm, clamp, find, mix, onScroll, onSeen } from "./page";
-import { createPainter } from "./painter";
+import { createPace, createPainter } from "./painter";
 
 // The same numbers as in the shader: how deep each arch stands, how wide it is, how far the eye stands from the first.
 const DEPTH = [0, 0.36, 0.88, 1.48, 2.16, 2.94, 3.82];
@@ -107,6 +107,7 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   const name = find(section, "[data-name]");
   const slider = find<HTMLInputElement>(section, "[data-hour]");
   const painter = createPainter(canvas, shader);
+  const tooHeavy = createPace();
 
   const began = performance.now();
   let [width, height, unit] = [0, 0, 1];
@@ -125,7 +126,6 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   let frame = 0;
   let last = 0;
   let sharpness = clamp(devicePixelRatio || 1, 1.5, 2);
-  let late = 0;
 
   /** How far a point is from the edge of an arch; less than 0 is inside. The shader has the same shape. */
   function fromArch(x: number, y: number, index: number) {
@@ -215,14 +215,9 @@ export function hall(section: HTMLElement, page: HTMLElement) {
     placeWall();
     paintHall(now);
 
-    if (painter && !still) {
-      // A slow graphics card gets fewer pixels, not fewer frames.
-      late = passed > 34 && passed < 100 ? late + 1 : Math.max(0, late - 0.5);
-      if (late > 24 && sharpness > 0.9) {
-        late = 0;
-        sharpness = Math.max(0.9, sharpness * 0.8);
-        fit();
-      }
+    if (painter && !still && tooHeavy(passed) && sharpness > 0.9) {
+      sharpness = Math.max(0.9, sharpness * 0.8);
+      fit();
     }
     const moving = walk !== walkTo || hour !== hourTo || rise < 1;
     if (seen && (moving || (painter && !still))) request();

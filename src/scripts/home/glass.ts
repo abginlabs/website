@@ -1,7 +1,8 @@
 // A lens over a night sea. The headline is drawn into the picture, so the glass can bend it.
 import shader from "../../shaders/glass.frag?raw";
+import nightShader from "../../shaders/night.frag?raw";
 import { all, calm, clamp, find, onSeen, sketch } from "./page";
-import { createPainter } from "./painter";
+import { createPace, createPainter } from "./painter";
 
 const words = [
   "Lite is plain CSS. It blurs what is behind it and runs on any device.",
@@ -21,14 +22,18 @@ export function glass(section: HTMLElement) {
   const title = find(section, ".lens-title");
   const text = find(section, "[data-glass-text]");
   const painter = createPainter(canvas, shader);
+  const night = painter?.under(nightShader, "uNight");
+  const tooHeavy = createPace();
   const began = performance.now();
 
   let mode = 2;
+  let sharpness = Math.min(devicePixelRatio || 1, 1.5);
   let [width, height, side] = [0, 0, 340];
   let [x, y] = [0, 0];
   let placed = false;
   let seen = false;
   let frame = 0;
+  let last = 0;
 
   function place() {
     lens.style.setProperty("--lx", `${x}px`);
@@ -53,19 +58,34 @@ export function glass(section: HTMLElement) {
   }
   function draw(now: number) {
     frame = 0;
-    if (!painter || !width) return;
+    if (!painter || !night || !width) return;
     const { gl } = painter;
     const scale = canvas.width / width;
+    night.pick();
+    gl.uniform2f(night.place("uSize"), canvas.width, canvas.height);
+    gl.uniform1f(night.place("uTime"), calm.matches ? 4 : 4 + (now - began) / 1000);
+    night.paint();
+    painter.pick();
     gl.uniform2f(painter.place("uSize"), canvas.width, canvas.height);
     gl.uniform2f(painter.place("uLens"), x * scale, y * scale);
     gl.uniform1f(painter.place("uSide"), side * scale);
     gl.uniform1f(painter.place("uMode"), mode);
-    gl.uniform1f(painter.place("uTime"), calm.matches ? 4 : 4 + (now - began) / 1000);
     painter.paint();
-    if (seen && !calm.matches) paint();
+    if (!seen || calm.matches) return;
+    if (tooHeavy(now - last) && sharpness > 0.8) {
+      sharpness *= 0.8;
+      fit();
+    }
+    last = now;
+    paint();
   }
   function paint() {
     if (!frame) frame = requestAnimationFrame(draw);
+  }
+  function fit() {
+    painter?.resize(width * sharpness, height * sharpness);
+    write();
+    paint();
   }
   function size() {
     width = section.clientWidth;
@@ -80,11 +100,7 @@ export function glass(section: HTMLElement) {
     x = clamp(x, 0, width);
     y = clamp(y, 0, height);
     place();
-    if (!painter) return;
-    const scale = Math.min(devicePixelRatio || 1, 1.5);
-    painter.resize(width * scale, height * scale);
-    write();
-    paint();
+    if (painter) fit();
   }
   function move(nextX: number, nextY: number) {
     x = clamp(nextX, 0, width);

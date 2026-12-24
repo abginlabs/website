@@ -11,7 +11,7 @@ export function pour(section: HTMLElement) {
   const pools = all(art, "[data-pool]");
   const streams = all(art, "[data-stream]");
   const fill = (element: HTMLElement, amount: number) =>
-    setStyle(element, "--f", amount.toFixed(3));
+    setStyle(element, "--pour-level", amount.toFixed(3));
 
   onScroll(art, (box, height) => {
     const way = calm.matches ? 1.2 : clamp((height * 0.86 - box.top) / (box.height * 0.98), 0, 1.2);

@@ -1,3 +1,9 @@
+/* How full a mould or a stream is. Not inherited, so what is inside needs no new styles in every frame. */
+@property --pour-level {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
 .home-pour {
   overflow: clip;
   isolation: isolate;
@@ -47,7 +53,7 @@
     radial-gradient(40% 40% at 60% 74%, oklch(56% 0.19 10 / 0.3), transparent 72%);
 }
 .pour-pool {
-  transform: translateY(calc(var(--y) + 80px - var(--f, 0) * 350px));
+  transform: translateY(calc(var(--y) + 80px - var(--pour-level) * 350px));
 }
 .pour-wave {
   animation: pour-flow 5s linear infinite;
@@ -62,7 +68,7 @@
   }
 }
 .pour-stream {
-  transform: scaleY(var(--f, 0));
+  transform: scaleY(var(--pour-level));
 }
 .pour-falls {
   filter: drop-shadow(0 0 18px oklch(72% 0.2 50 / 0.7));

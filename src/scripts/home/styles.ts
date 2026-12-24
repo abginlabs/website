@@ -9,6 +9,7 @@ export function styles(section: HTMLElement) {
   const worlds = all(section, "[data-world]");
   const dots = all(section, ".style-dots li");
   const pin = find(section, ".style-pin");
+  const line = find(section, ".style-edge");
 
   onScroll(section, (box) => {
     const walked = clamp(-box.top / (box.height - pin.clientHeight)) * (worlds.length - 0.65);
@@ -25,12 +26,14 @@ export function styles(section: HTMLElement) {
     });
     return () => {
       worlds.forEach((world, index) => {
-        if (index) setStyle(world, "--x", `${(cuts[index] ?? 100).toFixed(2)}%`);
+        if (index) setStyle(world, "--style-cut", `${(cuts[index] ?? 100).toFixed(2)}%`);
         // Only the one you see can be reached with the keyboard.
         world.toggleAttribute("inert", index !== current);
       });
       dots.forEach((dot, index) => dot.toggleAttribute("data-current", index === current));
-      setStyle(section, "--e", `${edge}%`);
+      // On a whole pixel of the screen, so the edge stays sharp.
+      const at = Math.round((edge / 100) * box.width * devicePixelRatio) / devicePixelRatio;
+      setStyle(line, "translate", `${at}px`);
     };
   });
 }

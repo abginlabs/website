@@ -1,3 +1,9 @@
+/* Where a style begins, from the left. Not inherited, so what is inside needs no new styles in every frame. */
+@property --style-cut {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 100%;
+}
 .home-styles {
   position: relative;
   height: calc(7 * 560px + 340px);
@@ -14,8 +20,9 @@
   inset: 0;
   overflow: clip;
   isolation: isolate;
-  --x: 100%;
-  clip-path: inset(0 0 0 var(--x));
+  clip-path: inset(0 0 0 var(--style-cut));
+  /* A layer of its own, so sliding only moves its edge and paints nothing again. */
+  will-change: transform;
   background: var(--ab-color-base-200);
   color: var(--ab-color-base-content);
   display: grid;
@@ -24,7 +31,7 @@
   padding-inline: var(--home-edge);
 }
 .style-world:first-child {
-  --x: 0%;
+  --style-cut: 0%;
 }
 .style-art,
 .style-art > * {
@@ -496,8 +503,9 @@
 }
 .style-edge {
   position: absolute;
-  inset: 0 auto 0 calc(var(--e, -5%) - 9px);
+  inset: 0 auto 0 -9px;
   width: 18px;
+  translate: -5vw;
   z-index: 5;
   background: linear-gradient(
     90deg,

@@ -26,7 +26,7 @@ export function glass(section: HTMLElement) {
   const tooHeavy = createPace();
   const began = performance.now();
 
-  let mode = 2;
+  let mode = 1;
   let sharpness = Math.min(devicePixelRatio || 1, 1.5);
   let [width, height, side] = [0, 0, 340];
   let [x, y] = [0, 0];

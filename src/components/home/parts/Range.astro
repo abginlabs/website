@@ -1,0 +1,22 @@
+---
+interface Props {
+  label: string;
+  value: number;
+  class?: string;
+  sync?: string;
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { label, value, class: className, sync, ...data } = Astro.props;
+---
+
+<input
+  class:list={["range", className]}
+  type="range"
+  min="0"
+  max="100"
+  {value}
+  aria-label={label}
+  data-sync={sync}
+  {...data}
+/>

@@ -155,16 +155,6 @@
   inset: 0;
 }
 
-/* The home page scene scrolls with its content and has no veil: its text sits on glass cards. */
-.site-environment.site-environment-scene {
-  --ab-background-scrim: none;
-
-  position: relative;
-  z-index: auto;
-  inset: auto;
-  min-block-size: 100svb;
-}
-
 .site-environment > noscript > .background-media {
   position: absolute;
   z-index: -2;
@@ -186,6 +176,8 @@
    --------------------------------------------------------------------------------------------------------------- */
 
 .site-brand {
+  --logo-size: 1.25rem;
+
   display: inline-flex;
   align-items: center;
   gap: 0.625rem;
@@ -194,26 +186,6 @@
   color: inherit;
   font-family: var(--site-font-display);
   text-decoration: none;
-}
-
-.site-brand-mark {
-  --site-mark-size: 1.875rem;
-
-  position: relative;
-  flex: none;
-  inline-size: var(--site-mark-size);
-  block-size: var(--site-mark-size);
-  border-radius: calc(var(--site-mark-size) * 0.2237);
-  corner-shape: superellipse(1.6);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.6 19 12 5l6.4 14'/%3E%3Cpath d='M8.3 14c2.4-1.3 5-1.3 7.4 0'/%3E%3C/svg%3E")
-      center / 66% no-repeat,
-    radial-gradient(120% 90% at 30% 0%, oklch(90% 0.11 170 / 0.9), transparent 60%),
-    linear-gradient(160deg, oklch(70% 0.13 180), oklch(52% 0.14 215) 55%, oklch(40% 0.14 255));
-  box-shadow:
-    inset 0 1px 0 oklch(100% 0 0 / 0.45),
-    inset 0 -1px 1px oklch(0% 0 0 / 0.2),
-    0 2px 8px -2px oklch(40% 0.12 215 / 0.55);
 }
 
 .site-brand-name {
@@ -238,12 +210,6 @@
 
 .site-appbar-site {
   padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
-}
-
-/* The home page is one screen. Its bar scrolls away with the artwork instead of passing over the hero card, which
-   keeps the card eligible for optical Glass. */
-.site-home .site-appbar {
-  position: relative;
 }
 
 .site-appbar-docs {
@@ -998,21 +964,19 @@
 }
 
 .docs-home-eyebrow {
+  --logo-size: 0.875rem;
+
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   margin: 0 0 1.25rem;
-  padding: 0.25rem 0.75rem 0.25rem 0.3125rem;
+  padding: 0.25rem 0.75rem;
   border-radius: 999px;
   background-color: var(--site-paper-2);
   box-shadow: inset 0 0 0 0.5px var(--site-rule);
   color: var(--site-muted);
   font-size: 0.8125rem;
   font-weight: 600;
-}
-
-.docs-home-eyebrow .site-brand-mark {
-  --site-mark-size: 1.375rem;
 }
 
 .docs-home-hero .page-title {
@@ -1259,7 +1223,7 @@
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
-   Pages outside the docs: the home page and the status pages.
+   Pages outside the docs: the status pages. The home page has its own styles in `styles/home`.
    --------------------------------------------------------------------------------------------------------------- */
 
 .site-main {
@@ -1287,11 +1251,7 @@
 }
 
 .footer-brand {
-  --site-mark-size: 1.5rem;
-}
-
-.footer-brand .site-brand-mark {
-  --site-mark-size: 1.5rem;
+  --logo-size: 1rem;
 }
 
 .footer-brand .site-brand-name {
@@ -1415,13 +1375,9 @@
     display: none;
   }
 
-  /* On phones search lives in the tab bar; the home page has no tab bar, so it keeps the round button. */
+  /* On phones search lives in the tab bar. */
   .site-tools .search-trigger {
     display: none;
-  }
-
-  .site-home .site-tools .search-trigger {
-    display: inline-flex;
   }
 
   .search-trigger-label {
@@ -1541,131 +1497,6 @@
   --ab-list-row-height: 4rem;
 }
 
-/* ---------------------------------------------------------------------------------------------------------------
-   Home: a glass card on the artwork, the newest additions, and a dock of places to start.
-   --------------------------------------------------------------------------------------------------------------- */
-
-.home-page .site-main {
-  display: grid;
-  min-block-size: calc(100dvb - 4.25rem);
-  place-items: center;
-  padding-block: 1rem 2rem;
-}
-
-.home {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  inline-size: min(100%, 40rem);
-}
-
-.home .card {
-  --ab-card-radius: 2.5rem;
-
-  box-sizing: border-box;
-  inline-size: 100%;
-  color: var(--site-ink);
-}
-
-.home-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(2rem, 6vi, 3.25rem) clamp(1.5rem, 6vi, 3.5rem) clamp(2rem, 5vi, 2.75rem);
-  text-align: center;
-  animation: home-rise 0.9s var(--site-spring) both;
-}
-
-.home-icon {
-  --site-mark-size: 5.5rem;
-
-  position: relative;
-  inline-size: var(--site-mark-size);
-  block-size: var(--site-mark-size);
-  margin-block-end: 1.5rem;
-  border-radius: calc(var(--site-mark-size) * 0.2237);
-  corner-shape: superellipse(1.6);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5.6 19 12 5l6.4 14'/%3E%3Cpath d='M8.3 14c2.4-1.3 5-1.3 7.4 0'/%3E%3C/svg%3E")
-      center / 62% no-repeat,
-    radial-gradient(110% 80% at 30% 0%, oklch(92% 0.1 170 / 0.95), transparent 58%),
-    radial-gradient(90% 90% at 100% 100%, oklch(45% 0.16 265 / 0.9), transparent 70%),
-    linear-gradient(160deg, oklch(72% 0.13 178), oklch(54% 0.14 212) 55%, oklch(42% 0.15 250));
-  box-shadow:
-    inset 0 1.5px 0 oklch(100% 0 0 / 0.5),
-    inset 0 -2px 3px oklch(0% 0 0 / 0.18),
-    0 18px 40px -14px oklch(38% 0.13 215 / 0.65),
-    0 4px 10px -4px oklch(30% 0.1 215 / 0.4);
-  animation: home-icon 1.1s var(--site-spring) both;
-}
-
-/* A slow sheen across the icon, like light moving over glass. */
-.home-icon::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(
-      115deg,
-      transparent 35%,
-      oklch(100% 0 0 / 0.35) 50%,
-      transparent 65%
-    ) -150%
-    0 / 250% 100% no-repeat;
-  animation: home-sheen 6s ease-in-out 1.2s infinite;
-}
-
-.home-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.75rem;
-  color: color-mix(in oklab, currentcolor 72%, transparent);
-  font-size: 0.875rem;
-  font-weight: 600;
-}
-
-.home-eyebrow-status {
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background-color: color-mix(in oklab, var(--site-accent) 18%, transparent);
-  color: light-dark(oklch(40% 0.1 200), oklch(88% 0.09 182));
-  font-size: 0.75rem;
-}
-
-.home-title {
-  font-family: var(--site-font-display);
-  font-size: clamp(3.5rem, 2rem + 8vi, 5.5rem);
-  font-weight: 800;
-  line-height: 0.95;
-  letter-spacing: -0.055em;
-  /* The gradient is clipped to the text, and it only paints inside the box. The tight line height
-     would cut off the tail of the "g", so the box reaches below the baseline without moving the layout. */
-  padding: 0 0.06em 0.16em;
-  margin: 0 -0.06em -0.16em;
-  background: linear-gradient(
-    180deg,
-    light-dark(oklch(26% 0.04 222), oklch(99% 0.005 196)) 30%,
-    light-dark(oklch(42% 0.09 205), oklch(84% 0.08 185))
-  );
-  background-clip: text;
-  -webkit-background-clip: text;
-  color: transparent;
-}
-
-.home-lede {
-  max-inline-size: 30rem;
-  margin: 1rem 0 0;
-  color: color-mix(in oklab, currentcolor 78%, transparent);
-  font-size: clamp(1.0625rem, 1rem + 0.5vi, 1.25rem);
-  line-height: 1.5;
-  text-wrap: balance;
-}
-
-.home-actions {
-  justify-content: center;
-}
-
 .site-button-glass {
   background-color: color-mix(in oklab, currentcolor 9%, transparent);
   box-shadow: inset 0 0 0 0.5px color-mix(in oklab, currentcolor 18%, transparent);
@@ -1676,187 +1507,10 @@
   background-color: color-mix(in oklab, currentcolor 14%, transparent);
 }
 
-.home-news {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.75rem;
-  padding: 1rem 1.25rem;
-  animation: home-rise 0.9s var(--site-spring) 0.08s both;
-}
-
-.home-news.card {
-  --ab-card-radius: 1.75rem;
-}
-
-.home-news-title {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 650;
-}
-
-.home-news-title .icon {
-  --ab-icon-size: 1.125rem;
-
-  color: var(--tint-green);
-}
-
-.home-news-list {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.375rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-chip {
-  display: inline-flex;
-  align-items: center;
-  min-block-size: 2rem;
-  padding-inline: 0.75rem;
-  border-radius: 999px;
-  background-color: color-mix(in oklab, currentcolor 8%, transparent);
-  color: inherit;
-  font-size: 0.875rem;
-  font-weight: 550;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    scale 0.35s var(--site-spring);
-}
-
-.home-chip:hover {
-  background-color: color-mix(in oklab, currentcolor 14%, transparent);
-}
-
-.home-chip:active {
-  scale: 0.95;
-}
-
-/* The dock: app icons with their names, as on a phone's home screen. */
-/* Rows are plain blocks: the optical renderer cannot measure list markers, and a marker anywhere in the scene would
-   return the hero card to CSS Glass. */
-.home-news-list > li,
-.home-dock-list > li {
-  display: block;
-}
-
-.home-dock {
-  padding: 0.875rem 1rem 0.75rem;
-  animation: home-rise 0.9s var(--site-spring) 0.16s both;
-}
-
-.home-dock.card {
-  --ab-card-radius: 2.25rem;
-}
-
-.home-dock-list {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.home-app {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.4375rem;
-  padding: 0.25rem;
-  border-radius: 1.25rem;
-  color: inherit;
-  text-decoration: none;
-  -webkit-tap-highlight-color: transparent;
-}
-
-.home-app-icon {
-  --site-tile-size: 3.75rem;
-
-  transition: scale 0.4s var(--site-spring);
-}
-
-.home-app:hover .home-app-icon {
-  scale: 1.06;
-}
-
-.home-app:active .home-app-icon {
-  scale: 0.9;
-}
-
-.home-app-label {
-  font-size: 0.8125rem;
-  font-weight: 550;
-}
-
 .status-symbol {
   --site-tile-size: 3.5rem;
 
   margin-block-end: 0.5rem;
-}
-
-@keyframes home-rise {
-  from {
-    opacity: 0;
-    translate: 0 1.5rem;
-    scale: 0.97;
-  }
-}
-
-@keyframes home-icon {
-  from {
-    opacity: 0;
-    scale: 0.6;
-    rotate: -8deg;
-  }
-}
-
-@keyframes home-sheen {
-  0%,
-  55% {
-    background-position: -150% 0;
-  }
-  85%,
-  100% {
-    background-position: 150% 0;
-  }
-}
-
-@media (max-width: 47.99rem) {
-  .home-page .site-main {
-    align-items: start;
-    padding-block: 0.5rem calc(1rem + env(safe-area-inset-bottom));
-  }
-
-  .home {
-    min-block-size: calc(100dvb - 5rem);
-    grid-template-rows: auto auto 1fr auto;
-  }
-
-  .home-dock {
-    grid-row: 4;
-    align-self: end;
-  }
-
-  .home-app-icon {
-    --site-tile-size: 3.5rem;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .home-hero,
-  .home-news,
-  .home-dock,
-  .home-icon,
-  .home-icon::after {
-    animation: none;
-  }
 }
 
 /* The current page in the sidebar takes the accent, as a selected row in an iPadOS sidebar does. */
@@ -1885,14 +1539,6 @@
     backdrop-filter: blur(6px);
     mask-image: linear-gradient(to bottom, transparent, black 55%);
     pointer-events: none;
-  }
-}
-
-@media (max-width: 47.99rem) {
-  .home-icon {
-    --site-mark-size: 4.5rem;
-
-    margin-block-end: 1.25rem;
   }
 }
 

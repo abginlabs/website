@@ -1,6 +1,7 @@
 ---
 import AppearanceSettings from "../docs/AppearanceSettings.astro";
 import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
 
 interface Props {
   documentationPath: string;
@@ -30,7 +31,7 @@ const documentation =
       </button>
     )}
     <a class="site-brand" href="/" aria-current={path === "/" ? "page" : undefined}>
-      <span class="site-brand-mark" aria-hidden="true"></span>
+      <Logo />
       <span class="site-brand-name">Abgin</span>
     </a>
   </div>

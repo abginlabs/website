@@ -1,0 +1,93 @@
+---
+// The six styles, one screen each. The same card stays in its place while the page scrolls and the style behind it
+// changes. The seventh screen is an outline: the style someone will write.
+import "../../styles/home/styles.css";
+import { styles, themeName } from "../../lib/home/content";
+import Knob from "./parts/Knob.astro";
+import Range from "./parts/Range.astro";
+import Segmented from "./parts/Segmented.astro";
+import Stepper from "./parts/Stepper.astro";
+import Toggle from "./parts/Toggle.astro";
+import StyleScene from "./StyleScene.astro";
+---
+
+<section class="home-styles" id="styles" aria-label="The six styles" data-styles>
+  <div class="style-pin">
+    {styles.map(({ id, name, theme, text }) => (
+      <article
+        class={`style-world style-${id}`}
+        data-world
+        data-style={id}
+        data-theme={themeName(theme, "light")}
+      >
+        <StyleScene style={id} />
+        <div class="style-intro">
+          <h2 class="style-name">{name}</h2>
+          <p class="style-text">{text}</p>
+          <p class="style-code">
+            <code>
+              &lt;html data-style=<b>"{id}"</b>&gt;
+            </code>
+          </p>
+        </div>
+        <div
+          class="card style-card"
+          data-surface={id === "glass" ? "overlay" : undefined}
+          data-material={id === "glass" ? "clear" : undefined}
+        >
+          <div class="card-body">
+            <div class="style-row">
+              <h3 class="card-title">Evening lights</h3>
+              <span class="badge badge-primary">On</span>
+            </div>
+            <div class="style-row style-knobs">
+              <Knob value={62} label="Warmth" sync="warmth" />
+              <Knob value={38} label="Glow" sync="glow" />
+              <Knob value={80} label="Fade" sync="fade" />
+            </div>
+            <Range value={64} label="Brightness" sync="brightness" />
+            <div class="style-row">
+              <Toggle checked label="Follow the sunset" sync="sunset" />
+              <Stepper value={2} label="Rooms" />
+            </div>
+            <Segmented
+              name={`mood-${id}`}
+              legend="Mood"
+              items={["Calm", "Read", "Party"]}
+              sync="mood"
+            />
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary">
+                Save
+              </button>
+              <button type="button" class="btn btn-ghost">
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+    <article class="style-world style-yours" data-world>
+      <StyleScene style="yours" />
+      <div class="style-intro">
+        <h2 class="style-name">The seventh is yours</h2>
+        <p class="style-text">
+          A style is one folder of CSS. Copy the smallest one, change how light falls on it, and
+          every component follows.
+        </p>
+        <p class="style-code">
+          <code>
+            &lt;html data-style=<b>"yours"</b>&gt;
+          </code>
+        </p>
+      </div>
+    </article>
+    <span class="style-edge" aria-hidden="true"></span>
+    <ol class="style-dots" aria-hidden="true">
+      {[...styles, "yours"].map(() => (
+        <li />
+      ))}
+    </ol>
+  </div>
+</section>

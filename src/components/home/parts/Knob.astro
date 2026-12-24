@@ -1,0 +1,36 @@
+---
+interface Props {
+  label: string;
+  value: number;
+  min?: number;
+  max?: number;
+  class?: string;
+  /** Knobs, sliders, switches and choices with the same name move together. */
+  sync?: string;
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { label, value, min = 0, max = 100, class: className, sync, ...data } = Astro.props;
+const bare = "data-hue" in data;
+---
+
+<div class:list={["knob", className]}>
+  <input
+    class="knob-input"
+    type="range"
+    {min}
+    {max}
+    {value}
+    aria-label={label}
+    data-sync={sync}
+    {...data}
+  />
+  <span class="knob-value" aria-hidden="true">
+    {value}
+  </span>
+  {!bare && (
+    <span class="knob-label" aria-hidden="true">
+      {label}
+    </span>
+  )}
+</div>

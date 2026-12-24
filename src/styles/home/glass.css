@@ -1,0 +1,87 @@
+.home-glass {
+  position: relative;
+  height: min(100svh, 1200px);
+  min-height: 760px;
+  overflow: clip;
+  isolation: isolate;
+  background: linear-gradient(var(--home-deep), oklch(38% 0.12 265));
+}
+.lens-canvas,
+.lens-still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.lens-title span {
+  display: block;
+}
+.lens-title {
+  position: absolute;
+  left: var(--home-edge);
+  top: clamp(60px, 8vw, 110px);
+  font-size: clamp(3.4rem, 10.4vw, 11rem);
+  line-height: 0.9;
+}
+/* The picture has its own copy of the headline, so the glass can bend it. */
+.home-glass[data-live] .lens-title {
+  color: transparent;
+}
+.home-glass[data-live] .lens-still {
+  display: none;
+}
+.lens {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--lw, 340px);
+  height: var(--lw, 340px);
+  translate: calc(var(--lx, 900px) - 50%) calc(var(--ly, 420px) - 50%);
+  border: 0;
+  border-radius: 29%;
+  background: none;
+  color: white;
+  cursor: grab;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+  font: 600 18px/1 var(--home-font);
+}
+.lens span {
+  background: oklch(18% 0.03 290 / 0.55);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: 99px;
+  transition: opacity 0.3s;
+}
+.lens[data-moved] span {
+  opacity: 0;
+}
+.lens:active {
+  cursor: grabbing;
+}
+.home-glass:not([data-live]) .lens {
+  background: oklch(100% 0 0 / 0.14);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border: 1px solid oklch(100% 0 0 / 0.5);
+}
+.lens-intro {
+  position: absolute;
+  left: var(--home-edge);
+  right: var(--home-edge);
+  bottom: clamp(36px, 4.5vw, 64px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+}
+.lens-modes {
+  background: none;
+}
+.lens-modes .segmented {
+  min-width: 330px;
+}
+.home-glass .home-lead {
+  color: oklch(95% 0.01 280);
+}

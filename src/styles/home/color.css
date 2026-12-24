@@ -1,0 +1,130 @@
+.home-color {
+  isolation: isolate;
+  overflow: clip;
+  height: 1040px;
+  padding-block: var(--home-room);
+  color: var(--ab-color-base-content);
+  background: var(--ab-color-base-100);
+}
+.color-art {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 1440px;
+  height: 1040px;
+  translate: -50% 0;
+  overflow: visible;
+  z-index: -1;
+}
+.color-art text {
+  font-family: var(--home-font);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+.color-art circle {
+  stroke: oklch(100% 0 0 / 0.34);
+  stroke-width: 2;
+}
+.color-ring {
+  transform-box: view-box;
+  transform-origin: 930px 520px;
+}
+.home-color[data-drop] .color-ring {
+  animation: color-ripple 0.9s calc(var(--i) * 70ms) var(--home-ease) backwards;
+}
+@keyframes color-ripple {
+  0% {
+    transform: scale(0.965);
+  }
+  45% {
+    transform: scale(1.012);
+  }
+  100% {
+    transform: none;
+  }
+}
+.color-intro {
+  width: min(100%, 520px);
+}
+.home-color .home-title {
+  font-size: clamp(2.5rem, 4.9vw, 4.9rem);
+}
+.home-color .home-lead {
+  color: var(--ab-color-base-content);
+  max-width: 24em;
+}
+.color-dial {
+  position: absolute;
+  left: calc(50% + 210px);
+  top: 520px;
+  translate: -50% -7rem;
+}
+.color-dial .knob {
+  --ab-knob-size: 14rem;
+}
+.color-dial .knob-value {
+  font-size: 21px;
+  font-weight: 640;
+  color: var(--ab-color-primary-content);
+  margin-top: -2.4rem;
+}
+.color-file {
+  position: absolute;
+  left: var(--home-edge);
+  bottom: clamp(40px, 5vw, 72px);
+  background: var(--home-ink);
+  color: var(--home-clear);
+  border-radius: 18px;
+  padding: var(--ab-gap-group);
+  min-width: 390px;
+}
+.color-file figcaption {
+  font-size: 15px;
+  color: var(--home-crystal);
+  padding-bottom: var(--ab-gap-related);
+}
+.color-file pre {
+  margin: 0;
+  font-family: var(--home-font-code);
+  font-size: 14px;
+  line-height: 1.75;
+  font-stretch: 87%;
+}
+.color-file code {
+  font-size: inherit;
+}
+.color-file i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  margin-inline-end: var(--ab-gap-related);
+  vertical-align: -1px;
+}
+@media (max-width: 900px) {
+  .home-color {
+    height: 1180px;
+  }
+  .color-art {
+    height: 751px;
+    width: 1040px;
+    left: calc(50% - 672px);
+    top: 311px;
+    translate: 0 0;
+    overflow: visible;
+  }
+  .color-dial {
+    left: 50%;
+    zoom: 0.86;
+    top: 798px;
+  }
+  .color-file {
+    left: var(--home-edge);
+    right: var(--home-edge);
+    min-width: 0;
+    bottom: 28px;
+  }
+  .color-file pre {
+    font-size: 11.5px;
+  }
+}

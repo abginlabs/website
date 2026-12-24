@@ -1,0 +1,57 @@
+.home-abgineh {
+  isolation: isolate;
+  overflow: clip;
+  display: grid;
+  align-content: space-between;
+  min-height: max(1040px, 74vw);
+  padding-block: var(--home-room);
+  background: linear-gradient(oklch(93% 0.02 240), oklch(82% 0.07 225) 40%, oklch(90% 0.04 260));
+}
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  display: block;
+}
+/* The word is centered in the pool. The canvas draws it at the same place and size, and then hides this one. */
+.water-word {
+  justify-self: center;
+  width: min(43vw, 663px);
+  height: auto;
+  margin-block-end: var(--ab-gap-section);
+  fill: oklch(33% 0.13 268);
+}
+.home-abgineh[data-live] .water-word {
+  opacity: 0;
+}
+.water-text {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--ab-gap-group) var(--ab-gap-page);
+  align-items: start;
+}
+.water-text > div {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+.home-abgineh .home-lead {
+  color: oklch(26% 0.06 270);
+}
+.home-abgineh .home-lead em {
+  font-style: italic;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .home-abgineh {
+    min-height: 0;
+  }
+  .water-text {
+    grid-template-columns: 1fr;
+    margin-top: var(--ab-gap-section);
+  }
+  .water-word {
+    width: 57vw;
+  }
+}

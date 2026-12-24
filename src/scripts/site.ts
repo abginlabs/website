@@ -246,10 +246,8 @@ function mountPreferences(
 }
 
 const scene = document.getElementById("site-environment");
-// The glass that optical rendering draws: the home page hero card, or the app bar's controls elsewhere.
-const surface =
-  document.querySelector<HTMLElement>("[data-site-surface]") ??
-  document.getElementById("site-navbar");
+// The glass that optical rendering draws: the controls of the app bar.
+const surface = document.getElementById("site-navbar");
 const appearanceGroup = document.getElementById("appearance-select");
 const themeGroup = document.getElementById("theme-select");
 const status = document.getElementById("site-appearance-status");

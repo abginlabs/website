@@ -1,0 +1,90 @@
+---
+// Drop in one color. The rings are that color and what Abgin works out from it, each with words that still read.
+import "../../styles/home/color.css";
+import Knob from "./parts/Knob.astro";
+
+const center = { x: 930, y: 520 };
+// From the outside in.
+const rings = [
+  { radius: 640, fill: "base-200", ink: "base-content", words: "", size: 30 },
+  {
+    radius: 486,
+    fill: "base-300",
+    ink: "base-content",
+    words: "The page takes a hint of it. The words do not move.",
+    size: 30,
+  },
+  {
+    radius: 386,
+    fill: "accent",
+    ink: "accent-content",
+    words: "An accent keeps its own words.",
+    size: 29,
+  },
+  {
+    radius: 288,
+    fill: "secondary",
+    ink: "secondary-content",
+    words: "So does the second color.",
+    size: 28,
+  },
+  { radius: 192, fill: "primary", ink: "primary-content", words: "", size: 24 },
+];
+/** The circle a ring's words stand on. */
+const line = (r: number) =>
+  `M${center.x - r} ${center.y}A${r} ${r} 0 0 1 ${center.x + r} ${center.y}A${r} ${r} 0 0 1 ${center.x - r} ${center.y}`;
+---
+
+<section
+  class="home-section home-color"
+  id="color"
+  aria-labelledby="color-title"
+  data-color
+  data-theme="drop"
+>
+  <svg
+    class="color-art"
+    viewBox="0 0 1440 1040"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <rect width="1440" height="1040" fill="var(--ab-color-base-100)"></rect>
+    {rings.map(({ radius, fill, ink, words, size }, index) => (
+      <g class="color-ring" style={`--i:${rings.length - index}`}>
+        <circle cx={center.x} cy={center.y} r={radius} fill={`var(--ab-color-${fill})`} />
+        {words && (
+          <>
+            <path id={`color-line-${index}`} d={line(radius - size * 1.55)} fill="none" />
+            <text fill={`var(--ab-color-${ink})`} font-size={size}>
+              <textPath href={`#color-line-${index}`} startOffset="25%" text-anchor="middle">
+                {words}
+              </textPath>
+            </text>
+          </>
+        )}
+      </g>
+    ))}
+  </svg>
+  <div class="home-words color-intro">
+    <h2 class="home-title" id="color-title">
+      Drop in one color. Every word still reads.
+    </h2>
+    <p class="home-lead">
+      Turn the dial. Abgin works out the light or dark text for each color, in all six styles, so
+      nobody has to squint.
+    </p>
+  </div>
+  <div class="color-dial" data-style="clay">
+    <Knob
+      class="knob-xl"
+      value={28}
+      max={360}
+      label="Your color, as an angle on the color wheel"
+      data-hue
+    />
+  </div>
+  <figure class="color-file">
+    <figcaption>my-shop.theme.json</figcaption>
+    <pre><code data-file></code></pre>
+  </figure>
+</section>

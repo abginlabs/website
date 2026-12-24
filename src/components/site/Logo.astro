@@ -1,0 +1,31 @@
+---
+// The Abgin logo. This one is a placeholder: two circles that overlap, and the place where they meet. When the real
+// logo is ready, replace the drawing here and the whole site follows: the bars, the footers, and the home page.
+//
+// The mark takes its colors from the text around it. `--logo-size` sets its height.
+---
+
+<svg class="logo-mark" viewBox="0 0 48 32" aria-hidden="true" focusable="false">
+  <circle class="logo-disc" cx="16" cy="16" r="15"></circle>
+  <circle class="logo-disc" cx="32" cy="16" r="15"></circle>
+  <path class="logo-core" d="M24 3.3a15 15 0 0 1 0 25.4a15 15 0 0 1 0-25.4z"></path>
+</svg>
+
+<style is:global>
+  .logo-mark {
+    flex: none;
+    block-size: var(--logo-size, 1.5rem);
+    inline-size: auto;
+    aspect-ratio: 3 / 2;
+    overflow: visible;
+  }
+  .logo-disc {
+    fill: currentcolor;
+    fill-opacity: 0.16;
+    stroke: currentcolor;
+    stroke-width: 1.3;
+  }
+  .logo-core {
+    fill: currentcolor;
+  }
+</style>

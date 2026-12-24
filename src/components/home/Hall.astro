@@ -1,0 +1,92 @@
+---
+// The first screen: a hall of six arches, one for each style, standing in still water with the sun behind them.
+// `scripts/home/hall.ts` draws it and walks through it as the page scrolls. The picture here is for browsers that
+// cannot draw it, and for the moment before it is drawn.
+import "../../styles/home/hall.css";
+import Icon from "../site/Icon.astro";
+import Range from "./parts/Range.astro";
+
+function arch(half: number, top: number, ground: number, fill: string) {
+  const [left, right] = [700 - half, 700 + half];
+  const shoulder = top + half * 0.98;
+  const [out, near] = [shoulder - half * 0.52, top + half * 0.38];
+  return {
+    fill,
+    path:
+      `M${left} ${ground}V${shoulder}C${left} ${out} ${700 - half * 0.62} ${near} 700 ${top}` +
+      `C${700 + half * 0.62} ${near} ${right} ${out} ${right} ${shoulder}V${ground}Z`,
+  };
+}
+
+const arches = [
+  arch(320, 30, 630, "oklch(84% 0.08 320)"),
+  arch(272, 95, 618, "oklch(82% 0.1 355)"),
+  arch(228, 155, 606, "oklch(73% 0.16 22)"),
+  arch(190, 205, 594, "oklch(82% 0.03 285)"),
+  arch(160, 245, 582, "oklch(60% 0.2 300)"),
+  arch(130, 285, 572, "oklch(72% 0.12 262)"),
+  arch(108, 315, 570, "url(#hall-sky)"),
+];
+---
+
+<section class="home-section home-hall" id="top" aria-labelledby="hall-title" data-hall>
+  <div class="hall-pin">
+    <svg
+      class="hall-still"
+      viewBox="0 0 1400 700"
+      preserveAspectRatio="xMidYMax meet"
+      aria-hidden="true"
+    >
+      <defs>
+        <linearGradient id="hall-sky" x1="0" y1="0" x2="0" y2="1">
+          <stop stop-color="oklch(74% 0.12 300)"></stop>
+          <stop offset="0.5" stop-color="oklch(82% 0.12 350)"></stop>
+          <stop offset="1" stop-color="oklch(88% 0.1 60)"></stop>
+        </linearGradient>
+      </defs>
+      <rect x="-2000" y="630" width="5400" height="70" fill="oklch(74% 0.09 285)"></rect>
+      {arches.map(({ path, fill }) => (
+        <path d={path} fill={fill} />
+      ))}
+      <circle cx="700" cy="440" r="40" fill="oklch(90% 0.15 80)"></circle>
+      <path d="M592 500h216v70H592z" fill="oklch(60% 0.14 285)"></path>
+    </svg>
+    <canvas class="hall-canvas" aria-hidden="true"></canvas>
+    <div class="hall-wall">
+      <h1 class="hall-title" id="hall-title">
+        <span>
+          More than <br />a theme.
+        </span>
+        <span>
+          A whole <br />
+          new style.
+        </span>
+      </h1>
+      <p class="home-lead hall-lead">
+        Abgin is an open source UI kit. You write a page once and choose what it is made of.
+      </p>
+      <p class="hall-actions">
+        <a class="home-action" href="#install">
+          Get started
+        </a>
+        <a class="home-link" href="#styles" data-walk>
+          Walk through the styles
+        </a>
+      </p>
+    </div>
+    <div
+      class="hall-dock card"
+      data-dock
+      data-style="standard"
+      data-theme="banafsheh-light"
+      data-surface="overlay"
+    >
+      <strong class="hall-dock-name" data-name aria-live="polite">
+        Standard
+      </strong>
+      <Icon name="sun-rays" />
+      <Range value={36} label="Time of day in the picture" data-hour />
+      <Icon name="moon" />
+    </div>
+  </div>
+</section>

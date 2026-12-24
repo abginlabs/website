@@ -1,0 +1,94 @@
+---
+// The sponsors' window: a sun over blue waves in stained glass, one pane for each sponsor. A few are still dark.
+import "../../styles/home/sponsors.css";
+import { arch, cast, count, glass } from "../../lib/home/art/sponsors";
+import { links } from "../../lib/home/content";
+---
+
+<section
+  class="home-section home-sponsors"
+  id="sponsor"
+  aria-labelledby="sponsors-title"
+  data-sponsors
+>
+  <svg class="sponsors-cast" viewBox="0 0 640 900" aria-hidden="true">
+    <defs>
+      <clipPath id="sponsors-cast-shape">
+        <path d={arch}></path>
+      </clipPath>
+    </defs>
+    <g clip-path="url(#sponsors-cast-shape)" set:html={cast} />
+  </svg>
+  <div class="home-words sponsors-intro">
+    <h2 class="home-title" id="sponsors-title">
+      Free to use.
+      <br />
+      Not free to make.
+    </h2>
+    <p class="home-lead">
+      Abgin is free and open source. Sponsors give us the time to keep making it better, and each
+      one lights a pane in this window.
+    </p>
+    <a class="home-action" href={links.sponsors}>
+      Become a sponsor
+    </a>
+    <p class="sponsors-count">
+      <strong>{count.lit}</strong> of {count.all} panes are lit
+    </p>
+  </div>
+  <div class="sponsors-window">
+    <svg
+      viewBox="-34 -34 708 968"
+      role="img"
+      aria-label="A stained-glass window with a sun over blue waves. Most panes are lit, a few are still dark."
+      data-window
+    >
+      <defs>
+        <clipPath id="sponsors-shape">
+          <path d={arch}></path>
+        </clipPath>
+        <radialGradient
+          id="sponsors-light"
+          gradientUnits="userSpaceOnUse"
+          cx="320"
+          cy="452"
+          r="430"
+        >
+          <stop offset="0" stop-color="oklch(99% 0.05 92)" stop-opacity="0.75"></stop>
+          <stop offset="0.3" stop-color="oklch(96% 0.08 80)" stop-opacity="0.28"></stop>
+          <stop offset="1" stop-color="oklch(80% 0.1 60)" stop-opacity="0"></stop>
+        </radialGradient>
+        <filter id="sponsors-grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence
+            type="fractalNoise"
+            baseFrequency="0.012 0.05"
+            numOctaves="3"
+            seed="4"
+            result="noise"
+          ></feTurbulence>
+          <feDiffuseLighting
+            in="noise"
+            surfaceScale="5"
+            diffuseConstant="1.05"
+            lighting-color="white"
+          >
+            <feDistantLight azimuth="70" elevation="58"></feDistantLight>
+          </feDiffuseLighting>
+        </filter>
+      </defs>
+      <path class="sponsors-frame" d="M-20 920V320A340 340 0 0 1 660 320V920Z"></path>
+      <g clip-path="url(#sponsors-shape)">
+        <rect width="640" height="900" fill="oklch(30% 0.03 280)"></rect>
+        <g class="sponsors-panes" set:html={glass} />
+        <rect
+          class="sponsors-texture"
+          width="640"
+          height="900"
+          filter="url(#sponsors-grain)"
+        ></rect>
+        <rect class="sponsors-glow" width="640" height="900" fill="url(#sponsors-light)"></rect>
+      </g>
+      <path class="sponsors-edge" d={arch}></path>
+    </svg>
+  </div>
+</section>

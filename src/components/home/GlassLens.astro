@@ -1,0 +1,62 @@
+---
+// The glass engine: a lens to drag over a night sea. The picture and the headline in it are drawn by
+// `scripts/home/glass.ts`; the lens itself is a real button, so it also moves with the arrow keys.
+import "../../styles/home/glass.css";
+import Segmented from "./parts/Segmented.astro";
+
+/** The sea without WebGL: one line for each wave, from the horizon down. */
+const waves = [
+  { y: 470, high: 26, fill: "oklch(48% 0.17 285)" },
+  { y: 540, high: -30, fill: "oklch(46% 0.15 262)" },
+  { y: 620, high: 34, fill: "oklch(38% 0.14 285)" },
+  { y: 700, high: -28, fill: "oklch(42% 0.14 258)" },
+  { y: 790, high: 24, fill: "oklch(28% 0.11 280)" },
+];
+---
+
+<section class="home-glass home-night" id="glass" aria-labelledby="glass-title" data-glass>
+  <svg
+    class="lens-still"
+    viewBox="0 0 1440 900"
+    preserveAspectRatio="xMidYMid slice"
+    aria-hidden="true"
+  >
+    <circle cx="1001" cy="360" r="410" fill="oklch(36% 0.12 295)"></circle>
+    <circle cx="1001" cy="360" r="300" fill="oklch(47% 0.12 305)"></circle>
+    <circle cx="1001" cy="360" r="206" fill="oklch(90% 0.07 80)"></circle>
+    {waves.map(({ y, high, fill }) => (
+      <path
+        d={`M0 ${y}q180 ${-high} 360 0t360 0t360 0t360 0V900H0Z`}
+        {fill}
+        stroke="oklch(80% 0.06 300 / 0.6)"
+        stroke-width="3"
+      />
+    ))}
+  </svg>
+  <canvas class="lens-canvas" aria-hidden="true"></canvas>
+  <h2 class="home-title lens-title" id="glass-title">
+    <span>Glass that</span>
+    <span>bends light</span>
+  </h2>
+  <button
+    type="button"
+    class="lens"
+    data-lens
+    aria-label="Drag me. I am a piece of glass, and the arrow keys move me too."
+  >
+    <span>Drag me</span>
+  </button>
+  <div class="lens-intro">
+    <div class="lens-modes" data-style="glass" data-theme="dark">
+      <Segmented
+        name="glass-mode"
+        legend="How the glass is drawn"
+        items={["Lite", "Balanced", "Ultra"]}
+        chosen={2}
+      />
+    </div>
+    <p class="home-lead" data-glass-text aria-live="polite">
+      Ultra splits the light into color at the edge, like a real piece of crystal.
+    </p>
+  </div>
+</section>

@@ -1,0 +1,260 @@
+.home-looks {
+  padding: 0;
+  margin-top: calc(-100svh - var(--zone));
+  z-index: 3;
+  color: var(--home-ink);
+  --deep: oklch(93% 0.035 300);
+}
+.looks-intro {
+  min-height: var(--zone);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-group);
+  padding: 12vh var(--home-edge) 6vh;
+  text-align: center;
+  transition: color 0.4s;
+}
+.looks-intro .home-lead {
+  color: oklch(27% 0.05 295);
+  max-width: 35em;
+}
+.home[data-sky="night"] .looks-intro,
+.home[data-sky="night"] .looks-intro .home-lead {
+  color: var(--home-clear);
+}
+.looks-wall {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(6, calc(100vw / 20));
+  grid-auto-columns: minmax(0, 1fr);
+}
+.looks-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  min-width: 0;
+  --l: 0.88;
+  --p: oklch(from var(--ab-color-primary) var(--l) calc(min(c, 0.17) * (1.12 - var(--l) * 0.62)) h);
+  background: var(--p);
+  transition:
+    background-color 0.55s,
+    scale 0.3s var(--home-ease),
+    box-shadow 0.3s;
+}
+.looks-tile .toggle {
+  zoom: 1.3;
+  pointer-events: none;
+  margin: 0;
+}
+/* Behind these small switches is one flat color, so there is nothing for 40 blurs to show. */
+.looks-tile .toggle,
+.looks-tile .toggle::before {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.looks-tile:hover {
+  z-index: 3;
+  scale: 1.34;
+  border-radius: 14px;
+  box-shadow: 0 16px 34px oklch(20% 0.06 295 / 0.4);
+}
+.looks-tile-standard {
+  --l: 0.93;
+}
+.looks-tile-neumorphism {
+  --l: 0.9;
+}
+.looks-tile-clay {
+  --l: 0.865;
+}
+.looks-tile-skeuo {
+  --l: 0.83;
+}
+.looks-tile-jelly {
+  --l: 0.79;
+}
+.looks-tile-glass {
+  --l: 0.745;
+}
+.looks-tile-standard[data-theme$="dark"] {
+  --l: 0.4;
+}
+.looks-tile-neumorphism[data-theme$="dark"] {
+  --l: 0.36;
+}
+.looks-tile-clay[data-theme$="dark"] {
+  --l: 0.325;
+}
+.looks-tile-skeuo[data-theme$="dark"] {
+  --l: 0.29;
+}
+.looks-tile-jelly[data-theme$="dark"] {
+  --l: 0.27;
+}
+.looks-tile-glass[data-theme$="dark"] {
+  --l: 0.225;
+}
+.looks-tile-clay {
+  box-shadow:
+    inset -5px -7px 13px color-mix(in oklab, var(--ab-color-primary) 34%, transparent),
+    inset 5px 6px 11px oklch(100% 0 0 / 0.5);
+}
+.looks-tile-clay[data-theme$="dark"] {
+  box-shadow:
+    inset -5px -7px 13px oklch(0% 0 0 / 0.35),
+    inset 5px 6px 11px oklch(100% 0 0 / 0.1);
+}
+.looks-tile-skeuo {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      oklch(100% 0 0 / 0.07) 0 1px,
+      oklch(0% 0 0 / 0.04) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(oklch(100% 0 0 / 0.42), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.1));
+}
+.looks-tile-skeuo[data-theme$="dark"] {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      oklch(100% 0 0 / 0.03) 0 1px,
+      oklch(0% 0 0 / 0.08) 1px 2px,
+      transparent 2px 4px
+    ),
+    linear-gradient(oklch(100% 0 0 / 0.12), oklch(100% 0 0 / 0) 55%, oklch(0% 0 0 / 0.2));
+}
+.looks-tile-jelly {
+  background-image:
+    radial-gradient(70% 34% at 42% 13%, oklch(100% 0 0 / 0.72), transparent),
+    radial-gradient(90% 50% at 50% 108%, oklch(100% 0 0 / 0.45), transparent);
+}
+.looks-tile-jelly[data-theme$="dark"] {
+  background-image:
+    radial-gradient(70% 34% at 42% 13%, oklch(100% 0 0 / 0.22), transparent),
+    radial-gradient(
+      90% 50% at 50% 108%,
+      color-mix(in oklab, var(--ab-color-primary) 55%, transparent),
+      transparent
+    );
+}
+.looks-tile-glass {
+  background-image:
+    linear-gradient(118deg, transparent 30%, oklch(100% 0 0 / 0.34) 30.5% 46%, transparent 46.5%),
+    linear-gradient(oklch(100% 0 0 / 0.3), transparent);
+}
+.looks-tile-glass[data-theme$="dark"] {
+  background-image:
+    linear-gradient(118deg, transparent 30%, oklch(100% 0 0 / 0.09) 30.5% 46%, transparent 46.5%),
+    linear-gradient(oklch(100% 0 0 / 0.08), transparent);
+}
+.looks-tile[data-theme$="dark"] {
+  --p: oklch(from var(--ab-color-primary) var(--l) calc(min(c, 0.17) * 0.9) h);
+}
+.looks-tile[data-now] {
+  z-index: 2;
+  outline: 3px solid var(--home-clear);
+  outline-offset: -3px;
+}
+.looks-how {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+  gap: var(--ab-gap-page);
+  padding: var(--ab-gap-page) var(--home-edge) var(--home-room);
+  background: var(--deep);
+  transition:
+    background-color 0.9s,
+    color 0.6s;
+}
+.home-looks[data-off] .looks-how {
+  --deep: oklch(20% 0.055 288);
+  color: var(--home-clear);
+}
+.looks-line {
+  font-size: clamp(1.05rem, 2.05vw, 2.05rem);
+  line-height: 1.5;
+}
+.looks-line code {
+  font-size: 1em;
+}
+.looks-line span {
+  white-space: nowrap;
+}
+.looks-line b {
+  font-weight: 700;
+  color: oklch(46% 0.21 300);
+}
+.home-looks[data-off] .looks-line b {
+  color: oklch(83% 0.13 330);
+}
+.looks-note {
+  margin-top: var(--ab-gap-group);
+  max-width: 30em;
+  font-size: clamp(1.05rem, 1.35vw, 1.25rem);
+  text-wrap: pretty;
+}
+.looks-all {
+  margin-top: var(--ab-gap-section);
+  min-height: 48px;
+  padding: 0 var(--ab-gap-group);
+  border-radius: 99px;
+  border: 1.5px solid currentColor;
+  background: none;
+  color: inherit;
+  font: 600 16px/1 var(--home-font);
+  cursor: pointer;
+}
+.looks-all:hover {
+  background: color-mix(in oklab, currentColor 10%, transparent);
+}
+.looks-facts {
+  display: grid;
+  gap: var(--ab-gap-section);
+  align-content: start;
+}
+.looks-facts dt {
+  font-weight: 640;
+  font-size: 20px;
+  font-stretch: 106%;
+  letter-spacing: -0.015em;
+}
+.looks-facts dd {
+  margin-top: var(--ab-gap-tight);
+  font-size: 17px;
+  text-wrap: pretty;
+}
+@media (min-width: 1700px) {
+  .looks-tile .toggle {
+    zoom: 1.65;
+  }
+}
+@media (max-width: 1300px) {
+  .looks-tile .toggle {
+    zoom: 1;
+  }
+}
+@media (max-width: 900px) {
+  .looks-wall {
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-rows: 46px;
+  }
+  .looks-tile .toggle {
+    zoom: 0.95;
+  }
+  .looks-how {
+    grid-template-columns: 1fr;
+  }
+  .looks-line {
+    font-size: 1.02rem;
+  }
+  .looks-line span {
+    display: block;
+    padding-inline-start: 1.2em;
+  }
+}

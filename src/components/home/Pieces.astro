@@ -1,0 +1,217 @@
+---
+// A floor of real components in every style. The number is counted from the package, so it is always true.
+import "../../styles/home/pieces.css";
+import { styles, themeName, type StyleId, type ThemeId } from "../../lib/home/content";
+import Icon from "../site/Icon.astro";
+import Knob from "./parts/Knob.astro";
+import LightSwitch from "./parts/LightSwitch.astro";
+import Range from "./parts/Range.astro";
+import Segmented from "./parts/Segmented.astro";
+import Stepper from "./parts/Stepper.astro";
+import Toggle from "./parts/Toggle.astro";
+
+interface Props {
+  /** How many components Abgin has. */
+  components: number;
+}
+
+const { components } = Astro.props;
+
+const tiles = [
+  ["heat", "clay", "zaferan"],
+  ["mixer", "standard", "lajevard"],
+  ["again", "jelly", "golnar"],
+  ["studio", "skeuo", "simin"],
+  ["tabs", "glass", "khazar"],
+  ["quiet", "neumorphism", "mahtab"],
+  ["level", "skeuo", "pesteh"],
+  ["rings", "neumorphism", "firuzeh"],
+  ["view", "glass", "banafsheh"],
+  ["guests", "clay", "sadaf"],
+  ["light", "jelly", "nilufar"],
+  ["stars", "standard", "golab"],
+  ["rain", "jelly", "firuzeh"],
+  ["people", "clay", "golnar"],
+  ["keys", "skeuo", "abnus"],
+  ["answer", "standard", "zomorrod"],
+  ["fan", "neumorphism", "sadaf"],
+  ["follow", "glass", "arghavan"],
+  ["badges", "standard", "zaferan"],
+  ["size", "jelly", "zarin"],
+  ["dinner", "clay", "pesteh"],
+  ["master", "skeuo", "golnar"],
+  ["sign-in", "neumorphism", "lajevard"],
+  ["bottles", "standard", "abnus"],
+] as const satisfies readonly (readonly [string, StyleId, ThemeId])[];
+---
+
+<section
+  class="home-section home-pieces home-night"
+  id="components"
+  aria-labelledby="pieces-title"
+  data-pieces-room
+>
+  <div class="pieces-floor">
+    <div class="pieces-plane" data-pieces>
+      {tiles.map(([piece, style, theme]) => (
+        <div
+          class={`pieces-tile pieces-tile-${style}`}
+          data-style={style}
+          data-theme={themeName(theme, "light")}
+        >
+          <div class="pieces-in">
+            {piece === "heat" && <Knob class="knob-lg" value={68} label="Heat" />}
+            {piece === "mixer" && (
+              <div class="pieces-column">
+                <Range value={40} label="Volume" />
+                <Range class="range-secondary" value={72} label="Bass" />
+                <Range class="range-accent" value={56} label="Treble" />
+              </div>
+            )}
+            {piece === "again" && (
+              <button type="button" class="btn btn-primary btn-lg">
+                Play it again
+              </button>
+            )}
+            {piece === "studio" && (
+              <div class="pieces-row">
+                <Knob value={62} label="Gain" />
+                <Knob value={30} label="Tone" />
+              </div>
+            )}
+            {piece === "tabs" && (
+              <nav class="tabbar" aria-label="Sample tabs">
+                <a class="tabbar-item" href="#components" aria-current="page">
+                  <Icon name="home" />
+                  <span class="tabbar-label">Home</span>
+                </a>
+                <a class="tabbar-item" href="#components">
+                  <Icon name="search" />
+                  <span class="tabbar-label">Search</span>
+                </a>
+                <a class="tabbar-item" href="#components">
+                  <Icon name="heart" />
+                  <span class="tabbar-label">Saved</span>
+                </a>
+              </nav>
+            )}
+            {piece === "quiet" && <Toggle checked label="Quiet mode" />}
+            {piece === "level" && (
+              <Segmented
+                name="piece-level"
+                legend="Level"
+                items={["Low", "Mid", "High"]}
+                chosen={1}
+              />
+            )}
+            {piece === "rings" && (
+              <div class="pieces-row">
+                <meter class="meter meter-circle" value="0.72" aria-label="Water" />
+                <meter class="meter meter-circle" value="0.38" aria-label="Sleep" />
+              </div>
+            )}
+            {piece === "view" && (
+              <Segmented name="piece-view" legend="View" items={["Day", "Week"]} />
+            )}
+            {piece === "guests" && <Stepper value={3} label="Guests" />}
+            {piece === "light" && <LightSwitch label="Light" class="btn btn-circle btn-lg" />}
+            {piece === "stars" && (
+              <fieldset class="rating">
+                <legend class="visually-hidden">Rating</legend>
+                {[1, 2, 3, 4, 5].map((star) => (
+                  <input
+                    type="radio"
+                    name="piece-rating"
+                    value={star}
+                    aria-label={star === 1 ? "1 star" : `${star} stars`}
+                    checked={star === 4}
+                  />
+                ))}
+              </fieldset>
+            )}
+            {piece === "rain" && <Toggle checked label="Rain sounds" />}
+            {piece === "people" && (
+              <div class="avatar-group" role="group" aria-label="Friends">
+                <span class="avatar avatar-primary">SA</span>
+                <span class="avatar avatar-secondary">NK</span>
+                <span class="avatar avatar-accent">RB</span>
+                <span class="avatar">+5</span>
+              </div>
+            )}
+            {piece === "keys" && (
+              <span class="kbd-group" dir="ltr">
+                <kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd>
+              </span>
+            )}
+            {piece === "answer" && (
+              <div class="pieces-row">
+                <button type="button" class="btn btn-primary">
+                  Yes
+                </button>
+                <button type="button" class="btn btn-outline">
+                  Later
+                </button>
+              </div>
+            )}
+            {piece === "fan" && <Knob class="knob-lg" value={44} label="Fan" />}
+            {piece === "follow" && (
+              <button type="button" class="btn btn-primary btn-lg">
+                Follow
+              </button>
+            )}
+            {piece === "badges" && (
+              <div class="pieces-row">
+                <span class="badge badge-primary">New</span>
+                <span class="badge badge-secondary">Sale</span>
+                <span class="badge badge-accent">Soon</span>
+              </div>
+            )}
+            {piece === "size" && (
+              <Segmented name="piece-size" legend="Size" items={["S", "M", "L"]} chosen={1} />
+            )}
+            {piece === "dinner" && (
+              <ol class="chat" aria-label="Messages">
+                <li class="chat-group">
+                  <div class="chat-stack">
+                    <p class="chat-bubble">Dinner at eight?</p>
+                  </div>
+                </li>
+                <li class="chat-group chat-mine">
+                  <div class="chat-stack">
+                    <p class="chat-bubble">I will bring figs</p>
+                  </div>
+                </li>
+              </ol>
+            )}
+            {piece === "master" && (
+              <div class="pieces-column">
+                <Range value={70} label="Master" />
+                <Range value={35} label="Echo" />
+              </div>
+            )}
+            {piece === "sign-in" && (
+              <button type="button" class="btn btn-primary btn-lg">
+                Sign in
+              </button>
+            )}
+            {piece === "bottles" && <Stepper value={12} label="Bottles" />}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="pieces-intro">
+    <p class="pieces-number" aria-hidden="true">
+      {components * styles.length}
+    </p>
+    <div class="home-words">
+      <h2 class="home-subtitle" id="pieces-title">
+        pieces that all fit together
+      </h2>
+      <p class="home-lead">
+        Abgin has {components} components, and each one is drawn in six styles. Mix them on one page
+        if you like.
+      </p>
+    </div>
+  </div>
+</section>

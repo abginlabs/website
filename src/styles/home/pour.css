@@ -1,0 +1,120 @@
+.home-pour {
+  overflow: clip;
+  isolation: isolate;
+  padding-block: var(--home-room);
+  background: linear-gradient(
+    oklch(17% 0.03 40),
+    oklch(19% 0.045 30) 30%,
+    oklch(26% 0.08 20) 74%,
+    oklch(48% 0.13 15) 90%,
+    oklch(74% 0.11 35)
+  );
+}
+.home-pour .home-lead {
+  max-inline-size: min(34em, 33vw);
+  color: oklch(90% 0.03 60);
+}
+/* Two streams fall past the words, so the text starts a little earlier than in other sections. */
+.home-pour .home-heading {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  position: relative;
+  z-index: 2;
+}
+.pour-art {
+  position: relative;
+  margin: var(--ab-gap-section) calc(var(--home-edge) * -0.35) 0;
+}
+.pour-art svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  font: 760 356px/1 var(--home-font);
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+}
+.pour-mould {
+  position: absolute;
+  inset: 0;
+  will-change: transform;
+}
+.pour-art::before {
+  content: "";
+  position: absolute;
+  inset: -10% -10% 0;
+  background:
+    radial-gradient(42% 46% at 32% 30%, oklch(66% 0.19 45 / 0.32), transparent 72%),
+    radial-gradient(40% 40% at 60% 74%, oklch(56% 0.19 10 / 0.3), transparent 72%);
+}
+.pour-pool {
+  transform: translateY(calc(var(--y) + 80px - var(--f, 0) * 350px));
+}
+.pour-wave {
+  animation: pour-flow 5s linear infinite;
+}
+.pour-wave-hot {
+  animation-duration: 7s;
+  animation-direction: reverse;
+}
+@keyframes pour-flow {
+  to {
+    transform: translateX(240px);
+  }
+}
+.pour-stream {
+  transform: scaleY(var(--f, 0));
+}
+.pour-falls {
+  filter: drop-shadow(0 0 18px oklch(72% 0.2 50 / 0.7));
+}
+.pour-list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ab-gap-section);
+  margin-top: var(--ab-gap-section);
+  position: relative;
+}
+.pour-list li {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  align-content: start;
+  font-size: 17px;
+  line-height: 1.4;
+}
+.pour-list strong {
+  font-size: 24px;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.pour-list span {
+  color: oklch(92% 0.025 50);
+}
+.pour-list em {
+  font-style: normal;
+  color: oklch(90% 0.1 88);
+  font-weight: 560;
+  margin-top: var(--ab-gap-tight);
+}
+@media (max-width: 900px) {
+  .home-pour .home-heading {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .home-pour .home-lead {
+    max-inline-size: none;
+  }
+  .pour-list {
+    grid-template-columns: 1fr 1fr;
+    gap: var(--ab-gap-section) var(--ab-gap-group);
+  }
+  .pour-art {
+    overflow: clip;
+    overflow-clip-margin: 0px;
+  }
+  .pour-glass {
+    margin-top: 12%;
+  }
+  .pour-mould {
+    top: auto;
+    bottom: 0;
+  }
+}

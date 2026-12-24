@@ -1,0 +1,130 @@
+---
+// Twenty themes as one stained-glass window. The chosen pane colors the light that falls into the room.
+import "../../styles/home/themes.css";
+import { bars, panes, rim, sash, star } from "../../lib/home/art/window";
+import { themeName, themes } from "../../lib/home/content";
+import Range from "./parts/Range.astro";
+import Toggle from "./parts/Toggle.astro";
+
+interface Props {
+  docs: string;
+}
+
+const { docs } = Astro.props;
+const chosen = themes.findIndex(({ id }) => id === "firuzeh");
+const theme = themes[chosen] ?? themes[0];
+const wall = "M34 826V322a286 286 0 0 1 572 0V826Z";
+---
+
+<section
+  class="home-section home-themes"
+  id="themes"
+  aria-labelledby="themes-title"
+  data-themes
+  data-theme={themeName(theme.id, "light")}
+>
+  <div class="window-wall" aria-hidden="true"></div>
+  <div class="window-floor" aria-hidden="true">
+    <div class="window-plane">
+      {["window-cast window-cast-soft", "window-cast"].map((cast) => (
+        <svg class={cast} viewBox="0 0 640 860" preserveAspectRatio="none">
+          <use href="#window-panes" transform="matrix(1 0 0 -1 0 860)" />
+        </svg>
+      ))}
+      <svg class="window-tiles">
+        <defs>
+          <pattern
+            id="floor-tiles"
+            width="96"
+            height="96"
+            patternUnits="userSpaceOnUse"
+            patternTransform="scale(0.72)"
+          >
+            <path class="window-tile-face" d="M28 0H68L96 28V68L68 96H28L0 68V28Z"></path>
+            <path
+              class="window-tile-joint"
+              d="M0 28L28 0M68 0L96 28M96 68L68 96M28 96L0 68M28 0H68M0 28V68M96 28V68M28 96H68"
+            ></path>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#floor-tiles)"></rect>
+      </svg>
+    </div>
+  </div>
+  <svg
+    class="window-glass"
+    viewBox="0 0 640 860"
+    role="img"
+    aria-label="A Persian stained glass window. Each of its twenty large panes is one color theme."
+  >
+    <defs>
+      <radialGradient id="window-sun" cx="0.5" cy="0.37" r="0.62">
+        <stop offset="0" stop-color="white" stop-opacity="0.62"></stop>
+        <stop offset="0.42" stop-color="white" stop-opacity="0.16"></stop>
+        <stop offset="1" stop-color="oklch(30% 0.06 300)" stop-opacity="0.42"></stop>
+      </radialGradient>
+      <clipPath id="window-shape">
+        <path d={wall}></path>
+      </clipPath>
+    </defs>
+    <g id="window-panes" clip-path="url(#window-shape)">
+      <rect width="640" height="860" fill="oklch(92% 0.05 88)"></rect>
+      <path d="M34 640V322a286 286 0 0 1 572 0V640Z" fill="oklch(94% 0.03 85)"></path>
+      <g set:html={star + rim + panes + sash} />
+      <rect class="window-light" width="640" height="860" fill="url(#window-sun)"></rect>
+    </g>
+    <g class="window-lead">
+      <path d={wall} stroke-width="9"></path>
+      <circle cx="320" cy="322" r="279" stroke-width="7"></circle>
+      <path d="M34 640H606" stroke-width="9"></path>
+      <g stroke-width="4" set:html={bars} />
+    </g>
+    <path
+      class="window-frame"
+      d="M6 854V322a314 314 0 0 1 628 0V854Z M28 832H612V322a292 292 0 0 0 -584 0Z"
+      fill-rule="evenodd"
+    ></path>
+  </svg>
+  <div class="window-intro">
+    <div class="home-words">
+      <h2 class="home-title" id="themes-title">
+        Twenty windows for the same light
+      </h2>
+      <p class="home-lead">
+        Abgin has twenty color themes with Persian names. Press a pane and let its color into the
+        room.
+      </p>
+    </div>
+    <div class="card window-card" data-style="clay">
+      <div class="card-body">
+        <p class="window-name" aria-live="polite">
+          <strong data-name>{theme.name}</strong>
+          <span data-meaning>{theme.meaning}</span>
+        </p>
+        <Range value={70} label="Light" data-light />
+        <div class="home-row">
+          <Toggle checked label="Open the window" data-open />
+          <a class="btn btn-primary" href={`${docs}styling/themes/`}>
+            Use it
+          </a>
+        </div>
+      </div>
+    </div>
+    <fieldset class="window-list">
+      <legend class="visually-hidden">Choose a theme</legend>
+      {themes.map(({ id, name, meaning }, index) => (
+        <label>
+          <input
+            type="radio"
+            name="theme-pane"
+            value={index}
+            data-name={themeName(id, "light")}
+            data-meaning={meaning}
+            checked={index === chosen}
+          />
+          <span>{name}</span>
+        </label>
+      ))}
+    </fieldset>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+// The shell of the home page. It has its own because it wears every style and theme at once: no optical Glass bar, no
+// artwork behind it, and only the parts of the framework it uses.
+import "../styles/home/framework.css";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/martian-mono/wdth.css";
+import "../styles/home/base.css";
+import letters from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-style="standard" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="oklch(97.5% 0.006 310)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="preload" href={letters} as="font" type="font/woff2" crossorigin />
+  </head>
+  <body class="home">
+    <a class="home-skip" href="#main-content">
+      Skip to content
+    </a>
+    <slot name="header" />
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+    <slot name="footer" />
+  </body>
+</html>

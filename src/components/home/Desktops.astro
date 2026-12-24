@@ -1,0 +1,57 @@
+---
+// Two desktops in one frame, and a line to drag between them.
+import "../../styles/home/desktops.css";
+import DesktopScene from "./DesktopScene.astro";
+---
+
+<section
+  class="home-section home-desktops home-night"
+  id="desktops"
+  aria-labelledby="desktops-title"
+  data-compare
+>
+  <div class="home-heading">
+    <h2 class="home-subtitle" id="desktops-title">
+      Two desktops out of one box
+    </h2>
+    <p class="home-lead">
+      Aseman means sky. Panjereh means window. Both are made of Abgin cards, lists and bars. Drag
+      the line between them.
+    </p>
+  </div>
+  <div class="desktop" data-desktops>
+    <div
+      class="desktop-aseman"
+      data-style="glass"
+      data-theme="nilufar-light"
+      aria-hidden="true"
+      inert
+    >
+      <DesktopScene desktop="aseman" />
+    </div>
+    <div
+      class="desktop-panjereh"
+      data-style="standard"
+      data-theme="lajevard-light"
+      aria-hidden="true"
+      inert
+    >
+      <DesktopScene desktop="panjereh" />
+    </div>
+    <input
+      class="desktop-cut"
+      type="range"
+      min="4"
+      max="96"
+      value="56"
+      aria-label="How much of each desktop you see"
+    />
+    <span class="desktop-line" aria-hidden="true">
+      <b></b>
+    </span>
+  </div>
+  <p class="desktop-names">
+    <span>Aseman</span>
+    <span>Panjereh</span>
+  </p>
+</section>

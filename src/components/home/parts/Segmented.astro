@@ -1,0 +1,21 @@
+---
+interface Props {
+  /** The name of the radios; two groups on the page need two names. */
+  name: string;
+  legend: string;
+  items: readonly string[];
+  chosen?: number;
+  sync?: string;
+}
+
+const { name, legend, items, chosen = 0, sync } = Astro.props;
+---
+
+<fieldset class="segmented" aria-label={legend}>
+  {items.map((item, index) => (
+    <label class="segmented-item">
+      <input type="radio" {name} value={index} checked={index === chosen} data-sync={sync} />
+      {item}
+    </label>
+  ))}
+</fieldset>

@@ -1,0 +1,181 @@
+/* What every section of the home page shares: the letters, the colors, the air around a section, and the few pieces of
+   text that repeat. These rules sit in a layer above the framework's. The files of the sections use no layer, so they
+   win over both, in whatever order the files arrive. */
+@layer abgin, home;
+
+@layer abgin.reset {
+  :where(.home) :where(h1, h2, h3, p, ul, ol, dl, dd, figure, pre) {
+    margin: 0;
+    padding: 0;
+  }
+  :where(.home) :where(ul, ol) {
+    list-style: none;
+  }
+}
+
+:root {
+  --home-ink: oklch(18.5% 0.008 300);
+  --home-smoke: oklch(39.5% 0.022 300);
+  --home-crystal: oklch(78% 0.026 300);
+  --home-clear: oklch(97.8% 0.003 310);
+  --home-champagne: oklch(78.5% 0.1 82);
+  /* The dark that one section hands to the next. */
+  --home-deep: oklch(18.5% 0.02 295);
+  --home-font: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --home-font-code: "Martian Mono Variable", ui-monospace, monospace;
+  --home-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ab-font-sans: var(--home-font);
+  --ab-font-field: var(--home-font);
+}
+
+@layer home {
+  .home {
+    /* The air above and below a section, and at the sides of the page. */
+    --home-room: calc(var(--ab-gap-page) * 1.5);
+    --home-edge: max(var(--ab-gap-group), 5vw);
+
+    position: relative;
+    overflow-x: clip;
+    background: var(--home-clear);
+    color: var(--home-ink);
+    font-family: var(--home-font);
+    font-size: 17px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  .home code {
+    font-family: var(--home-font-code);
+    font-size: 0.86em;
+    font-stretch: 87%;
+  }
+  .home :is(a, button, input, [tabindex]):focus-visible {
+    outline: 3px solid oklch(60% 0.19 262);
+    outline-offset: 3px;
+  }
+
+  .home-section {
+    position: relative;
+    padding-inline: var(--home-edge);
+  }
+  .home-title,
+  .home-subtitle {
+    font-family: var(--home-font);
+    text-wrap: balance;
+  }
+  .home-title {
+    font-size: clamp(2.55rem, 6.3vw, 6.4rem);
+    font-stretch: 112%;
+    font-weight: 620;
+    letter-spacing: -0.042em;
+    line-height: 0.96;
+  }
+  .home-subtitle {
+    font-size: clamp(2rem, 4.2vw, 4rem);
+    font-stretch: 108%;
+    font-weight: 600;
+    letter-spacing: -0.034em;
+    line-height: 1.02;
+  }
+  .home-lead {
+    max-inline-size: 34em;
+    color: var(--home-smoke);
+    font-size: clamp(1.06rem, 1.45vw, 1.32rem);
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+  /* A title with its text under it, and a title with its text beside it. */
+  .home-words {
+    display: grid;
+    gap: var(--ab-gap-group);
+  }
+  .home-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: end;
+    gap: var(--ab-gap-section);
+  }
+  .home-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--ab-gap-group);
+  }
+
+  .home-night {
+    color: var(--home-clear);
+  }
+  .home-night .home-lead {
+    color: var(--home-crystal);
+  }
+
+  .home-action {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 52px;
+    padding-inline: var(--ab-gap-section);
+    border-radius: 99px;
+    background: var(--home-ink);
+    color: var(--home-clear);
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 1;
+    text-decoration: none;
+    transition:
+      translate 0.35s var(--home-ease),
+      background-color 0.2s,
+      color 0.4s;
+  }
+  .home-action:hover {
+    background: var(--home-smoke);
+    translate: 0 -2px;
+  }
+  .home-night .home-action {
+    background: var(--home-clear);
+    color: var(--home-ink);
+  }
+  .home-night .home-action:hover {
+    background: var(--home-crystal);
+  }
+  .home-link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: 44px;
+    color: inherit;
+    font-weight: 550;
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.24em;
+  }
+
+  .home-skip {
+    position: absolute;
+    inset: var(--ab-gap-related) auto auto var(--ab-gap-related);
+    z-index: 30;
+    padding: var(--ab-gap-related) var(--ab-gap-group);
+    border-radius: 99px;
+    background: var(--home-ink);
+    color: var(--home-clear);
+  }
+  .home-skip:not(:focus) {
+    translate: 0 -200%;
+  }
+
+  @media (max-width: 900px) {
+    .home {
+      --home-room: var(--ab-gap-page);
+    }
+    .home-heading {
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--ab-gap-group);
+    }
+  }
+  /* This one has to win over every section. */
+  @media (prefers-reduced-motion: reduce) {
+    .home *,
+    .home *::before,
+    .home *::after {
+      animation-name: none !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}

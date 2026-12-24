@@ -1,0 +1,197 @@
+/* The room between the hall and the wall of switches. Both sections need it. */
+.home {
+  --zone: max(46vh, 360px);
+}
+.home-hall {
+  --walk: 2000px;
+  height: calc(var(--walk) * 0.78 + 200vh + var(--zone));
+  padding: 0;
+  overflow: clip;
+  background: oklch(74% 0.09 285);
+}
+.hall-pin {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  min-height: 480px;
+  overflow: clip;
+  isolation: isolate;
+  color: var(--home-ink);
+}
+.hall-still,
+.hall-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  z-index: -1;
+}
+/* The still picture is what you see before the scene is drawn, and all you see without WebGL. Then there is nothing to
+   walk through, so the hall is one screen and the wall of switches simply follows it. */
+.hall-still {
+  background: oklch(96% 0.02 20);
+  overflow: visible;
+}
+.home-hall[data-still] {
+  height: 100svh;
+}
+.home-hall[data-still] + .home-looks {
+  margin-top: 0;
+  background: oklch(74% 0.09 285);
+}
+.hall-canvas {
+  opacity: 0;
+}
+.home-hall[data-live] .hall-canvas {
+  opacity: 1;
+}
+.home-hall[data-live] .hall-still {
+  display: none;
+}
+.hall-wall {
+  --u: min(21vw, (100svh - 124px)/1.62);
+  --gap: clamp(24px, 2.4vw, 44px);
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) calc(2 * var(--u) + 2 * var(--gap)) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  padding: max(calc(var(--ab-gap-page) * 2), 26svh) var(--home-edge) 0;
+  transform-origin: 50% var(--eye, 70%);
+  will-change: transform;
+}
+.hall-title {
+  grid-column: 1/-1;
+  display: grid;
+  grid-template-columns: subgrid;
+  font-family: var(--home-font);
+  font-weight: 620;
+  font-stretch: 110%;
+  letter-spacing: -0.045em;
+  line-height: 0.98;
+  font-size: min(4.55vw, 9.6vh, 6.4rem);
+  white-space: nowrap;
+}
+.hall-title span:last-child {
+  grid-column: 3;
+}
+.hall-lead {
+  grid-column: 1;
+  text-wrap: balance;
+  padding-top: var(--ab-gap-section);
+  max-width: 19em;
+  font-size: clamp(1.05rem, 1.35vw, 1.3rem);
+}
+.hall-actions {
+  grid-column: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--ab-gap-related);
+  padding-top: var(--ab-gap-section);
+}
+.hall-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  translate: -50% 0;
+  width: min(430px, calc(100% - 32px));
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding: var(--ab-gap-tight) var(--ab-gap-group);
+  min-height: 56px;
+  z-index: 2;
+  transition:
+    background-color 0.3s,
+    opacity 0.35s,
+    visibility 0.35s;
+}
+.hall-dock[data-away] {
+  opacity: 0;
+  visibility: hidden;
+}
+.hall-dock-name {
+  flex: 0 0 8.1em;
+  font-family: var(--ab-font-title, inherit);
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.hall-dock .range {
+  flex: 1;
+  min-width: 0;
+}
+.hall-dock .icon {
+  flex: none;
+  width: 21px;
+  height: 21px;
+}
+.hall-dock[data-style="glass"] {
+  --ab-card-bg: oklch(99% 0.012 300 / 0.34);
+  -webkit-backdrop-filter: blur(16px) saturate(1.7);
+  backdrop-filter: blur(16px) saturate(1.7);
+}
+.hall-dock[data-style="glass"][data-theme$="dark"] {
+  --ab-card-bg: oklch(22% 0.05 285 / 0.44);
+}
+.hall-pin,
+.hall-pin .home-lead {
+  transition: color 0.4s;
+}
+.home[data-sky="night"] .hall-pin {
+  color: var(--home-clear);
+}
+.home[data-sky="night"] .hall-pin .home-lead {
+  color: oklch(90% 0.02 300);
+}
+.home[data-sky="night"] .hall-pin .home-action {
+  background: var(--home-clear);
+  color: var(--home-ink);
+}
+@media (max-width: 900px) {
+  .hall-still {
+    left: -50%;
+    width: 200%;
+  }
+  .hall-wall {
+    --u: min(43vw, 30vh);
+    display: block;
+    padding-top: calc(var(--ab-gap-page) + var(--ab-gap-group));
+  }
+  .hall-title {
+    display: block;
+    font-size: min(9.7vw, 3.6rem);
+    line-height: 1.02;
+  }
+  .hall-title span {
+    display: block;
+  }
+  .hall-title br {
+    display: none;
+  }
+  .hall-lead {
+    padding-top: var(--ab-gap-group);
+    max-width: 24em;
+  }
+  .hall-actions {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--ab-gap-group);
+    padding-top: var(--ab-gap-group);
+    white-space: nowrap;
+  }
+  .hall-actions .home-link {
+    font-size: 16px;
+  }
+  .hall-dock {
+    padding-inline: var(--ab-gap-group);
+  }
+  .hall-dock-name {
+    flex-basis: 6.9em;
+    font-size: 16px;
+  }
+}

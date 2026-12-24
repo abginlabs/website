@@ -1,0 +1,28 @@
+---
+interface Props {
+  label: string;
+  value: number;
+}
+
+const { label, value } = Astro.props;
+---
+
+<div class="stepper">
+  <button
+    type="button"
+    class="stepper-button"
+    tabindex="-1"
+    aria-label={`Fewer ${label.toLowerCase()}`}
+  >
+    −
+  </button>
+  <input class="stepper-input" type="number" {value} min="0" max="99" aria-label={label} />
+  <button
+    type="button"
+    class="stepper-button"
+    tabindex="-1"
+    aria-label={`More ${label.toLowerCase()}`}
+  >
+    +
+  </button>
+</div>

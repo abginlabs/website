@@ -1,0 +1,77 @@
+---
+// The starter apps, as pictures under small brass lamps.
+import "../../styles/home/showcase.css";
+
+const pictures = [
+  {
+    place: "cove",
+    file: "cove.webp",
+    width: 1200,
+    height: 860,
+    alt: "The Cove landing page. A large headline beside a card that lists shared notes.",
+    name: "Cove",
+    what: "A landing page for a notes app",
+    look: "Glass with Khazar",
+  },
+  {
+    place: "harbor",
+    file: "harbor.webp",
+    width: 1440,
+    height: 980,
+    alt: "The Harbor Roasters dashboard, with sales numbers, a bar chart and recent orders.",
+    name: "Harbor Roasters",
+    what: "A dashboard for a coffee shop",
+    look: "Skeuo with Kavir",
+  },
+  {
+    place: "fern",
+    file: "fern.webp",
+    width: 393,
+    height: 852,
+    alt: "The Fern phone app. Three plants need water today.",
+    name: "Fern",
+    what: "A plant care app",
+    look: "Clay with Sabzeh",
+  },
+  {
+    place: "fern-again",
+    file: "fern-jelly.webp",
+    width: 393,
+    height: 852,
+    alt: "The Fern phone app again, showing a grid of plants in another style.",
+    name: "Fern again",
+    what: "The same app, one word changed",
+    look: "Jelly with Pesteh",
+  },
+];
+---
+
+<section
+  class="home-section home-showcase home-night"
+  id="showcase"
+  aria-labelledby="showcase-title"
+>
+  <div class="shown-grid">
+    <div class="home-words shown-intro">
+      <h2 class="home-title" id="showcase-title">
+        Made with Abgin
+      </h2>
+      <p class="home-lead">
+        Three starter apps come with it. Open one, change the style, and make it yours.
+      </p>
+    </div>
+    {pictures.map(({ place, file, width, height, alt, name, what, look }) => (
+      <figure class={`shown shown-${place}`}>
+        <span class="shown-lamp" aria-hidden="true" />
+        <div class="shown-frame">
+          <img src={`/home/${file}`} {width} {height} {alt} loading="lazy" decoding="async" />
+        </div>
+        <figcaption>
+          <strong>{name}</strong>
+          <span>{what}</span>
+          <em>{look}</em>
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+</section>

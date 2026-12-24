@@ -191,10 +191,103 @@
       "intendedUse": "Shared environment JPEG fallback and optical source, and Button material sample",
       "crop": "Compact derivative. Centre the channel or shelf intersection.",
       "sha256": "c312ea6cb004b6d4d1aed5b8eaba7d48eba786408fff3570316185b247ed021e"
+    },
+    {
+      "filename": "cove.webp",
+      "path": "public/home/cove.webp",
+      "origin": "Picture of Cove, the landing page starter, in Glass with the Khazar theme",
+      "creationMethod": "Taken of the running starter in Chrome, then resized and encoded as WebP",
+      "creator": "Abgin project",
+      "license": "Project artwork. It shows only Abgin's own starters.",
+      "attribution": "No third-party attribution is required.",
+      "optimized": {
+        "width": 1400,
+        "height": 1003,
+        "format": "webp",
+        "bytes": 64568
+      },
+      "intendedUse": "Made with Abgin, on the home page",
+      "sha256": "1fbaa014013e3a6624340aa532fac25a07c3ef62e36616d1f8b3215e6e75b66c"
+    },
+    {
+      "filename": "harbor.webp",
+      "path": "public/home/harbor.webp",
+      "origin": "Picture of Harbor Roasters, the dashboard starter, in Skeuo with the Kavir theme",
+      "creationMethod": "Taken of the running starter in Chrome, then resized and encoded as WebP",
+      "creator": "Abgin project",
+      "license": "Project artwork. It shows only Abgin's own starters.",
+      "attribution": "No third-party attribution is required.",
+      "optimized": {
+        "width": 1600,
+        "height": 1089,
+        "format": "webp",
+        "bytes": 81406
+      },
+      "intendedUse": "Made with Abgin, on the home page",
+      "sha256": "c9852b7488b0c5ce21587ab2220b56f5ee9ceabdfe06cfe216cd5bd52a8dc6a7"
+    },
+    {
+      "filename": "fern.webp",
+      "path": "public/home/fern.webp",
+      "origin": "Picture of Fern, the plant care starter, in Clay with the Sabzeh theme",
+      "creationMethod": "Taken of the running starter in Chrome, then resized and encoded as WebP",
+      "creator": "Abgin project",
+      "license": "Project artwork. It shows only Abgin's own starters.",
+      "attribution": "No third-party attribution is required.",
+      "optimized": {
+        "width": 560,
+        "height": 1214,
+        "format": "webp",
+        "bytes": 34800
+      },
+      "intendedUse": "Made with Abgin, on the home page",
+      "sha256": "18d07a966a0700e183b9504478b5331c6abdc920dadf090e461a514654363ab3"
+    },
+    {
+      "filename": "fern-jelly.webp",
+      "path": "public/home/fern-jelly.webp",
+      "origin": "Picture of Fern again, in Jelly with the Pesteh theme",
+      "creationMethod": "Taken of the running starter in Chrome, then resized and encoded as WebP",
+      "creator": "Abgin project",
+      "license": "Project artwork. It shows only Abgin's own starters.",
+      "attribution": "No third-party attribution is required.",
+      "optimized": {
+        "width": 560,
+        "height": 1214,
+        "format": "webp",
+        "bytes": 47306
+      },
+      "intendedUse": "Made with Abgin, on the home page",
+      "sha256": "110e415883102c52f09e85bcd56538e961f789e6f817e7c718b29174b3397c7f"
+    },
+    {
+      "filename": "Abgineh.astro",
+      "path": "src/components/home/Abgineh.astro",
+      "origin": "The Persian word abgineh, set in Noto Nastaliq Urdu",
+      "creationMethod": "The outline of the word, taken from the font and kept as one SVG path, so the page does not load the font",
+      "creator": "The Noto Project Authors",
+      "license": "SIL Open Font License 1.1",
+      "attribution": "The Noto Project Authors, SIL Open Font License 1.1.",
+      "intendedUse": "What is abgineh, on the home page"
     }
   ],
   "fonts": {
-    "mode": "System font stacks",
-    "files": []
+    "mode": "System font stacks in the documentation. The home page loads two open fonts from their npm packages.",
+    "files": [
+      {
+        "family": "Mona Sans",
+        "package": "@fontsource-variable/mona-sans",
+        "version": "5.3.1",
+        "license": "SIL Open Font License 1.1",
+        "intendedUse": "Text on the home page"
+      },
+      {
+        "family": "Martian Mono",
+        "package": "@fontsource-variable/martian-mono",
+        "version": "5.3.1",
+        "license": "SIL Open Font License 1.1",
+        "intendedUse": "Code on the home page"
+      }
+    ]
   }
 }

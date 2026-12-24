@@ -72,12 +72,12 @@ test("the production routes provide documentation, a pinned changelog, and simpl
   page,
 }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "Abgin", level: 1 })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   const mainNavigation = page.getByRole("navigation", { name: "Main", exact: true });
-  await mainNavigation.getByRole("link", { name: "Documentation", exact: true }).click();
+  await mainNavigation.getByRole("link", { name: "Docs", exact: true }).click();
   await expect(page).toHaveURL(/\/docs\/$/);
   await expect(page.getByRole("heading", { name: "Documentation", level: 1 })).toBeVisible();
-  await expect(page.getByRole("main")).toContainText("0.1.0");
+  await expect(page.getByRole("main")).toContainText(framework.frameworkVersion);
   await page
     .getByRole("region", { name: "Start here" })
     .getByRole("link", { name: /^Installation\b/ })
@@ -86,18 +86,16 @@ test("the production routes provide documentation, a pinned changelog, and simpl
   await expect(
     page.getByRole("heading", { name: "Installing and using Abgin", level: 1 }),
   ).toBeVisible();
-  await expect(page.getByRole("main")).toContainText(
-    /The (?:public npm and CDN instructions below apply after publication|registry and CDN commands below apply once the packages are public)\./,
-  );
+  await expect(page.getByRole("main")).toContainText("npm install @abgin/abgin");
 
   await mainNavigation.getByRole("link", { name: "Changelog", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Changelog", level: 1 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "Unreleased", level: 2 })).toBeVisible();
-  await expect(page.getByRole("heading", { name: "0.1.0 candidate", level: 2 })).toBeVisible();
-  const nativeGroups = page.getByRole("link", { name: "native navigation groups", exact: true });
-  await expect(nativeGroups).toHaveAttribute(
+  await expect(
+    page.getByRole("heading", { name: `[${framework.frameworkVersion}]`, level: 2 }),
+  ).toBeVisible();
+  await expect(page.getByRole("link", { name: "writing a style", exact: true })).toHaveAttribute(
     "href",
-    "/docs/components/menu/#expandable-navigation",
+    "/docs/styling/write-a-style/",
   );
   const source = page.locator(".source-note a");
   await expect(source).toHaveText(

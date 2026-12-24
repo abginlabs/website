@@ -1,0 +1,25 @@
+---
+import Icon from "../../site/Icon.astro";
+
+interface Props {
+  label: string;
+  /** Night when pressed. */
+  pressed?: boolean;
+  class?: string;
+}
+
+const { label, pressed = false, class: className = "btn btn-circle" } = Astro.props;
+---
+
+<button
+  type="button"
+  class={className}
+  aria-pressed={pressed ? "true" : "false"}
+  aria-label={label}
+  data-press
+>
+  <span class="swap" aria-hidden="true">
+    <Icon name="sun-rays" />
+    <Icon name="moon" />
+  </span>
+</button>

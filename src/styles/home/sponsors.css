@@ -1,0 +1,114 @@
+.home-sponsors {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.86fr);
+  gap: var(--ab-gap-page);
+  align-items: center;
+  overflow: clip;
+  isolation: isolate;
+  padding-block: var(--home-room);
+  background:
+    radial-gradient(
+      70% 80% at 80% 46%,
+      oklch(99% 0.015 85),
+      oklch(94.5% 0.02 70) 46%,
+      oklch(89% 0.025 40 / 0)
+    ),
+    linear-gradient(var(--home-clear), oklch(91% 0.025 40) 60%, oklch(93% 0.02 240));
+}
+.sponsors-intro {
+  justify-items: start;
+}
+.sponsors-intro .home-title {
+  font-size: clamp(2.4rem, 5.3vw, 5.3rem);
+}
+.sponsors-count {
+  font-size: 17px;
+  color: oklch(32% 0.03 300);
+}
+.sponsors-count strong {
+  font-weight: 680;
+}
+.sponsors-window {
+  justify-self: center;
+  width: 100%;
+  max-width: 600px;
+}
+.sponsors-window svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  filter: drop-shadow(0 26px 40px oklch(40% 0.06 40 / 0.35));
+}
+.sponsors-frame {
+  fill: oklch(27% 0.02 285);
+  stroke: oklch(52% 0.025 285);
+  stroke-width: 2;
+}
+.sponsors-panes path {
+  fill: oklch(46% 0.02 280);
+  stroke: oklch(23% 0.02 285);
+  stroke-width: 5.5;
+  stroke-linejoin: round;
+  transition: fill 0.9s var(--d, 0s) ease-out;
+}
+[data-lit] .sponsors-panes path:not([data-wait]),
+.sponsors-panes path[data-wait]:is(:hover, [data-on]) {
+  fill: var(--c);
+}
+.sponsors-panes path[data-wait] {
+  transition: fill 0.3s;
+}
+.sponsors-texture {
+  mix-blend-mode: soft-light;
+  opacity: 0.6;
+  pointer-events: none;
+}
+.sponsors-glow {
+  mix-blend-mode: screen;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 2.4s 1s;
+}
+[data-lit] .sponsors-glow {
+  opacity: 1;
+}
+.sponsors-edge {
+  fill: none;
+  stroke: oklch(20% 0.02 285);
+  stroke-width: 7;
+  pointer-events: none;
+}
+.sponsors-cast {
+  position: absolute;
+  z-index: -1;
+  left: -9%;
+  bottom: -34%;
+  width: 62%;
+  height: auto;
+  transform: skewX(-34deg) scaleY(0.62);
+  transform-origin: 50% 100%;
+  filter: blur(15px) saturate(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0;
+  transition: opacity 2.6s 0.8s;
+  -webkit-mask: linear-gradient(transparent 4%, black 70%);
+  mask: linear-gradient(transparent 4%, black 70%);
+}
+[data-lit] .sponsors-cast {
+  opacity: 0.42;
+}
+@media (max-width: 900px) {
+  .home-sponsors {
+    grid-template-columns: 1fr;
+  }
+  .sponsors-window {
+    max-width: 420px;
+    order: -1;
+  }
+  .sponsors-cast {
+    width: 130%;
+    left: -20%;
+    bottom: -20%;
+  }
+}

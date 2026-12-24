@@ -1,0 +1,184 @@
+.home-install {
+  padding-block: var(--home-room);
+  overflow: clip;
+}
+.install-intro {
+  justify-items: center;
+  text-align: center;
+}
+.install-desk {
+  --u: min(5.3vw, 78px);
+  --gap: calc(var(--u) * 0.1);
+  width: max-content;
+  max-width: 100%;
+  margin: var(--ab-gap-page) auto 0;
+  padding: calc(var(--u) * 0.42);
+  border-radius: calc(var(--u) * 0.55);
+  color: var(--ab-color-base-content);
+  background: linear-gradient(oklch(93% 0.006 280), oklch(80% 0.012 280));
+  box-shadow:
+    inset 0 2px 0 oklch(100% 0 0 / 0.95),
+    inset 0 -3px 5px oklch(45% 0.02 280 / 0.35),
+    0 2px 0 oklch(58% 0.015 280),
+    0 12px 0 -1px oklch(66% 0.015 280),
+    0 60px 80px -20px oklch(30% 0.05 290 / 0.55);
+}
+.install-ways {
+  display: grid;
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+.install-screen {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  margin-block: calc(var(--u) * 0.34);
+  padding: var(--ab-gap-group) var(--ab-gap-section);
+  min-height: 128px;
+  border-radius: 18px;
+  background: linear-gradient(oklch(17% 0.025 280), oklch(22% 0.03 280));
+  box-shadow:
+    inset 0 5px 16px oklch(5% 0.02 280 / 0.9),
+    0 1px 0 oklch(100% 0 0 / 0.8);
+}
+.install-code {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: oklch(90% 0.11 190);
+  text-shadow: 0 0 18px oklch(80% 0.13 190 / 0.6);
+  font: 420 clamp(15px, 1.55vw, 22px)/1.6 var(--home-font-code);
+  font-stretch: 87%;
+}
+.install-code code {
+  font-size: 1em;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: inherit;
+}
+.install-caret {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  vertical-align: -0.2em;
+  background: currentColor;
+  margin-inline-start: var(--ab-gap-tight);
+  animation: install-blink 1.1s steps(2, jump-none) infinite;
+}
+@keyframes install-blink {
+  to {
+    opacity: 0;
+  }
+}
+.install-copy {
+  flex: none;
+  min-width: 128px;
+}
+.install-board {
+  display: grid;
+  gap: var(--gap);
+  padding: calc(var(--u) * 0.16);
+  border-radius: calc(var(--u) * 0.3);
+  background: oklch(34% 0.014 280);
+  box-shadow:
+    inset 0 4px 12px oklch(10% 0.02 280 / 0.8),
+    0 1px 0 oklch(100% 0 0 / 0.8);
+}
+.install-row {
+  display: flex;
+  gap: var(--gap);
+}
+.install-desk .install-key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1em;
+  width: calc(var(--u) * 0.9 * var(--w) + var(--gap) * (var(--w) - 1));
+  flex: 1 1 auto;
+  height: calc(var(--u) * 0.86);
+  min-width: 0;
+  padding: 0;
+  font: 520 calc(var(--u) * 0.27)/1.1 var(--home-font);
+  border-radius: calc(var(--u) * 0.15);
+  text-box: normal;
+  transition:
+    transform 0.09s,
+    box-shadow 0.09s,
+    filter 0.09s;
+  user-select: none;
+  cursor: default;
+}
+.install-desk .install-key-wide {
+  font-size: calc(var(--u) * 0.2);
+}
+.install-key span:first-child:not(:last-child) {
+  font-size: 0.78em;
+  opacity: 0.72;
+}
+.install-desk .install-key[data-down] {
+  transform: translateY(calc(var(--u) * 0.055)) scale(0.975);
+  filter: brightness(0.86) saturate(1.3);
+  background: oklch(86% 0.1 190);
+}
+.install-desk .install-key[data-key="enter"] {
+  background: linear-gradient(oklch(62% 0.17 262), oklch(46% 0.18 262));
+  color: white;
+  text-shadow: 0 1px 1px oklch(20% 0.1 262);
+  cursor: pointer;
+  font-weight: 640;
+}
+.install-short {
+  display: none;
+}
+.install-note {
+  margin-top: var(--ab-gap-section);
+  text-align: center;
+  color: var(--home-smoke);
+  text-wrap: balance;
+  min-height: 3em;
+}
+@media (max-width: 900px) {
+  .install-long {
+    display: none;
+  }
+  .install-short {
+    display: inline;
+  }
+  .install-desk {
+    --u: 5.1vw;
+    width: 100%;
+    padding: var(--ab-gap-group);
+    border-radius: 26px;
+  }
+  .install-screen {
+    display: grid;
+    gap: var(--ab-gap-group);
+    min-height: 0;
+    margin-block: var(--ab-gap-group);
+  }
+  .install-code {
+    min-height: 6.4em;
+  }
+  .install-ways {
+    --ab-segmented-padding: var(--ab-gap-tight);
+
+    width: 100%;
+    font-size: 12px;
+    letter-spacing: 0.02em;
+  }
+  .install-ways .segmented-item span {
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .install-ways .segmented-item > span {
+    padding-inline: var(--ab-gap-tight);
+  }
+  .install-board {
+    border-radius: 12px;
+  }
+}

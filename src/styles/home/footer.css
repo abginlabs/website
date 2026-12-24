@@ -1,0 +1,65 @@
+.home-footer {
+  background: var(--home-ink);
+  padding-block: var(--ab-gap-page) var(--ab-gap-section);
+}
+.home-footer-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--ab-gap-section);
+}
+.home-footer-brand {
+  --logo-size: 0.77em;
+
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  font-size: clamp(3rem, 6vw, 5.6rem);
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 1;
+  align-self: start;
+}
+.home-footer nav {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ab-gap-section);
+}
+.home-footer h2 {
+  font-size: 16px;
+  font-weight: 640;
+  line-height: 1.4;
+}
+.home-footer nav ul {
+  margin-top: var(--ab-gap-related);
+}
+.home-footer nav a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  color: var(--home-crystal);
+  text-decoration: none;
+  font-size: 16px;
+}
+.home-footer nav a:hover {
+  color: var(--home-clear);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.home-footer-end {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+  margin-top: var(--ab-gap-page);
+  font-size: 16px;
+  color: var(--home-crystal);
+}
+@media (max-width: 900px) {
+  .home-footer-top {
+    grid-template-columns: 1fr;
+  }
+  .home-footer nav {
+    grid-template-columns: 1fr 1fr;
+  }
+}

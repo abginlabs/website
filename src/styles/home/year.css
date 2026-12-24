@@ -1,0 +1,439 @@
+.home-year {
+  --k: calc(min(100vw, 2200px)/1536);
+  --land: 240;
+  --gy: calc(100% - var(--land) * var(--k));
+  isolation: isolate;
+  overflow: clip;
+  min-height: clamp(700px, 100svh, 62vw);
+  padding-block: var(--ab-gap-page) var(--ab-gap-group);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(340px, 26.5vw, 460px);
+  grid-template-rows: 1fr auto;
+  column-gap: var(--ab-gap-section);
+  background: oklch(24% 0.07 275);
+}
+.year-defs {
+  position: absolute;
+}
+.year-world {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  touch-action: pan-y;
+  cursor: grab;
+}
+.year-world:active {
+  cursor: grabbing;
+}
+.year-skies,
+.year-sky {
+  position: absolute;
+  inset: 0;
+}
+.year-skies {
+  isolation: isolate;
+}
+.year-sky {
+  display: none;
+  --h: calc(100% - (var(--land) - 130) * var(--k));
+}
+.year-sky-newyear {
+  background:
+    radial-gradient(1.6px 1.6px at 12% 18%, white 60%, transparent),
+    radial-gradient(1.4px 1.4px at 71% 9%, white 60%, transparent),
+    radial-gradient(1.8px 1.8px at 47% 12%, white 60%, transparent),
+    radial-gradient(1.3px 1.3px at 33% 7%, white 60%, transparent),
+    radial-gradient(1.5px 1.5px at 88% 21%, white 60%, transparent),
+    radial-gradient(1.3px 1.3px at 58% 30%, white 60%, transparent),
+    linear-gradient(
+      oklch(19% 0.075 270),
+      oklch(27% 0.115 280) 38%,
+      oklch(42% 0.16 305) 70%,
+      oklch(62% 0.17 345) var(--h)
+    );
+}
+.year-sky-valentine {
+  background: linear-gradient(
+    oklch(38% 0.13 345),
+    oklch(49% 0.17 358) 42%,
+    oklch(70% 0.16 18) 68%,
+    oklch(88% 0.09 60) var(--h)
+  );
+}
+.year-sky-nowruz {
+  background: linear-gradient(
+    oklch(43% 0.1 240),
+    oklch(52% 0.105 228) 44%,
+    oklch(76% 0.09 205) 68%,
+    oklch(95% 0.06 100) var(--h)
+  );
+}
+.year-sky-midsummer {
+  background: linear-gradient(
+    oklch(38% 0.1 248),
+    oklch(47% 0.11 270) 30%,
+    oklch(56% 0.12 330) 48%,
+    oklch(78% 0.13 45) 64%,
+    oklch(92% 0.12 88) var(--h)
+  );
+}
+.year-sky-halloween {
+  background: linear-gradient(
+    oklch(21% 0.08 295),
+    oklch(33% 0.13 315) 36%,
+    oklch(50% 0.18 355) 62%,
+    oklch(74% 0.17 52) var(--h)
+  );
+}
+.year-sky-yalda {
+  background:
+    radial-gradient(1.6px 1.6px at 9% 12%, white 60%, transparent),
+    radial-gradient(1.4px 1.4px at 64% 8%, white 60%, transparent),
+    radial-gradient(1.8px 1.8px at 43% 17%, white 60%, transparent),
+    radial-gradient(1.3px 1.3px at 27% 5%, white 60%, transparent),
+    radial-gradient(1.5px 1.5px at 92% 15%, white 60%, transparent),
+    radial-gradient(1.3px 1.3px at 56% 27%, white 60%, transparent),
+    linear-gradient(
+      oklch(18% 0.075 272),
+      oklch(27% 0.11 285) 40%,
+      oklch(40% 0.15 315) 70%,
+      oklch(58% 0.15 350) var(--h)
+    );
+}
+.year-orb,
+.year-far,
+.year-land,
+.year-near {
+  position: absolute;
+  display: none;
+  width: calc(1600 * var(--k));
+  height: calc(820 * var(--k));
+  left: calc(50% - 800 * var(--k));
+  top: calc(var(--gy) - 490 * var(--k));
+  transform-origin: 50% calc(1810 * var(--k));
+  overflow: visible;
+  pointer-events: none;
+}
+.year-orb {
+  display: block;
+}
+.year-orb,
+.year-far,
+.year-land,
+.year-near {
+  will-change: transform;
+}
+.year-sky {
+  will-change: opacity;
+}
+.year-sky[data-in],
+.year-far[data-in],
+.year-land[data-in],
+.year-near[data-in] {
+  display: block;
+}
+.year-air {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  -webkit-mask-image:
+    linear-gradient(90deg, transparent 40%, black 47%), linear-gradient(transparent 50%, black 60%);
+  mask-image:
+    linear-gradient(90deg, transparent 40%, black 47%), linear-gradient(transparent 50%, black 60%);
+}
+.year-deep {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      var(--home-deep),
+      oklch(from var(--home-deep) l c h / 0.4) 26px,
+      transparent 76px
+    ),
+    linear-gradient(
+      transparent calc(100% - 84px),
+      oklch(29% 0.055 38 / 0.5) calc(100% - 26px),
+      oklch(29% 0.055 38)
+    );
+}
+.year-word {
+  font: 640 96px/1 var(--home-font);
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  fill: oklch(99% 0.008 90);
+  text-anchor: middle;
+}
+.year-date {
+  font: 560 23px/1 var(--home-font);
+  fill: oklch(97% 0.015 90);
+  text-anchor: middle;
+}
+.year-air {
+  transition: opacity 0.35s;
+}
+.home-year[data-moving] .year-air {
+  opacity: 0;
+  transition-duration: 0.15s;
+}
+.year-intro {
+  align-content: start;
+  pointer-events: none;
+}
+.year-intro h2 {
+  max-width: 6.8em;
+}
+.year-intro .home-lead {
+  color: oklch(97% 0.012 90);
+  max-width: 25em;
+}
+.year-side {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: var(--ab-gap-group);
+  padding-top: var(--ab-gap-page);
+}
+.year-card {
+  width: 100%;
+  position: relative;
+  overflow: visible;
+  color: var(--ab-color-base-content);
+}
+.year-card .card-body {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-section);
+}
+.year-card-top {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+.year-card-top .card-title {
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0;
+}
+.year-card-top p {
+  font-size: 16px;
+}
+.year-guests {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  font-size: 16px;
+}
+.year-faces {
+  display: flex;
+  gap: var(--ab-gap-tight);
+}
+.year-toggle {
+  margin-block: -8px;
+}
+.year-row {
+  display: grid;
+  gap: var(--ab-gap-related);
+  font-size: 16px;
+  font-weight: 560;
+}
+.year-row .field-inline {
+  margin: 0;
+}
+.year-toggle {
+  position: relative;
+}
+.year-slider {
+  position: relative;
+  display: block;
+}
+.year-slider .range {
+  width: 100%;
+  margin: 0;
+  display: block;
+}
+.year-bit {
+  overflow: visible;
+  filter: drop-shadow(0 2px 3px oklch(20% 0.04 40 / 0.42));
+  pointer-events: none;
+  transition:
+    scale 0.5s cubic-bezier(0.3, 1.7, 0.5, 1),
+    opacity 0.2s;
+}
+.year-row .year-bit {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  left: var(--at, 50%);
+  top: var(--ty, 50%);
+}
+.year-toggle .year-bit {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
+.year-toggle .field-inline {
+  gap: var(--ab-gap-group);
+  min-height: 40px;
+}
+.year-card .btn {
+  width: 100%;
+  gap: var(--ab-gap-related);
+}
+.btn .year-bit {
+  width: 28px;
+  height: 28px;
+}
+.year-wears {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+.year-wear {
+  position: absolute;
+  left: 0;
+  bottom: 100%;
+  width: 100%;
+  margin-bottom: -25%;
+  translate: 0 0;
+  overflow: visible;
+  opacity: 0;
+  scale: 1 0.1;
+  transform-origin: 50% 50%;
+  transition:
+    scale 0.28s ease-in,
+    opacity 0.18s 0.1s;
+}
+.year-wear[data-in] {
+  opacity: 1;
+  scale: 1;
+  transition:
+    scale 0.75s cubic-bezier(0.25, 1.75, 0.45, 1),
+    opacity 0.15s;
+}
+.home-year[data-bare] .year-bit {
+  scale: 0.1;
+  opacity: 0;
+}
+.home-year[data-bare] .btn .year-bit {
+  margin-inline: -19px;
+}
+.year-undress {
+  color: oklch(98% 0.008 90);
+  font-weight: 560;
+  font-size: 16px;
+  padding: var(--ab-gap-tight) var(--ab-gap-group);
+  border-radius: 99px;
+  background: oklch(18% 0.04 300 / 0.42);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.year-undress .field-label {
+  flex: none;
+  white-space: nowrap;
+  margin: 0;
+}
+.year-undress .field-inline {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  min-height: 44px;
+  grid-template-columns: none;
+}
+.year-undress :is(.field-inline, .field-label) {
+  color: inherit;
+}
+.year-pick {
+  grid-column: 1/-1;
+  justify-self: center;
+  border: 0;
+  margin: 0;
+  padding: var(--ab-gap-tight);
+  display: flex;
+  gap: var(--ab-gap-tight);
+  border-radius: 99px;
+  background: oklch(18% 0.04 300 / 0.42);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+.year-pick label {
+  position: relative;
+  cursor: pointer;
+}
+.year-pick input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.year-pick span {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 var(--ab-gap-group);
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 560;
+  white-space: nowrap;
+  color: oklch(98% 0.008 90);
+  transition:
+    background 0.25s,
+    color 0.25s;
+}
+.year-pick label:hover span {
+  background: oklch(100% 0 0 / 0.14);
+}
+.year-pick input:checked + span {
+  background: oklch(98.5% 0.008 90);
+  color: var(--home-ink);
+  font-weight: 640;
+}
+.year-pick input:focus-visible + span {
+  outline: 3px solid white;
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .year-air {
+    -webkit-mask-image: linear-gradient(transparent 330px, black 400px);
+    mask-image: linear-gradient(transparent 330px, black 400px);
+  }
+  .home-year {
+    --k: calc(100vw/640);
+    --land: 390;
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    row-gap: 0;
+    padding-top: var(--ab-gap-page);
+  }
+  .year-side {
+    /* Room for the hats and horns that stand on the card. */
+    padding-top: calc(var(--ab-gap-page) + var(--ab-gap-section));
+    width: 100%;
+    max-width: 420px;
+    justify-self: center;
+  }
+  .year-pick {
+    margin-top: calc(880 * var(--k) - 130px);
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    border-radius: 28px;
+  }
+  .year-pick span {
+    justify-content: center;
+    padding: 0 var(--ab-gap-related);
+    font-size: 15px;
+  }
+  .year-word {
+    font-size: 92px;
+  }
+  .year-date {
+    font-size: 25px;
+  }
+}

@@ -1,8 +1,8 @@
 import type { IconName } from "../components/site/Icon.astro";
 
 /**
- * Each documentation section has a symbol and a tint, like the rows of iOS Settings. The sidebar, the documentation
- * home, and the tiles of the home page use the same pair, so a section looks the same wherever it appears.
+ * Each documentation section has a symbol and a tint, like the rows of iOS Settings. The sidebar and the documentation
+ * home use the same pair, so a section looks the same wherever it appears.
  */
 const topics: Record<string, { icon: IconName; tint: string }> = {
   Overview: { icon: "home", tint: "gray" },

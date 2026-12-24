@@ -1,0 +1,115 @@
+---
+// A keyboard made of Abgin's own keys. It types the command by itself.
+import "../../styles/home/install.css";
+import { installs } from "../../lib/home/content";
+import Icon from "../site/Icon.astro";
+
+interface Props {
+  version: string;
+}
+
+/** A key: what is on it, what shares it, how wide it is, and the name the script presses it by. */
+interface Key {
+  readonly label: string;
+  readonly shift?: string;
+  readonly width?: number;
+  readonly code?: string;
+}
+
+const ways = installs(Astro.props.version);
+const plain = (keys: string): Key[] => [...keys].map((label) => ({ label }));
+const pairs = (keys: string, shifted: string): Key[] =>
+  [...keys].map((label, index) => ({ label, shift: shifted[index] }));
+
+const board: readonly (readonly Key[])[] = [
+  [...pairs("`1234567890-=", "~!@#$%^&*()_+"), { label: "Delete", width: 2 }],
+  [
+    { label: "Tab", width: 1.5 },
+    ...plain("QWERTYUIOP"),
+    ...pairs("[]", "{}"),
+    { label: "\\", shift: "|", width: 1.5 },
+  ],
+  [
+    { label: "Caps", width: 1.8 },
+    ...plain("ASDFGHJKL"),
+    ...pairs(";'", ':"'),
+    { label: "Enter", width: 2.2 },
+  ],
+  [
+    { label: "Shift", width: 2.3 },
+    ...plain("ZXCVBNM"),
+    ...pairs(",./", "<>?"),
+    { label: "Shift", width: 2.7, code: "shift-right" },
+  ],
+  [
+    { label: "Ctrl", width: 1.4 },
+    { label: "Alt", width: 1.4 },
+    { label: "Abgin", width: 1.4 },
+    { label: "", width: 6.6, code: " " },
+    { label: "Alt", width: 1.4, code: "alt-right" },
+    { label: "Menu", width: 1.4 },
+    { label: "Ctrl", width: 1.4, code: "ctrl-right" },
+  ],
+];
+---
+
+<section
+  class="home-section home-install"
+  id="install"
+  aria-labelledby="install-title"
+  data-install
+>
+  <div class="home-words install-intro">
+    <h2 class="home-title" id="install-title">
+      One line and you are in
+    </h2>
+    <p class="home-lead">Pick how you want to begin. The keyboard will type it for you.</p>
+  </div>
+  <div class="install-desk" data-style="skeuo" data-theme="simin-light">
+    <fieldset class="segmented install-ways" aria-label="How do you want to begin?">
+      {ways.map(({ label, short, command, note }, index) => (
+        <label class="segmented-item">
+          <input
+            type="radio"
+            name="install-way"
+            value={index}
+            aria-label={label}
+            data-command={command}
+            data-note={note}
+            checked={index === 0}
+          />
+          <span class="install-long">{label}</span>
+          <span class="install-short">{short}</span>
+        </label>
+      ))}
+    </fieldset>
+    <div class="install-screen">
+      <pre class="install-code"><code data-command-text>{ways[0].command}</code><i class="install-caret" aria-hidden="true"></i></pre>
+      <button type="button" class="btn btn-primary btn-lg install-copy" data-copy>
+        <Icon name="copy" />
+        <span data-copy-label aria-live="polite">
+          Copy
+        </span>
+      </button>
+    </div>
+    <div class="install-board" aria-hidden="true">
+      {board.map((row) => (
+        <div class="install-row">
+          {row.map(({ label, shift, width = 1, code = label.toLowerCase() }) => (
+            <kbd
+              class:list={["kbd install-key", width > 1 && "install-key-wide"]}
+              style={`--w:${width}`}
+              data-key={code}
+            >
+              {shift && <span>{shift}</span>}
+              <span>{label}</span>
+            </kbd>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <p class="install-note" data-note-text>
+    {ways[0].note}
+  </p>
+</section>

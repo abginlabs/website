@@ -1,0 +1,32 @@
+---
+import "../../styles/home/nav.css";
+import { links } from "../../lib/home/content";
+import Icon from "../site/Icon.astro";
+import Logo from "../site/Logo.astro";
+
+interface Props {
+  docs: string;
+}
+
+const { docs } = Astro.props;
+---
+
+<header class="home-nav">
+  <a class="home-nav-brand" href="/" aria-current="page">
+    <Logo />
+    <span>Abgin</span>
+  </a>
+  <nav class="home-nav-links" aria-label="Main">
+    <a href="#styles">Styles</a>
+    <a href="#themes">Themes</a>
+    <a href="#components">Components</a>
+    <a href="#install">Install</a>
+    <a class="home-nav-docs" href={docs}>
+      Docs
+    </a>
+  </nav>
+  <a class="home-nav-code" href={links.code}>
+    <Icon name="github" />
+    <span>GitHub</span>
+  </a>
+</header>

@@ -3,6 +3,7 @@ import DocumentationNav from "../components/docs/DocumentationNav.astro";
 import DocumentationOutline from "../components/docs/DocumentationOutline.astro";
 import DocumentationVersion from "../components/docs/DocumentationVersion.astro";
 import Icon from "../components/site/Icon.astro";
+import Logo from "../components/site/Logo.astro";
 import SiteHeader from "../components/site/SiteHeader.astro";
 import type { DocumentationVersionChoice } from "../../scripts/documentation-routes.mjs";
 import type { DocumentationModel } from "../lib/documentation";
@@ -40,7 +41,7 @@ const documentationPath = documentation.overview.route;
     >
       <div class="sidebar-header docs-sidebar-header">
         <a class="site-brand sidebar-brand" href="/">
-          <span class="site-brand-mark" aria-hidden="true"></span>
+          <Logo />
           <span class="site-brand-name">Abgin</span>
         </a>
         <button

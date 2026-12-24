@@ -4,6 +4,7 @@ import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 import { topic } from "../../lib/topics";
 import Icon from "../site/Icon.astro";
+import Logo from "../site/Logo.astro";
 
 interface Props {
   versionId: string;
@@ -33,7 +34,7 @@ const components = topics.find(({ title }) => title === "Components")?.route;
   <div class="docs-home" {...searchMetadata(overview.title, overview.category, context.id)}>
     <header class="docs-home-hero">
       <p class="docs-home-eyebrow">
-        <span class="site-brand-mark" aria-hidden="true"></span>
+        <Logo />
         Abgin {version?.label ?? context.lock.frameworkVersion}
       </p>
       <h1 class="page-title" data-pagefind-body>

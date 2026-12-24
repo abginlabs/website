@@ -1,0 +1,205 @@
+---
+// One of the two desktops, made of Abgin cards, lists and sliders. They look like no real system on purpose: Aseman
+// ("sky") has its bar on top and a dock, Panjereh ("window") has a bar at the bottom.
+import Icon, { type IconName } from "../site/Icon.astro";
+
+interface Props {
+  desktop: "aseman" | "panjereh";
+}
+
+const { desktop } = Astro.props;
+const sky = desktop === "aseman";
+
+const files: readonly { icon: IconName; name: string; note: string }[] = [
+  { icon: "folder", name: "Kitchen tiles", note: "12 items" },
+  { icon: "image", name: "Morning over the bazaar", note: "4.1 MB" },
+  { icon: "folder", name: "Letters", note: "38 items" },
+  { icon: "note", name: "Rain on the roof", note: "6 min" },
+  { icon: "image", name: "Blue door", note: "2.8 MB" },
+];
+const places: readonly { icon: IconName; name: string }[] = [
+  { icon: "home", name: "Home" },
+  { icon: "folder", name: "Drawings" },
+  { icon: "image", name: "Pictures" },
+  { icon: "music", name: "Music" },
+  { icon: "cloud", name: "Shared" },
+];
+const apps: readonly { icon: IconName; color: string; open?: boolean }[] = [
+  { icon: "folder", color: "oklch(66% 0.15 250)", open: true },
+  { icon: "mail", color: "oklch(62% 0.17 262)", open: true },
+  { icon: "calendar", color: "oklch(64% 0.19 25)" },
+  { icon: "image", color: "oklch(74% 0.14 75)" },
+  { icon: "note", color: "oklch(62% 0.19 350)" },
+  { icon: "camera", color: "oklch(56% 0.04 280)" },
+  { icon: "leaf", color: "oklch(64% 0.15 150)" },
+  { icon: "gear", color: "oklch(50% 0.03 280)" },
+];
+const windows = [
+  { kind: "files", title: "Drawings" },
+  { kind: "music", title: "Playing" },
+] as const;
+const hills = [3, 2, 1, 0].map((i) => {
+  const arch = 130 + i * 28;
+  return {
+    path: `M${520 + i * 150} 860V${330 - i * 62}a${arch} ${arch} 0 0 1 ${arch * 2} 0V860z`,
+    fill: `oklch(${38 + i * 9}% 0.15 ${262 - i * 14})`,
+  };
+});
+const cover = sky
+  ? ["oklch(84% 0.09 300)", "oklch(62% 0.15 285)", "oklch(44% 0.14 275)"]
+  : ["oklch(84% 0.09 60)", "oklch(62% 0.15 250)", "oklch(44% 0.14 262)"];
+---
+
+{sky ? (
+  <svg class="desktop-paper" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="aseman-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="oklch(56% 0.16 268)" />
+        <stop offset="0.5" stop-color="oklch(76% 0.12 320)" />
+        <stop offset="1" stop-color="oklch(90% 0.09 60)" />
+      </linearGradient>
+    </defs>
+    <rect width="1440" height="860" fill="url(#aseman-sky)" />
+    <g fill="oklch(98% 0.01 300)">
+      <path
+        opacity="0.5"
+        d="M-40 470c120-90 230-60 300-10s170 40 250-20 210-50 280 0 190 60 290 0 260-60 420 20V860H-40z"
+      />
+      <path
+        opacity="0.62"
+        d="M-40 580c90-70 210-70 300-10s190 50 280-10 200-50 300 0 200 50 300 0 210-40 380 10V860H-40z"
+      />
+      <path
+        opacity="0.85"
+        d="M-40 700c120-60 220-50 320 0s210 40 300-10 200-40 300 0 230 40 320 0 160-30 300 0V860H-40z"
+      />
+    </g>
+  </svg>
+) : (
+  <svg class="desktop-paper" viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice">
+    <rect width="1440" height="860" fill="oklch(28% 0.08 262)" />
+    {hills.map(({ path, fill }) => (
+      <path d={path} {fill} opacity="0.94" />
+    ))}
+    <circle cx="1000" cy="330" r="92" fill="oklch(86% 0.12 75)" />
+    <path d="M0 700q180-80 360 0t360 0 360 0 360 0V860H0z" fill="oklch(48% 0.16 255)" />
+    <path d="M0 760q180-70 360 0t360 0 360 0 360 0V860H0z" fill="oklch(36% 0.13 262)" />
+  </svg>
+)}
+{sky && (
+  <div class="desktop-menu">
+    <b>Aseman</b>
+    <span>File</span>
+    <span>Edit</span>
+    <span>View</span>
+    <span>Window</span>
+    <i></i>
+    <Icon name="search" />
+    <Icon name="wifi" />
+    <span>Thu 18:42</span>
+  </div>
+)}
+{windows.map(({ kind, title }) => (
+  <div class={`card desktop-window desktop-${kind}`} data-surface={sky ? "overlay" : undefined}>
+    <div class="desktop-bar">
+      {sky && (
+        <span class="desktop-beads">
+          <i />
+          <i />
+          <i />
+        </span>
+      )}
+      <b>{title}</b>
+      {!sky && (
+        <span class="desktop-controls">
+          <svg viewBox="0 0 12 12">
+            <path d="M1 6h10" />
+          </svg>
+          <svg viewBox="0 0 12 12">
+            <rect x="1.5" y="1.5" width="9" height="9" rx="1" />
+          </svg>
+          <svg viewBox="0 0 12 12">
+            <path d="M1.5 1.5l9 9M10.5 1.5l-9 9" />
+          </svg>
+        </span>
+      )}
+    </div>
+    {kind === "files" ? (
+      <div class="desktop-body">
+        <ul class="desktop-side">
+          {places.map(({ icon, name }) => (
+            <li data-chosen={name === title ? "" : undefined}>
+              <Icon name={icon} />
+              {name}
+            </li>
+          ))}
+        </ul>
+        <ul class="list desktop-list">
+          {files.map(({ icon, name, note }) => (
+            <li>
+              <div class="list-item">
+                <span class="list-leading">
+                  <Icon name={icon} />
+                </span>
+                <span class="list-content">
+                  <span class="list-title">{name}</span>
+                </span>
+                <span class="list-trailing">{note}</span>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ) : (
+      <div class="desktop-body">
+        <div class="desktop-playing">
+          <svg class="desktop-cover" viewBox="0 0 200 200">
+            <rect width="200" height="200" fill={cover[0]} />
+            <circle cx="126" cy="84" r="44" fill="oklch(92% 0.1 88)" />
+            <path d="M0 120q25-18 50 0t50 0 50 0 50 0V200H0z" fill={cover[1]} />
+            <path d="M0 150q25-16 50 0t50 0 50 0 50 0V200H0z" fill={cover[2]} />
+          </svg>
+          <p>
+            <strong>Rain on the roof</strong>
+            <span>Yazd rooftops</span>
+          </p>
+        </div>
+        <input class="range" type="range" min="0" max="100" value="38" tabindex="-1" />
+        <div class="desktop-play">
+          <Icon name="previous" />
+          <span class="btn btn-primary btn-circle">
+            <Icon name="pause" />
+          </span>
+          <Icon name="next" />
+        </div>
+      </div>
+    )}
+  </div>
+))}
+<div class={sky ? "desktop-dock" : "desktop-taskbar"}>
+  {!sky && (
+    <>
+      <span class="desktop-app desktop-start">
+        <svg viewBox="0 0 24 24">
+          <path d="M3 11V9.5A6.5 6.5 0 0 1 9.5 3H11v8zM13 3h1.5A6.5 6.5 0 0 1 21 9.5V11h-8zM3 13h8v8H3zM13 13h8v8h-8z" />
+        </svg>
+      </span>
+      <span class="desktop-find">
+        <Icon name="search" />
+        Search
+      </span>
+    </>
+  )}
+  {apps.map(({ icon, color, open }) => (
+    <span class="desktop-app" style={`--c:${color}`} data-open={open ? "" : undefined}>
+      <Icon name={icon} />
+    </span>
+  ))}
+  {!sky && (
+    <em>
+      18:42
+      <br />
+      24 Dec
+    </em>
+  )}
+</div>

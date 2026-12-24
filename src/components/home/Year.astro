@@ -1,0 +1,86 @@
+---
+// The occasions: a small world that turns through the year, and one card that gets dressed for the place it stops at.
+// The drawings are made in the page by `scripts/home/year.ts`, when the section comes near.
+import "../../styles/home/year.css";
+import { occasions } from "../../lib/home/occasions";
+import Range from "./parts/Range.astro";
+import Toggle from "./parts/Toggle.astro";
+---
+
+<section
+  class="home-section home-year home-night"
+  id="occasions"
+  aria-labelledby="year-title"
+  data-year
+  data-now="newyear"
+>
+  <div class="year-world" data-world aria-hidden="true"></div>
+  <div class="home-words year-intro">
+    <h2 class="home-title" id="year-title">
+      Dress up for the occasion
+    </h2>
+    <p class="home-lead">
+      An occasion theme moves in for a few days. It changes the colors, adds its little pictures,
+      then leaves everything as it was.
+    </p>
+  </div>
+  <div class="year-side">
+    <div class="year-card card" data-style="clay" data-theme="lajevard-dark">
+      <div class="year-wears" data-wears aria-hidden="true"></div>
+      <div class="card-body">
+        <div class="year-card-top">
+          <h3 class="card-title">Dinner at Mina’s</h3>
+          <p>Saturday, from seven</p>
+        </div>
+        <div class="year-guests">
+          <span class="year-faces" aria-hidden="true">
+            <span class="avatar avatar-primary">MR</span>
+            <span class="avatar avatar-secondary">SA</span>
+            <span class="avatar avatar-accent">KJ</span>
+          </span>
+          <span>Nine friends are coming</span>
+        </div>
+        <label class="year-row">
+          <span>Music</span>
+          <span class="year-slider" data-slider>
+            <Range value={64} label="Music" />
+            <svg class="year-bit" aria-hidden="true">
+              <use></use>
+            </svg>
+          </span>
+        </label>
+        <div class="year-row year-toggle" data-toggle>
+          <Toggle checked label="I’ll bring dessert" />
+          <svg class="year-bit" aria-hidden="true">
+            <use></use>
+          </svg>
+        </div>
+        <button type="button" class="btn btn-primary">
+          <svg class="year-bit" aria-hidden="true">
+            <use></use>
+          </svg>
+          <span>I’ll be there</span>
+        </button>
+      </div>
+    </div>
+    <div class="year-undress">
+      <Toggle checked label="Dress the card" data-dress />
+    </div>
+  </div>
+  <fieldset class="year-pick">
+    <legend class="visually-hidden">Pick an occasion</legend>
+    {occasions.map(({ id, name, theme }, index) => (
+      <label>
+        <input
+          type="radio"
+          name="occasion"
+          value={index}
+          data-occasion={id}
+          data-theme-name={theme}
+          checked={index === 0}
+        />
+        <span>{name}</span>
+      </label>
+    ))}
+  </fieldset>
+</section>

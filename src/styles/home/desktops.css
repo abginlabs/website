@@ -1,0 +1,396 @@
+.home-desktops {
+  background: var(--home-deep);
+  padding-block: var(--home-room);
+}
+.desktop {
+  position: relative;
+  margin-top: var(--ab-gap-page);
+  height: min(60vw, 830px);
+  min-height: 520px;
+  border-radius: 30px;
+  overflow: clip;
+  box-shadow:
+    0 0 0 1px oklch(60% 0.02 295 / 0.5),
+    0 0 0 14px oklch(11% 0.012 295),
+    0 0 0 15px oklch(45% 0.02 295),
+    0 60px 120px -20px oklch(50% 0.18 285 / 0.45);
+  --cut: 56%;
+}
+.desktop > div {
+  position: absolute;
+  inset: 0;
+  color: var(--ab-color-base-content);
+  font-size: 15px;
+}
+.desktop-panjereh {
+  clip-path: inset(0 0 0 var(--cut));
+}
+.desktop-paper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.desktop .icon {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.desktop-window {
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 30px 70px -10px oklch(20% 0.08 285 / 0.45);
+}
+.desktop-files {
+  left: 22%;
+  top: 13%;
+  width: 48%;
+  height: 59%;
+}
+.desktop-music {
+  right: 9%;
+  top: 34%;
+  width: 300px;
+}
+.desktop-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-group);
+  font-size: 15px;
+  border-bottom: 1px solid oklch(20% 0.02 280 / 0.1);
+}
+.desktop-bar b {
+  font-weight: 640;
+}
+.desktop-aseman .desktop-bar b {
+  margin-inline: auto;
+  translate: -26px 0;
+}
+.desktop-panjereh .desktop-bar {
+  padding-block: 0;
+  padding-inline-end: 0;
+  min-height: 42px;
+}
+.desktop-beads {
+  display: flex;
+  gap: var(--ab-gap-related);
+}
+.desktop-beads i {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 36% 30%, white, oklch(78.5% 0.1 82) 60%);
+  box-shadow: 0 1px 2px oklch(20% 0 0 / 0.3);
+}
+.desktop-beads i:nth-child(2) {
+  background: radial-gradient(circle at 36% 30%, white, oklch(76% 0.11 200) 60%);
+}
+.desktop-beads i:nth-child(3) {
+  background: radial-gradient(circle at 36% 30%, white, oklch(70% 0.13 300) 60%);
+}
+.desktop-controls {
+  margin-inline-start: auto;
+  display: flex;
+  align-self: stretch;
+}
+.desktop-controls svg {
+  width: 46px;
+  height: 42px;
+  padding: var(--ab-gap-group);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.1;
+}
+.desktop-files .desktop-body {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  height: calc(100% - 46px);
+}
+.desktop-side {
+  padding: var(--ab-gap-group) var(--ab-gap-related);
+  border-inline-end: 1px solid oklch(20% 0.02 280 / 0.1);
+  display: grid;
+  gap: var(--ab-gap-tight);
+  align-content: start;
+}
+.desktop-side li {
+  display: flex;
+  gap: var(--ab-gap-related);
+  align-items: center;
+  padding: var(--ab-gap-related);
+  border-radius: 9px;
+  font-weight: 520;
+  white-space: nowrap;
+}
+.desktop-side [data-chosen] {
+  background: var(--ab-color-primary);
+  color: var(--ab-color-primary-content);
+}
+.desktop-list {
+  padding: var(--ab-gap-related);
+  background: none;
+  box-shadow: none;
+  border: 0;
+}
+.desktop-list .list-title {
+  white-space: nowrap;
+}
+.desktop-music .desktop-body {
+  padding: var(--ab-gap-group);
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+.desktop-playing {
+  display: flex;
+  gap: var(--ab-gap-group);
+  align-items: center;
+}
+.desktop-cover {
+  width: 92px;
+  height: 92px;
+  border-radius: 16px;
+  flex: none;
+}
+.desktop-panjereh .desktop-cover {
+  border-radius: 6px;
+}
+.desktop-playing strong {
+  display: block;
+  font-size: 17px;
+  line-height: 1.25;
+}
+.desktop-playing span {
+  font-size: 14px;
+}
+.desktop-play {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}
+.desktop-aseman .desktop-window {
+  --ab-card-bg: oklch(99% 0.01 300 / 0.6);
+  -webkit-backdrop-filter: blur(26px) saturate(1.8);
+  backdrop-filter: blur(26px) saturate(1.8);
+  border-radius: 20px;
+}
+.desktop-panjereh .desktop-window {
+  border-radius: 10px;
+}
+.desktop-menu {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  padding-inline: var(--ab-gap-group);
+  font-size: 14px;
+  font-weight: 520;
+  background: oklch(99% 0.01 300 / 0.4);
+  -webkit-backdrop-filter: blur(20px);
+  backdrop-filter: blur(20px);
+}
+.desktop-menu i {
+  flex: 1;
+}
+.desktop-menu .icon {
+  width: 17px;
+  height: 17px;
+}
+.desktop-app {
+  position: relative;
+  width: 50px;
+  height: 50px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  color: white;
+  background: linear-gradient(oklch(from var(--c) calc(l + 0.1) c h), var(--c));
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.5),
+    0 3px 8px oklch(20% 0.05 280 / 0.3);
+}
+.desktop .desktop-app .icon {
+  width: 27px;
+  height: 27px;
+}
+.desktop-app[data-open]::after {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  width: 5px;
+  height: 5px;
+  border-radius: 9px;
+  background: var(--home-ink);
+}
+.desktop-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  translate: -50% 0;
+  display: flex;
+  gap: var(--ab-gap-related);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: 25px;
+  background: oklch(99% 0.01 300 / 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.7);
+  backdrop-filter: blur(22px) saturate(1.7);
+  box-shadow:
+    inset 0 1px 0 oklch(100% 0 0 / 0.7),
+    0 14px 34px oklch(20% 0.08 285 / 0.3);
+}
+.desktop-taskbar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  background: oklch(97% 0.012 262 / 0.94);
+}
+.desktop-taskbar .desktop-app {
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+}
+.desktop .desktop-taskbar .desktop-app .icon {
+  width: 21px;
+  height: 21px;
+}
+.desktop-taskbar .desktop-app[data-open]::after {
+  bottom: -7px;
+  width: 16px;
+  height: 3px;
+  background: var(--ab-color-primary);
+}
+.desktop-start {
+  background: none;
+  box-shadow: none;
+}
+.desktop-start svg {
+  width: 27px;
+  height: 27px;
+  fill: var(--ab-color-primary);
+}
+.desktop-find {
+  display: flex;
+  gap: var(--ab-gap-related);
+  align-items: center;
+  padding: var(--ab-gap-related) var(--ab-gap-section) var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: 99px;
+  background: white;
+  border: 1px solid oklch(85% 0.02 262);
+  color: oklch(45% 0.03 262);
+  font-size: 14px;
+}
+.desktop-find .icon {
+  width: 16px;
+  height: 16px;
+}
+.desktop-taskbar em {
+  position: absolute;
+  right: 18px;
+  font-style: normal;
+  font-size: 13px;
+  line-height: 1.35;
+  text-align: end;
+}
+.desktop-cut {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 3;
+}
+.desktop-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--cut);
+  width: 4px;
+  translate: -50% 0;
+  background: white;
+  box-shadow: 0 0 24px oklch(20% 0.05 285 / 0.5);
+  z-index: 2;
+  pointer-events: none;
+}
+.desktop-line b {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  translate: -50% -50%;
+  background: white;
+  box-shadow: 0 6px 20px oklch(20% 0.05 285 / 0.4);
+}
+.desktop-line b::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--home-ink), var(--home-ink)) 34% 50%/2.5px 18px no-repeat,
+    linear-gradient(var(--home-ink), var(--home-ink)) 50% 50%/2.5px 18px no-repeat,
+    linear-gradient(var(--home-ink), var(--home-ink)) 66% 50%/2.5px 18px no-repeat;
+}
+.desktop-cut:focus-visible + .desktop-line {
+  outline: 3px solid var(--home-champagne);
+  outline-offset: 3px;
+}
+.desktop-names {
+  display: flex;
+  justify-content: space-between;
+  padding-top: var(--ab-gap-section);
+  font-size: clamp(1.5rem, 2.4vw, 2.3rem);
+  font-weight: 600;
+  font-stretch: 108%;
+  letter-spacing: -0.025em;
+}
+@media (max-width: 900px) {
+  .desktop {
+    height: 640px;
+    border-radius: 22px;
+    box-shadow:
+      0 0 0 8px oklch(11% 0.012 295),
+      0 0 0 9px oklch(45% 0.02 295);
+  }
+  .desktop-files {
+    left: 5%;
+    top: 9%;
+    width: 90%;
+    height: 42%;
+  }
+  .desktop-files .desktop-body {
+    grid-template-columns: 1fr;
+  }
+  .desktop-side {
+    display: none;
+  }
+  .desktop-music {
+    right: 5%;
+    top: 56%;
+    width: 78%;
+  }
+  .desktop-menu span:nth-of-type(n + 2):not(:last-child) {
+    display: none;
+  }
+  .desktop-app:nth-of-type(n + 7),
+  .desktop-find,
+  .desktop-taskbar em {
+    display: none;
+  }
+  .desktop-app {
+    width: 40px;
+    height: 40px;
+  }
+  .desktop-bar {
+    white-space: nowrap;
+  }
+}

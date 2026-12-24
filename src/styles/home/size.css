@@ -1,0 +1,46 @@
+.home-size {
+  background: var(--home-deep);
+  padding-block: var(--home-room);
+}
+.size-number {
+  display: flex;
+  align-items: baseline;
+  gap: 0.08em;
+  margin-block: var(--ab-gap-group) var(--ab-gap-section);
+  font-size: clamp(11rem, 41vw, 40rem);
+  line-height: 0.8;
+  letter-spacing: -0.07em;
+  color: var(--home-clear);
+  font-variant-numeric: lining-nums;
+  white-space: nowrap;
+  margin-inline-start: -0.018em;
+  padding-block: 0.05em;
+}
+.size-number span {
+  font-variation-settings:
+    "wght" 300,
+    "wdth" 86;
+}
+.size-number small {
+  font-size: 0.13em;
+  letter-spacing: -0.03em;
+  font-weight: 520;
+  color: var(--home-crystal);
+}
+.size-parts {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+  background: none;
+}
+.size-parts .chip {
+  font-size: 17px;
+}
+@media (max-width: 900px) {
+  .size-number {
+    font-size: 52vw;
+  }
+}

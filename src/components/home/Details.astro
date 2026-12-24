@@ -1,0 +1,122 @@
+---
+// One real button, drawn large and measured like a plan.
+import "../../styles/home/details.css";
+import Icon from "../site/Icon.astro";
+
+const notes = [
+  { place: "touch", title: "44 pixels to touch", text: "Room for a thumb on every phone." },
+  {
+    place: "focus",
+    title: "A ring you can find",
+    text: "Keyboard focus is always drawn, in every style.",
+  },
+  {
+    place: "words",
+    title: "Words you can read",
+    text: "Labels keep at least 4.5 to 1 against the color behind them.",
+  },
+  {
+    place: "center",
+    title: "Centered by eye",
+    text: "The capital letters sit in the middle, not the empty line around them.",
+  },
+];
+---
+
+<section class="home-section home-details" id="details" aria-labelledby="details-title">
+  <div class="home-heading">
+    <h2 class="home-title" id="details-title">
+      The quiet work is done
+    </h2>
+    <p class="home-lead">
+      This is one ordinary Abgin button, seven times its size. Press it, or reach it with the Tab
+      key.
+    </p>
+  </div>
+  <div class="plan-sheet" data-style="standard" data-theme="lajevard-light">
+    <svg class="plan-lines" viewBox="0 0 1296 620" aria-hidden="true">
+      <defs>
+        <pattern id="plan-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+          <path
+            d="M36 0H0V36"
+            fill="none"
+            stroke="oklch(50% 0.12 262 / 0.13)"
+            stroke-width="1"
+          ></path>
+        </pattern>
+      </defs>
+      <rect width="1296" height="620" fill="url(#plan-grid)"></rect>
+      <g fill="none" stroke="oklch(46% 0.15 262)" stroke-width="1.6">
+        <path d="M120 156H226M120 464H226M144 156V464M137 166l7-10 7 10M137 454l7 10 7-10"></path>
+        <path d="M1036 165L1088 118H1180"></path>
+        <path d="M470 482V514M846 482V514"></path>
+      </g>
+    </svg>
+    <div class="plan-stage">
+      <button type="button" class="btn btn-primary plan-button">
+        Continue <Icon name="arrow-right" />
+      </button>
+    </div>
+    <svg class="plan-lines plan-over" viewBox="0 0 1296 620" aria-hidden="true">
+      <g fill="none" stroke="oklch(100% 0 0 / 0.62)" stroke-width="1.6">
+        <path d="M254 310.5H1042" stroke-dasharray="16 6 3 6"></path>
+        <path d="M344 273.5H820M344 347.5H820" stroke-dasharray="3 6"></path>
+        <path d="M470 340V464M846 312V464"></path>
+      </g>
+      <g fill="white">
+        <circle cx="470" cy="340" r="5"></circle>
+        <circle cx="846" cy="311" r="5"></circle>
+      </g>
+      <circle
+        cx="1036"
+        cy="165"
+        r="6"
+        fill="white"
+        stroke="oklch(46% 0.15 262)"
+        stroke-width="2"
+      ></circle>
+    </svg>
+    <ul class="plan-notes">
+      {notes.map(({ place, title, text }) => (
+        <li class={`plan-note plan-note-${place}`}>
+          <strong>{title}</strong>
+          <span>{text}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <ul class="plan-more" data-style="standard" data-theme="lajevard-light">
+    <li>
+      <span class="plan-sample" dir="rtl" lang="fa">
+        <button type="button" class="btn btn-primary btn-lg">
+          ادامه <Icon name="arrow-left" />
+        </button>
+      </span>
+      <p>
+        <strong>Right to left</strong>
+        Arrows, menus and spacing turn around with the language.
+      </p>
+    </li>
+    <li>
+      <span class="plan-sample plan-still" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+        <b></b>
+      </span>
+      <p>
+        <strong>Calm when asked</strong>
+        If someone turns motion off on their device, Abgin stops moving too.
+      </p>
+    </li>
+    <li>
+      <span class="plan-sample" aria-hidden="true">
+        <b class="plan-contrast">Continue</b>
+      </span>
+      <p>
+        <strong>High contrast</strong>
+        Windows contrast themes keep every edge and every label.
+      </p>
+    </li>
+  </ul>
+</section>

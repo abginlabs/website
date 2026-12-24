@@ -1,0 +1,23 @@
+---
+interface Props {
+  label: string;
+  checked?: boolean;
+  class?: string;
+  sync?: string;
+  [data: `data-${string}`]: string | boolean | undefined;
+}
+
+const { label, checked = false, class: className, sync, ...data } = Astro.props;
+---
+
+<label class="field-inline">
+  <input
+    class:list={["toggle", className]}
+    type="checkbox"
+    role="switch"
+    {checked}
+    data-sync={sync}
+    {...data}
+  />
+  <span class="field-label">{label}</span>
+</label>

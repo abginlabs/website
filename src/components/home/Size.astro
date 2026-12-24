@@ -1,0 +1,38 @@
+---
+// How heavy the parts are. The number gets as thick as what it counts.
+import "../../styles/home/size.css";
+import { sample } from "../../lib/home/content";
+
+const { empty, parts } = sample.size;
+const total = parts.reduce<number>((sum, { kb, chosen }) => sum + (chosen ? kb : 0), empty);
+---
+
+<section
+  class="home-section home-size home-night"
+  id="size"
+  aria-labelledby="size-title"
+  data-size
+  data-empty={empty}
+>
+  <div class="home-heading">
+    <h2 class="home-subtitle" id="size-title">
+      Carry only what you use
+    </h2>
+    <p class="home-lead">
+      Abgin reads your page and packs only the parts it finds there. Add a few and feel the weight.
+    </p>
+  </div>
+  <p class="size-number" aria-live="polite">
+    <span data-total>{total}</span>
+    <small>KB</small>
+  </p>
+  <fieldset class="chip-group size-parts" data-theme="dark">
+    <legend class="visually-hidden">Parts on your page</legend>
+    {parts.map(({ name, kb, chosen }) => (
+      <label class="chip">
+        <input type="checkbox" data-kb={kb} checked={chosen} />
+        {name}
+      </label>
+    ))}
+  </fieldset>
+</section>

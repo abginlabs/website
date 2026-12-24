@@ -1,0 +1,91 @@
+---
+// One switch in every style and every theme. Turning one off sends the night around the wall like a ring in water.
+import "../../styles/home/looks.css";
+import { styles, themeName, themes, type StyleId, type ThemeId } from "../../lib/home/content";
+
+// The themes around the color circle, black at the end.
+const circle: readonly (ThemeId | "")[] = [
+  "kavir",
+  "zaferan",
+  "zarin",
+  "pesteh",
+  "sabzeh",
+  "zomorrod",
+  "firuzeh",
+  "mahtab",
+  "khazar",
+  "simin",
+  "nilufar",
+  "lajevard",
+  "",
+  "yalda",
+  "sadaf",
+  "banafsheh",
+  "arghavan",
+  "golab",
+  "golnar",
+  "abnus",
+];
+// From the lightest surface to the deepest.
+const rows: readonly StyleId[] = ["standard", "neumorphism", "clay", "skeuo", "jelly", "glass"];
+const looks = styles.length * themes.length * 2;
+---
+
+<section class="home-section home-looks" id="why" aria-labelledby="looks-title" data-looks>
+  <div class="looks-intro">
+    <h2 class="home-title" id="looks-title">
+      One page, {looks} looks
+    </h2>
+    <p class="home-lead">
+      Six styles, twenty color themes, each by day and by night. Here is one switch in all of them.
+      Turn any of them off and watch the rest.
+    </p>
+  </div>
+  <div class="looks-wall" data-wall aria-hidden="true">
+    {circle.map((theme, column) =>
+      rows.map((style, row) => (
+        <label
+          class={`looks-tile looks-tile-${style}`}
+          data-style={style}
+          data-theme={themeName(theme, "light")}
+          data-base={theme}
+          data-column={column}
+          data-row={row}
+        >
+          <input class="toggle" type="checkbox" checked tabindex="-1" />
+        </label>
+      )),
+    )}
+  </div>
+  <div class="looks-how">
+    <div class="looks-code">
+      <p class="looks-line">
+        <code>
+          &lt;html{" "}
+          <span>
+            data-style="<b data-chosen-style>clay</b>"
+          </span>
+          <span>
+            data-theme="<b data-chosen-theme>zaferan-light</b>"&gt;
+          </span>
+        </code>
+      </p>
+      <p class="looks-note">
+        These two words are the whole change. Your markup stays the way you wrote it.
+      </p>
+      <button type="button" class="looks-all" data-all>
+        Turn them all off
+      </button>
+    </div>
+    <dl class="looks-facts">
+      <div>
+        <dt>Easy to read in every look</dt>
+        <dd>Each color is checked in each style, so text never fades into what is behind it.</dd>
+      </div>
+      <div>
+        <dt>Free and open source</dt>
+        <dd>Read it, change it, ship it in anything you make.</dd>
+      </div>
+    </dl>
+  </div>
+</section>

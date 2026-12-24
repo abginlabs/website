@@ -36,9 +36,6 @@
     "preverify": "node scripts/sync/registry-release.mjs hydrate --use-root-install"
   },
   "dependencies": {
-    "@astrojs/markdown-remark": "7.3.10",
-    "@hugeicons/core-free-icons": "4.4.0",
-    "astro": "7.4.13",
     "@abgin/abgin": "0.4.0",
     "@abgin/core": "0.4.0",
     "@abgin/create": "0.4.0",
@@ -47,7 +44,12 @@
     "@abgin/icons": "0.4.0",
     "@abgin/styles": "0.4.0",
     "@abgin/tailwind": "0.4.0",
-    "@abgin/ui": "0.4.0"
+    "@abgin/ui": "0.4.0",
+    "@astrojs/markdown-remark": "7.3.10",
+    "@fontsource-variable/martian-mono": "5.3.1",
+    "@fontsource-variable/mona-sans": "5.3.1",
+    "@hugeicons/core-free-icons": "4.4.0",
+    "astro": "7.4.13"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

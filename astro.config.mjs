@@ -58,6 +58,8 @@ export default defineConfig({
   build: { format: "directory" },
   server: { host: "127.0.0.1" },
   devToolbar: { enabled: false },
+  // The example previews are built in `.review`. Windows refuses to move a folder that is being watched.
+  vite: { server: { watch: { ignored: ["**/.review/**"] } } },
   integrations: [
     {
       name: "abgin-canonical-examples",

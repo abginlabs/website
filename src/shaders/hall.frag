@@ -169,10 +169,11 @@ vec3 shade(int i, int m, vec3 p, float d, vec2 g, bool rev, float dz, vec3 rd, f
       c = b * (uRoomLight * .44 + uSunLight * (.30 + .8 * sl) * back);
   } else if (m == 2) { // clay: fat, soft, a little uneven
     float r = .20;
-    float u = cloud(vec2(s * 2.6, d * 5. + float(i) * 4.)), u2 = noise(vec2(s * 26., d * 30.));
+    float u = cloud(vec2(s * 2.6, d * 5. + float(i) * 4.));
     if (!rev) {
       n = bevel(d + u * .03, g, r);
-      n.xy += (vec2(u, cloud(vec2(s * 2.6 + 9., d * 5.))) - .5) * .26 + (u2 - .5) * .05;
+      float grain = noise(vec2(s * 26., d * 30.));
+      n.xy += (vec2(u, cloud(vec2(s * 2.6 + 9., d * 5.))) - .5) * .26 + (grain - .5) * .05;
       n = normalize(n);
       float f = dot(n, LAMP);
       c = b * uRoomLight * mix(light(0.770, 0.055, 318.4), vec3(1.08), smoothstep(-.1, .95, f)) *
@@ -250,120 +251,87 @@ void main() {
   ro.y = mix(ro.y, uEye, uWalk);
   vec3 col = vec3(0.), thr = vec3(1.);
   float far = 0.;
-  bool done = false;
   float wetEdge = 0.;
-  for (int b = 0; b < 2 && !done; b++) {
+  // First find what the ray meets, then paint it once at the end. Painting inside the loops looks simpler, but Direct3D
+  // then needs seconds to prepare the shader, and it left the water behind the last arch without a reflection.
+  int hit = -1;     // the arch it meets, 7 for the sky
+  bool cut = false; // it meets the thickness of the arch, not the front
+  vec3 p, a;        // where, and how far inside the edge
+  float t = 0.;
+  for (int b = 0; b < 2; b++) {
     float tw = rd.y < -1e-4 ? -ro.y / rd.y : 1e5;
-    bool wet = false;
+    hit = -1;
+    cut = false;
+    float end = 0.;
     for (int i = 0; i < 7; i++) {
       float zf = DEPTH[i], zb = zf + THICK[i];
       if (ro.z >= zb - 1e-4) continue;
-      float t = max((zf - ro.z) / rd.z, 0.);
-      bool front = ro.z < zf;
-      if (t > tw) {
-        wet = true;
-        break;
-      }
-      vec3 p = ro + rd * t;
-      vec3 a = arch(p.xy, i);
-      int m = i - 1;
-      if (front && a.x > 0.) {
-        float ds = (far + t) / (DISTANCE / 1.);
-        ds = max(ds, .05);
-        if (i == 0) {
-          vec3 c = uPaint[0] * uRoomLight;
-          vec3 n = bevel(a.x, a.yz, .02);
-          c *= .90 + .10 * dot(n, LAMP) / .70;
-          float gl = exp(-a.x * 1.25);
-          c = mix(c, c * mix(vec3(1.), uSunLight * 1.02, .62), gl * .55);
-          c += uSunLight * .05 * exp(-a.x * 5.);
-          c *= 1. - .05 * cloud(p.xy * 3.) * .6;
-          c *= mix(.93, 1., smoothstep(0., .5, p.y));
-          c += uSunLight * .10 * caustics(p.xy * vec2(1.1, 1.7)) * smoothstep(.85, .0, p.y) *
-               exp(-a.x * .9);
-          col += thr * c;
-          done = true;
-          break;
-        }
-        if (m == 5) { // glass: bend the way, keep a little light on the edge, go on
-          float r = .13;
-          vec3 n = bevel(a.x, a.yz, r);
-          float x = 1. - clamp(a.x / r, 0., 1.);
-          vec3 tint = mix(vec3(1.), uPaint[i], .62);
-          float fr = pow(1. - max(dot(-rd, n), 0.), 3.);
-          vec3 e = uRoomLight * (.045 + .30 * smoothstep(.90, .97, dot(reflect(rd, n), LAMP)));
-          e += (uRoomLight * .34 + uSunLight * .45) *
-               smoothstep(.012 + uPixel * ds, .0, abs(a.x - .006));
-          e += uRoomLight * .16 * smoothstep(.010 + uPixel * ds, .0, abs(a.x - r));
-          e += uSunLight * .30 * fr * x;
-          float sh = fract((p.x + p.y * .8) * .9);
-          e += uRoomLight * .07 * smoothstep(.30, .31, sh) * smoothstep(.52, .51, sh);
-          float dp = arch(p.xy, i - 1).x;
-          vec3 occ = dark(.35 + .65 * smoothstep(.10, -.20, dp));
-          col += thr * (e * occ + uPaint[i] * (uRoomLight * .20 + uSunLight * .10 * x) * occ);
-          thr *= tint * mix(.66, .92, smoothstep(.0, .5, x)) * occ;
-          rd = normalize(rd + vec3(a.yz * x * x * -.75, 0.));
-          far += t;
-          ro = p + rd * 1e-3;
-          tw = rd.y < -1e-4 ? -ro.y / rd.y : 1e5;
-          ro.z = zb;
-          continue;
-        }
-        col += thr * shade(i, m, p, a.x, a.yz, false, 0., rd, ds);
-        done = true;
+      t = max((zf - ro.z) / rd.z, 0.);
+      if (t > tw) break;
+      p = ro + rd * t;
+      a = arch(p.xy, i);
+      if (ro.z < zf && a.x > 0.) {
+        hit = i;
         break;
       }
       float t2 = (zb - ro.z) / rd.z;
-      vec3 p2 = ro + rd * min(t2, tw);
-      vec3 a2 = arch(p2.xy, i);
-      if (a2.x > 0.) {
-        float lo = t, hi = min(t2, tw);
-        for (int k = 0; k < 7; k++) {
-          float md = .5 * (lo + hi);
-          if (arch((ro + rd * md).xy, i).x > 0.)
-            hi = md;
-          else
-            lo = md;
-        }
-        vec3 h = ro + rd * lo;
-        vec3 ah = arch(h.xy, i);
-        float dz = (h.z - zf) / THICK[i];
-        if (i == 0) {
-          vec3 n = vec3(-ah.yz, 0.);
-          col += thr * uPaint[0] * (uRoomLight * .62 + uSunLight * .62 * (.3 + .7 * dz)) *
-                 mix(.8, 1., smoothstep(0., .3, h.y));
-          done = true;
-          break;
-        }
-        if (m == 5) {
-          vec3 n = vec3(-ah.yz, 0.);
-          col += thr * (uRoomLight * .10 + uSunLight * .42 * dz * dz +
-                        uRoomLight * .30 * smoothstep(.10, .0, abs(dz - .92)));
-          thr *= mix(vec3(1.), uPaint[i], .65) * .86;
-          rd = normalize(rd + vec3(-ah.yz * .10, 0.));
-          far += lo;
-          ro = h + rd * 1e-3;
-          ro.z = zb;
-          tw = rd.y < -1e-4 ? -ro.y / rd.y : 1e5;
-          continue;
-        }
-        col += thr * 1.25 * shade(i, m, h, 0., ah.yz, true, dz, rd, 1.);
-        done = true;
+      end = min(t2, tw);
+      if (arch((ro + rd * end).xy, i).x > 0.) {
+        hit = i;
+        cut = true;
         break;
       }
-      if (t2 > tw) {
-        wet = true;
-        break;
-      }
+      if (t2 > tw) break;
     }
-    if (done) break;
+    if (cut) {
+      for (int k = 0; k < 7; k++) {
+        float md = .5 * (t + end);
+        if (arch((ro + rd * md).xy, hit).x > 0.)
+          end = md;
+        else
+          t = md;
+      }
+      p = ro + rd * t;
+      a = arch(p.xy, hit);
+    }
+    if (hit >= 0 && hit < 6) break;
+    if (hit == 6) { // glass: bend the way, keep a little light on the edge, go on
+      if (cut) {
+        float dz = (p.z - DEPTH[6]) / THICK[6];
+        col += thr * (uRoomLight * .10 + uSunLight * .42 * dz * dz +
+                      uRoomLight * .30 * smoothstep(.10, .0, abs(dz - .92)));
+        thr *= mix(vec3(1.), uPaint[6], .65) * .86;
+        rd = normalize(rd + vec3(-a.yz * .10, 0.));
+      } else {
+        float ds = max((far + t) / DISTANCE, .05);
+        float r = .13;
+        vec3 n = bevel(a.x, a.yz, r);
+        float x = 1. - clamp(a.x / r, 0., 1.);
+        vec3 tint = mix(vec3(1.), uPaint[6], .62);
+        float fr = pow(1. - max(dot(-rd, n), 0.), 3.);
+        vec3 e = uRoomLight * (.045 + .30 * smoothstep(.90, .97, dot(reflect(rd, n), LAMP)));
+        e += (uRoomLight * .34 + uSunLight * .45) *
+             smoothstep(.012 + uPixel * ds, .0, abs(a.x - .006));
+        e += uRoomLight * .16 * smoothstep(.010 + uPixel * ds, .0, abs(a.x - r));
+        e += uSunLight * .30 * fr * x;
+        float sh = fract((p.x + p.y * .8) * .9);
+        e += uRoomLight * .07 * smoothstep(.30, .31, sh) * smoothstep(.52, .51, sh);
+        vec3 occ = dark(.35 + .65 * smoothstep(.10, -.20, arch(p.xy, 5).x));
+        col += thr * (e * occ + uPaint[6] * (uRoomLight * .20 + uSunLight * .10 * x) * occ);
+        thr *= tint * mix(.66, .92, smoothstep(.0, .5, x)) * occ;
+        rd = normalize(rd + vec3(a.yz * x * x * -.75, 0.));
+      }
+      far += t;
+      ro = p + rd * 1e-3;
+      tw = rd.y < -1e-4 ? -ro.y / rd.y : 1e5;
+      ro.z = DEPTH[6] + THICK[6];
+    }
     if (rd.y >= -1e-4 || b == 1) {
-      col += thr * sky(vec3(rd.x, abs(rd.y), rd.z));
-      done = true;
+      hit = 7;
       break;
     }
     // water
-    vec3 p = ro + rd * tw;
+    p = ro + rd * tw;
     far += tw;
     float am = .042 / (1. + far * .10);
     vec2 w = p.xz;
@@ -384,11 +352,18 @@ void main() {
     float out1 = smoothstep(.4, -.6, p.z);
     deep = mix(deep, mix(uWater * uRoomLight, uSkyTop * uRoomLight, .35) * 1.05, out1 * .8);
     // where the walls stand in it
+    // They stand far enough apart that only one can be this near, and this low an arch is a straight wall.
+    float near = 0.;
+    int by = 0;
     for (int i = 0; i < 7; i++) {
       float inz =
           smoothstep(-.10, .0, p.z - DEPTH[i]) * smoothstep(.10, .0, p.z - DEPTH[i] - THICK[i]);
-      wetEdge = max(wetEdge, inz * smoothstep(-.10, .0, arch(vec2(p.x, .05), i).x));
+      if (inz > near) {
+        near = inz;
+        by = i;
+      }
     }
+    wetEdge = max(wetEdge, near * smoothstep(-.10, .0, abs(p.x) - WIDE[by]));
     col += thr * deep * (1. - fr) * (1. - .35 * wetEdge);
     thr *= fr * mix(vec3(1.), uWater * 1.6, .16);
     rd = reflect(rd, n);
@@ -399,6 +374,27 @@ void main() {
       rd = normalize(rd);
     }
     ro = p + vec3(0., 1e-3, 0.);
+  }
+  if (hit == 7) {
+    col += thr * sky(vec3(rd.x, abs(rd.y), rd.z));
+  } else if (hit > 0) {
+    float dz = cut ? (p.z - DEPTH[hit]) / THICK[hit] : 0.;
+    float ds = cut ? 1. : max((far + t) / DISTANCE, .05);
+    col += thr * (cut ? 1.25 : 1.) * shade(hit, hit - 1, p, cut ? 0. : a.x, a.yz, cut, dz, rd, ds);
+  } else if (cut) { // the wall of the page, where the first arch is cut out of it
+    float dz = (p.z - DEPTH[0]) / THICK[0];
+    col += thr * uPaint[0] * (uRoomLight * .62 + uSunLight * .62 * (.3 + .7 * dz)) *
+           mix(.8, 1., smoothstep(0., .3, p.y));
+  } else { // the wall itself
+    vec3 c = uPaint[0] * uRoomLight;
+    c *= .90 + .10 * dot(bevel(a.x, a.yz, .02), LAMP) / .70;
+    c = mix(c, c * mix(vec3(1.), uSunLight * 1.02, .62), exp(-a.x * 1.25) * .55);
+    c += uSunLight * .05 * exp(-a.x * 5.);
+    c *= 1. - .05 * cloud(p.xy * 3.) * .6;
+    c *= mix(.93, 1., smoothstep(0., .5, p.y));
+    c += uSunLight * .10 * caustics(p.xy * vec2(1.1, 1.7)) * smoothstep(.85, .0, p.y) *
+         exp(-a.x * .9);
+    col += thr * c;
   }
   // light hanging in the air
   vec2 sq = q - vec2(0., uEye) - uSunPlace.xy * DISTANCE;

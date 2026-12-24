@@ -1,15 +1,15 @@
 {
-  "frameworkVersion": "0.4.0",
-  "frameworkRef": "https://github.com/abginlabs/abgin.git#776ecbb26a204bb01883d993103944516f5c1828",
-  "commitSha": "776ecbb26a204bb01883d993103944516f5c1828",
+  "frameworkVersion": "0.4.1",
+  "frameworkRef": "https://github.com/abginlabs/abgin.git#177b916381e245169c10cfa0721effcf646af819",
+  "commitSha": "177b916381e245169c10cfa0721effcf646af819",
   "sourceRepository": "https://github.com/abginlabs/abgin.git",
   "sourceRepositoryId": 1480513076,
-  "sourceTree": "38ee106dbb5df697c78555b026997eab148abc95",
-  "documentationRevision": "3a3ff5726976e1062064cdc0509e415a23cd03d4",
-  "documentationSourceTree": "c45ba60029014d3a148b8729929eab8eb6e62ca7",
+  "sourceTree": "5c42dcd7bce0e08f8ea869d4162e590a7e9d0b4f",
+  "documentationRevision": "177b916381e245169c10cfa0721effcf646af819",
+  "documentationSourceTree": "5c42dcd7bce0e08f8ea869d4162e590a7e9d0b4f",
   "documentationSourceObjects": {
     "CHANGELOG.md": {
-      "gitObject": "e34cbb3e2084a767a036c655c959a475f076c857",
+      "gitObject": "3aacdd770294a067d21b27273e2ff9adcb52b9e4",
       "kind": "blob"
     },
     "docs/BACKGROUND.md": {
@@ -25,7 +25,7 @@
       "kind": "blob"
     },
     "docs/INSTALLATION.md": {
-      "gitObject": "a57a11019f64a9f6d0245a799b56807abf794535",
+      "gitObject": "ccc99ea89d80dff4023ee5d85bd44686bf1de49b",
       "kind": "blob"
     },
     "docs/PROSE.md": {
@@ -417,7 +417,7 @@
       "kind": "blob"
     },
     "examples/documentation/": {
-      "gitObject": "bcea75e04a367a89cb32847df9cfd01d5c671ccc",
+      "gitObject": "53c8816b8f3d53850d2d97e486da4e7f07078984",
       "kind": "tree"
     },
     "examples/documentation/README.md": {
@@ -489,7 +489,7 @@
       "kind": "blob"
     },
     "examples/documentation/package.json": {
-      "gitObject": "731fe019bc9b81fb08b142adb806e0c5e6cd8d2a",
+      "gitObject": "f808283821b5929dbaa09668c4f243f2a821cac8",
       "kind": "blob"
     },
     "examples/documentation/page.html": {
@@ -505,7 +505,7 @@
       "kind": "blob"
     },
     "examples/documentation/quick-start/": {
-      "gitObject": "5dc620f338f6d340b0a2b0ed768b015570b60eac",
+      "gitObject": "cbcf39ffc2fced0b197889604ff408740bf91c0f",
       "kind": "tree"
     },
     "examples/documentation/quick-start/enhanced.html": {
@@ -521,7 +521,7 @@
       "kind": "blob"
     },
     "examples/documentation/quick-start/package.json": {
-      "gitObject": "ba0b640dc92d9546a3a25c8704481c741c77fcaf",
+      "gitObject": "bd3066f11d0aec84fa9934bfa75f2ea28336e25f",
       "kind": "blob"
     },
     "examples/documentation/quick-start/style.css": {
@@ -749,78 +749,78 @@
       "kind": "blob"
     }
   },
-  "generatedAt": "2026-12-24T20:12:26Z",
+  "generatedAt": "2026-12-24T21:19:49Z",
   "releaseStatus": "stable",
   "changelogSourcePath": "CHANGELOG.md",
   "publicApiSourcePath": "docs/public-api.json",
   "registryPublication": {
     "schemaVersion": 1,
-    "tag": "v0.4.0",
-    "receiptSha256": "9bc7cc2d8765debe6403851dce34cdeaabcb72fe208fb1fb832d62cce0a8e316"
+    "tag": "v0.4.1",
+    "receiptSha256": "922949c4f00836ec07124cce36e34fa9986b096e287f806806863b13f8204aa9"
   },
   "packageTarballs": {
-    "@abgin/abgin": "package-candidates/abgin-abgin-0.4.0.tgz",
-    "@abgin/core": "package-candidates/abgin-core-0.4.0.tgz",
-    "@abgin/create": "package-candidates/abgin-create-0.4.0.tgz",
-    "@abgin/css": "package-candidates/abgin-css-0.4.0.tgz",
-    "@abgin/glass": "package-candidates/abgin-glass-0.4.0.tgz",
-    "@abgin/icons": "package-candidates/abgin-icons-0.4.0.tgz",
-    "@abgin/styles": "package-candidates/abgin-styles-0.4.0.tgz",
-    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.4.0.tgz",
-    "@abgin/ui": "package-candidates/abgin-ui-0.4.0.tgz"
+    "@abgin/abgin": "package-candidates/abgin-abgin-0.4.1.tgz",
+    "@abgin/core": "package-candidates/abgin-core-0.4.1.tgz",
+    "@abgin/create": "package-candidates/abgin-create-0.4.1.tgz",
+    "@abgin/css": "package-candidates/abgin-css-0.4.1.tgz",
+    "@abgin/glass": "package-candidates/abgin-glass-0.4.1.tgz",
+    "@abgin/icons": "package-candidates/abgin-icons-0.4.1.tgz",
+    "@abgin/styles": "package-candidates/abgin-styles-0.4.1.tgz",
+    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.4.1.tgz",
+    "@abgin/ui": "package-candidates/abgin-ui-0.4.1.tgz"
   },
   "packageHashes": {
     "@abgin/abgin": {
-      "sha512": "9d7cae84b4c229ac08fb885b958f7d832114544c33ec724157d14202afc610857363bd677e6c27ce0cb2049635957afad695f2c882a325d3a3bdb05deafa67ed",
-      "sha256": "ad811310c6b5eada570f94a934f6b93419eb361a44ad7fd0ec18736fc501eafd",
-      "integrity": "sha512-nXyuhLTCKawI+4hblY99gyEUVEwz7HJBV9FCAq/GEIVzY71nfmwnzgyyBJY1lXr61pXyyIKjJdOjvbBd6vpn7Q=="
+      "sha512": "e0cbf97cd4e89b419ba8db6e1e7c7ecede484d6e0bcec77288f12f2bc7f561ca44d1fb7e95daf84a2395da835715c13655575a310ef7316815613a69e3837500",
+      "sha256": "8e80d6b93c75e1534892267cafc4c4da35292383c0843061fd2ac4a9de435e95",
+      "integrity": "sha512-4Mv5fNTom0GbqNtuHnx+zt5ITW4LzsdyiPEvK8f1YcpE0ft+ldr4SiOV2oNXFcE2VVdaMQ73MWgVYTpp44N1AA=="
     },
     "@abgin/core": {
-      "sha512": "cd7f7735cdc2f4ca11aee3b96859aacfd180f42448e68156638a0183af5d212d91f4abc368c3f5b0e1353c46cce1cd938968b27a7a11198b5f935e4256eeeba6",
-      "sha256": "33e5e83a625bc664dc7da22d67e03909ab792ca27fce680d7cb68945621456f4",
-      "integrity": "sha512-zX93Nc3C9MoRruO5aFmqz9GA9CRI5oFWY4oBg69dIS2R9KvDaMP1sOE1PEbM4c2TiWiyenoRGYtfk15CVu7rpg=="
+      "sha512": "40946bccf6c2c33ba93c91f116981e7df4ba1d4b5ff6a157240b8f75b3b47922673e5ce16ed69b96e3375f61bb16b4bd187ffe8b2b29c507c3fa49927e03a912",
+      "sha256": "5a567c223e9a585a7d910a2aeed23d2a23ada2bba9bdfc48e9d0e35ac52090b3",
+      "integrity": "sha512-QJRrzPbCwzupPJHxFpgeffS6HUtf9qFXJAuPdbO0eSJnPlzhbtabluM3X2G7FrS9GH/+iyspxQfD+kmSfgOpEg=="
     },
     "@abgin/create": {
-      "sha512": "73e078786d3836a0614ab6ca14aa132b783d2d4393186cc552eef70ef481ae5673f8addc1127993d24f2aeb436dc7955529199e2beb94a8be62e037ad79ecbb6",
-      "sha256": "785448ac3fab8c82cb9a5c5cc4a33e2beca4529705dde620bacb9b9a78302801",
-      "integrity": "sha512-c+B4eG04NqBhSrbKFKoTK3g9LUOTGGzFUu73DvSBrlZz+K3cESeZPSTyrrQ23HlVUpGZ4r65SovmLgN6157Ltg=="
+      "sha512": "57431cade52e74dd92c2431f094b70d0cbd09e342b7065768a682b8a52051eea17e2c05c786e2b6ef1dd12cb355c7a4f5728169b3690947a8cb94791559c8954",
+      "sha256": "322aeace8cdb59caf6b7d0b2f8352d83a0eecdae88a30ef34a16d2e6fbea2520",
+      "integrity": "sha512-V0McreUudN2SwkMfCUtw0MvQnjQrcGV2imgrilIFHuoX4sBceG4rbvHdEss1XHpPVygWmzaQlHqMuUeRVZyJVA=="
     },
     "@abgin/css": {
-      "sha512": "3ab80e516dcd0447d0ffc1f779d7b4852ede220b82ebc23ce6e77b5e55ea2bc0543f956ba2c6c49d255466b23b51d8f447e01c9ddd49870ac1f31803d28bdf41",
-      "sha256": "6e48583bf11bc40d5f01a670168b4c6f26054d4dee1864532e283fccde20be61",
-      "integrity": "sha512-OrgOUW3NBEfQ/8H3ede0hS7eIguC68I85ud7XlXqK8BUP5VrosbEnSVUZrI7Udj0R+Acnd1JhwrB8xgD0ovfQQ=="
+      "sha512": "76536e5060ede8bde511a25bbcdfc54d8b23614e8e872c22abaa1aabf33125f8e617327299e1aa348dad49ab9f1804694012af27f77a92f0010bfa0272cdd5ed",
+      "sha256": "c2275e48a9f26e4a988ee5cb82b19eb2dccc6278b78a4e9e194ce7b0bdeaae2e",
+      "integrity": "sha512-dlNuUGDt6L3lEaJbvN/FTYsjYU6Ohywiq6oaq/MxJfjmFzJymeGqNI2tSaufGARpQBKvJ/d6kvABC/oCcs3V7Q=="
     },
     "@abgin/glass": {
-      "sha512": "009b7fda3089fc9ccb12cedb788df9082039ef2b8bfec5f3fe508488d1631861317dc7345d21620408f2fec8579d313473e45cc4508b186b4b06e9e6b553f31c",
-      "sha256": "57e3c3de5446ed1141d62bfbed5009f147821a638c37a6f40861286ffeb26aa2",
-      "integrity": "sha512-AJt/2jCJ/JzLEs7beI35CCA57yuL/sXz/lCEiNFjGGExfcc0XSFiBAjy/shXnTE0c+RcxFCLGGtLBunmtVPzHA=="
+      "sha512": "88a451de931a32de1b07d5a823d1ff7c936b65196f331f7db3394b9086b5048ab8c10f4943cfc1c573795a0a8dad208fbb90cbc56fb6ec108cc457d0ec588cef",
+      "sha256": "ce210ef17461557cd9918418fb2d3dbec493c47c3aa0adadd1e828e00a6971c7",
+      "integrity": "sha512-iKRR3pMaMt4bB9WoI9H/fJNrZRlvMx99szlLkIa1BIq4wQ9JQ8/BxXN5WgqNrSCPu5DLxW+27BCMxFfQ7FiM7w=="
     },
     "@abgin/icons": {
-      "sha512": "e5eaec56ff285151fa460b0b5baeabe9509a3bb0d7ad331877e7c98aef93a7ae3f9d1701587cd5fd0a71032d25f5af672643659c49075b27eb79d138b615bbf3",
-      "sha256": "389c048da729eb10f3b3e18e607fbaeeb4ce932ac9549fa488aee605e1aa3f0c",
-      "integrity": "sha512-5ersVv8oUVH6RgsLW66r6VCaO7DXrTMYd+fJiu+Tp64/nRcBWHzV/QpxAy0l9a9nJkNlnEkHWyfredE4thW78w=="
+      "sha512": "93bdae03104f3bc5f09bb3c233ced512ca7201a81a765f93d66d43e772cc4237070faa124fdfd7338a3844f6fa3bc44c9b0bb69c995205e930b5afd0325db776",
+      "sha256": "890688e69f1e60887a9105f939123dd77a46c3b59247c6791d70055c422344c1",
+      "integrity": "sha512-k72uAxBPO8Xwm7PCM87VEspyAagadl+T1m1D53LMQjcHD6oST9/XM4o4RPb6O8RMmwu2nJlSBekwta/QMl23dg=="
     },
     "@abgin/styles": {
-      "sha512": "754c104b68903ce74cec59f13aaec4572b9f1cc9d6798dcff0b9b8f0fd682a7f7e377b69735d5759dd1da86dca31153ae3235feaeb4eb6c4e4ab4cb7865c8f43",
-      "sha256": "cdea64d218bb59000d41307a46a4b405ed2a28a3be0897e5ee0b511138fb00b9",
-      "integrity": "sha512-dUwQS2iQPOdM7FnxOq7EVyufHMnWeY3P8Lm48P1oKn9+N3tpc11XWd0dqG3KMRU64yNf6utOtsTkq0y3hlyPQw=="
+      "sha512": "72b1782ea0cec592225a2f6562ae224f54e1bf2be3c66ee7c58aeec5fe25e09c7c2a9ba1780c7b0f484e82a4e714039998c8998a1d2ac04f3e24be93191ace57",
+      "sha256": "6d5f2523641452b6c80e8891fd88e7a7e2cd7faf567a441beaacbef2702f62a4",
+      "integrity": "sha512-crF4LqDOxZIiWi9lYq4iT1Thvyvjxm7nxYruxf4l4Jx8KpuheAx7D0hOgqTnFAOZmMiZih0qwE8+JL6TGRrOVw=="
     },
     "@abgin/tailwind": {
-      "sha512": "1e7b0dcf110f12a76ac7c880dc5cac22710ae7df96678a5e8228ee317c6dbcc39f36c8727ceb5d543d3f3a987abb42c7bfea914bd0d174b08d596d269aaf5bf8",
-      "sha256": "f68a7f40d20e2995e47978620d4587211a7b8aeb95561eb399dd74f5f271ebb3",
-      "integrity": "sha512-HnsNzxEPEqdqx8iA3FysInEK59+WZ4pegijuMXxtvMOfNshyfOtdVD0/Oph6u0LHv+qRS9DRdLCNWW0mmq9b+A=="
+      "sha512": "8e1cba928a0c4e23727d3585f2b23ffd29ad7b327235d172b1661667bbde7089a44daf0e964a35704f8dbc85456b4d3b0602a2aeda449c86cf66d33f936518a2",
+      "sha256": "e6aa93dd7ad3ce6f4e38928870d2383631585ebf0a5d826ba99f6fb395242a2f",
+      "integrity": "sha512-jhy6kooMTiNyfTWF8rI//SmtezJyNdFysWYWZ7vecImkTa8Olko1cE+NvIVFa007BgKirtpEnIbPZtM/k2UYog=="
     },
     "@abgin/ui": {
-      "sha512": "dfb7e87a28ebb0254d7ea8e6d6851b39818992005799dacfdc1c93e19a77eb42b63bb27ad3e43077a0cebfe46704b181cf7df621ea1b19ba242823b0ee496316",
-      "sha256": "084ea31cddefda5b2d7cab8e6a8b605f401355aa830d10400860d2cede1fe8d5",
-      "integrity": "sha512-37foeijrsCVNfqjm1oUbOYGJkgBXmdrP3ByT4Zp360K2O7J60+Qwd6DOv+RnBLGBz332IeobGbokKCOw7kljFg=="
+      "sha512": "25d75434e5140ea3458d123971de1b826864c83d85eb28806b2989450eec3039da654ccdc6b2901af520ac6f8b2591c235d44acb46e2bc9ce2e3e59af7b17b1d",
+      "sha256": "78eee6f640fafc8ab06df1d65ec73016403506bf06736d6f1fb863d711262937",
+      "integrity": "sha512-JddUNOUUDqNFjRI5cd4bgmhkyD2F6yiAaymJRQ7sMDnaZUzNxrKQGvUgrG+LJZHCNdRKy0bivJzi4+Wa97F7HQ=="
     }
   },
   "packages": {
     "@abgin/abgin": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 835545,
+      "bytes": 835473,
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",
@@ -846,9 +846,9 @@
       "peerDependencies": {}
     },
     "@abgin/core": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 39722,
+      "bytes": 39721,
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",
@@ -880,9 +880,9 @@
       "peerDependencies": {}
     },
     "@abgin/create": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 63505,
+      "bytes": 63515,
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",
@@ -895,14 +895,14 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/css": "0.4.0"
+        "@abgin/css": "0.4.1"
       },
       "peerDependencies": {}
     },
     "@abgin/css": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 440026,
+      "bytes": 440028,
       "exports": {
         ".": "./dist/standard.css",
         "./standard.css": "./dist/standard.css",
@@ -940,7 +940,7 @@
       "peerDependencies": {}
     },
     "@abgin/glass": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
       "bytes": 327926,
       "exports": {
@@ -967,12 +967,12 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/core": "0.4.0"
+        "@abgin/core": "0.4.1"
       },
       "peerDependencies": {}
     },
     "@abgin/icons": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
       "bytes": 15286,
       "exports": {
@@ -990,9 +990,9 @@
       "peerDependencies": {}
     },
     "@abgin/styles": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 423700,
+      "bytes": 423704,
       "exports": {
         "./styles.json": "./dist/styles.json",
         "./*.css": "./dist/*.css",
@@ -1011,14 +1011,14 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/core": "0.4.0"
+        "@abgin/core": "0.4.1"
       },
       "peerDependencies": {}
     },
     "@abgin/tailwind": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 253939,
+      "bytes": 253941,
       "exports": {
         ".": {
           "types": "./dist/index.d.ts",
@@ -1032,9 +1032,9 @@
       }
     },
     "@abgin/ui": {
-      "version": "0.4.0",
+      "version": "0.4.1",
       "private": false,
-      "bytes": 424075,
+      "bytes": 424073,
       "exports": {
         "./announce": {
           "types": "./dist/announce.d.ts",
@@ -1251,7 +1251,7 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/core": "0.4.0"
+        "@abgin/core": "0.4.1"
       },
       "peerDependencies": {}
     }

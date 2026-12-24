@@ -6,10 +6,10 @@ description: "Use a progress bar to show a task’s completion, with or without 
 kind: "component"
 category: "Components"
 group: "Feedback"
-order: 27
+order: 85
 sourcePath: "docs/components/progress.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "progress"
 optional: false
@@ -18,10 +18,15 @@ optional: false
 
 Use a progress bar to show a task’s completion, with or without a known total.
 
+**Any screen.**
+
 ```html
 <label for="upload">Upload</label>
 <progress class="progress" id="upload" value="40" max="100">40 %</progress>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=progress), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The [task feedback example](../../examples/documentation/feedback.html#progress) uses a local demonstration to compare progress with a known total and activity with an unknown total.
 
@@ -36,6 +41,44 @@ Element: `<progress>`. JavaScript: none.
 | `progress-xs`, `progress-sm`, `progress-md`, `progress-lg`, `progress-xl` | Size; `md` is the default |
 
 The default color is primary. Without `value` the progress is indeterminate.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| The value changes | The fill grows or shrinks to the new value |
+| No value | A rounded piece runs along the track, speeding up and slowing down, one pass every 1.6 s |
+
+With reduced motion the fill jumps to the new value, and the piece stays in the middle of the track and only breathes,
+so it still says "busy".
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-progress-color` | primary | The color. The color classes set it |
+| `--ab-progress-fill` | the color | The filled part |
+| `--ab-progress-text` | the color, deep enough to see | A thin edge around the filled part, so light colors stay visible |
+| `--ab-progress-track` | a soft gray from the text color | The empty part |
+| `--ab-progress-size` | `0.5rem` | How thick the bar is. The size classes set it |
+| `--ab-progress-radius` | `--ab-radius-pill` | The corners |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-progress-depth` | Unset | The progress: its shadow |
+| `--ab-progress-value-depth`, `--ab-progress-value-face`, `--ab-progress-value-motion` | Unset | The value: its shadow, painted face and motion |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show how far along it is when you know. | Show a bar for work that takes less than a second. |
+| Put words next to it: "Uploading 3 of 8 files". | Let the bar run backward. |
 
 ## Accessibility
 

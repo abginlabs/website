@@ -1,0 +1,351 @@
+/* Cove, the landing page starter. Everything you see comes from Abgin components and tokens; this file only lays the
+   page out and paints the glow behind the hero. */
+
+.land {
+  --land-page: 72rem;
+
+  background:
+    radial-gradient(
+      40rem 28rem at 15% -4rem,
+      color-mix(in oklab, var(--ab-color-primary) 22%, transparent),
+      transparent
+    ),
+    radial-gradient(36rem 26rem at 90% 6rem, color-mix(in oklab, var(--ab-color-accent) 18%, transparent), transparent),
+    var(--ab-color-base-100);
+  background-repeat: no-repeat;
+}
+
+/* Glass needs something behind it to show, all the way down the page. */
+html[data-style="glass"] .land {
+  background: none;
+}
+
+html[data-style="glass"] .land::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 60% at 10% 0%, oklch(0.75 0.13 255 / 0.5), transparent 70%),
+    radial-gradient(45% 55% at 90% 20%, oklch(0.78 0.12 320 / 0.4), transparent 70%),
+    radial-gradient(60% 70% at 50% 100%, oklch(0.78 0.11 180 / 0.4), transparent 70%), var(--ab-color-base-200);
+}
+
+.land-skip:focus-visible {
+  position: fixed;
+  inset: 0.75rem auto auto 0.75rem;
+  z-index: 20;
+  padding: 0.5rem 1rem;
+  border-radius: var(--ab-radius-control);
+  background-color: var(--ab-color-base-100);
+}
+
+.land-top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  padding-block-start: calc(var(--ab-space) * 1);
+}
+
+.land-top .navbar {
+  max-inline-size: var(--land-page);
+  margin-inline: auto;
+}
+
+.land-logo {
+  display: inline-block;
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  flex: none;
+  vertical-align: middle;
+  border-radius: 0.5rem;
+  background:
+    radial-gradient(circle at 30% 30%, oklch(0.92 0.06 200), transparent 55%),
+    linear-gradient(150deg, oklch(0.62 0.14 230), oklch(0.42 0.13 265));
+}
+
+/* In the footer the logo stands in a line of text; in the bar the row spaces it. */
+.land-footer .land-logo {
+  margin-inline-end: var(--ab-gap-related);
+}
+
+main > section,
+.land-footer {
+  inline-size: min(100% - 2rem, var(--land-page));
+  margin-inline: auto;
+}
+
+/* The small print under the hero's buttons. */
+.land-note {
+  margin: 0;
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
+  font-size: var(--ab-text-sm);
+}
+
+.land-preview {
+  box-shadow: var(--ab-elevation-4);
+}
+
+.land-preview-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  padding-block-end: calc(var(--ab-space) * 2);
+}
+
+.land-preview-title {
+  font-weight: 600;
+}
+
+.land-dots {
+  display: inline-flex;
+  gap: var(--ab-gap-tight);
+}
+
+.land-dots span {
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border-radius: 50%;
+  background-color: var(--ab-color-border-strong);
+}
+
+/* Sections. */
+.land-section {
+  padding-block: var(--ab-gap-page);
+}
+
+.land-narrow {
+  max-inline-size: 46rem;
+}
+
+.land-head {
+  display: grid;
+  justify-items: center;
+  gap: var(--ab-gap-related);
+  max-inline-size: 40rem;
+  margin: 0 auto var(--ab-gap-section);
+  text-align: center;
+}
+
+.land-head h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.land-head p {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+/* The switch is a control of its own, not a line of the title. */
+.land-head .segmented {
+  margin-block-start: var(--ab-gap-related);
+}
+
+.land-head .land-score {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+/* Colored text takes a share of the text color, so it reads in every look. */
+.land-head .land-kicker {
+  color: color-mix(in oklab, var(--ab-color-base-content) 35%, var(--ab-color-primary));
+  font-size: var(--ab-text-sm);
+  font-weight: 650;
+}
+
+.land-grid,
+.land-plans,
+.land-steps,
+.land-checks {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.land-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: var(--ab-gap-group);
+}
+
+.land-grid .card-title {
+  margin-block-start: var(--ab-gap-related);
+}
+
+.land-grid p {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+.land-feature-icon {
+  display: inline-grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  border-radius: var(--ab-radius-control);
+  background-color: color-mix(in oklab, var(--ab-color-primary) 14%, transparent);
+  color: color-mix(in oklab, var(--ab-color-base-content) 25%, var(--ab-color-primary));
+  font-size: 1.375rem;
+}
+
+/* How it works: three numbered steps. */
+.land-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ab-gap-section);
+  counter-reset: step;
+}
+
+.land-steps li {
+  counter-increment: step;
+}
+
+.land-steps li::before {
+  content: counter(step);
+  display: grid;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  margin-block-end: var(--ab-gap-group);
+  border-radius: 50%;
+  background-color: var(--ab-color-primary);
+  color: var(--ab-color-primary-content);
+  font-weight: 700;
+}
+
+.land-steps h3 {
+  margin: 0 0 var(--ab-gap-related);
+  font-size: var(--ab-text-lg);
+}
+
+.land-steps p {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+/* Stories. */
+.land-quote {
+  display: grid;
+  gap: var(--ab-gap-group);
+  align-content: space-between;
+  margin: 0;
+}
+
+.land-quote blockquote {
+  margin: 0;
+}
+
+.land-grid .land-quote blockquote p {
+  color: var(--ab-color-base-content);
+  font-size: var(--ab-text-lg);
+  line-height: var(--ab-leading-relaxed);
+}
+
+.land-quote figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+
+.land-quote strong {
+  color: var(--ab-color-base-content);
+}
+
+/* Pricing. */
+.land-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: var(--ab-gap-group);
+  align-items: stretch;
+}
+
+.land-plans .card-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ab-gap-related);
+  block-size: 100%;
+}
+
+.land-plans .card-title {
+  margin: 0;
+}
+
+.land-plan-best {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: -1px;
+}
+
+.land-plan-for,
+.land-per {
+  margin: 0;
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+}
+
+.land-price {
+  margin: var(--ab-gap-related) 0 0;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.land-checks {
+  display: grid;
+  gap: var(--ab-gap-related);
+  margin-block: var(--ab-gap-group);
+}
+
+.land-checks li {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+.land-checks .icon {
+  color: var(--ab-color-success);
+}
+
+.land-plans .btn {
+  margin-block-start: auto;
+}
+
+/* The last call to action. */
+.land-cta .card-body {
+  display: grid;
+  justify-items: center;
+  gap: var(--ab-gap-related);
+  padding-block: calc(var(--ab-space) * 12);
+  text-align: center;
+}
+
+.land-cta h2 {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.land-cta p {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+.land-signup {
+  inline-size: min(100%, 28rem);
+  margin-block-start: var(--ab-gap-group);
+}
+
+.land-signup .input {
+  flex: 1;
+  min-inline-size: 0;
+}

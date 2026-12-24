@@ -1,18 +1,20 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Phone app with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
     <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/search.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/tabbar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/vivid.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/vivid.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <link rel="stylesheet" href="./src/catalog/tabbar.css" />
     <script type="module" src="./src/catalog/tabbar.ts"></script>
@@ -20,17 +22,17 @@
   <body class="tabbar-example-page">
     <header id="appbar" class="appbar">
       <div class="appbar-leading">
-        <a class="appbar-button" href="./index.html" aria-label="All examples">
+        <a class="btn btn-soft btn-circle" href="./index.html" aria-label="All examples">
           <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
         </a>
       </div>
       <h1 class="appbar-title">Listen now</h1>
       <div class="appbar-trailing">
         <div class="appbar-group">
-          <button class="appbar-button" type="button" aria-label="Share">
+          <button class="btn btn-ghost btn-circle" type="button" aria-label="Share">
             <span class="icon" data-icon="share" aria-hidden="true"></span>
           </button>
-          <button class="appbar-button" type="button" aria-label="More">
+          <button class="btn btn-ghost btn-circle" type="button" aria-label="More">
             <span class="icon" data-icon="more" aria-hidden="true"></span>
           </button>
         </div>
@@ -47,20 +49,16 @@
           placeholder="Artists, songs, and mixes"
           aria-label="Search"
         />
-        <button class="search-clear" type="reset" aria-label="Clear search">
-          <span data-icon="clear" aria-hidden="true"></span>
-        </button>
+        <button class="search-clear" type="reset" aria-label="Clear search"></button>
       </form>
       <p>
         Scroll down: the large title hands over to the bar at the top, and the tab bar shrinks to the current tab, with
         the accessory beside it. Scroll up, or tap the small bar, and it comes back. Switch to Glass to see the content
         through the bars.
       </p>
-      <div class="example-row" role="group" aria-label="Appearance">
-        <button type="button" class="btn btn-outline" data-appearance-choice="standard" aria-pressed="true">
-          Standard
-        </button>
-        <button type="button" class="btn btn-outline" data-appearance-choice="glass" aria-pressed="false">Glass</button>
+      <div class="example-row" role="group" aria-label="Design">
+        <button type="button" class="btn btn-outline" data-style-choice="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-outline" data-style-choice="glass" aria-pressed="false">Glass</button>
       </div>
       <div class="tabbar-example-grid">
         <article class="card tabbar-example-card">
@@ -136,6 +134,19 @@
           </div>
         </article>
       </div>
+      <div role="status" id="no-results">
+        <div class="empty-state" id="empty-state" hidden>
+          <svg class="empty-state-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" stroke="currentColor" stroke-width="1.5" />
+            <path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <h2 class="empty-state-title" id="no-results-title">No results</h2>
+          <p>Check the spelling or try a new search.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-soft btn-primary" id="clear-search">Clear search</button>
+          </div>
+        </div>
+      </div>
     </main>
     <div id="tabbar" class="tabbar-dock tabbar-fixed" data-minimize="scroll" data-material="vivid">
       <div class="tabbar-accessory">
@@ -157,7 +168,7 @@
         </a>
         <a class="tabbar-item" href="#tabbar">
           <span class="icon" data-icon="library" aria-hidden="true"></span>
-          <span class="tabbar-label">Library</span><span class="tabbar-badge">3</span>
+          <span class="tabbar-label">Library</span><span class="indicator-item tabbar-badge">3</span>
         </a>
       </nav>
       <a class="tabbar-search" href="#tabbar" aria-label="Search">

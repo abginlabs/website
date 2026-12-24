@@ -75,7 +75,7 @@ test.describe("JavaScript-free release history", () => {
     await page.setViewportSize({ width: 320, height: 840 });
     await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" });
     await page.goto("/changelog/");
-    await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
     await expect(page.locator(".changelog-version")).toContainText("0.1.0");
     await page.getByRole("button", { name: "Open documentation menu" }).press("Enter");
     const menu = page.locator("#docs-sidebar");

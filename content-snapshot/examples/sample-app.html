@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Fern, a plant care app built with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/components/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/css/components/display-text.css" />
+    <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
+    <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
+    <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
+    <link rel="stylesheet" href="@abgin/css/components/picker.css" />
+    <link rel="stylesheet" href="@abgin/css/components/screen.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
+    <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/components/swipe.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/display-text.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/segmented.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/sheet.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/stepper.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/vivid.css" />
+    <link rel="stylesheet" href="./src/catalog/sample-app.css" />
+    <script type="module" src="./src/catalog/sample-app.ts"></script>
+  </head>
+  <body class="fern">
+    <section class="screen" id="today" aria-labelledby="today-title">
+      <header class="appbar">
+        <h1 class="appbar-title" id="today-title">Today</h1>
+      </header>
+      <div class="fern-page">
+        <h2 class="appbar-large-title" aria-hidden="true">Today</h2>
+        <p class="fern-date" id="today-date"></p>
+        <div class="fern-hero fern-hero-today">
+          <p class="fern-hero-text">
+            <span class="display-text display-text-lg" id="due-count">0</span>
+            <span id="due-text">plants to water today</span>
+          </p>
+        </div>
+        <section class="list-section" id="due" aria-labelledby="due-title">
+          <h2 class="list-header" id="due-title">To water</h2>
+          <ul class="list" id="due-list"></ul>
+          <p class="list-footer">Swipe a plant once you have watered it, or touch and hold it for more.</p>
+        </section>
+        <div class="empty-state" id="all-watered" hidden>
+          <span class="empty-state-icon" data-icon="drop" aria-hidden="true"></span>
+          <h2 class="empty-state-title">All watered</h2>
+          <p>Nothing needs water today. Enjoy the green.</p>
+        </div>
+        <section class="list-section" aria-labelledby="soon-title">
+          <h2 class="list-header" id="soon-title">Coming up</h2>
+          <ul class="list" id="soon-list"></ul>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="plants" aria-labelledby="plants-title">
+      <header class="appbar">
+        <h1 class="appbar-title" id="plants-title">Plants</h1>
+        <div class="appbar-trailing">
+          <button
+            class="btn btn-soft btn-circle"
+            type="button"
+            command="show-modal"
+            commandfor="add"
+            aria-label="Add a plant"
+          >
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+      <div class="fern-page">
+        <h2 class="appbar-large-title" aria-hidden="true">Plants</h2>
+        <form class="search" role="search" id="plant-search">
+          <span class="search-icon" data-icon="search" aria-hidden="true"></span>
+          <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search plants" />
+          <button class="search-clear" type="reset" aria-label="Clear search"></button>
+        </form>
+        <fieldset class="chip-group fern-rooms" id="room-filter">
+          <legend class="visually-hidden">Room</legend>
+          <label class="chip"><input type="radio" name="room" value="all" checked /> All</label>
+          <label class="chip"><input type="radio" name="room" value="living" /> Living room</label>
+          <label class="chip"><input type="radio" name="room" value="bedroom" /> Bedroom</label>
+          <label class="chip"><input type="radio" name="room" value="kitchen" /> Kitchen</label>
+          <label class="chip"><input type="radio" name="room" value="balcony" /> Balcony</label>
+        </fieldset>
+        <div class="fern-grid" id="plant-grid" aria-label="Your plants" role="list"></div>
+        <div class="empty-state" id="no-plants" hidden>
+          <span class="empty-state-icon" data-icon="leaf" aria-hidden="true"></span>
+          <h2 class="empty-state-title" id="no-plants-title">No plants here yet</h2>
+          <p id="no-plants-text">Add one and Fern keeps track of its water.</p>
+          <div class="empty-state-actions">
+            <button type="button" class="btn btn-soft btn-primary" command="show-modal" commandfor="add">
+              Add a plant
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="plant" aria-labelledby="plant-title">
+      <header class="appbar">
+        <div class="appbar-leading">
+          <a class="btn btn-soft btn-circle screen-back" id="plant-back" href="#plants" aria-label="Plants">
+            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+          </a>
+        </div>
+        <h1 class="appbar-title" id="plant-title">Plant</h1>
+        <div class="appbar-trailing">
+          <button
+            class="btn btn-soft btn-circle"
+            type="button"
+            command="show-modal"
+            commandfor="plant-actions"
+            aria-label="More"
+          >
+            <span class="icon" data-icon="more" aria-hidden="true"></span>
+          </button>
+        </div>
+      </header>
+      <div class="fern-hero fern-hero-plant" id="plant-hero">
+        <p class="fern-hero-text">
+          <span class="display-text display-text-xl" id="plant-days">0</span>
+          <span id="plant-days-text">days until it needs water</span>
+        </p>
+      </div>
+      <div class="fern-page">
+        <h2 class="appbar-large-title" aria-hidden="true" id="plant-heading">Plant</h2>
+        <p class="fern-date" id="plant-room"></p>
+        <button class="btn btn-primary btn-block" type="button" id="water-now">
+          <span class="icon" data-icon="drop" aria-hidden="true"></span>
+          Watered today
+        </button>
+        <section class="list-section" aria-labelledby="care-title">
+          <h2 class="list-header" id="care-title">Care</h2>
+          <ul class="list">
+            <li>
+              <div class="list-item">
+                <span class="list-content"><span class="list-title" id="every-label">Water every</span></span>
+                <span class="list-trailing fern-every">
+                  <span class="stepper stepper-sm">
+                    <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer days">−</button>
+                    <input
+                      class="stepper-input"
+                      id="every"
+                      type="number"
+                      value="7"
+                      min="1"
+                      max="30"
+                      aria-labelledby="every-label every-unit"
+                    />
+                    <button type="button" class="stepper-button" tabindex="-1" aria-label="More days">+</button>
+                  </span>
+                  <span id="every-unit">days</span>
+                </span>
+              </div>
+            </li>
+            <li>
+              <button class="list-item" type="button" command="show-modal" commandfor="when-sheet">
+                <span class="list-content"><span class="list-title">Last watered</span></span>
+                <span class="list-trailing" id="last-text"></span>
+                <span class="list-chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+        </section>
+        <section class="list-section" aria-labelledby="light-title">
+          <h2 class="list-header" id="light-title">Sunlight</h2>
+          <fieldset class="chip-group" id="light">
+            <legend class="visually-hidden">Sunlight</legend>
+            <label class="chip"><input type="radio" name="light" value="low" /> Shade</label>
+            <label class="chip"><input type="radio" name="light" value="medium" /> Some sun</label>
+            <label class="chip"><input type="radio" name="light" value="bright" /> Bright</label>
+          </fieldset>
+        </section>
+        <section class="list-section" aria-labelledby="remind-title">
+          <h2 class="list-header" id="remind-title">Reminder</h2>
+          <ul class="list">
+            <li>
+              <label class="list-item">
+                <span class="list-content"><span class="list-title">Remind me</span></span>
+                <span class="list-trailing"
+                  ><input class="toggle" id="remind" type="checkbox" role="switch" switch
+                /></span>
+              </label>
+            </li>
+            <li>
+              <button class="list-item" type="button" id="time-row" command="show-modal" commandfor="time-sheet">
+                <span class="list-content"><span class="list-title">Time</span></span>
+                <span class="list-trailing" id="time-text"></span>
+                <span class="list-chevron" aria-hidden="true"></span>
+              </button>
+            </li>
+          </ul>
+          <p class="list-footer">This sample keeps the reminder with the plant but does not send it.</p>
+        </section>
+        <section class="list-section" aria-labelledby="tips-title">
+          <h2 class="list-header" id="tips-title">Tips</h2>
+          <div class="fern-tips" id="tips" role="region" aria-labelledby="tips-title" tabindex="0">
+            <div class="card" id="tip-1" role="group" aria-label="Tip 1 of 3">
+              <div class="card-body">
+                <p>Water when the top two centimeters of soil feel dry, not by the calendar alone.</p>
+              </div>
+            </div>
+            <div class="card" id="tip-2" role="group" aria-label="Tip 2 of 3">
+              <div class="card-body"><p>Pour until water runs out of the bottom, then empty the saucer.</p></div>
+            </div>
+            <div class="card" id="tip-3" role="group" aria-label="Tip 3 of 3">
+              <div class="card-body"><p>Turn the pot a quarter each week so the plant grows evenly.</p></div>
+            </div>
+          </div>
+          <nav class="page-control" aria-label="Tips">
+            <a class="page-control-dot" href="#tip-1" aria-label="Tip 1 of 3" aria-current="true"></a>
+            <a class="page-control-dot" href="#tip-2" aria-label="Tip 2 of 3"></a>
+            <a class="page-control-dot" href="#tip-3" aria-label="Tip 3 of 3"></a>
+          </nav>
+        </section>
+        <section class="list-section" aria-labelledby="shared-title">
+          <h2 class="list-header" id="shared-title">Shared with</h2>
+          <ul class="list">
+            <li>
+              <a class="list-item" href="#household">
+                <span class="list-leading">
+                  <span class="avatar-group" aria-hidden="true">
+                    <span class="avatar avatar-primary">S</span>
+                    <span class="avatar avatar-accent">O</span>
+                  </span>
+                </span>
+                <span class="list-content">
+                  <span class="list-title">Sara and Omid</span>
+                  <span class="list-subtitle">They get the same reminders</span>
+                </span>
+                <span class="list-chevron" aria-hidden="true"></span>
+              </a>
+            </li>
+          </ul>
+        </section>
+        <button class="btn btn-soft btn-error btn-block" type="button" command="show-modal" commandfor="delete-plant">
+          Delete plant
+        </button>
+      </div>
+    </section>
+
+    <section class="screen" id="settings" aria-labelledby="settings-title">
+      <header class="appbar">
+        <h1 class="appbar-title" id="settings-title">Settings</h1>
+      </header>
+      <div class="fern-page">
+        <h2 class="appbar-large-title" aria-hidden="true">Settings</h2>
+        <ul class="list" aria-label="Household">
+          <li>
+            <a class="list-item" href="#household">
+              <span class="list-leading">
+                <span class="avatar-group" aria-hidden="true">
+                  <span class="avatar avatar-primary">S</span>
+                  <span class="avatar avatar-accent">O</span>
+                  <span class="avatar avatar-success">Y</span>
+                </span>
+              </span>
+              <span class="list-content">
+                <span class="list-title">Our home</span>
+                <span class="list-subtitle">3 people share these plants</span>
+              </span>
+              <span class="list-chevron" aria-hidden="true"></span>
+            </a>
+          </li>
+        </ul>
+        <section class="list-section" aria-labelledby="style-title">
+          <h2 class="list-header" id="style-title">Style</h2>
+          <fieldset class="segmented segmented-block" aria-labelledby="style-title">
+            <label class="segmented-item"><input type="radio" name="design" value="standard" checked />Standard</label>
+            <label class="segmented-item"><input type="radio" name="design" value="glass" />Glass</label>
+          </fieldset>
+          <p class="list-footer">Glass turns the bars, sheets and menus into see-through glass.</p>
+        </section>
+        <section class="list-section" aria-labelledby="theme-title">
+          <h2 class="list-header" id="theme-title">Theme</h2>
+          <fieldset class="segmented segmented-block" aria-labelledby="theme-title">
+            <label class="segmented-item"><input type="radio" name="theme" value="auto" checked />Automatic</label>
+            <label class="segmented-item"><input type="radio" name="theme" value="light" />Light</label>
+            <label class="segmented-item"><input type="radio" name="theme" value="dark" />Dark</label>
+          </fieldset>
+        </section>
+        <section class="list-section" aria-labelledby="language-title">
+          <h2 class="list-header" id="language-title">Language</h2>
+          <fieldset class="segmented segmented-block" aria-labelledby="language-title">
+            <label class="segmented-item"
+              ><input type="radio" name="language" value="en" checked /><span lang="en">English</span></label
+            >
+            <label class="segmented-item"
+              ><input type="radio" name="language" value="fa" /><span lang="fa">فارسی</span></label
+            >
+          </fieldset>
+          <p class="list-footer">Persian also turns the app from right to left.</p>
+        </section>
+        <section class="list-section" aria-labelledby="motion-title">
+          <h2 class="list-header" id="motion-title">Motion</h2>
+          <ul class="list">
+            <li>
+              <label class="list-item">
+                <span class="list-content"><span class="list-title">Reduce motion</span></span>
+                <span class="list-trailing"
+                  ><input class="toggle" id="reduce-motion" type="checkbox" role="switch" switch
+                /></span>
+              </label>
+            </li>
+          </ul>
+          <p class="list-footer">Screens fade instead of sliding. Fern also follows the setting of your device.</p>
+        </section>
+        <section class="list-section" aria-labelledby="data-title">
+          <h2 class="list-header" id="data-title">Your plants</h2>
+          <ul class="list">
+            <li>
+              <button class="list-item fern-destructive" type="button" command="show-modal" commandfor="reset-sheet">
+                <span class="list-content"><span class="list-title">Start over</span></span>
+              </button>
+            </li>
+          </ul>
+          <p class="list-footer">
+            Fern is a sample app made only from Abgin components. Your plants stay in this browser.
+          </p>
+        </section>
+      </div>
+    </section>
+
+    <section class="screen" id="household" aria-labelledby="household-title">
+      <header class="appbar">
+        <div class="appbar-leading">
+          <a class="btn btn-soft btn-circle screen-back" href="#settings" aria-label="Settings">
+            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+          </a>
+        </div>
+        <h1 class="appbar-title" id="household-title">Our home</h1>
+      </header>
+      <div class="fern-page">
+        <h2 class="appbar-large-title" aria-hidden="true">Our home</h2>
+        <ul class="list" aria-label="People">
+          <li>
+            <div class="list-item">
+              <span class="list-leading"><span class="avatar avatar-primary" aria-hidden="true">S</span></span>
+              <span class="list-content">
+                <span class="list-title">Sara</span>
+                <span class="list-subtitle">Waters on weekdays</span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <div class="list-item">
+              <span class="list-leading">
+                <span class="indicator indicator-circle indicator-bottom indicator-success">
+                  <span class="avatar avatar-accent" aria-hidden="true">O</span>
+                  <span class="indicator-item" aria-hidden="true"></span>
+                </span>
+              </span>
+              <span class="list-content">
+                <span class="list-title">Omid</span>
+                <span class="list-subtitle">At home now. Waters on weekends</span>
+              </span>
+            </div>
+          </li>
+          <li>
+            <div class="list-item">
+              <span class="list-leading"><span class="avatar avatar-success" aria-hidden="true">Y</span></span>
+              <span class="list-content">
+                <span class="list-title">You</span>
+                <span class="list-subtitle">Gets every reminder</span>
+              </span>
+            </div>
+          </li>
+        </ul>
+        <p class="list-footer">Everyone here sees the same plants and the same reminders.</p>
+      </div>
+    </section>
+
+    <div class="tabbar-dock tabbar-fixed" id="tabbar" data-material="vivid" data-minimize="scroll">
+      <nav class="tabbar" aria-label="Fern">
+        <a class="tabbar-item" href="#today" aria-current="page">
+          <span class="icon" data-icon="drop" aria-hidden="true"></span>
+          <span class="tabbar-label">Today</span>
+          <span class="indicator-item tabbar-badge" id="today-badge" hidden></span>
+        </a>
+        <a class="tabbar-item" href="#plants">
+          <span class="icon" data-icon="leaf" aria-hidden="true"></span>
+          <span class="tabbar-label">Plants</span>
+        </a>
+        <a class="tabbar-item" href="#settings">
+          <span class="icon" data-icon="gear" aria-hidden="true"></span>
+          <span class="tabbar-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <dialog id="add" class="sheet" aria-labelledby="add-title">
+      <div class="sheet-header">
+        <div><button class="btn btn-soft btn-pill" type="button" command="close" commandfor="add">Cancel</button></div>
+        <h2 id="add-title" class="sheet-title">New plant</h2>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="add-form">Add</button></div>
+      </div>
+      <form id="add-form" class="sheet-body fern-form" method="dialog">
+        <div class="field">
+          <label class="field-label" for="add-name">Name</label>
+          <input class="input" id="add-name" name="name" required autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="add-room">Room</label>
+          <div class="combobox">
+            <input class="input" id="add-room" name="room" list="rooms" autocomplete="off" />
+            <datalist id="rooms"></datalist>
+          </div>
+        </div>
+        <div class="field">
+          <span class="field-label" id="add-every-label">Water every</span>
+          <span class="fern-every">
+            <span class="stepper">
+              <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer days">−</button>
+              <input
+                class="stepper-input"
+                id="add-every"
+                name="every"
+                type="number"
+                value="7"
+                min="1"
+                max="30"
+                aria-labelledby="add-every-label add-every-unit"
+              />
+              <button type="button" class="stepper-button" tabindex="-1" aria-label="More days">+</button>
+            </span>
+            <span id="add-every-unit">days</span>
+          </span>
+        </div>
+        <fieldset class="field">
+          <legend class="field-label">Sunlight</legend>
+          <span class="chip-group">
+            <label class="chip"><input type="radio" name="light" value="low" /> Shade</label>
+            <label class="chip"><input type="radio" name="light" value="medium" checked /> Some sun</label>
+            <label class="chip"><input type="radio" name="light" value="bright" /> Bright</label>
+          </span>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="add-photo-label">Photo</span>
+          <label class="file-input-zone">
+            <input
+              class="file-input"
+              name="photo"
+              type="file"
+              accept="image/*"
+              aria-labelledby="add-photo-label"
+              aria-describedby="add-photo-hint"
+            />
+            <span class="icon" data-icon="leaf" aria-hidden="true"></span>
+            <strong>Add a photo</strong>
+            <span id="add-photo-hint">It stays on this device.</span>
+          </label>
+        </div>
+        <label class="field-inline">
+          <input class="toggle" type="checkbox" role="switch" switch name="remind" checked />
+          <span class="field-label">Remind me</span>
+        </label>
+      </form>
+    </dialog>
+
+    <dialog id="when-sheet" class="sheet sheet-medium" aria-labelledby="when-title" closedby="any">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <div>
+          <button class="btn btn-soft btn-pill" type="button" command="close" commandfor="when-sheet">Cancel</button>
+        </div>
+        <h2 id="when-title" class="sheet-title">Last watered</h2>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="when-form">Done</button></div>
+      </div>
+      <form id="when-form" class="sheet-body" method="dialog">
+        <div class="calendar">
+          <input type="date" id="when" name="when" aria-label="Last watered" />
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="time-sheet" class="sheet sheet-medium" aria-labelledby="time-title" closedby="any">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="sheet-header">
+        <div>
+          <button class="btn btn-soft btn-pill" type="button" command="close" commandfor="time-sheet">Cancel</button>
+        </div>
+        <h2 id="time-title" class="sheet-title">Reminder time</h2>
+        <div><button class="btn btn-primary btn-pill" type="submit" form="time-form">Done</button></div>
+      </div>
+      <form id="time-form" class="sheet-body" method="dialog">
+        <fieldset class="picker" id="time-picker">
+          <legend class="visually-hidden">Reminder time</legend>
+          <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+            <label class="picker-item"><input type="radio" name="hour" value="1" /><span>1</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="2" /><span>2</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="3" /><span>3</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="4" /><span>4</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="5" /><span>5</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="6" /><span>6</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="7" /><span>7</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="8" checked /><span>8</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="9" /><span>9</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="10" /><span>10</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="11" /><span>11</span></label>
+            <label class="picker-item"><input type="radio" name="hour" value="12" /><span>12</span></label>
+          </div>
+          <div class="picker-wheel" role="radiogroup" aria-label="Minute">
+            <label class="picker-item"><input type="radio" name="minute" value="0" checked /><span>00</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="5" /><span>05</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="10" /><span>10</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="15" /><span>15</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="20" /><span>20</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="25" /><span>25</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="30" /><span>30</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="35" /><span>35</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="40" /><span>40</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="45" /><span>45</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="50" /><span>50</span></label>
+            <label class="picker-item"><input type="radio" name="minute" value="55" /><span>55</span></label>
+          </div>
+          <div class="picker-wheel" role="radiogroup" aria-label="Morning or afternoon">
+            <label class="picker-item"><input type="radio" name="half" value="am" checked /><span>AM</span></label>
+            <label class="picker-item"><input type="radio" name="half" value="pm" /><span>PM</span></label>
+          </div>
+        </fieldset>
+      </form>
+    </dialog>
+
+    <dialog id="plant-actions" class="sheet sheet-actions" aria-labelledby="plant-actions-title" closedby="any">
+      <form class="sheet-body" method="dialog" id="plant-actions-form">
+        <h2 id="plant-actions-title" class="sheet-title">Plant</h2>
+        <button class="btn btn-soft btn-primary" value="water">Watered today</button>
+        <button class="btn btn-soft btn-primary" value="copy">Copy care card</button>
+        <button class="btn btn-soft btn-error" value="delete">Delete plant</button>
+        <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog id="reset-sheet" class="sheet sheet-actions" aria-labelledby="reset-title" closedby="any">
+      <form class="sheet-body" method="dialog" id="reset-form">
+        <h2 id="reset-title" class="sheet-title">Start over with the sample plants?</h2>
+        <p>Plants you added are removed.</p>
+        <button class="btn btn-soft btn-error" value="reset">Start over</button>
+        <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
+      </form>
+    </dialog>
+
+    <dialog
+      class="modal modal-alert"
+      id="delete-plant"
+      role="alertdialog"
+      aria-labelledby="delete-title"
+      aria-describedby="delete-text"
+    >
+      <form class="modal-box" method="dialog" id="delete-form">
+        <h2 class="modal-title" id="delete-title">Delete this plant?</h2>
+        <p id="delete-text">Its watering history goes with it.</p>
+        <div class="modal-actions">
+          <button class="btn btn-soft" value="cancel" autofocus>Cancel</button>
+          <button class="btn btn-soft btn-error" value="delete">Delete</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div class="context-menu" popover id="plant-menu" role="menu" aria-label="Plant">
+      <ul class="menu" role="none">
+        <li role="none">
+          <button type="button" class="menu-item" role="menuitem" value="water">Watered today</button>
+        </li>
+        <li role="none">
+          <button type="button" class="menu-item" role="menuitem" value="snooze">Remind me tomorrow</button>
+        </li>
+        <li role="separator"></li>
+        <li role="none">
+          <button type="button" class="menu-item" role="menuitem" value="delete">Delete plant</button>
+        </li>
+      </ul>
+    </div>
+
+    <template id="due-row">
+      <li class="swipe">
+        <a class="list-item" href="#plant" data-context-menu="plant-menu">
+          <span class="list-leading">
+            <span class="indicator indicator-circle indicator-error">
+              <span class="avatar" aria-hidden="true"></span>
+              <span class="indicator-item" aria-hidden="true"></span>
+            </span>
+          </span>
+          <span class="list-content"><span class="list-title"></span><span class="list-subtitle"></span></span>
+          <span class="list-chevron" aria-hidden="true"></span>
+        </a>
+        <div class="swipe-actions">
+          <button class="btn btn-neutral" type="button" value="snooze">Tomorrow</button>
+          <button class="btn btn-info" type="button" value="water">Watered</button>
+        </div>
+      </li>
+    </template>
+
+    <template id="soon-row">
+      <li>
+        <a class="list-item" href="#plant" data-context-menu="plant-menu">
+          <span class="list-leading"><span class="avatar" aria-hidden="true"></span></span>
+          <span class="list-content"><span class="list-title"></span></span>
+          <span class="list-trailing"></span>
+          <span class="list-chevron" aria-hidden="true"></span>
+        </a>
+      </li>
+    </template>
+
+    <template id="plant-card">
+      <div role="listitem">
+        <a class="card screen-zoom fern-card" href="#plant" data-context-menu="plant-menu">
+          <span class="card-body">
+            <span class="card-title"></span>
+            <span class="fern-card-room"></span>
+            <span class="badge"></span>
+          </span>
+        </a>
+      </div>
+    </template>
+  </body>
+</html>

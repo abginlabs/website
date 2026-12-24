@@ -20,6 +20,8 @@ import {
 
 const websiteRoot = fileURLToPath(new URL("../../", import.meta.url));
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + "\n");
+// A private candidate holds the first six packages. These came with the public releases.
+const publishedOnly = new Set(["@abgin/create", "@abgin/icons", "@abgin/styles"]);
 const digest = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
 const registryFile = "documentation-versions.json";
 const fixtureId = "fixture-archive";
@@ -120,7 +122,7 @@ function syntheticPackages(base, destination, lock, search) {
   lock.packageHashes = {};
   lock.packages = {};
   for (const [sourceName, path] of Object.entries(base.lock.packageTarballs)) {
-    if (!lock.registryPublication && sourceName === "@abgin/icons") continue;
+    if (!lock.registryPublication && publishedOnly.has(sourceName)) continue;
     const name = !lock.registryPublication && sourceName === "@abgin/abgin" ? "abgin" : sourceName;
     const initial = readFileSync(join(base.root, path));
     const { members, manifest } = verifyCandidate(base.lock, sourceName, initial);
@@ -147,7 +149,7 @@ function syntheticPackages(base, destination, lock, search) {
       for (const [name, value] of Object.entries({ components, classes })) {
         members.set(manifest.exports[`./${name}.json`].slice(2), json(value));
       }
-      const css = manifest.exports["./abgin.css"].slice(2);
+      const css = manifest.exports["./standard.css"].slice(2);
       members.set(
         css,
         Buffer.concat([members.get(css), Buffer.from(`\n.btn { ${cssMarker}; }\n`)]),

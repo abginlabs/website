@@ -5,11 +5,11 @@ title: "Icon"
 description: "Icons label actions and make a list easy to scan. Abgin does not ship its own icons: you bring the set you like, and the icon class makes every icon fit. It sizes the icon to the text next to it, colors it with the text, and lines it up with the baseline, so a Hugeicons glyph, a Font Awesome symbol, or an SVG from your designer all look at home in a button, a menu, or a sidebar."
 kind: "component"
 category: "Components"
-group: "Optional presentation components"
-order: 38
+group: "Data display and layout"
+order: 58
 sourcePath: "docs/components/icon.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "icon"
 optional: true
@@ -21,6 +21,8 @@ the `icon` class makes every icon fit. It sizes the icon to the text next to it,
 up with the baseline, so a Hugeicons glyph, a Font Awesome symbol, or an SVG from your designer all look at home in a
 button, a menu, or a sidebar.
 
+**Any screen.**
+
 Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside the tokens and base stylesheet.
 
 ```html
@@ -31,6 +33,9 @@ Import `@abgin/css/components/icon.css` or `abgin/components/icon.css` alongside
   New project
 </button>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=icon), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 Any SVG works this way. You can also use an icon font: load the font's stylesheet and add `icon` next to the font's
 own classes on its `<i>` element, for example beside Font Awesome's `fa-solid fa-house`.
@@ -123,6 +128,32 @@ motion, because it tells them that something is still happening.
 | `icon-mask` | Draws the image in `--ab-icon-src` in the text color. |
 | `icon-flip` | Mirrors the icon in right-to-left pages. |
 | `icon-spin` | Turns the icon to show activity. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| `icon-spin` | The icon turns steadily, one turn every 800 ms (`--ab-duration-loop`) |
+| Everything else | An icon is still |
+
+A spinning icon keeps turning with reduced motion, because it reports that something is busy.
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-icon-filter`, `--ab-icon-stroke-cap`, `--ab-icon-stroke-join`, `--ab-icon-stroke-width` | Unset | The icon: its filter, line ends, line joins and line width |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put a word next to an icon, unless the icon is clear on its own, like search or close. | Leave people to guess what an icon-only button does. |
+| Give an icon-only button an `aria-label`. | Give a decorative icon a label. Hide it with `aria-hidden="true"`. |
+| Use one icon set across the product. | Mix outline and filled icons in one bar. |
 
 ## Accessibility
 

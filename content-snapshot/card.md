@@ -6,10 +6,10 @@ description: "Use a card to group related content such as a report summary, imag
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 17
+order: 47
 sourcePath: "docs/components/card.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "card"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Card
 
 Use a card to group related content such as a report summary, image, and actions.
+
+**Any screen.**
 
 ```html
 <article class="card">
@@ -30,6 +32,9 @@ Use a card to group related content such as a report summary, image, and actions
   </div>
 </article>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=card), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The [release card example](../../examples/documentation/reading.html#release-card) groups a status, text, and actions inside a reading page.
 
@@ -45,11 +50,48 @@ Element: `<article>`, `<section>`, `<div>`. JavaScript: none.
 | `card-title` | The heading |
 | `card-actions` | A row of controls at the end |
 | `card-xs`, `card-sm`, `card-md`, `card-lg`, `card-xl` | Size; `md` is the default |
+| `card-primary`, `card-secondary`, `card-accent`, `card-neutral`, `card-info`, `card-success`, `card-warning`, `card-error` | Makes the card a callout: a border of that color, a fill of it with `card-soft`, or a line of it with `card-outline` |
 | `card-soft` | Quiet fill |
 | `card-outline` | Border without a fill |
 
-`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border
-and a small shadow.
+`card-soft` is a quiet fill without a border; `card-outline` is a border without a fill. The default is the page color with a border.
+The line of an outline card is stronger, since it has only the line.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A card doesn't move. Buttons and links inside it move the way they always do |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-card-color` | none | A tint for the line, and for the fill of `card-soft`. The color classes set it |
+| `--ab-card-bg` | base 100 | The fill |
+| `--ab-card-border` | the border color, or the tint | The line around it |
+| `--ab-card-shadow` | none | A shadow under the card |
+| `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
+| `--ab-card-padding` | `20px` | The space inside |
+| `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
+| `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-card-depth` | Unset | The card: its shadow |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Give each card one clear action. | Fill a card with many links and buttons that do different things. |
+| Keep the cards of a grid the same shape, with their parts in the same order. | Put a card inside a card. |
+| Use `card-soft` or `card-outline` on busy pages to keep them calm. | Wrap a single line of text in a card. |
 
 ## Accessibility
 

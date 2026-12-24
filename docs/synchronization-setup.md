@@ -68,7 +68,7 @@ Delivery reads the private archive, verifies the successful Website preparation 
 
 After Core publishes a stable version, its npm workflow checks the coordinated package set and sends
 `abgin-npm-release` to this repository. The Website verifies the successful publishing job, the
-annotated signed Core tag, and the registry identities. It pins the seven public packages and generates
+annotated signed Core tag, and the registry identities. It pins every public package and generates
 the documentation from the same commit, then builds the Website, verifies the Pagefind index, and tests
 search in Chromium. The Website Bot opens one pull request per version after these checks pass. The
 proposal includes the package lock and documentation sources. Pagefind is rebuilt from those sources.

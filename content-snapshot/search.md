@@ -5,11 +5,11 @@ title: "Search field"
 description: "A search field is where people type to find something: a song, a setting, a page of your docs. It is a rounded capsule with a magnifying glass, as on iOS, and once there is text a small clear button appears at the end. It is a real search form, so pressing Enter submits it, and it works without JavaScript."
 kind: "component"
 category: "Components"
-group: "Optional presentation components"
-order: 41
+group: "Form controls"
+order: 38
 sourcePath: "docs/components/search.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "search"
 optional: true
@@ -20,8 +20,10 @@ A search field is where people type to find something: a song, a setting, a page
 capsule with a magnifying glass, as on iOS, and once there is text a small clear button appears at the end. It is a
 real search form, so pressing Enter submits it, and it works without JavaScript.
 
+**Any screen.**
+
 Import `@abgin/css/components/search.css` or `abgin/components/search.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
+stylesheet. For Glass, also import `@abgin/styles/glass/search.css`.
 
 ```html
 <form class="search" role="search" action="/search">
@@ -29,14 +31,12 @@ stylesheet. For Glass, also import `@abgin/css/glass/search.css`.
     <path d="M11 4.5a6.5 6.5 0 1 0 0 13a6.5 6.5 0 1 0 0-13M16 16l4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" />
   </svg>
   <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search" />
-  <button class="search-clear" type="reset" aria-label="Clear search">
-    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-      <circle cx="12" cy="12" r="10" fill="currentColor" />
-      <path d="M9 9l6 6M15 9l-6 6" stroke="var(--ab-color-base-100)" stroke-width="1.75" stroke-linecap="round" />
-    </svg>
-  </button>
+  <button class="search-clear" type="reset" aria-label="Clear search"></button>
 </form>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=search), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The clear button is a reset button, so it clears the field by itself. Keep the search input the only field in the
 form, so the reset clears nothing else.
@@ -68,8 +68,16 @@ form.addEventListener("reset", () => filter(""));
 | `search` | The capsule. Use it on a `<form role="search">`. |
 | `search-icon` | The magnifying glass at the start. |
 | `search-input` | The `<input type="search">`. Give it an accessible name with `aria-label`. |
-| `search-clear` | The clear button, a `<button type="reset">`. It shows only while there is text. |
+| `search-clear` | The clear button, a `<button type="reset">`. It shows only while there is text. Left empty, it draws the clear mark the input group shares; put an icon of yours inside for another. |
 | `search-xs`, `search-sm`, `search-md`, `search-lg`, `search-xl` | Height and text size from the control scale. `md` is the default. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Focus | The field shows its focus ring as a whole, fading in |
+| Type | The clear button appears at once |
+| Disabled | Faded, nothing answers the pointer |
 
 ## Customize it
 
@@ -78,6 +86,34 @@ form.addEventListener("reset", () => filter(""));
 | `--ab-search-bg` | a soft gray from the text color | The fill of the capsule |
 | `--ab-search-radius` | pill | The corners |
 | `--ab-search-height`, `--ab-search-font-size` | from the size | Height and text size |
+| `--ab-search-shadow` | none | A shadow under the capsule |
+| `--ab-search-border` | none, or the edge of the look | The line around the capsule |
+
+## Disabled
+
+Put `disabled` on the input, or on a fieldset around the form. The capsule fades, as on iOS, and the clear button goes
+away.
+
+```html
+<input class="search-input" type="search" aria-label="Search" disabled />
+```
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-search-focus-motion`, `--ab-search-press-motion` | Unset | The search: its motion when focused and motion when pressed |
+| `--ab-search-icon-filter`, `--ab-search-icon-ink` | Unset | The icon: its filter and letter color |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Put it where people look for it: at the top of a list, or in the bar. | Hide search behind an icon when finding things is the main task. |
+| Say what can be found in the placeholder: "Search songs". | Clear what people typed when nothing is found. |
 
 ## Accessibility
 
@@ -92,6 +128,6 @@ The magnifying glass is at the start and the clear button at the end, so they sw
 
 ## Standard and glass
 
-In Standard, the field is a soft gray capsule. With `data-appearance="glass"`, it becomes a glass bar on its own, like
+In Standard, the field is a soft gray capsule. With `data-style="glass"`, it becomes a glass bar on its own, like
 the search field at the bottom of iOS. Inside a glass bar or sidebar it draws no glass of its own, so there is never
 glass on glass.

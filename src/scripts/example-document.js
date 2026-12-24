@@ -9,7 +9,7 @@
   function applyPreferences(theme, appearance) {
     if (["auto", "light", "dark"].includes(theme)) root.dataset.theme = theme;
     if (!localAppearance && ["standard", "glass"].includes(appearance)) {
-      root.dataset.appearance = appearance;
+      root.dataset.style = appearance;
     }
   }
 
@@ -20,7 +20,7 @@
   // Full-example links can navigate within the frame. Use the same-origin parent preference before paint.
   try {
     const preferences = window.parent.document.documentElement.dataset;
-    applyPreferences(preferences.theme, preferences.appearance);
+    applyPreferences(preferences.theme, preferences.style);
   } catch {
     // Cross-origin parents cannot read or set the document's preferences.
   }

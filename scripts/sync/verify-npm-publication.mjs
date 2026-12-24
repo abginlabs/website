@@ -3,16 +3,17 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { coreRepository, coreRepositoryId } from "../repository-identity.mjs";
+import {
+  coreRepository,
+  coreRepositoryId,
+  publicPackages as packages,
+} from "../repository-identity.mjs";
 import { boundedRequest, discardResponse, githubApi, readGitHubJson } from "./github-rest.mjs";
 
 const coreApi = `${githubApi}/repos/${coreRepository}`;
 const npmRegistry = "https://registry.npmjs.org";
 const workflowId = 439709868;
 const workflowPath = ".github/workflows/npm-release.yml";
-const packages = ["abgin", "core", "css", "glass", "icons", "tailwind", "ui"].map(
-  (name) => "@abgin/" + name,
-);
 const oid = /^[a-f0-9]{40}$/;
 const integer = (value) => Number.isSafeInteger(value) && value > 0;
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");

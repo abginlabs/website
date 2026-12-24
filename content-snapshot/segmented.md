@@ -5,11 +5,11 @@ title: "Segmented control"
 description: "A segmented control lets people pick one option from a short set, with every option in view: Grid or List, Day, Week, or Month. The selected segment sits on a thumb that slides over when the choice changes. Use it to switch how content is shown. For moving between pages, use Tabs or links instead."
 kind: "component"
 category: "Components"
-group: "Optional presentation components"
-order: 42
+group: "Actions"
+order: 19
 sourcePath: "docs/components/segmented.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "segmented"
 optional: true
@@ -20,8 +20,10 @@ A segmented control lets people pick one option from a short set, with every opt
 Week, or Month. The selected segment sits on a thumb that slides over when the choice changes. Use it to switch how
 content is shown. For moving between pages, use [Tabs](tabs.md) or links instead.
 
+**Any screen.**
+
 Import `@abgin/css/components/segmented.css` or `abgin/components/segmented.css` alongside the tokens and base
-stylesheet. For Glass, also import `@abgin/css/glass/segmented.css`.
+stylesheet. For Glass, also import `@abgin/styles/glass/segmented.css`.
 
 ```html
 <fieldset class="segmented" aria-label="Show templates as">
@@ -30,6 +32,9 @@ stylesheet. For Glass, also import `@abgin/css/glass/segmented.css`.
   <label class="segmented-item"><input type="radio" name="view" value="board" />Board</label>
 </fieldset>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=segmented), with every color, size,
+and look, and its code for HTML, React, and Vue.
 
 It is a group of ordinary radio buttons, so it needs no JavaScript. The thumb moves with CSS, the arrow keys move the
 choice, and the value is sent with a form like any radio group. Listen for `change` on the fieldset to react in your
@@ -64,14 +69,49 @@ the thumb that color and the selected label its matching text color.
 | `segmented-primary`, `segmented-secondary`, `segmented-accent`, `segmented-neutral`, `segmented-info`, `segmented-success`, `segmented-warning`, `segmented-error` | The color of the thumb. |
 | `segmented-xs`, `segmented-sm`, `segmented-md`, `segmented-lg`, `segmented-xl` | Height and text size from the control scale. `md` is the default. |
 
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Pick another segment | The thumb stretches toward it, leading edge first, and the other edge catches up a moment later. In Glass it turns into a clear lens on the way and grows a little past the track |
+| Hold the selected segment | The thumb presses in a little. In Glass it lifts into a lens instead, taller than the track, and settles when you let go |
+| Hover | The label of a segment you could pick darkens |
+| Keyboard focus | A focus ring around the segment |
+| Disabled | Faded to `--ab-state-disabled-opacity`, nothing moves |
+
+With reduced motion the thumb jumps to the new segment, and it never presses in or grows.
+
 ## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-segmented-bg` | theme base 200 | The track |
-| `--ab-segmented-color`, `--ab-segmented-content` | base 100, text color | The thumb and the selected label |
-| `--ab-segmented-inset` | 2 px | Space between the track and the thumb |
+| `--ab-segmented-color`, `--ab-segmented-content` | base 100 (lighter than the track in dark), primary | The thumb and the selected label |
+| `--ab-segmented-inset` | `2px` | Space between the track and the thumb |
 | `--ab-segmented-radius` | pill | Corners of the track. The thumb follows, concentric. |
+| `--ab-segmented-lens-scale` | 1.3 | How much taller the thumb gets in Glass while it moves or you hold it. Its width grows half as much. `1` keeps it inside the track. |
+| `--ab-segmented-height` | `--ab-control-height-md` | How tall the track is. The size classes set it |
+| `--ab-segmented-padding` | `--ab-control-padding-md` | The space at each end of a label. The size classes set it |
+| `--ab-segmented-font-size` | `--ab-control-text-md` | The size of the labels. The size classes set it |
+| `--ab-segmented-shadow` | none | A shadow under the track |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-segmented-before-depth`, `--ab-segmented-before-face`, `--ab-segmented-before-fill`, `--ab-segmented-before-motion`, `--ab-segmented-before-scale`, `--ab-segmented-before-translate` | Unset | Its ::before part: its shadow, painted face, fill color, motion, scale and shift |
+| `--ab-segmented-item-ink`, `--ab-segmented-item-ink-shadow`, `--ab-segmented-item-tracking`, `--ab-segmented-item-weight` | Unset | The item: its letter color, letter shadow, letter spacing and font weight |
+| `--ab-segmented-motion` | Unset | The segmented: its motion |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it to switch between two to five views of the same thing. | Use it to send a form or to go to another page. |
+| Keep the labels short and about the same length. | Mix icons and words in one control. |
 
 ## Accessibility
 
@@ -89,6 +129,7 @@ slides the other way.
 
 ## Standard and glass
 
-In Standard, the track is a soft gray groove with a raised white thumb. With `data-appearance="glass"`, the track is a
-glass bar and the thumb a brighter lens inside it. Put the control on a glass toolbar or navbar and it draws no glass
-of its own, so there is never glass on glass.
+In Standard, the track is a soft gray groove with a raised white thumb. With `data-style="glass"`, the track is a
+glass bar and the thumb a brighter lens inside it. While the thumb moves, or while you hold it, it turns clear, gets a
+bright rim, and grows past the track; a colored thumb keeps some of its color. Put the control on a glass toolbar or
+navbar and it draws no glass of its own, so there is never glass on glass.

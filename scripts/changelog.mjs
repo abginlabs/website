@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { createMarkdownProcessor } from "@astrojs/markdown-remark";
 import { pinnedCoreUrl } from "./content-links.mjs";
-import { abginMarkdown, validateMarkdown } from "./content-markdown.mjs";
+import { abginMarkdown, unlinkRemovedFiles, validateMarkdown } from "./content-markdown.mjs";
 import { candidateStatus, gitObjectId, isFrameworkVersion } from "./content-source.mjs";
 
 const sourcePath = "CHANGELOG.md";
@@ -193,8 +193,12 @@ function parseStructure(tree, { sourceContext, contexts }) {
   for (const section of sections) {
     const release = section.release;
     const context = release?.context ?? (release?.version ? pinnedOnly : sourceContext);
-    if (context === pinnedOnly)
-      section.nodes.forEach((node) => pinHistoricalRoutes(node, sourcesByRoute));
+    if (context === pinnedOnly) {
+      section.nodes.forEach((node) => {
+        pinHistoricalRoutes(node, sourcesByRoute);
+        unlinkRemovedFiles(node, sourceContext.find);
+      });
+    }
     validate(section.nodes, context);
     section.nodes.slice(1).forEach((node) => visitHeadings(node, section));
   }
@@ -352,7 +356,9 @@ export async function verifyChangelogAdvancement(previous, proposed, frameworkVe
     ).length !== 1 ||
     after.completed.some(
       ({ title, version }) =>
-        !priorTitles.has(title) && isFrameworkVersion(version) && version !== frameworkVersion,
+        !priorTitles.has(title) &&
+        isFrameworkVersion(version) &&
+        version.localeCompare(frameworkVersion, "en", { numeric: true }) > 0,
     ) ||
     [...before.references].some(([id, reference]) => {
       const current = after.references.get(id);

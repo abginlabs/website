@@ -6,10 +6,10 @@ description: "Use menu styles for navigation links or for a list of application 
 kind: "component"
 category: "Components"
 group: "Navigation"
-order: 21
+order: 71
 sourcePath: "docs/components/menu.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "menu"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Menu
 
 Use menu styles for navigation links or for a list of application commands.
+
+**Any screen.**
 
 ```html
 <nav aria-label="Section">
@@ -32,6 +34,9 @@ Use menu styles for navigation links or for a list of application commands.
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=menu), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [reading example](../../examples/documentation/reading.html#menu) uses a native disclosure for a group of navigational links. Open it with Enter or Space.
 
 ## Classes
@@ -43,6 +48,19 @@ Element: `<ul>`, `<ul role="menu">`. JavaScript: optional (`@abgin/ui/menu`).
 | `menu` | Base class |
 | `menu-item` | A link, a native disclosure summary, or a command |
 | `menu-xs`, `menu-sm`, `menu-md`, `menu-lg`, `menu-xl` | Size; `md` is the default |
+| `menu-primary`, `menu-secondary`, `menu-accent`, `menu-neutral`, `menu-info`, `menu-success`, `menu-warning`, `menu-error` | Color of the current page or choice; `primary` is the default |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover an item | It tints under the pointer |
+| Press an item | It tints a little more. An item whose submenu is open stays tinted |
+| Open a group | The chevron flips. The items show at once |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+A menu that opens in a [dropdown](dropdown.md#how-it-moves) grows out of its button.
 
 ## Expandable navigation
 
@@ -113,6 +131,32 @@ A command menu has one Tab stop. Use ArrowUp and ArrowDown to move with wrapping
 Home and End to jump, and Enter or Space to activate an item. The arrow toward the inline end opens a submenu. Type the
 first letters of an item to move to it. Typeahead uses `aria-label` when present and otherwise matches the text.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-menu-color` | primary | The tint of the current item and the bar at its start. The color classes set it |
+| `--ab-menu-height` | `--ab-control-height-md` | The height of an item, a little less than a button's. The size classes set it |
+| `--ab-menu-padding` | `--ab-control-padding-md` | The space at each end of an item. The size classes set it |
+| `--ab-menu-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-menu-inset` | `6px` | The space between the edge of the menu and its items |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-menu-fill`, `--ab-menu-radius` | Unset | The menu: its fill color and corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a list of places to go, or of commands, in a panel. | Use it for actions on one thing. A [dropdown](dropdown.md) fits that. |
+| Mark the current page with `aria-current="page"`. | Nest more than two levels. |
+
 ## Accessibility
 
 - Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight.
@@ -131,6 +175,9 @@ Nested lists are indented toward the inline end. A closed disclosure points righ
 An open disclosure points down in both directions. Application submenu indicators point toward their opening side.
 
 ## Standard and glass
+
+In glass appearance, a menu that lies on the page itself gets the fill of a region, so its items can be read over
+artwork. In a card, a sidebar, or any other surface it has none.
 
 The list keeps its own content styles in both appearances. Inside a dropdown, drawer, or bar it uses that component’s
 surface.

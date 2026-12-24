@@ -14,13 +14,17 @@ import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
 import { candidateStatus, isFrameworkVersion, readSourceIdentities } from "./content-source.mjs";
-import { coreGitUrl, coreRepository, coreRepositoryId } from "./repository-identity.mjs";
+import {
+  coreGitUrl,
+  coreRepository,
+  coreRepositoryId,
+  publicPackages as registryNames,
+} from "./repository-identity.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
 const require = createRequire(import.meta.url);
 const scopedNames = ["@abgin/core", "@abgin/css", "@abgin/glass", "@abgin/tailwind", "@abgin/ui"];
 const legacyNames = [...scopedNames, "abgin"];
-const registryNames = ["@abgin/abgin", ...scopedNames, "@abgin/icons"].sort();
 const corePublicationWorkflowId = 439709868;
 const hasRegistryPublication = (lock) => Object.hasOwn(lock, "registryPublication");
 const packageNames = (lock) => (hasRegistryPublication(lock) ? registryNames : legacyNames);
@@ -313,7 +317,7 @@ function verifyRegistryPublication(installRoot, lock) {
   assert.deepEqual(
     receipt.packages.map(({ name }) => name).sort(),
     registryNames,
-    "The registry receipt must record all seven published packages",
+    `The registry receipt must record all ${registryNames.length} published packages`,
   );
   for (const { name, version, latest, integrity, tarball } of receipt.packages) {
     const basename = name.split("/")[1];

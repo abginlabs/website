@@ -1,7 +1,7 @@
 @import "@abgin/css/layers.css";
 @import "@abgin/css/components/tabs.css";
-@import "@abgin/css/glass/button.css";
-@import "@abgin/css/glass/tabs.css";
+@import "@abgin/styles/glass/button.css";
+@import "@abgin/styles/glass/tabs.css";
 
 .button-reference {
   margin-block-start: 2.4rem;

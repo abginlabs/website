@@ -24,7 +24,13 @@ const releaseStatuses = new Map([
   ["archived", packageReleaseStatuses],
 ]);
 const reservedExampleIds = new Set(["assets", "next", "quick-start"]);
-const metadataFiles = ["components", "classes", "tokens", "surfaces"];
+const metadataFiles = new Map([
+  ["components", "@abgin/css/components.json"],
+  ["classes", "@abgin/css/classes.json"],
+  ["tokens", "@abgin/css/tokens.json"],
+  ["surfaces", "@abgin/css/surfaces.json"],
+  ["styles", "@abgin/styles/styles.json"],
+]);
 
 function fields(value, required, optional = []) {
   return (
@@ -170,8 +176,13 @@ function readContextInputs(root, record) {
   const { packageRoots, installed, resolvePackage } = verifyPackageInstall(contextRoot, lock);
   const metadata = {};
   const metadataHashes = {};
-  for (const name of metadataFiles) {
-    const bytes = readFileSync(resolvePackage(`@abgin/css/${name}.json`));
+  for (const [name, specifier] of metadataFiles) {
+    // A private candidate has no styles package.
+    if (name === "styles" && !lock.packages["@abgin/styles"]) {
+      metadata.styles = { version: 1, designs: {} };
+      continue;
+    }
+    const bytes = readFileSync(resolvePackage(specifier));
     metadata[name] = JSON.parse(bytes);
     metadataHashes[name] = createHash("sha256").update(bytes).digest("hex");
   }

@@ -68,16 +68,16 @@ const {
         </code>
       </td>
     </tr>
-    {reference.stylesheets.glass && (
+    {reference.stylesheets.styles.map(({ label, entryPoint }) => (
       <tr>
-        <th scope="row">Glass stylesheet</th>
+        <th scope="row">{label} stylesheet</th>
         <td>
           <code class="code-inline" dir="ltr">
-            {reference.stylesheets.glass}
+            {entryPoint}
           </code>
         </td>
       </tr>
-    )}
+    ))}
     {!reference.bundled && (
       <tr>
         <th scope="row">Availability</th>

@@ -1,6 +1,6 @@
 @import "@abgin/css/components/accordion.css";
 @import "@abgin/css/components/tabs.css";
-@import "@abgin/css/glass/tabs.css";
+@import "@abgin/styles/glass/tabs.css";
 
 .canonical-example {
   min-inline-size: 0;

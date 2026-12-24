@@ -4,7 +4,7 @@
 }
 
 .optical-example-scene[data-demo-scrim] {
-  --ab-background-scrim: linear-gradient(90deg, transparent, rgb(15 31 50 / 40%));
+  --ab-background-scrim: linear-gradient(90deg, transparent, oklch(23.576% 0.04285 253.7 / 0.4));
 }
 
 .optical-example-scene > .background-content {
@@ -20,12 +20,19 @@
   white-space: normal;
 }
 
+/* In CSS Glass the clock's letters turn into glass over the picture. */
+.optical-example-clock {
+  margin-block: var(--ab-gap-related) 0;
+  color: oklch(100% 0 0);
+  text-align: center;
+}
+
 .optical-conditions {
-  margin-block-start: 0.75rem;
+  margin-block-start: var(--ab-gap-related);
 }
 
 .optical-conditions label {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
+  gap: var(--ab-gap-tight);
 }

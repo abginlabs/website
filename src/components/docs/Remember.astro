@@ -1,0 +1,17 @@
+---
+interface Props {
+  store: Map<string, string>;
+  name: string;
+  finish: (html: string) => string;
+}
+
+// Renders what is inside it the first time only. Later uses with the same name reuse that markup.
+const { store, name, finish } = Astro.props;
+let html = store.get(name);
+if (html === undefined) {
+  html = await Astro.slots.render("default");
+  store.set(name, html);
+}
+---
+
+<Fragment set:html={finish(html)} />

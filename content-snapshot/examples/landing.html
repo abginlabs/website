@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cove, shared notes for small teams</title>
+    <meta name="description" content="Cove keeps your team's notes, plans and decisions in one calm place." />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/footer.css" />
+    <link rel="stylesheet" href="@abgin/css/components/hero.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/rating.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stack.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/segmented.css" />
+    <link rel="stylesheet" href="./src/catalog/landing.css" />
+    <script type="module" src="./src/catalog/landing.ts"></script>
+  </head>
+  <body class="land">
+    <a class="visually-hidden land-skip" href="#main">Skip to content</a>
+
+    <header class="land-top">
+      <nav class="navbar navbar-floating" aria-label="Main">
+        <a class="navbar-brand" href="#main">
+          <span class="land-logo" aria-hidden="true"></span>
+          Cove
+        </a>
+        <button
+          type="button"
+          class="btn btn-ghost btn-square navbar-toggle"
+          popovertarget="site-links"
+          aria-label="Menu"
+        >
+          <span class="icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+        <ul class="navbar-items" id="site-links" popover>
+          <li><a class="navbar-link" href="#features">Features</a></li>
+          <li><a class="navbar-link" href="#how">How it works</a></li>
+          <li><a class="navbar-link" href="#pricing">Pricing</a></li>
+          <li><a class="navbar-link" href="#faq">Questions</a></li>
+        </ul>
+        <div class="navbar-end">
+          <button type="button" class="btn btn-ghost btn-square" id="dark" aria-pressed="false" aria-label="Dark mode">
+            <span class="icon" data-icon="moon" aria-hidden="true"></span>
+          </button>
+          <a class="btn btn-soft btn-primary" href="#start">Start free</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <section class="hero hero-lg" id="hero" aria-labelledby="hero-title">
+        <div class="hero-content">
+          <span class="badge badge-soft badge-primary">New: notes that work offline</span>
+          <h1 class="hero-title" id="hero-title">Notes your whole team can actually find.</h1>
+          <p class="hero-lead">
+            Cove keeps meeting notes, plans and decisions in one calm place. Write together, find anything in a second,
+            and stop asking where that thing was.
+          </p>
+          <div class="hero-actions stack stack-horizontal" id="stack">
+            <a class="btn btn-primary btn-lg" href="#start">Start free</a>
+            <a class="btn btn-lg" href="#how">See how it works</a>
+          </div>
+          <p class="land-note">Free for up to 5 people. No card needed.</p>
+        </div>
+
+        <div class="card hero-media land-preview" aria-hidden="true">
+          <div class="card-body">
+            <div class="land-preview-head">
+              <span class="land-dots"><span></span><span></span><span></span></span>
+              <span class="land-preview-title">Product team</span>
+            </div>
+            <ul class="list list-sm">
+              <li>
+                <div class="list-item">
+                  <span class="list-leading"><span class="avatar avatar-sm avatar-primary">MR</span></span>
+                  <span class="list-content">
+                    <span class="list-title">Weekly planning</span>
+                    <span class="list-subtitle">Mina is writing now</span>
+                  </span>
+                  <span class="list-trailing"><span class="badge badge-soft badge-success badge-sm">Live</span></span>
+                </div>
+              </li>
+              <li>
+                <div class="list-item">
+                  <span class="list-leading"><span class="avatar avatar-sm avatar-warning">DO</span></span>
+                  <span class="list-content">
+                    <span class="list-title">Launch checklist</span>
+                    <span class="list-subtitle">4 of 9 done</span>
+                  </span>
+                  <span class="list-trailing">Today</span>
+                </div>
+              </li>
+              <li>
+                <div class="list-item">
+                  <span class="list-leading"><span class="avatar avatar-sm avatar-info">LF</span></span>
+                  <span class="list-content">
+                    <span class="list-title">Customer interviews</span>
+                    <span class="list-subtitle">12 notes, 3 photos</span>
+                  </span>
+                  <span class="list-trailing">Mon</span>
+                </div>
+              </li>
+              <li>
+                <div class="list-item">
+                  <span class="list-leading"><span class="avatar avatar-sm avatar-accent">OH</span></span>
+                  <span class="list-content">
+                    <span class="list-title">Decisions log</span>
+                    <span class="list-subtitle">Pinned by Omar</span>
+                  </span>
+                  <span class="list-trailing">Fri</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="land-section" id="features" aria-labelledby="features-title">
+        <div class="land-head">
+          <p class="land-kicker">Why teams switch</p>
+          <h2 id="features-title">Everything in one place, nothing in the way</h2>
+          <p>The tools you need to write and decide together, and none of the clutter you don't.</p>
+        </div>
+        <ul class="land-grid">
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"><span class="icon" data-icon="people" aria-hidden="true"></span></span>
+              <h3 class="card-title">Write together</h3>
+              <p>See each other's edits as they happen. No more files called "final, really final".</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"
+                ><span class="icon" data-icon="search-thin" aria-hidden="true"></span
+              ></span>
+              <h3 class="card-title">Find anything</h3>
+              <p>Search reads titles, text and photos of whiteboards. Results show up while you type.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"><span class="icon" data-icon="airplane" aria-hidden="true"></span></span>
+              <h3 class="card-title">Works offline</h3>
+              <p>Keep writing on a plane. Cove syncs the moment you are back online.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"><span class="icon" data-icon="lock" aria-hidden="true"></span></span>
+              <h3 class="card-title">Private by default</h3>
+              <p>Only the people you invite can see a note. Share a link only when you choose to.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"><span class="icon" data-icon="bell" aria-hidden="true"></span></span>
+              <h3 class="card-title">Gentle reminders</h3>
+              <p>Turn any line into a task with a date, and Cove reminds the right person.</p>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <span class="land-feature-icon"><span class="icon" data-icon="folder" aria-hidden="true"></span></span>
+              <h3 class="card-title">Tidy spaces</h3>
+              <p>A space for each team or project, so nothing gets lost in one long list.</p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="land-section" id="how" aria-labelledby="how-title">
+        <div class="land-head">
+          <p class="land-kicker">How it works</p>
+          <h2 id="how-title">Up and running before your coffee cools</h2>
+        </div>
+        <ol class="land-steps">
+          <li>
+            <h3>Make a space</h3>
+            <p>Name it after your team or your project. Bring old notes along from a document or a folder.</p>
+          </li>
+          <li>
+            <h3>Invite your team</h3>
+            <p>Send one link. People join with their work email, and nobody needs a training session.</p>
+          </li>
+          <li>
+            <h3>Write and find</h3>
+            <p>Take notes in meetings, pin the decisions, and search when you need something again.</p>
+          </li>
+        </ol>
+      </section>
+
+      <section class="land-section" id="stories" aria-labelledby="stories-title">
+        <div class="land-head">
+          <p class="land-kicker">Stories</p>
+          <h2 id="stories-title">Teams that stopped losing things</h2>
+          <p class="land-score">
+            <meter class="rating rating-sm" id="rating" value="4.8" max="5" aria-label="Average rating">
+              4.8 out of 5
+            </meter>
+            4.8 from 2,300 cafés
+          </p>
+        </div>
+        <ul class="land-grid">
+          <li class="card">
+            <figure class="card-body land-quote">
+              <blockquote>
+                <p>
+                  "We used to spend the first ten minutes of every meeting looking for last week's notes. Not anymore."
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar avatar-md avatar-secondary" aria-hidden="true">PN</span>
+                <span><strong>Priya Nair</strong><br />Studio lead, Paper Lantern</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="card">
+            <figure class="card-body land-quote">
+              <blockquote>
+                <p>"Offline notes sold it for us. Half our team writes on trains, and nothing ever goes missing."</p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar avatar-md avatar-success" aria-hidden="true">KS</span>
+                <span><strong>Kenji Sato</strong><br />Operations, Greenline Bikes</span>
+              </figcaption>
+            </figure>
+          </li>
+          <li class="card">
+            <figure class="card-body land-quote">
+              <blockquote>
+                <p>"It's the first notes app our clients actually open. The search alone is worth it."</p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar avatar-md avatar-info" aria-hidden="true">SR</span>
+                <span><strong>Sofia Rossi</strong><br />Founder, Fieldnote</span>
+              </figcaption>
+            </figure>
+          </li>
+        </ul>
+      </section>
+
+      <section class="land-section" id="pricing" aria-labelledby="pricing-title">
+        <div class="land-head">
+          <p class="land-kicker">Pricing</p>
+          <h2 id="pricing-title">Simple prices that grow with you</h2>
+          <fieldset class="segmented" aria-label="Billing" id="billing">
+            <label class="segmented-item"><input type="radio" name="billing" value="monthly" checked />Monthly</label>
+            <label class="segmented-item"><input type="radio" name="billing" value="yearly" />Yearly, save 20%</label>
+          </fieldset>
+        </div>
+        <ul class="land-plans">
+          <li class="card">
+            <div class="card-body">
+              <h3 class="card-title">Free</h3>
+              <p class="land-plan-for">For small teams trying Cove out.</p>
+              <p class="land-price"><span data-monthly="0" data-yearly="0">$0</span></p>
+              <p class="land-per">Free forever, up to 5 people</p>
+              <ul class="land-checks">
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>3 spaces</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Search and offline notes</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>30 days of history</li>
+              </ul>
+              <a class="btn btn-block" href="#start">Start free</a>
+            </div>
+          </li>
+          <li class="card land-plan-best">
+            <div class="card-body">
+              <div class="stack stack-horizontal stack-sm">
+                <h3 class="card-title">Team</h3>
+                <span class="stack-spacer"></span>
+                <span class="badge badge-primary badge-sm">Most popular</span>
+              </div>
+              <p class="land-plan-for">For teams that live in their notes.</p>
+              <p class="land-price"><span data-monthly="6" data-yearly="5">$6</span></p>
+              <p class="land-per" data-per>Per person, each month</p>
+              <ul class="land-checks">
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Unlimited spaces</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Tasks and reminders</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Full history</li>
+              </ul>
+              <a class="btn btn-primary btn-block" href="#start">Try Team free for 14 days</a>
+            </div>
+          </li>
+          <li class="card">
+            <div class="card-body">
+              <h3 class="card-title">Business</h3>
+              <p class="land-plan-for">For companies with many teams.</p>
+              <p class="land-price"><span data-monthly="12" data-yearly="10">$12</span></p>
+              <p class="land-per" data-per>Per person, each month</p>
+              <ul class="land-checks">
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Everything in Team</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Single sign-on</li>
+                <li><span class="icon" data-icon="check" aria-hidden="true"></span>Help from a real person</li>
+              </ul>
+              <a class="btn btn-block" href="#start">Talk to us</a>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="land-section land-narrow" id="faq" aria-labelledby="faq-title">
+        <div class="land-head">
+          <p class="land-kicker">Questions</p>
+          <h2 id="faq-title">Good to know</h2>
+        </div>
+        <div class="accordion">
+          <details class="accordion-item" name="faq" open>
+            <summary>Can I bring my old notes?</summary>
+            <p>Yes. Import documents, Markdown files or a whole folder, and Cove keeps their headings and lists.</p>
+          </details>
+          <details class="accordion-item" name="faq">
+            <summary>What happens when we pass 5 people on Free?</summary>
+            <p>Nothing breaks. We ask you to pick a plan, and your notes stay where they are while you decide.</p>
+          </details>
+          <details class="accordion-item" name="faq">
+            <summary>Can I cancel any time?</summary>
+            <p>Any time, from Settings. You can download everything you wrote before you go.</p>
+          </details>
+          <details class="accordion-item" name="faq">
+            <summary>Where are our notes stored?</summary>
+            <p>In data centers in the region you choose when you make your first space.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="land-section" id="start" aria-labelledby="start-title">
+        <div class="card card-soft card-primary land-cta">
+          <div class="card-body">
+            <h2 id="start-title">Give your team a calmer place to write</h2>
+            <p>Start free today. It takes about a minute.</p>
+            <form class="join land-signup" id="signup">
+              <label class="visually-hidden" for="signup-email">Work email</label>
+              <input
+                class="input join-item"
+                id="signup-email"
+                name="email"
+                type="email"
+                placeholder="you@company.com"
+                autocomplete="email"
+                required
+              />
+              <button class="btn btn-primary join-item">Start free</button>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer land-footer" id="footer">
+      <div class="footer-brand">
+        <a href="#main"><span class="land-logo" aria-hidden="true"></span>Cove</a>
+        <p>Shared notes for small teams.</p>
+      </div>
+      <nav class="footer-nav" aria-label="Footer">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">Questions</a></li>
+        </ul>
+      </nav>
+      <div class="footer-bottom">
+        <small>A sample page made with Abgin.</small>
+        <fieldset class="segmented segmented-sm" aria-label="Look" id="look">
+          <label class="segmented-item"><input type="radio" name="look" value="standard" checked />Standard</label>
+          <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
+        </fieldset>
+      </div>
+    </footer>
+  </body>
+</html>

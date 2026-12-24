@@ -6,10 +6,10 @@ description: "Use a navbar for a site’s brand, main links, and actions. Mark t
 kind: "component"
 category: "Components"
 group: "Navigation"
-order: 22
+order: 72
 sourcePath: "docs/components/navbar.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "navbar"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Navbar
 
 Use a navbar for a site’s brand, main links, and actions. Mark the current page from your application.
+
+**Any screen.**
 
 ```html
 <nav class="navbar" aria-label="Main">
@@ -31,6 +33,9 @@ Use a navbar for a site’s brand, main links, and actions. Mark the current pag
   </div>
 </nav>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=navbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The [Background and Navbar example](../../examples/documentation/optical.html#navbar) shows a Standard bar, CSS Glass, and explicit optical rendering over a declared image.
 
@@ -52,6 +57,21 @@ Element: `<nav>`, `<header>`. JavaScript: none.
 
 Children wrap when there is no room. `navbar-end` is pushed to the end; everything else keeps its order.
 
+## A mega menu
+
+A big site can show its pages in groups, in a wide panel that opens under the bar: see the [mega menu](navbar-mega.md),
+a stylesheet of its own, so a plain bar doesn't carry it.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover a link | It tints |
+| Press a link | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+
+The bar itself stays where it is. On narrow screens the list that opens from the button shows at once.
+
 ## Responsive
 
 The bar is a size container. Below 40rem of its own width:
@@ -64,10 +84,29 @@ The bar is a size container. Below 40rem of its own width:
 `navbar-sticky` sticks to the top of its scroll container. To pin a bar to the viewport, set `position: fixed` and
 reserve space for it in your layout.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-navbar-height` | a control height plus `16px` | The least height. The size classes set it |
+| `--ab-navbar-gap` | `--ab-gap-group` (16px) | The space between the groups |
+| `--ab-navbar-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-navbar-border` | the border color | The line under it |
+| `--ab-navbar-shadow` | `--ab-elevation-2` | The shadow |
+| `--ab-navbar-radius` | `0` | The corners. `navbar-floating` rounds them |
+| `--ab-navbar-current` | primary, deep enough to read | The link of the current page and its line |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep it to about five main links. | Put every page of the site in the bar. |
+| Show where people are with `aria-current="page"`. | Show a row of links that runs off a phone screen. Move them into a [drawer](drawer.md), or use a [tab bar](tabbar.md). |
+
 ## Accessibility
 
 - Give the `<nav>` a distinct name with `aria-label`. A page-level `<header>` can surround it as the banner.
-- Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight.
+- Set `aria-current="page"` on the current link. The style distinguishes it with a line and a heavier font weight besides the color.
 - Use a native list of links for site navigation. `role="menubar"` is reserved for application commands.
 - Links have a minimum height of 24 px, which increases to 44 px for coarse pointers. Add a skip link before the bar at
   the page level.

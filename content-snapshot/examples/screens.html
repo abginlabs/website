@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Phone app screens with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/refresh.css" />
+    <link rel="stylesheet" href="@abgin/css/components/screen.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/tabbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/vivid.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/screens.css" />
+    <script type="module" src="./src/catalog/screens.ts"></script>
+  </head>
+  <body class="screens-example-page">
+    <section class="screen" id="trips" aria-labelledby="trips-title">
+      <header class="appbar">
+        <h1 class="appbar-title" id="trips-title">Trips</h1>
+        <!-- The first screen has no back button: an arrow here would read as a step back inside the app. -->
+        <div class="appbar-trailing">
+          <a class="btn btn-soft btn-circle" href="./index.html" aria-label="All examples">
+            <span class="icon" data-icon="grid" aria-hidden="true"></span>
+          </a>
+        </div>
+      </header>
+      <div class="screens-example-body refresh" id="refresh">
+        <div class="refresh-indicator" aria-hidden="true"></div>
+        <h2 class="appbar-large-title" aria-hidden="true">Trips</h2>
+        <p>
+          Tap a trip and its card grows into the trip. Tap a saved place and it slides in from the side. To go back, use
+          the button at the top, the browser's back button, or on a phone swipe from the left edge. Pull the screen down
+          to check for new trips.
+        </p>
+        <div class="screens-example-cards">
+          <a class="card screen-zoom screens-example-trip screens-example-lisbon" href="#trip" data-trip="lisbon">
+            <div class="card-body">
+              <h3 class="card-title">Lisbon</h3>
+              <p>3 days in May</p>
+            </div>
+          </a>
+          <a class="card screen-zoom screens-example-trip screens-example-kyoto" href="#trip" data-trip="kyoto">
+            <div class="card-body">
+              <h3 class="card-title">Kyoto</h3>
+              <p>5 days in April</p>
+            </div>
+          </a>
+          <a class="card screen-zoom screens-example-trip screens-example-iceland" href="#trip" data-trip="iceland">
+            <div class="card-body">
+              <h3 class="card-title">Iceland</h3>
+              <p>A week in September</p>
+            </div>
+          </a>
+        </div>
+        <section class="list-section" aria-labelledby="saved-title">
+          <h2 class="list-header" id="saved-title">Saved places</h2>
+          <ul class="list">
+            <li>
+              <a class="list-item" href="#place" data-place="Time Out Market"
+                ><span class="list-content"
+                  ><span class="list-title">Time Out Market</span
+                  ><span class="list-subtitle">Food hall, Lisbon</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#place" data-place="Fushimi Inari"
+                ><span class="list-content"
+                  ><span class="list-title">Fushimi Inari</span><span class="list-subtitle">Shrine, Kyoto</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+            <li>
+              <a class="list-item" href="#place" data-place="Sky Lagoon"
+                ><span class="list-content"
+                  ><span class="list-title">Sky Lagoon</span
+                  ><span class="list-subtitle">Hot spring, Reykjavík</span></span
+                ><span class="list-chevron" aria-hidden="true"></span
+              ></a>
+            </li>
+          </ul>
+        </section>
+        <p class="screens-example-status">
+          <span id="refresh-status" role="status">Pull down to check for new trips.</span>
+          <button type="button" class="btn btn-sm btn-ghost" id="refresh-now">Check now</button>
+        </p>
+      </div>
+    </section>
+
+    <section class="screen" id="trip" aria-labelledby="trip-title">
+      <header class="appbar">
+        <div class="appbar-leading">
+          <a class="btn btn-soft btn-circle screen-back" href="#trips" aria-label="Trips">
+            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+          </a>
+        </div>
+        <h1 class="appbar-title" id="trip-title">Lisbon</h1>
+      </header>
+      <div class="screens-example-hero" aria-hidden="true"></div>
+      <div class="screens-example-body">
+        <h2 class="appbar-large-title" aria-hidden="true" id="trip-heading">Lisbon</h2>
+        <p id="trip-text">Tiled streets, custard tarts, and the yellow tram up the hill.</p>
+        <ul class="list" aria-label="Days">
+          <li>
+            <a class="list-item" href="#day" data-day="1"
+              ><span class="list-content"><span class="list-title">Day 1</span></span
+              ><span class="list-chevron" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a class="list-item" href="#day" data-day="2"
+              ><span class="list-content"><span class="list-title">Day 2</span></span
+              ><span class="list-chevron" aria-hidden="true"></span
+            ></a>
+          </li>
+          <li>
+            <a class="list-item" href="#day" data-day="3"
+              ><span class="list-content"><span class="list-title">Day 3</span></span
+              ><span class="list-chevron" aria-hidden="true"></span
+            ></a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="screen" id="day" aria-labelledby="day-title">
+      <header class="appbar">
+        <div class="appbar-leading">
+          <a class="btn btn-soft btn-circle screen-back" href="#trip" aria-label="Trip">
+            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+          </a>
+        </div>
+        <h1 class="appbar-title" id="day-title">Day 1</h1>
+      </header>
+      <div class="screens-example-body">
+        <p id="day-text">Breakfast by the river, then the castle before the crowds.</p>
+        <p>
+          Two screens deep now. The link below goes straight back to the trips, past the trip, the way a tab does when
+          you tap it again.
+        </p>
+        <p><a class="link" href="#trips">All trips</a></p>
+      </div>
+    </section>
+
+    <section class="screen" id="place" aria-labelledby="place-title">
+      <header class="appbar">
+        <div class="appbar-leading">
+          <a class="btn btn-soft btn-circle screen-back" href="#trips" aria-label="Trips">
+            <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
+          </a>
+        </div>
+        <h1 class="appbar-title" id="place-title">Place</h1>
+      </header>
+      <div class="screens-example-body">
+        <p>Saved for later. Open it in your maps app when you are there.</p>
+      </div>
+    </section>
+
+    <section class="screen" id="settings" aria-labelledby="settings-title">
+      <header class="appbar">
+        <h1 class="appbar-title" id="settings-title">Settings</h1>
+      </header>
+      <div class="screens-example-body">
+        <h2 class="appbar-large-title" aria-hidden="true">Settings</h2>
+        <p>The tab bar switched to this screen with a fade instead of a slide. Try the moves in each look:</p>
+        <div class="example-row" role="group" aria-label="Design">
+          <button type="button" class="btn btn-outline" data-style-choice="standard" aria-pressed="true">
+            Standard
+          </button>
+          <button type="button" class="btn btn-outline" data-style-choice="glass" aria-pressed="false">Glass</button>
+        </div>
+        <div class="example-row" role="group" aria-label="Direction">
+          <button type="button" class="btn btn-outline" data-direction-choice="ltr" aria-pressed="true">
+            Left to right
+          </button>
+          <button type="button" class="btn btn-outline" data-direction-choice="rtl" aria-pressed="false">
+            Right to left
+          </button>
+        </div>
+        <div class="example-row" role="group" aria-label="Motion">
+          <button type="button" class="btn btn-outline" data-motion-choice="full" aria-pressed="true">
+            Full motion
+          </button>
+          <button type="button" class="btn btn-outline" data-motion-choice="reduced" aria-pressed="false">
+            Reduced motion
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <div id="tabbar" class="tabbar-dock tabbar-fixed" data-material="vivid">
+      <nav class="tabbar" aria-label="Main">
+        <a class="tabbar-item" href="#trips" aria-current="page">
+          <span class="icon" data-icon="home" aria-hidden="true"></span>
+          <span class="tabbar-label">Trips</span>
+        </a>
+        <a class="tabbar-item" href="#settings">
+          <span class="icon" data-icon="gear" aria-hidden="true"></span>
+          <span class="tabbar-label">Settings</span>
+        </a>
+      </nav>
+    </div>
+  </body>
+</html>

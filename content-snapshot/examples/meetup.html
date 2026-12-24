@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>An event page with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/themes/sadaf.css" />
+    <link rel="stylesheet" href="@abgin/css/themes/nilufar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chat.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/countdown.css" />
+    <link rel="stylesheet" href="@abgin/css/components/cutout.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
+    <link rel="stylesheet" href="@abgin/css/components/look-switch.css" />
+    <link rel="stylesheet" href="@abgin/css/components/navbar-mega.css" />
+    <link rel="stylesheet" href="@abgin/css/components/status.css" />
+    <link rel="stylesheet" href="@abgin/css/components/status-motion.css" />
+    <link rel="stylesheet" href="@abgin/css/components/swap.css" />
+    <link rel="stylesheet" href="./src/catalog.css" />
+    <link rel="stylesheet" href="./src/catalog/meetup.css" />
+    <script type="module" src="./src/catalog/meetup.ts"></script>
+  </head>
+  <body>
+    <header>
+      <nav class="navbar" aria-label="Main">
+        <a class="navbar-brand" href="#start">Web Meetup</a>
+        <button
+          type="button"
+          class="btn btn-ghost btn-square navbar-toggle"
+          popovertarget="event-links"
+          aria-label="Menu"
+        >
+          <span class="icon" data-icon="menu" aria-hidden="true"></span>
+        </button>
+        <ul class="navbar-items" id="event-links" popover>
+          <li>
+            <button type="button" class="navbar-link navbar-mega" popovertarget="program">Program</button>
+            <div class="navbar-mega-panel" popover id="program">
+              <section class="navbar-mega-group" aria-labelledby="program-talks">
+                <h2 class="navbar-mega-title" id="program-talks">Talks</h2>
+                <ul class="navbar-mega-list">
+                  <li>
+                    <a class="navbar-mega-link" href="#people">
+                      Speakers <span class="navbar-mega-note">Who is on stage tonight</span>
+                    </a>
+                  </li>
+                  <li>
+                    <a class="navbar-mega-link" href="#questions">
+                      Questions <span class="navbar-mega-note">Ask before the talks</span>
+                    </a>
+                  </li>
+                </ul>
+              </section>
+              <section class="navbar-mega-group" aria-labelledby="program-visit">
+                <h2 class="navbar-mega-title" id="program-visit">Visit</h2>
+                <ul class="navbar-mega-list">
+                  <li>
+                    <a class="navbar-mega-link" href="#place">
+                      The place <span class="navbar-mega-note">A garden hall by the river</span>
+                    </a>
+                  </li>
+                  <li><a class="navbar-mega-link" href="#look-section">Your look</a></li>
+                </ul>
+              </section>
+            </div>
+          </li>
+          <li><a class="navbar-link" href="#questions">Questions</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+      <p><a class="link" href="./index.html">All examples</a></p>
+      <h1>Web Meetup, a spring evening</h1>
+
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">The doors open in</h2>
+        <div class="countdown" id="countdown" role="timer" aria-label="The doors open in" data-countdown-to="">
+          <span class="countdown-unit" data-unit="days">
+            <span class="countdown-value"></span><span class="countdown-label">days</span>
+          </span>
+          <span class="countdown-unit" data-unit="hours">
+            <span class="countdown-value"></span><span class="countdown-label">hours</span>
+          </span>
+          <span class="countdown-unit" data-unit="minutes">
+            <span class="countdown-value"></span><span class="countdown-label">minutes</span>
+          </span>
+          <span class="countdown-unit" data-unit="seconds">
+            <span class="countdown-value"></span><span class="countdown-label">seconds</span>
+          </span>
+        </div>
+        <div class="example-row">
+          <label class="btn btn-primary">
+            <input type="checkbox" name="going" aria-label="I'm going" />
+            <span class="swap" aria-hidden="true"><span>I'm going</span><span>Going</span></span>
+          </label>
+          <label class="btn btn-circle btn-ghost" id="remind">
+            <input type="checkbox" name="remind" aria-label="Remind me" />
+            <span class="swap" aria-hidden="true"
+              ><span data-icon="bell"></span><span data-icon="bell-bold"></span
+            ></span>
+          </label>
+        </div>
+      </section>
+
+      <section id="place" aria-labelledby="place-title">
+        <h2 id="place-title">The place</h2>
+        <p>A garden hall by the river, with tea at the door.</p>
+        <ul class="meetup-pictures" aria-label="Pictures of the place">
+          <li><span class="cutout cutout-arch meetup-hall" role="img" aria-label="The hall at dusk"></span></li>
+          <li><span class="cutout cutout-squircle meetup-garden" role="img" aria-label="The garden"></span></li>
+          <li><span class="cutout cutout-blob meetup-river" role="img" aria-label="The river at night"></span></li>
+        </ul>
+      </section>
+
+      <section id="people" aria-labelledby="people-title">
+        <h2 id="people-title">Speakers</h2>
+        <ul class="meetup-people">
+          <li>
+            <span class="indicator indicator-circle indicator-bottom">
+              <span class="avatar" role="img" aria-label="Sara Ahmadi">SA</span>
+              <span class="indicator-item status status-busy" aria-hidden="true"></span>
+            </span>
+            <span class="meetup-person"
+              >Sara Ahmadi
+              <small><span class="status status-error status-ping" aria-hidden="true"></span> On stage now</small></span
+            >
+          </li>
+          <li>
+            <span class="indicator indicator-circle indicator-bottom">
+              <span class="avatar" role="img" aria-label="Arash Karimi">AK</span>
+              <span class="indicator-item status status-online" aria-hidden="true"></span>
+            </span>
+            <span class="meetup-person">Arash Karimi <small>Here</small></span>
+          </li>
+          <li>
+            <span class="indicator indicator-circle indicator-bottom">
+              <span class="avatar" role="img" aria-label="Mina Rahimi">MR</span>
+              <span class="indicator-item status status-away" aria-hidden="true"></span>
+            </span>
+            <span class="meetup-person">Mina Rahimi <small>On the way</small></span>
+          </li>
+          <li>
+            <span class="indicator indicator-circle indicator-bottom">
+              <span class="avatar" role="img" aria-label="Nima Jafari">NJ</span>
+              <span class="indicator-item status status-offline" aria-hidden="true"></span>
+            </span>
+            <span class="meetup-person">Nima Jafari <small>Not here yet</small></span>
+          </li>
+        </ul>
+      </section>
+
+      <section id="questions" aria-labelledby="questions-title">
+        <h2 id="questions-title">Questions before the talks</h2>
+        <ol class="chat" aria-label="Questions to the organizers">
+          <li class="chat-group">
+            <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Leila Moradi">LM</span>
+            <div class="chat-stack">
+              <p class="chat-meta">
+                <span class="chat-name">Leila</span> <time class="chat-time" datetime="17:02">17:02</time>
+              </p>
+              <p class="chat-bubble">Will the slides be online after the talks?</p>
+            </div>
+          </li>
+          <li class="chat-group chat-mine">
+            <div class="chat-stack">
+              <p class="chat-meta"><time class="chat-time" datetime="17:04">17:04</time></p>
+              <p class="chat-bubble">Yes, on this page, the same evening.</p>
+              <p class="chat-bubble">With the code of each talk.</p>
+            </div>
+          </li>
+          <li class="chat-group">
+            <span class="avatar avatar-sm chat-avatar" role="img" aria-label="Omid Tavakoli">OT</span>
+            <div class="chat-stack">
+              <p class="chat-meta">
+                <span class="chat-name">Omid</span> <time class="chat-time" datetime="17:09">17:09</time>
+              </p>
+              <p class="chat-bubble">Is there a place to leave a bike?</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section id="look-section" aria-labelledby="look-title">
+        <h2 id="look-title">Your look</h2>
+        <form class="look-switch" id="look" aria-label="Look">
+          <fieldset class="field" data-look="style">
+            <legend class="field-label">Style</legend>
+            <div class="chip-group">
+              <label class="chip"><input type="radio" name="style" value="standard" /> Standard</label>
+              <label class="chip"><input type="radio" name="style" value="glass" /> Glass</label>
+            </div>
+          </fieldset>
+          <fieldset class="field" data-look="colors">
+            <legend class="field-label">Colors</legend>
+            <div class="chip-group">
+              <label class="chip">
+                <input type="radio" name="colors" value="own" /> <span class="look-switch-swatch"></span> Abgineh
+              </label>
+              <label class="chip">
+                <input type="radio" name="colors" value="sadaf" /> <span class="look-switch-swatch"></span> Sadaf
+              </label>
+              <label class="chip">
+                <input type="radio" name="colors" value="nilufar" /> <span class="look-switch-swatch"></span> Nilufar
+              </label>
+            </div>
+          </fieldset>
+          <fieldset class="field">
+            <legend class="field-label">Light or dark</legend>
+            <div class="look-switch-mode">
+              <button
+                type="button"
+                class="btn btn-circle btn-ghost"
+                aria-pressed="false"
+                aria-label="Dark"
+                data-look="dark"
+              >
+                <span class="swap swap-theme" aria-hidden="true"
+                  ><span data-icon="sun"></span><span data-icon="moon"></span
+                ></span>
+              </button>
+              <label class="field-inline">
+                <input class="toggle" type="checkbox" role="switch" switch data-look="system" />
+                <span class="field-label">Same as the device</span>
+              </label>
+            </div>
+          </fieldset>
+        </form>
+      </section>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Component playground</title>
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="./src/catalog/playground.css" />
+    <script type="module" src="./src/catalog/playground.ts"></script>
+  </head>
+  <body>
+    <main id="playground">
+      <header id="top">
+        <h1 id="title">Playground</h1>
+        <div class="field" id="pick">
+          <label class="field-label" for="component">Component</label>
+          <select class="select select-sm" id="component"></select>
+        </div>
+      </header>
+
+      <div id="view" role="group" aria-label="Preview">
+        <fieldset class="segmented segmented-sm" aria-label="Look">
+          <label class="segmented-item"><input type="radio" name="look" value="standard" checked />Standard</label>
+          <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
+        </fieldset>
+        <fieldset class="segmented segmented-sm" aria-label="Theme">
+          <label class="segmented-item"><input type="radio" name="theme" value="light" checked />Light</label>
+          <label class="segmented-item"><input type="radio" name="theme" value="dark" />Dark</label>
+        </fieldset>
+        <fieldset class="segmented segmented-sm" aria-label="Direction">
+          <label class="segmented-item"><input type="radio" name="dir" value="ltr" checked />Left to right</label>
+          <label class="segmented-item"><input type="radio" name="dir" value="rtl" />Right to left</label>
+        </fieldset>
+        <fieldset class="segmented segmented-sm" aria-label="Width">
+          <label class="segmented-item"><input type="radio" name="width" value="wide" checked />Wide</label>
+          <label class="segmented-item"><input type="radio" name="width" value="phone" />Phone</label>
+        </fieldset>
+      </div>
+
+      <p id="hint" hidden></p>
+      <div id="frame"></div>
+
+      <form id="options" aria-label="Options"></form>
+
+      <section id="code" aria-labelledby="code-title">
+        <div id="code-bar">
+          <h2 id="code-title">Code</h2>
+          <fieldset class="segmented segmented-sm" aria-label="Code for">
+            <label class="segmented-item"><input type="radio" name="code" value="html" checked />HTML</label>
+            <label class="segmented-item"><input type="radio" name="code" value="react" />React</label>
+            <label class="segmented-item"><input type="radio" name="code" value="vue" />Vue</label>
+            <label class="segmented-item"><input type="radio" name="code" value="css" />CSS</label>
+          </fieldset>
+          <button type="button" class="btn btn-sm" data-copy-from="snippet" data-copy-status="copied">Copy</button>
+          <span id="copied" role="status"></span>
+        </div>
+        <figure class="code-block">
+          <pre class="code-scroll" dir="ltr" tabindex="0" aria-labelledby="code-title"><code id="snippet"></code></pre>
+        </figure>
+        <p id="setup"></p>
+      </section>
+
+      <section id="tokens" aria-labelledby="tokens-title">
+        <h2 id="tokens-title">Tokens</h2>
+        <p id="tokens-intro">
+          These custom properties change the component. Type a value to try one; the CSS tab shows what to add to your
+          stylesheet.
+        </p>
+        <div class="table-scroll" role="region" aria-labelledby="tokens-title" tabindex="0">
+          <table class="table table-sm">
+            <thead>
+              <tr>
+                <th scope="col">Token</th>
+                <th scope="col">Default</th>
+                <th scope="col">Your value</th>
+              </tr>
+            </thead>
+            <tbody id="token-rows"></tbody>
+          </table>
+        </div>
+        <button type="button" class="btn btn-sm" id="reset">Reset the tokens</button>
+      </section>
+    </main>
+  </body>
+</html>

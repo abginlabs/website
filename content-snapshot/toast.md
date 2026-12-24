@@ -6,10 +6,10 @@ description: "Use a toast for a brief notification that appears above the page w
 kind: "component"
 category: "Components"
 group: "Feedback"
-order: 29
+order: 92
 sourcePath: "docs/components/toast.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "toast"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Toast
 
 Use a toast for a brief notification that appears above the page without interrupting the current task.
+
+**Any screen.**
 
 ```js
 import { createToaster } from "@abgin/ui/toast";
@@ -46,6 +48,9 @@ The toaster generates the DOM below. Applications can style these elements.
 </section>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=toast), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 Use the [task feedback example](../../examples/documentation/feedback.html#toast) to see completion posted to a local toaster without moving focus.
 
 ## Classes
@@ -58,9 +63,19 @@ Element: `<div> in a live region`. JavaScript: required (`@abgin/ui/toast`).
 | `toast-region` | Where toasts are; created by the script |
 | `toast-body` | Title and message |
 | `toast-primary`, `toast-secondary`, `toast-accent`, `toast-neutral`, `toast-info`, `toast-success`, `toast-warning`, `toast-error` | Semantic color; `neutral` is the default |
+| `toast-xs`, `toast-sm`, `toast-md`, `toast-lg`, `toast-xl` | Size of the text and the padding; `md` is the default |
 
 Use an [alert](alert.md) for feedback tied to a section and a [modal](modal.md) when the user must respond before
 proceeding.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Appears | It fades in and rises a little into place |
+| Goes away | It disappears at once, when you dismiss it or its time is up |
+
+With reduced motion it appears at once.
 
 ## JavaScript
 
@@ -86,6 +101,31 @@ proceeding.
 `show()` returns `{ element, closed, close() }`. `shown` and `waiting` give the visible and queued counts. `clear()`
 closes visible and queued toasts. Disposing the scope removes the toaster and its resources. Toast styles depend on
 [button](button.md) styles, and class selection includes that dependency.
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-toast-color` | the strong border color | The color. The color classes set it |
+| `--ab-toast-text` | the color, deep enough to read | The stripe at the start and the status mark |
+| `--ab-toast-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-toast-fg` | the text color | The text |
+| `--ab-toast-border` | the border color | The line around it |
+| `--ab-toast-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-toast-radius` | `--ab-radius-control` | The corners |
+| `--ab-toast-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+| `--ab-toast-padding-block` | `12px` | The space above and below the text |
+| `--ab-toast-padding-start`, `--ab-toast-padding-end` | `16px`, `8px` | The space at the start and the end. The end is smaller because the close button has room of its own |
+| `--ab-toast-gap` | `--ab-gap-related` (8px) | The space between toasts in a stack |
+| `--ab-toast-inset` | `16px`, or the safe area | The distance from the edges of the screen |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use a toast to confirm what just happened: "Message sent". | Put an error that needs action in a toast that goes away. Use an [alert](alert.md). |
+| Add Undo when the action can be taken back. | Show several toasts at once for one action. |
+| Keep it to one short line. | Put a form or a long message in a toast. |
 
 ## Accessibility
 

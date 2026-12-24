@@ -21,7 +21,7 @@ const documentation =
   <div class="appbar-leading">
     {variant === "docs" && (
       <button
-        class="appbar-button site-menu-button"
+        class="btn btn-soft btn-circle site-bar-button site-menu-button"
         type="button"
         popovertarget="docs-sidebar"
         aria-label="Open documentation menu"
@@ -40,11 +40,15 @@ const documentation =
     </span>
   )}
   <nav class="appbar-group site-sections" aria-label="Main">
-    <a class="appbar-button site-section" href={documentationPath} aria-current={documentation}>
+    <a
+      class="btn btn-ghost btn-pill site-bar-button site-section"
+      href={documentationPath}
+      aria-current={documentation}
+    >
       Documentation
     </a>
     <a
-      class="appbar-button site-section"
+      class="btn btn-ghost btn-pill site-bar-button site-section"
       href="/changelog/"
       aria-current={path === "/changelog/" ? "page" : undefined}
     >
@@ -54,7 +58,7 @@ const documentation =
   <div class="appbar-trailing">
     <div class="appbar-group site-tools" id="site-navbar" data-glass-motion="none">
       <button
-        class="appbar-button search-trigger"
+        class="btn btn-ghost btn-pill site-bar-button search-trigger"
         id="documentation-search-trigger"
         type="button"
         aria-haspopup="dialog"
@@ -74,7 +78,7 @@ const documentation =
       </button>
       {outline && (
         <button
-          class="appbar-button site-outline-button"
+          class="btn btn-ghost btn-circle site-bar-button site-outline-button"
           type="button"
           command="show-modal"
           commandfor="docs-outline-sheet"

@@ -126,10 +126,10 @@ test("isolates overlapping articles, example bytes, packed metadata, and the ins
   expect(verifyReferenceMetadata(archived.registry, archived).componentGuides).toBe(
     componentGuides,
   );
-  const archiveCss = archived.resolvePackage("@abgin/css/abgin.css");
-  expect(archiveCss).not.toBe(active.resolvePackage("@abgin/css/abgin.css"));
+  const archiveCss = archived.resolvePackage("@abgin/css/standard.css");
+  expect(archiveCss).not.toBe(active.resolvePackage("@abgin/css/standard.css"));
   expect(readFileSync(archiveCss, "utf8")).toContain(fixture.cssMarker);
-  expect(readFileSync(active.resolvePackage("@abgin/css/abgin.css"), "utf8")).not.toContain(
+  expect(readFileSync(active.resolvePackage("@abgin/css/standard.css"), "utf8")).not.toContain(
     fixture.cssMarker,
   );
   expect(archived.sources.get(reading).toString()).toContain(fixture.sourceMarker);
@@ -249,10 +249,10 @@ test("rejects a missing version-specific tarball, snapshot, or a proof supplied 
 test("rejects current installed CSS substituted into the archived installation", () => {
   const { contexts, default: active } = readDocumentationVersions(fixtureRoot);
   const archived = contexts.find(({ id }) => id === fixture.id);
-  const archivedCss = archived.resolvePackage("@abgin/css/abgin.css");
+  const archivedCss = archived.resolvePackage("@abgin/css/standard.css");
   const original = readFileSync(archivedCss);
   try {
-    writeFileSync(archivedCss, readFileSync(active.resolvePackage("@abgin/css/abgin.css")));
+    writeFileSync(archivedCss, readFileSync(active.resolvePackage("@abgin/css/standard.css")));
     expect(() => readDocumentationVersions(fixtureRoot)).toThrow(/installed file differs/);
   } finally {
     writeFileSync(archivedCss, original);

@@ -5,11 +5,11 @@ title: "App bar"
 description: "The app bar is the top of an app screen, as on an iPhone: a back button on one side, a few actions on the other, and the name of the screen. It has no background of its own. Its buttons float over your content, and the content scrolls right under them. Once something is under the bar, a soft fade appears at the top edge so the buttons stay easy to read."
 kind: "component"
 category: "Components"
-group: "Optional presentation components"
-order: 35
+group: "Navigation"
+order: 67
 sourcePath: "docs/components/appbar.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "appbar"
 optional: true
@@ -21,15 +21,17 @@ and the name of the screen. It has no background of its own. Its buttons float o
 scrolls right under them. Once something is under the bar, a soft fade appears at the top edge so the buttons stay easy
 to read.
 
+**Any screen.**
+
 Use it for the screens of an app. For the header of a website, with a logo and links, use the [Navbar](navbar.md).
 
 Import `@abgin/css/components/appbar.css` or `abgin/components/appbar.css` alongside the tokens and base stylesheet,
-and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/css/glass/appbar.css`.
+and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin/styles/glass/appbar.css`.
 
 ```html
 <header class="appbar">
   <div class="appbar-leading">
-    <a class="appbar-button" href="/library" aria-label="Back to Library">
+    <a class="btn btn-soft btn-circle" href="/library" aria-label="Back to Library">
       <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
         <path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
@@ -38,12 +40,12 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
   <h1 class="appbar-title">Playlists</h1>
   <div class="appbar-trailing">
     <div class="appbar-group">
-      <button class="appbar-button" type="button" aria-label="Share">
+      <button class="btn btn-ghost btn-circle" type="button" aria-label="Share">
         <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
           <path d="M12 15V4M8 8l4-4 4 4M6 12v7h12v-7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
         </svg>
       </button>
-      <button class="appbar-button" type="button" aria-label="More">
+      <button class="btn btn-ghost btn-circle" type="button" aria-label="More">
         <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
           <circle cx="6" cy="12" r="1.5" /><circle cx="12" cy="12" r="1.5" /><circle cx="18" cy="12" r="1.5" />
         </svg>
@@ -53,11 +55,16 @@ and the [Icon](icon.md) stylesheet for the icons. For Glass, also import `@abgin
 </header>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=appbar), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 ## Group the buttons
 
-A button on its own is a round surface of its own. Put related icon buttons in a `.appbar-group` and they share one
-capsule, the way iOS groups the actions of a screen. Give a button a word instead of an icon, such as "Done" or
-"Edit", and it becomes a capsule that fits the word. Keep it to one group on each side; the bar is narrow on a phone.
+Its buttons are [buttons](button.md), so they take the look of buttons in every style. A button on its own is round
+and soft, `btn btn-soft btn-circle`. Put related icon buttons in a `.appbar-group` and they share one capsule, the way
+iOS groups the actions of a screen: there they are quiet, `btn btn-ghost btn-circle`. Give a button a word instead of
+an icon, such as "Done" or "Edit", with `btn btn-soft btn-pill`. Keep it to one group on each side; the bar is narrow
+on a phone.
 
 ## Add a large title
 
@@ -73,7 +80,8 @@ and keep the `.appbar-title` in the bar, with the same text:
 ```
 
 The small title stays hidden until the large one has gone under the bar. Hide the large one from screen readers, as
-above, so the name is read once.
+above, so the name is read once. In an app of several [screens](screen.md), each screen has its own bar and large
+title, and each bar follows the title of its own screen.
 
 ## Show the scroll edge
 
@@ -97,19 +105,45 @@ pane of your own.
 | `appbar-leading`, `appbar-trailing` | The two sides, for the back button and for actions. |
 | `appbar-title` | The name of the screen, centered. |
 | `appbar-group` | Icon buttons that share one capsule. |
-| `appbar-button` | A round button or link, or a capsule with a word. |
 | `appbar-large-title` | The large title at the top of the content. |
 | `appbar-scrolled` | Content is under the bar: shows the scroll edge, and the small title when there is a large one. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Content scrolls under the bar | The edge under the bar fades in |
+| A large title scrolls away | The small title fades in and rises into the bar |
+| Press a button | The button gives way as every button does |
+| Hover a button | It tints |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+With reduced motion the edge and the title change at once, and buttons don't press in.
 
 ## Customize it
 
 | Token | Default | What it changes |
 |---|---|---|
-| `--ab-appbar-button-size` | 44 px | Size of the buttons and the height of groups |
-| `--ab-appbar-height` | 56 px | Minimum height of the bar |
-| `--ab-appbar-inset` | 16 px or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
+| `--ab-appbar-height` | `56px` | Minimum height of the bar |
+| `--ab-appbar-inset` | `16px` or the safe area | Distance of the buttons from the screen edges. The large title lines up with your content instead. |
 | `--ab-appbar-edge` | page color | The color the scroll edge fades from |
-| `--ab-appbar-blur` | 12 px | How much the scroll edge blurs the content, in Glass |
+| `--ab-appbar-blur` | `12px` | How much the scroll edge blurs the content, in Glass |
+| `--ab-appbar-bg` | base 200 | The fill of button groups |
+| `--ab-appbar-shadow` | none | A shadow under button groups |
+
+## Disabled
+
+Give an app bar button `disabled`, or `aria-disabled="true"` when it must stay focusable. It fades and stops responding
+to hover and presses.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Keep the title short, and let the large title shrink into the bar as the page scrolls. | Fill the bar with buttons. Two or three on each side is plenty. |
+| Put Back at the start and the actions of the screen at the end. | Use it as the top bar of a wide desktop page. A [navbar](navbar.md) fits there. |
+| Group icon buttons that belong together in one `appbar-group`. | Give an icon button no `aria-label`. |
 
 ## Accessibility
 
@@ -126,7 +160,7 @@ In right-to-left pages the leading side is on the right. Mirror the back arrow w
 
 ## Standard and glass
 
-In Standard, buttons and groups are soft gray rounds over the content. With `data-appearance="glass"`, each group and
+In Standard, buttons and groups are soft gray rounds over the content. With `data-style="glass"`, each group and
 each lone button is a glass surface, and buttons in a group share its glass, so there is never glass on glass. The
 scroll edge turns into a progressive blur, so content softens as it slides under the bar. It has no tint or edge of
 its own, because it is where content fades out, not a surface.

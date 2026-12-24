@@ -33,7 +33,7 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
   const root = page.locator("html");
   await page.goto(docs);
   await expect(root).toHaveAttribute("data-theme", "auto");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   await expect(page.locator("#site-navbar")).toHaveCSS("backdrop-filter", /blur\(/);
   const initial = await page.evaluate(() => Reflect.get(window, "__abginInitialMaterial"));
   expect(initial).toEqual({ theme: "auto", appearance: "glass" });
@@ -57,7 +57,7 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
     .click();
   await expect(page).toHaveURL(/\/changelog\/$/);
   await expect(root).toHaveAttribute("data-theme", "dark");
-  await expect(root).toHaveAttribute("data-appearance", "standard");
+  await expect(root).toHaveAttribute("data-style", "standard");
   const entered = await page.evaluate(() => Reflect.get(window, "__abginInitialMaterial"));
   expect(entered).toEqual({ theme: "dark", appearance: "standard" });
   const enteredPreferences = await openPreferences(page);
@@ -69,14 +69,14 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
   await page.goBack();
   await expect(page).toHaveURL(/\/docs\/$/);
   await expect(root).toHaveAttribute("data-theme", "light");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   await page.goForward();
   await expect(page).toHaveURL(/\/changelog\/$/);
   await expect(root).toHaveAttribute("data-theme", "light");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
 
   await page.goto(installation + "?appearance=standard");
-  await expect(root).toHaveAttribute("data-appearance", "standard");
+  await expect(root).toHaveAttribute("data-style", "standard");
   await expect(
     page.getByRole("heading", { name: "Installing and using Abgin", level: 1 }),
   ).toBeVisible();
@@ -86,7 +86,7 @@ test("shared CSS Glass is the first-visit default and persists preferences throu
   );
   expect(stored).toMatchObject({ theme: "light", appearance: "glass" });
   await page.goto(changelog);
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   expect(scripts.filter((path) => opticalRequest.test(path))).toEqual([]);
   await info.attach("appearance-history", {
     body: JSON.stringify({
@@ -110,7 +110,7 @@ test("System responds to media changes while invalid and unavailable storage pre
   await page.goto(installation);
   const root = page.locator("html");
   await expect(root).toHaveAttribute("data-theme", "auto");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   const heading = page.getByRole("heading", { name: "Installing and using Abgin", level: 1 });
   const light = await heading.evaluate((element) => getComputedStyle(element).color);
   await page.emulateMedia({ colorScheme: "dark" });
@@ -133,10 +133,10 @@ test("System responds to media changes while invalid and unavailable storage pre
     const errors: string[] = [];
     webPage.on("pageerror", (error) => errors.push(error.message));
     await webPage.goto(new URL(changelog, page.url()).href);
-    await expect(webPage.locator("html")).toHaveAttribute("data-appearance", "glass");
+    await expect(webPage.locator("html")).toHaveAttribute("data-style", "glass");
     await expect(webPage.getByRole("heading", { name: "Unreleased", level: 2 })).toBeVisible();
     await setSitePreference(webPage, "Appearance", "standard");
-    await expect(webPage.locator("html")).toHaveAttribute("data-appearance", "standard");
+    await expect(webPage.locator("html")).toHaveAttribute("data-style", "standard");
     await expect(webPage.getByRole("heading", { name: "0.1.0 candidate", level: 2 })).toBeVisible();
     expect(errors).toEqual([]);
   } finally {

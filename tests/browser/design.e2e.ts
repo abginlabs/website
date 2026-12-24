@@ -55,7 +55,7 @@ test("documentation selects one local artwork variant for each theme and viewpor
     expect([...mobileRequests]).toContain(new URL(mobilePath, base).href);
     expect([...mobileRequests].filter((path) => path.includes("dark"))).toHaveLength(1);
     expect([...mobileRequests].filter((path) => path.includes("light"))).toEqual([]);
-    await expect(compactDark.locator("html")).toHaveAttribute("data-appearance", "glass");
+    await expect(compactDark.locator("html")).toHaveAttribute("data-style", "glass");
     expect(
       await compactDark.locator("html").evaluate((root) => root.scrollWidth - root.clientWidth),
     ).toBe(0);
@@ -101,7 +101,7 @@ test("the app bar keeps its controls on one row inside the screen at narrow and 
       const frame = element.getBoundingClientRect();
       const shown = (node: Element) =>
         node.getClientRects().length > 0 && getComputedStyle(node).visibility !== "hidden";
-      const boxes = Array.from(element.querySelectorAll(".site-brand, .appbar-button"))
+      const boxes = Array.from(element.querySelectorAll(".site-brand, .site-bar-button"))
         .filter(shown)
         .map((node) => node.getBoundingClientRect());
       return {

@@ -5,7 +5,7 @@ export { getApiReference, getComponentReference } from "../../scripts/reference-
 
 const button = getComponentReference("button");
 const surface = button.surfaces.find(({ selector }) => selector === `.${button.baseClass}`);
-if (!button.stylesheets.glass || !button.native || !surface) {
+if (!button.stylesheets.styles.length || !button.native || !surface) {
   throw new Error("The packed Button metadata is incomplete.");
 }
 

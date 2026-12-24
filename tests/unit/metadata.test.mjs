@@ -14,7 +14,12 @@ test("component details retain bundled status, behavior and real surface limitat
   expect(getComponentReference("code")).toMatchObject({
     bundled: false,
     classes: expect.arrayContaining(["code-block", "code-inline"]),
-    stylesheets: { standard: "@abgin/css/components/code.css", glass: null },
+    stylesheets: {
+      standard: "@abgin/css/components/code.css",
+      styles: expect.arrayContaining([
+        { label: "Clay", entryPoint: "@abgin/styles/clay/code.css" },
+      ]),
+    },
   });
   expect(getComponentReference("checkbox").surfaces).toContainEqual({
     selector: ".checkbox",

@@ -10,6 +10,10 @@
           "anchor": "accordion",
           "interaction": "native"
         },
+        "avatar": {
+          "anchor": "avatar",
+          "interaction": "static"
+        },
         "badge": {
           "anchor": "badge",
           "interaction": "static"
@@ -17,6 +21,10 @@
         "button": {
           "anchor": "button",
           "interaction": "native"
+        },
+        "button-extra": {
+          "anchor": "button-extra",
+          "interaction": "static"
         },
         "card": {
           "anchor": "release-card",
@@ -33,6 +41,10 @@
         "menu": {
           "anchor": "menu",
           "interaction": "native"
+        },
+        "timeline": {
+          "anchor": "timeline",
+          "interaction": "static"
         }
       },
       "features": {
@@ -48,6 +60,10 @@
           "anchor": "breadcrumbs",
           "interaction": "native"
         },
+        "carousel": {
+          "anchor": "carousel",
+          "interaction": "enhanced"
+        },
         "dropdown": {
           "anchor": "dropdown",
           "interaction": "enhanced"
@@ -60,6 +76,10 @@
           "anchor": "modal",
           "interaction": "enhanced"
         },
+        "page-control": {
+          "anchor": "page-control",
+          "interaction": "enhanced"
+        },
         "pagination": {
           "anchor": "pagination",
           "interaction": "native"
@@ -68,12 +88,20 @@
           "anchor": "popover",
           "interaction": "enhanced"
         },
+        "steps": {
+          "anchor": "steps",
+          "interaction": "static"
+        },
         "tabs": {
           "anchor": "tabs",
           "interaction": "enhanced"
         },
         "toolbar": {
           "anchor": "toolbar",
+          "interaction": "enhanced"
+        },
+        "tree": {
+          "anchor": "tree",
           "interaction": "enhanced"
         }
       }
@@ -94,17 +122,61 @@
       "page": "data-entry.html",
       "sources": ["src/catalog.css", "src/catalog/data-entry.ts"],
       "components": {
+        "calendar": {
+          "anchor": "calendar",
+          "interaction": "enhanced"
+        },
         "checkbox": {
           "anchor": "checkbox",
           "interaction": "native"
         },
+        "chip": {
+          "anchor": "chip",
+          "interaction": "native"
+        },
+        "code-entry": {
+          "anchor": "code-entry",
+          "interaction": "enhanced"
+        },
+        "combobox": {
+          "anchor": "combobox",
+          "interaction": "enhanced"
+        },
+        "data-table": {
+          "anchor": "data-table",
+          "interaction": "enhanced"
+        },
+        "color-field": {
+          "anchor": "color-field",
+          "interaction": "enhanced"
+        },
+        "date-field": {
+          "anchor": "date-field",
+          "interaction": "enhanced"
+        },
         "field": {
           "anchor": "field",
+          "interaction": "native"
+        },
+        "file-input": {
+          "anchor": "file-input",
           "interaction": "enhanced"
         },
         "input": {
           "anchor": "input",
           "interaction": "native"
+        },
+        "input-group": {
+          "anchor": "input-group",
+          "interaction": "enhanced"
+        },
+        "knob": {
+          "anchor": "knob",
+          "interaction": "enhanced"
+        },
+        "picker": {
+          "anchor": "picker",
+          "interaction": "enhanced"
         },
         "radio": {
           "anchor": "radio",
@@ -114,9 +186,17 @@
           "anchor": "range",
           "interaction": "native"
         },
+        "rating": {
+          "anchor": "rating",
+          "interaction": "native"
+        },
         "select": {
           "anchor": "select",
           "interaction": "native"
+        },
+        "stepper": {
+          "anchor": "stepper",
+          "interaction": "enhanced"
         },
         "table": {
           "anchor": "table",
@@ -124,6 +204,10 @@
         },
         "textarea": {
           "anchor": "textarea",
+          "interaction": "native"
+        },
+        "tile": {
+          "anchor": "tile",
           "interaction": "native"
         },
         "toggle": {
@@ -137,9 +221,25 @@
       "page": "overlays.html",
       "sources": ["src/catalog.css", "src/catalog/overlays.ts"],
       "components": {
+        "command": {
+          "anchor": "command",
+          "interaction": "enhanced"
+        },
+        "context-menu": {
+          "anchor": "context-menu",
+          "interaction": "enhanced"
+        },
         "drawer": {
           "anchor": "drawer",
           "interaction": "enhanced"
+        },
+        "fab": {
+          "anchor": "fab-openings",
+          "interaction": "native"
+        },
+        "fab-openings": {
+          "anchor": "fab-openings",
+          "interaction": "native"
         },
         "tooltip": {
           "anchor": "tooltip",
@@ -156,11 +256,27 @@
           "anchor": "alert",
           "interaction": "static"
         },
+        "indicator": {
+          "anchor": "indicator",
+          "interaction": "static"
+        },
+        "meter": {
+          "anchor": "meter",
+          "interaction": "enhanced"
+        },
         "progress": {
           "anchor": "progress",
           "interaction": "enhanced"
         },
+        "skeleton": {
+          "anchor": "skeleton",
+          "interaction": "enhanced"
+        },
         "spinner": {
+          "anchor": "spinner",
+          "interaction": "enhanced"
+        },
+        "spinner-kinds": {
           "anchor": "spinner",
           "interaction": "enhanced"
         },
@@ -220,6 +336,10 @@
           "anchor": "appbar",
           "interaction": "enhanced"
         },
+        "empty-state": {
+          "anchor": "empty-state",
+          "interaction": "enhanced"
+        },
         "search": {
           "anchor": "search",
           "interaction": "native"
@@ -231,16 +351,39 @@
       }
     },
     {
+      "id": "screens",
+      "page": "screens.html",
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/screens.ts", "src/catalog/screens.css"],
+      "components": {
+        "refresh": {
+          "anchor": "trips",
+          "interaction": "enhanced"
+        },
+        "screen": {
+          "anchor": "trips",
+          "interaction": "enhanced"
+        }
+      }
+    },
+    {
       "id": "settings",
       "page": "settings.html",
       "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/settings.ts", "src/catalog/settings.css"],
       "components": {
+        "color-well": {
+          "anchor": "color-well",
+          "interaction": "native"
+        },
         "list": {
           "anchor": "list",
           "interaction": "native"
         },
         "sheet": {
           "anchor": "profile",
+          "interaction": "enhanced"
+        },
+        "swipe": {
+          "anchor": "devices",
           "interaction": "enhanced"
         }
       }
@@ -255,6 +398,10 @@
         "assets/optical-background.png"
       ],
       "components": {
+        "display-text": {
+          "anchor": "display-text",
+          "interaction": "static"
+        },
         "navbar": {
           "anchor": "navbar",
           "interaction": "optical"
@@ -262,6 +409,125 @@
       },
       "features": {
         "background": "background"
+      }
+    },
+    {
+      "id": "sample-app",
+      "page": "sample-app.html",
+      "sources": [
+        "src/catalog/icons.ts",
+        "src/catalog/sample-app.ts",
+        "src/catalog/sample-app-fa.ts",
+        "src/catalog/sample-app.css"
+      ],
+      "components": {
+        "display-text": {
+          "anchor": "due-count",
+          "interaction": "static"
+        },
+        "empty-state": {
+          "anchor": "all-watered",
+          "interaction": "static"
+        },
+        "segmented": {
+          "anchor": "settings",
+          "interaction": "native"
+        }
+      }
+    },
+    {
+      "id": "playground",
+      "page": "playground.html",
+      "sources": [
+        "src/catalog/playground.css",
+        "src/catalog/playground.ts",
+        "src/catalog/playground-code.ts",
+        "src/catalog/playground-specimens.ts",
+        "src/catalog/icons.ts"
+      ],
+      "components": {}
+    },
+    {
+      "id": "playground-stage",
+      "page": "playground-stage.html",
+      "sources": ["src/catalog/playground-stage.css", "src/catalog/playground-stage.ts"],
+      "components": {}
+    },
+    {
+      "id": "dashboard",
+      "page": "dashboard.html",
+      "sources": ["src/catalog/dashboard.css", "src/catalog/dashboard.ts", "src/catalog/icons.ts"],
+      "components": {
+        "fab": {
+          "anchor": "fab",
+          "interaction": "native"
+        },
+        "stat": {
+          "anchor": "stat",
+          "interaction": "static"
+        }
+      }
+    },
+    {
+      "id": "landing",
+      "page": "landing.html",
+      "sources": ["src/catalog/landing.css", "src/catalog/landing.ts", "src/catalog/icons.ts"],
+      "components": {
+        "footer": {
+          "anchor": "footer",
+          "interaction": "static"
+        },
+        "hero": {
+          "anchor": "hero",
+          "interaction": "static"
+        },
+        "rating": {
+          "anchor": "rating",
+          "interaction": "static"
+        },
+        "stack": {
+          "anchor": "stack",
+          "interaction": "static"
+        }
+      }
+    },
+    {
+      "id": "meetup",
+      "page": "meetup.html",
+      "sources": ["src/catalog.css", "src/catalog/icons.ts", "src/catalog/meetup.css", "src/catalog/meetup.ts"],
+      "components": {
+        "chat": {
+          "anchor": "questions",
+          "interaction": "static"
+        },
+        "countdown": {
+          "anchor": "countdown",
+          "interaction": "enhanced"
+        },
+        "cutout": {
+          "anchor": "place",
+          "interaction": "static"
+        },
+        "look-switch": {
+          "anchor": "look",
+          "interaction": "enhanced"
+        },
+        "navbar-mega": {
+          "anchor": "program",
+          "interaction": "native"
+        },
+        "status": {
+          "anchor": "people",
+          "interaction": "static"
+        },
+        "status-motion": {
+          "anchor": "people",
+          "interaction": "static"
+        },
+        "swap": {
+          "anchor": "remind",
+          "interaction": "native"
+        }
       }
     }
   ]

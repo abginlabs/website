@@ -5,10 +5,10 @@ title: "Interaction behaviors"
 description: "Interaction behaviors and accessibility helpers for Standard and Glass. The runtime depends only on @abgin/core. Import individual modules during server rendering and mount behaviors in the browser."
 kind: "guide"
 category: "API reference"
-order: 51
+order: 106
 sourcePath: "packages/ui/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/ui
@@ -31,6 +31,9 @@ See the [component reference](../../docs/components/README.md) and the
 | `@abgin/ui/modal`, `@abgin/ui/drawer` | Invoker command and `closedby` compatibility, with focus return after dismissal | the document, once |
 | `@abgin/ui/sheet` | Drag a sheet up to full height and down to close, `setExpanded(sheet)`, and `abgin:sheet` events, with the compatibility of the modal | the document, once |
 | `@abgin/ui/toast` | `createToaster(scope, options)` | created |
+| `@abgin/ui/theme-switch` | The light and dark switch: follows the system until you choose, remembers the choice, `restoreTheme()` for no flash on load, and `abgin:theme` events | a button or checkbox with `data-theme-switch` |
+| `@abgin/ui/chip-filter` | Brings the whole chosen chip of a row of filters into view, where Safari leaves it partly cut off | a `chip-filter` row |
+| `@abgin/ui/countdown` | Counts down to `data-countdown-to` every second, rolls the digits, writes the numbers in words, and sends `abgin:countdown-end` at zero | a `countdown` element |
 | `@abgin/ui/auto` | `autoInit(scope)`: mounts and loads all of these but the toaster, when the page needs them | the document, once |
 
 ```ts

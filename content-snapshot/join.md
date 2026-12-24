@@ -6,10 +6,10 @@ description: "Use a button group to give adjacent controls a shared outline, suc
 kind: "component"
 category: "Components"
 group: "Actions"
-order: 5
+order: 14
 sourcePath: "docs/components/join.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "join"
 optional: false
@@ -18,12 +18,17 @@ optional: false
 
 Use a button group to give adjacent controls a shared outline, such as view toggles or a search input and submit button.
 
+**Any screen.**
+
 ```html
 <div class="join" role="group" aria-label="View">
   <button type="button" class="btn join-item" aria-pressed="true">Day</button>
   <button type="button" class="btn join-item" aria-pressed="false">Week</button>
 </div>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=join), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 ```html
 <form class="join" role="search" aria-label="Site">
@@ -48,6 +53,29 @@ Element: `<div role="group">`. JavaScript: none.
 
 Use `join-item` on the buttons, inputs, and selects that share an outline. Group size applies to each item unless it has
 its own size modifier. Other children, such as a visually hidden label, sit outside the joined styling.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A group doesn't move. Each button in it presses on its own |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-join-depth`, `--ab-join-fill`, `--ab-join-gap`, `--ab-join-padding`, `--ab-join-radius` | Unset | The join: its shadow, fill color, gap between items, inner space and corners |
+| `--ab-join-item-edge`, `--ab-join-item-radius` | Unset | The item: its outline and corners |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Join controls that work together, like a search field and its button. | Join buttons that do unrelated things. |
+| Keep joined items the same size. | Join a long row of buttons. A [toolbar](toolbar.md) or a [segmented control](segmented.md) fits better. |
 
 ## Accessibility
 

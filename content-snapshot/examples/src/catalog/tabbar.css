@@ -9,17 +9,17 @@
 .tabbar-example-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-  gap: 1rem;
+  gap: var(--ab-gap-group);
 }
 
 .tabbar-example-card:nth-child(3n + 1) {
   background: linear-gradient(160deg, oklch(0.75 0.17 30), oklch(0.55 0.22 350));
-  color: white;
+  color: oklch(100% 0 0);
 }
 
 .tabbar-example-card:nth-child(3n + 2) {
   background: linear-gradient(160deg, oklch(0.7 0.15 250), oklch(0.45 0.2 290));
-  color: white;
+  color: oklch(100% 0 0);
 }
 
 .tabbar-example-card:nth-child(3n) {
@@ -40,5 +40,5 @@
 }
 
 .tabbar-example-search {
-  margin-block-end: 1rem;
+  margin-block-end: var(--ab-gap-group);
 }

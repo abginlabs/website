@@ -6,10 +6,10 @@ description: "Use a link for navigation within a sentence or paragraph."
 kind: "component"
 category: "Components"
 group: "Actions"
-order: 6
+order: 18
 sourcePath: "docs/components/link.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "link"
 optional: false
@@ -18,9 +18,14 @@ optional: false
 
 Use a link for navigation within a sentence or paragraph.
 
+**Any screen.**
+
 ```html
 <p>Read the <a class="link" href="/terms">terms</a>.</p>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=link), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 Follow the [release summary link](../../examples/documentation/reading.html#link) to see inline navigation alongside ordinary text.
 
@@ -34,6 +39,38 @@ Element: `<a>`. JavaScript: none.
 | `link-primary`, `link-secondary`, `link-accent`, `link-neutral`, `link-info`, `link-success`, `link-warning`, `link-error` | Semantic color |
 
 The default color is primary.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover or press | The underline gets thicker, at once |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, and it can't be followed |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-link-color` | primary | The color. The color classes set it |
+| `--ab-link-text` | the color, deep enough to read | The color of the text as drawn |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-link-line` | Unset | The link: its line |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Make the words say where the link goes: "Read the refund policy". | Write "click here" or "more". |
+| Keep links in running text underlined, so people see them without the color. | Use a link for an action like Save. That is a [button](button.md). |
+| Say when a link opens a file or another site. | Open every link in a new tab. |
 
 ## Accessibility
 

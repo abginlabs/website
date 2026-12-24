@@ -8,6 +8,11 @@ interface IconShape {
 }
 
 const ICONS: Readonly<Record<string, IconShape>> = {
+  calendar: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4.5 9.5h15M8 3.5v3M16 3.5v3M6.5 5h11a2 2 0 0 1 2 2v10.5a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
   plus: {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -17,6 +22,21 @@ const ICONS: Readonly<Record<string, IconShape>> = {
     viewBox: "0 0 24 24",
     fill: "none",
     body: '<path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
+  trash: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
+  copy: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<rect x="8" y="8" width="12" height="12" rx="2" stroke="currentColor" stroke-width="1.5" /><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
+  },
+  "chevron-down": {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
   },
   bell: {
     viewBox: "0 0 24 24",
@@ -163,6 +183,41 @@ const ICONS: Readonly<Record<string, IconShape>> = {
     fill: "none",
     body: '<path d="M5 4h4v16H5zM11 4h4v16h-4zM17 5l3 1-3 14-3-1z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
   },
+  drop: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 3.5c3 3.6 6 7.1 6 10.5a6 6 0 0 1-12 0c0-3.4 3-6.9 6-10.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />',
+  },
+  leaf: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M5.5 19.5C5 11 10 5 19.5 4.5 20 14 14 19.5 6.5 19M5.5 19.5l8-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
+  chart: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4 20h16M7 16v-5M12 16V6M17 16v-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
+  },
+  box: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M4 7.5 12 4l8 3.5v9L12 20l-8-3.5zM4 7.5l8 3.5 8-3.5M12 11v9" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />',
+  },
+  sun: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 8.5a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />',
+  },
+  sparkle: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 3.5c.6 4.4 2.4 6.3 7 7-4.6.7-6.4 2.6-7 7-.6-4.4-2.4-6.3-7-7 4.6-.7 6.4-2.6 7-7Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />',
+  },
+  shield: {
+    viewBox: "0 0 24 24",
+    fill: "none",
+    body: '<path d="M12 3.5 19 6v5.5c0 4.3-3 7.6-7 9-4-1.4-7-4.7-7-9V6zM9 12l2 2 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />',
+  },
   "search-thin": {
     viewBox: "0 0 24 24",
     fill: "none",
@@ -178,11 +233,11 @@ export function drawIcons(root: ParentNode = document): void {
     const shape = ICONS[slot.dataset["icon"] ?? ""];
     if (!shape) continue;
     const svg = document.createElementNS(SVG, "svg");
+    if (slot.className) svg.setAttribute("class", slot.className);
     svg.setAttribute("viewBox", shape.viewBox);
     if (shape.fill) svg.setAttribute("fill", shape.fill);
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
-    if (slot.className) svg.setAttribute("class", slot.className);
     svg.innerHTML = shape.body;
     slot.replaceWith(svg);
   }

@@ -21,10 +21,13 @@ function assert(condition, message) {
 }
 
 export function readGuideClasses(markdown) {
-  const section = markdown.split(/^## Classes[ \t]*\r?$/m)[1]?.split(/^## /m)[0] ?? "";
+  const prose = markdown.replace(/^```[\s\S]*?^```[ \t]*$/gm, "");
   const classes = new Set();
-  for (const [, cell] of section.matchAll(/^\|[ \t]*([^|\n]+)\|/gm)) {
-    for (const [, name] of cell.matchAll(/\x60([a-z0-9-]+)\x60/g)) classes.add(name);
+  // A guide can name its classes in more than one table. The first column of each one is headed "Class".
+  for (const [table] of prose.matchAll(/^\|[ \t]*Class(?:es)?[ \t]*\|.*(?:\r?\n\|.*)+/gim)) {
+    for (const [, cell] of table.matchAll(/^\|[ \t]*([^|\n]+)\|/gm)) {
+      for (const [, name] of cell.matchAll(/\x60([a-z0-9-]+)\x60/g)) classes.add(name);
+    }
   }
   return [...classes].sort();
 }
@@ -110,7 +113,8 @@ function validatePackageDeclarations({ publicApi, framework, readPackageManifest
 
 function validateStylesheets(components, optionalSheets, { publicApi, readPublicFile }) {
   const stylesheetContents = [
-    readPublicFile("@abgin/css/abgin.css"),
+    readPublicFile("@abgin/css/standard.css"),
+    readPublicFile("@abgin/styles/glass.css"),
     ...components.map(({ css }) => readPublicFile("@abgin/css/" + css)),
     ...Object.entries(optionalSheets).map(([name, classes]) => {
       const stylesheet = readPublicFile("@abgin/css/" + name);
@@ -158,10 +162,10 @@ export function verifyReferenceMetadata(
     readPublicFile: readFromVersion,
     getApiReference: getVersionApi,
   } = inventories;
-  const { components, classes, surfaces } = context?.metadata ?? packedMetadata;
+  const { components, classes, surfaces, styles } = context?.metadata ?? packedMetadata;
   assert(api.schema === "abgin-public-api/1", "Unexpected public API inventory schema.");
   assert(
-    components.version === 1 && classes.version === 1 && surfaces.version === 1,
+    components.version === 1 && classes.version === 2 && surfaces.version === 1,
     "Unexpected packed CSS manifest version.",
   );
   const names = components.components.map(({ name }) => name).sort();
@@ -192,7 +196,7 @@ export function verifyReferenceMetadata(
   let documentedClasses = 0;
   let optionalComponents = 0;
   for (const component of components.components) {
-    const { name, base, optional, module, javascript, glass, requires } = component;
+    const { name, base, optional, module, javascript, requires } = component;
     const guide = guideById.get(name);
     const classEntry = classes.components[name];
     assert(
@@ -202,10 +206,6 @@ export function verifyReferenceMetadata(
     assert(
       classEntry.classes.includes(base),
       "The " + name + " base class is missing from the class manifest.",
-    );
-    assert(
-      classEntry.glass === Boolean(glass),
-      "Glass stylesheet metadata disagrees for " + name + ".",
     );
     assert(
       (optional === true) === guide.optional,
@@ -233,7 +233,9 @@ export function verifyReferenceMetadata(
       );
       componentSurfaces.push(surface);
     }
-    if (glass) readFromVersion("@abgin/css/" + glass);
+    for (const { patches } of Object.values(styles.designs)) {
+      if (patches[name]) readFromVersion(patches[name]);
+    }
     assert(
       (javascript === "none") === !module,
       "JavaScript requirement and entry point disagree for " + name + ".",

@@ -1,6 +1,6 @@
 ---
-import { Code } from "astro:components";
 import { isRehearsalSourceReference } from "../../../scripts/content-links.mjs";
+import SourceCode from "./SourceCode.astro";
 import "../../styles/canonical-example.css";
 
 interface SourceFile {
@@ -50,7 +50,6 @@ const filesWithIds = files.map((file, index) => {
   return { ...file, syntax, label, panelId: id + "-file-" + (index + 1) };
 });
 const defaultFile = previewUrl ? undefined : filesWithIds[0];
-const themes = { light: "github-light-high-contrast", dark: "github-dark-high-contrast" } as const;
 ---
 
 <section class="canonical-example" {id} aria-labelledby={titleId} data-canonical-example>
@@ -119,18 +118,7 @@ const themes = { light: "github-light-high-contrast", dark: "github-dark-high-co
               {label}
             </span>
           </figcaption>
-          <Code
-            code={source}
-            lang={syntax}
-            {themes}
-            defaultColor={false}
-            wrap={null}
-            class="code-scroll canonical-source-code"
-            dir="ltr"
-            role="region"
-            tabindex="0"
-            aria-labelledby={panelId + "-caption"}
-          />
+          <SourceCode {source} {syntax} labelledBy={panelId + "-caption"} />
         </figure>
         <div class="canonical-source-actions">
           <div class="canonical-copy" data-canonical-copy hidden>

@@ -5,10 +5,10 @@ title: "Optical renderer"
 description: "The optional optical renderer for CSS Glass. It applies WebGL 2 refraction, magnification, and edge lighting over eligible image, video, and canvas sources. The engine tracks visibility, source content, and geometry. CSS Glass remains available on surfaces the renderer cannot draw."
 kind: "guide"
 category: "Glass and rendering"
-order: 47
+order: 102
 sourcePath: "packages/glass/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/glass
@@ -84,7 +84,7 @@ element is re-registered, and a layer removed by a morph is put back once per pa
 <img data-backdrop-source src="hero.jpg" alt="" />
 <video data-backdrop-source src="clip.webm" muted playsinline></video>
 <canvas data-backdrop-source width="800" height="400"></canvas>
-<div data-backdrop-source style="background: rgb(30 110 150)"></div>
+<div data-backdrop-source style="background: oklch(51.035% 0.09728 235.68)"></div>
 ```
 
 | Source | Support | Content changes |
@@ -233,7 +233,7 @@ Changes take effect at the next measurement (style and class changes are observe
 | `--ab-optics-blur` | Scattering radius | 0 to 48px | 6px |
 | `--ab-optics-specular` | Highlight intensity | 0 to 1 | 0.6 |
 | `--ab-optics-rim-light` | Rim light intensity | 0 to 1 | 0.4 |
-| `--ab-optics-light-angle` | Direction toward the light, clockwise from the top (physical in RTL) | angle | -45deg |
+| `--ab-light-angle` | Direction toward the light, clockwise from the top (physical in RTL) | angle | -45deg |
 | `--ab-optics-tint` | Tint strength: scales the design fill's alpha | 0 to 1 | 1 |
 | `--ab-optics-dispersion` | Chromatic dispersion (`ultra` only) | 0 to 1 | 0.15 |
 
@@ -371,7 +371,7 @@ motion.inspect(element); // pressed, dragging, conflict, press, glow, x, y, scal
 motion.stats(); // managed surfaces, moving channels, updates and their CPU time
 ```
 
-- **Modules:** `spring.ts` (solver), `motion.ts` (channels, timing), `gestures.ts` (input), `motion-config.ts` (tokens),
+- **Modules:** the solver from `@abgin/core/motion` (D-109), `motion.ts` (channels, timing), `gestures.ts` (input), `motion-config.ts` (tokens),
   `motion-scene.ts` (surfaces). The controller's pass advances the springs and draws in the same frame; a frame is
   requested only while something moves, and none when everything is at rest or the page is hidden.
 - **Solver:** closed-form, so independent of the frame rate and stable for any gap; deterministic; clamped parameters;

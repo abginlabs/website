@@ -1,0 +1,66 @@
+/* Each screen fills the display, so it covers the one under it while they move, and leaves room for the tab bar. */
+.screens-example-page .screen {
+  min-block-size: 100dvh;
+  padding-block-end: 8rem;
+}
+
+.screens-example-body {
+  inline-size: min(100% - 2rem, 42rem);
+  margin-inline: auto;
+}
+
+.screens-example-body > * + * {
+  margin-block-start: var(--ab-gap-group);
+}
+
+/* The spinner of pull to refresh sits above the content, out of the flow. */
+.screens-example-body > .refresh-indicator + * {
+  margin-block-start: 0;
+}
+
+.screens-example-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  color: var(--ab-color-muted);
+  font-size: 0.875rem;
+}
+
+.screens-example-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: var(--ab-gap-group);
+}
+
+.screens-example-trip {
+  display: flex;
+  min-block-size: 11rem;
+  flex-direction: column;
+  justify-content: end;
+  color: oklch(100% 0 0);
+  text-decoration: none;
+}
+
+/* The trips and the top of the trip screen share their colors, so a card grows into a screen that starts like it. */
+.screens-example-lisbon,
+[data-trip="lisbon"] .screens-example-hero {
+  background: linear-gradient(160deg, oklch(0.78 0.15 70), oklch(0.58 0.2 30));
+}
+
+.screens-example-kyoto,
+[data-trip="kyoto"] .screens-example-hero {
+  background: linear-gradient(160deg, oklch(0.75 0.13 350), oklch(0.5 0.2 330));
+}
+
+.screens-example-iceland,
+[data-trip="iceland"] .screens-example-hero {
+  background: linear-gradient(160deg, oklch(0.72 0.12 210), oklch(0.45 0.15 260));
+}
+
+.screens-example-hero {
+  block-size: 14rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
+  margin-block-start: -4rem;
+}

@@ -5,6 +5,16 @@ const require = createRequire(import.meta.url);
 const identifier = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/;
 const publicRoute = /^\/(?:docs(?:\/[a-z][a-z0-9]*(?:-[a-z0-9]+)*)+|changelog)\/$/;
 const optionalGroup = "Optional presentation components";
+// Core lists the optional components in one long table. Here each one joins the group of its job.
+const categoryGroups = new Map([
+  ["actions", "Actions"],
+  ["forms", "Form controls"],
+  ["data", "Data display and layout"],
+  ["layout", "Data display and layout"],
+  ["navigation", "Navigation"],
+  ["feedback", "Feedback"],
+  ["overlays", "Overlays"],
+]);
 
 // Curate article groups here. Component routes and the component reading order come from Core.
 export const articlePlan = [
@@ -15,6 +25,54 @@ export const articlePlan = [
     description: "Choose an Abgin package and set up styles, behaviors, themes, and Glass.",
     category: "Getting started",
     sourcePath: "docs/INSTALLATION.md",
+  },
+  {
+    id: "start",
+    route: "/docs/start/",
+    title: "Start a new app",
+    description: "Make a new app with one command: pick a starter and a style, and open it.",
+    category: "Getting started",
+    sourcePath: "packages/create/README.md",
+  },
+  {
+    id: "switching",
+    route: "/docs/styling/switching/",
+    title: "Switch styles",
+    description: "Change the look of a page, or of one part of it, with one attribute.",
+    category: "Styling and customization",
+    sourcePath: "docs/DESIGN_LANGUAGES.md",
+  },
+  {
+    id: "styles",
+    route: "/docs/styling/styles/",
+    title: "Styles",
+    description: "Use Neumorphism, Clay, Jelly and Skeuo, with their colors, motion and fonts.",
+    category: "Styling and customization",
+    sourcePath: "docs/STYLES.md",
+  },
+  {
+    id: "themes",
+    route: "/docs/styling/themes/",
+    title: "Themes",
+    description: "Make your own theme from a name and one color, or start from a ready-made one.",
+    category: "Styling and customization",
+    sourcePath: "docs/THEMES.md",
+  },
+  {
+    id: "grouping",
+    route: "/docs/styling/grouping/",
+    title: "Grouping",
+    description: "Lay out a page so people see at a glance what belongs together.",
+    category: "Styling and customization",
+    sourcePath: "docs/GROUPING.md",
+  },
+  {
+    id: "text",
+    route: "/docs/styling/text/",
+    title: "Text classes",
+    description: "Give titles, body text and footnotes the same look on every screen.",
+    category: "Styling and customization",
+    sourcePath: "docs/TYPE.md",
   },
   {
     id: "prose",
@@ -29,6 +87,22 @@ export const articlePlan = [
     title: "Stylesheets and tokens",
     category: "Styling and customization",
     sourcePath: "packages/css/README.md",
+  },
+  {
+    id: "icons",
+    route: "/docs/styling/icons/",
+    title: "Icons",
+    description: "Use icons from any icon set as accessible SVG.",
+    category: "Styling and customization",
+    sourcePath: "packages/icons/README.md",
+  },
+  {
+    id: "write-a-style",
+    route: "/docs/styling/write-a-style/",
+    title: "Write a style",
+    description: "Give every component a look of your own.",
+    category: "Styling and customization",
+    sourcePath: "docs/WRITING_A_STYLE.md",
   },
   {
     id: "components",
@@ -85,7 +159,7 @@ export const articlePlan = [
     id: "changelog",
     route: "/changelog/",
     title: "Changelog",
-    description: "Read about the current candidate and the changes under development.",
+    description: "See what is new in each version of Abgin, and what to change when you upgrade.",
     category: "Updates",
     kind: "changelog",
     sourcePath: "CHANGELOG.md",
@@ -127,6 +201,10 @@ export function discoverCatalog(markdown, treeEntries, metadata) {
         `The Core catalog entry ${title} does not match installed component metadata.`,
       );
     }
+    const optional = group === optionalGroup;
+    if (optional && !categoryGroups.has(component.category)) {
+      throw new Error(`The component ${title} has an unknown category ${component.category}.`);
+    }
     packages.delete(componentId);
     components.push({
       id: componentId,
@@ -135,9 +213,9 @@ export function discoverCatalog(markdown, treeEntries, metadata) {
       kind: "component",
       category: "Components",
       sourcePath: `docs/components/${file}`,
-      group,
+      group: optional ? categoryGroups.get(component.category) : group,
       componentId,
-      optional: group === optionalGroup,
+      optional,
     });
   }
   if (!components.length || guides.size || packages.size) {
@@ -145,7 +223,11 @@ export function discoverCatalog(markdown, treeEntries, metadata) {
       `The Core catalog does not cover every component. Unlisted guides: ${[...guides].join(", ") || "none"}. Unlisted metadata: ${[...packages.keys()].join(", ") || "none"}.`,
     );
   }
-  return components;
+  const groups = [...new Set(components.map((component) => component.group))];
+  return components.sort(
+    (a, b) =>
+      groups.indexOf(a.group) - groups.indexOf(b.group) || a.title.localeCompare(b.title, "en"),
+  );
 }
 
 function descriptionOf(bytes, path) {

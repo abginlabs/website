@@ -144,7 +144,7 @@ test("search results and recovery pass WCAG axe checks at a narrow dark CSS Glas
     const url = "/docs/?theme=dark&appearance=glass";
     const auditPage = await context.newPage();
     await auditPage.goto(url);
-    await expect(auditPage.locator("html")).toHaveAttribute("data-appearance", "glass");
+    await expect(auditPage.locator("html")).toHaveAttribute("data-style", "glass");
     await auditPage.locator(phoneTriggerSelector).click();
     const dialog = auditPage.locator(dialogSelector);
     await dialog.getByRole("searchbox", { name: "Search terms" }).fill("btn-primary");

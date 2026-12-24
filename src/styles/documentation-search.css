@@ -2,7 +2,7 @@
 @import "@abgin/css/components/input.css";
 @import "@abgin/css/components/radio.css";
 @import "@abgin/css/components/spinner.css";
-@import "@abgin/css/glass/modal.css";
+@import "@abgin/styles/glass/modal.css";
 
 .documentation-search {
   --ab-modal-size: 40rem;

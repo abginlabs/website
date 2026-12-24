@@ -18,12 +18,10 @@ import {
   coreRepository,
   coreRepositoryId,
   isOfficialCoreOrigin,
+  publicPackages as publicNames,
 } from "../repository-identity.mjs";
 import { boundedRequest, discardResponse, readBoundedBody } from "./github-rest.mjs";
 
-const publicNames = ["abgin", "core", "css", "glass", "icons", "tailwind", "ui"].map(
-  (name) => "@abgin/" + name,
-);
 const aliases = ["@abgin/css-release", "@abgin/ui-release"];
 const registry = "https://registry.npmjs.org";
 const oid = /^[a-f0-9]{40}$/;
@@ -277,7 +275,7 @@ async function hydrate(root, { includeRoot = true, useRootInstall = false } = {}
   }
 }
 
-async function prepare(root, receiptPath, core, documentationRevision) {
+async function prepare(root, receiptPath, core, documentationRevision, { replace = false } = {}) {
   const { receipt, bytes } = publication(receiptPath);
   const documentation = documentationSource(core, receipt, documentationRevision);
   const registry = readDocumentationRegistry(root);
@@ -293,10 +291,12 @@ async function prepare(root, receiptPath, core, documentationRevision) {
       receipt.version,
     );
   }
-  const archive = archiveSource(root, old);
+  const archive = replace ? undefined : archiveSource(root, old);
   const context = "v" + receipt.version.replaceAll(".", "-");
   const historical = registry.versions
-    .filter(({ status }) => ["stable", "archived"].includes(status))
+    .filter(
+      ({ id, status }) => ["stable", "archived"].includes(status) && !(replace && id === old.id),
+    )
     .map((item) => (item.id === old.id ? { ...item, root: archive } : item));
   assert(
     !historical.some(({ id }) => id === context),
@@ -405,14 +405,20 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     (!args.length || (args.length === 1 && args[0] === "--use-root-install"))
   ) {
     await hydrate(root, { useRootInstall: args.length > 0 });
-  } else if (action === "prepare" && (args.length === 2 || args.length === 3)) {
-    const updated = await prepare(root, resolve(args[0]), resolve(args[1]), args[2]);
+  } else if (
+    action === "prepare" &&
+    (args.length === 2 || args.length === 3 || (args.length === 4 && args[3] === "--replace"))
+  ) {
+    // --replace drops the documentation of the version it moves on from, in place of an archive.
+    const updated = await prepare(root, resolve(args[0]), resolve(args[1]), args[2], {
+      replace: args[3] === "--replace",
+    });
     if (process.env.GITHUB_OUTPUT)
       writeFileSync(process.env.GITHUB_OUTPUT, `updated=${updated}\n`, { flag: "a" });
     if (!updated) console.log("Website main already represents this or a newer version.");
   } else {
     throw new Error(
-      "Run hydrate [--use-root-install] or prepare <verified receipt> <Core checkout> [documentation commit].",
+      "Run hydrate [--use-root-install] or prepare <verified receipt> <Core checkout> [documentation commit [--replace]].",
     );
   }
 }

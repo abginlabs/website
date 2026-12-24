@@ -7,8 +7,8 @@ kind: "guide"
 category: "Getting started"
 order: 0
 sourcePath: "docs/INSTALLATION.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # Installing and using Abgin
@@ -17,9 +17,26 @@ Install the standalone distribution with `npm install @abgin/abgin` or
 [choose individual packages](#choose-a-package) for a bundled application. To build the source for development,
 follow the [repository setup](../README.md#setup).
 
+## Start a new app
+
+The fastest way to begin is a starter. Run this with Node.js 22.12 or later and npm:
+
+```sh
+npm create @abgin@latest my-app
+cd my-app
+npm install
+npm run dev
+```
+
+The command asks which starter you want: a phone app (Fern), a dashboard, or a landing page. Then it asks for the look:
+Standard, Glass, Neumorphism, Clay, Jelly, or Skeuo. Each app is a complete Vite project that works in light and dark, and
+on a phone. Add `-- --color "oklch(62% 0.21 255)"` to start with
+your own brand color. The [@abgin/create guide](../packages/create/README.md) lists every option and what each file
+of a new app holds.
+
 ## Quick Start
 
-This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
+To add Abgin to a page by hand instead, start here. This example installs the exact `@abgin/css` version pinned in its manifest from npm. It requires Node.js
 24.15 or later and npm. Create a directory outside an Abgin checkout and save the complete
 [package.json](../examples/documentation/quick-start/package.json),
 [index.html](../examples/documentation/quick-start/index.html), and [style.css](../examples/documentation/quick-start/style.css)
@@ -43,15 +60,15 @@ npm run dev
 
 Open `http://127.0.0.1:4314/`. Select **Open the draft** to navigate to the release notes on the same page.
 The link uses `btn btn-primary`, `style.css` imports `@abgin/css/standard.css`, and the page sets
-`data-appearance="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
+`data-style="standard"`. It also works with JavaScript disabled. Run `npm run build` to generate deployable
 HTML and CSS in `dist/`. Keep the generated `package-lock.json` to repeat the install with `npm ci`.
 
 For a first enhanced example, add [enhanced.html](../examples/documentation/quick-start/enhanced.html) and
 [enhanced.js](../examples/documentation/quick-start/enhanced.js) beside `index.html`. Install `@abgin/ui` at
-the same version as `@abgin/css` in `package.json`. For `0.1.2`, run the following from the same directory.
+the same version as `@abgin/css` in `package.json`. For `0.4.0`, run the following from the same directory.
 
 ```sh
-npm install --save-exact @abgin/ui@0.1.2
+npm install --save-exact @abgin/ui@0.4.0
 npm run dev
 ```
 
@@ -66,6 +83,7 @@ If the example looks unstyled, use the Vite server URL so it can resolve the pac
 
 | You have | Install | Use |
 |---|---|---|
+| Nothing yet | Nothing: run `npm create @abgin@latest` | A new Vite app from a starter ([above](#start-a-new-app)) |
 | A page without a build step (HTML, Blade, Django) | `@abgin/abgin` | `dist/css/standard.css`, and `dist/abgin.js` for behaviors |
 | A bundler (Vite, webpack, Rollup) | `@abgin/css`, with `@abgin/ui` for behaviors | Bundled or selective CSS and behavior modules by name |
 | Tailwind CSS 4 | `@abgin/tailwind` (and `@abgin/ui` for behaviors) | `@plugin "@abgin/tailwind";` |
@@ -89,7 +107,7 @@ npm install @abgin/css
 
 ```html
 <!-- Without a build step: -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.1.2/dist/css/standard.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@abgin/abgin@0.4.0/dist/css/standard.css">
 ```
 
 ```js
@@ -117,10 +135,29 @@ import "@abgin/css/components/modal.css";
 `@abgin/css/select` finds the components that templates use. See the [selective CSS guide](spec/BUILD_AND_DISTRIBUTION.md#42-without-tailwind-standalone-css)
 and the [Tailwind setup and compatibility policy](../packages/tailwind/README.md).
 
-Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, or `@abgin/css/prose.css` when you use
-those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`, and
-`@abgin/abgin/prose.css`. For copied files, load `css/components/code.css`, `css/components/kbd.css`, or `css/prose.css`
-from the distribution. Code and Kbd are selectable components. [Prose](PROSE.md) is always an explicit import.
+Add `@abgin/css/components/code.css`, `@abgin/css/components/kbd.css`, `@abgin/css/prose.css`, or
+`@abgin/css/type.css` ([text classes](TYPE.md)) when you use
+those styles. The matching standalone imports are `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
+`@abgin/abgin/prose.css`, and `@abgin/abgin/type.css`. For copied files, load `css/components/code.css`,
+`css/components/kbd.css`, `css/prose.css`, or `css/type.css` from the distribution. Code and Kbd are selectable
+components. [Prose](PROSE.md) and the text classes are always explicit imports.
+
+### Keep light-dark() in the build
+
+Abgin's colors use `light-dark()`. Vite's default build target, and Lightning CSS with older browsers as its
+targets, rewrite it into helper variables that are set only where the CSS they saw sets `color-scheme`. Modes that
+`data-theme` sets in Abgin's stylesheets keep working. A theme put on the page while it runs (`applyTheme()`, the
+theme builder) sets the helper variables itself. A `color-scheme` from an inline style or a script of your own does
+not, and dark colors then come out light. Build for browsers that have `light-dark()`, as the starters do:
+
+```js
+// vite.config.js
+import { defineConfig } from "vite";
+
+export default defineConfig({
+  build: { cssTarget: ["chrome123", "edge123", "firefox120", "safari17.5", "ios17.5"] },
+});
+```
 
 For [decorative scene backgrounds](BACKGROUND.md), add `@abgin/css/background.css` or `@abgin/abgin/background.css`.
 With copied files, load `css/background.css` from the distribution. Background works without a script.
@@ -205,27 +242,42 @@ await app.ready;
 - **Clipboard:** Import `mountClipboard` from `@abgin/ui/clipboard` and mount it on your document or shadow root.
   See the [Clipboard usage](../packages/ui/README.md#clipboard) for secure-context requirements and lifecycle.
 
-## 4. Theme, direction, appearance
+## 4. Theme, direction, design
 
-Set theme, direction, and appearance independently on the root element or a subtree.
+Set theme, direction, and design independently on the root element or a subtree.
 
 ```html
-<html data-theme="auto" dir="rtl" data-appearance="standard">
+<html data-theme="auto" dir="rtl" data-style="standard">
 <section data-theme="dark">…</section>
 ```
 
-`configure({ theme, direction, appearance })` from `@abgin/core/config` writes them. `auto` follows the system color scheme.
+Two dials work the same way. `data-shape` (`square`, `soft`, `regular`, `round`) makes every corner sharper or
+rounder, and `data-density` (`compact`, `regular`, `roomy`) makes controls and gaps smaller or larger:
+
+```html
+<html data-style="glass" data-shape="round" data-density="compact">
+```
+
+Switch light and dark with `data-theme` (or `configure`, or the light and dark switch), not with an inline
+`color-scheme`: Abgin's modes set more than the color scheme, and a build that lowers `light-dark()` only follows
+the modes its stylesheets set ([above](#keep-light-dark-in-the-build)).
+
+`configure({ theme, direction, style, shape, density })` from `@abgin/core/config` writes them. See
+[Design languages](DESIGN_LANGUAGES.md) for what each language and dial does. `auto` follows the system color scheme.
 Pass `{ root: preview }` as the second argument to configure one preview. Pass `null` for a dimension to remove its
 local attribute and inherit from an ancestor. Use `resolve(preview)` from the same module to inspect the effective
 configuration, including whether the user's preferences reduce motion or transparency.
-Define custom theme tokens under `[data-theme="<name>"]` and set `color-scheme` for native controls. Put `dir="auto"` or
+To use your brand colors, make a theme with the [theme builder or `@abgin/css/theme`](THEMES.md): it works out the
+text colors, the dark version, and the glass floors, and checks the contrast. Put `dir="auto"` or
 `<bdi>` on user-provided mixed-direction text. See the [theme and direction contract](spec/DESIGN_TOKENS.md) and
 [component configuration](spec/COMPONENT_STANDARD.md).
 
 ## 5. Glass
 
-For Glass, keep the markup and add `data-appearance="glass"`. Use `abgin.css`, load `glass.css` after `standard.css`,
-or enable the Tailwind plugin's `glass: true` option. CSS Glass works without JavaScript. To opt in to the GPU renderer
+For Glass, keep the markup and add `data-style="glass"`. With the standalone bundle, use `abgin.css`, or load
+`glass.css` after `standard.css`. From npm, Glass is a style of `@abgin/styles`: import `@abgin/styles/glass.css`
+after `@abgin/css/standard.css`. With Tailwind, add `languages: glass` to the plugin's options. The other styles,
+Neumorphism, Clay, Jelly and Skeuo, load the same way ([styles](STYLES.md)). CSS Glass works without JavaScript. To opt in to the GPU renderer
 with the standalone bundle, call `start()` with the Glass option.
 
 ```js
@@ -288,6 +340,7 @@ devices the application supports.
 | A menu opens but arrow keys do nothing | Mount the dropdown behavior and use the command-menu markup in the component reference. Wait for `ready` when using automatic mounting. |
 | A replaced component loses its keyboard behavior | Call `refresh(node)` when replacing the internal parts of a mounted component. Pass the shadow root explicitly when the component is inside one. |
 | Glass is opaque or flat | Check the appearance, stylesheet, backdrop support and accessibility preferences. Inspect the quality and declared source eligibility before expecting optical rendering. |
+| Dark mode shows light colors, or Neumorphism glows, after a build | Build with a `cssTarget` that keeps `light-dark()` ([how](#keep-light-dark-in-the-build)), and switch modes with `data-theme`, not an inline `color-scheme`. |
 | Dynamic classes are missing | Include complete component names in `selectCss`, or enumerate the Tailwind classes with `@source inline()`. |
 | The browser cannot load a lazy module | Serve the copied standalone `dist/` directory with the `chunks/` directory beside `abgin.js` and a JavaScript MIME type. |
 

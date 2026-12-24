@@ -12,3 +12,16 @@ export const historicalWebsiteRepository = "mrezdev/abgin-website";
 export function isOfficialCoreOrigin(url) {
   return url === coreGitUrl || url === coreGitUrl.slice(0, -4);
 }
+
+// Every package the framework publishes together, under one version number.
+export const publicPackages = [
+  "abgin",
+  "core",
+  "create",
+  "css",
+  "glass",
+  "icons",
+  "styles",
+  "tailwind",
+  "ui",
+].map((name) => "@abgin/" + name);

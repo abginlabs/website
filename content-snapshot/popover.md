@@ -6,10 +6,10 @@ description: "Use a popover to reveal supplementary content or controls beside a
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 33
+order: 98
 sourcePath: "docs/components/popover.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "popover"
 optional: false
@@ -18,6 +18,8 @@ optional: false
 
 Use a popover to reveal supplementary content or controls beside a trigger.
 
+**Any screen.**
+
 ```html
 <button type="button" class="btn" popovertarget="share">Share</button>
 <div class="popover" popover id="share" role="dialog" aria-label="Share">
@@ -25,6 +27,9 @@ Use a popover to reveal supplementary content or controls beside a trigger.
   <button type="button" class="btn btn-sm btn-primary">Copy link</button>
 </div>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=popover), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The [review criteria example](../../examples/documentation/navigation.html#popover) shows a short panel with a close button. The trigger opens it with native popover markup.
 
@@ -63,6 +68,35 @@ fallback positioning, and manages focus and position when the trigger or panel c
 
 Enter and Space on the button; Tab goes from the button into the panel; Escape closes the innermost popover and returns focus.
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-popover-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-popover-fg` | the text color | The text |
+| `--ab-popover-border` | the border color | The line around it |
+| `--ab-popover-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-popover-radius` | `--ab-radius-container` | The corners |
+| `--ab-popover-padding` | `16px` | The space inside |
+| `--ab-popover-max-size` | `20rem` | The widest it gets |
+| `--ab-popover-offset` | `--ab-gap-tight` (6px) | The space between the button and the popover |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-popover-face` | Unset | The popover: its painted face |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for a little more about something, or a small form tied to a button. | Put a long form or a step people must not miss in a popover. |
+| Keep it small enough to read at a glance. | Open it on hover. A [tooltip](tooltip.md) does that. |
+
 ## Accessibility
 
 - A panel with controls has a role and a name (`role="dialog"` or `role="group"`, `aria-label`). A panel of text needs none.
@@ -75,6 +109,16 @@ The panel fits within the viewport, and excess content scrolls inside it.
 ## Direction
 
 Sides and alignments are those of the panel's direction, also when it changes while the panel is open.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | The panel grows out of its button, from half its size, on the smooth spring, and fades in quickly |
+| Close | It shrinks back toward the button and fades out, faster than it came |
+
+It grows the same way as a [dropdown menu](dropdown.md#how-it-moves), also when it flips to the other side. With reduced
+motion it appears in place, at full size.
 
 ## Standard and glass
 

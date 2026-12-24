@@ -136,7 +136,7 @@ test.describe("reading without JavaScript", () => {
     const evidence = observe(page);
     const response = await page.goto(installation);
     expect(response?.status()).toBe(200);
-    await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
     await expect(page.getByRole("banner")).toBeVisible();
     const main = page.getByRole("main");
     await expect(
@@ -234,7 +234,7 @@ test("explicit Standard routes stay local and load only their intended behavior"
   for (const route of ["/", "/docs/", installation, "/changelog/"]) {
     const offset = evidence.requests.length;
     await page.goto(route + "?appearance=standard", { waitUntil: "networkidle" });
-    await expect(page.locator("html")).toHaveAttribute("data-appearance", "standard");
+    await expect(page.locator("html")).toHaveAttribute("data-style", "standard");
     const requests = evidence.requests.slice(offset);
     const scripts = requests.filter((request) => request.type === "script");
     expect(
@@ -381,7 +381,7 @@ test("CSS Glass changes material independently and respects themes and reduced p
   const sample = page.locator("#optical-surface");
   const sampleAppearance = page.getByLabel("Sample appearance", { exact: true });
   await expect(page.getByRole("button", { name: "Appearance", exact: true })).toBeVisible();
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   await expect(surface).toHaveCSS("backdrop-filter", /blur\(/);
   await expect(sample).toHaveCSS("backdrop-filter", "none");
   const initial = [...evidence.requests];
@@ -389,12 +389,12 @@ test("CSS Glass changes material independently and respects themes and reduced p
     info.project.name !== "firefox" || process.env["ABGIN_RETRY_FIREFOX_GLASS"] === "1";
 
   await setSitePreference(page, "Appearance", "standard");
-  await expect(root).toHaveAttribute("data-appearance", "standard");
+  await expect(root).toHaveAttribute("data-style", "standard");
   await expect(surface).toHaveCSS("backdrop-filter", "none");
   await setSitePreference(page, "Theme", "light");
   await expect(root).toHaveAttribute("data-theme", "light");
   await setSitePreference(page, "Appearance", "glass");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   await expect(surface).toHaveCSS("backdrop-filter", /blur\(/);
   await sampleAppearance.selectOption("glass");
   await expect(sample).toHaveCSS("backdrop-filter", /blur\(/);
@@ -423,7 +423,7 @@ test("CSS Glass changes material independently and respects themes and reduced p
     element.dataset["transparency"] = "reduced";
   });
   await expect(surface).toHaveCSS("backdrop-filter", "none");
-  await expect(root).toHaveAttribute("data-appearance", "glass");
+  await expect(root).toHaveAttribute("data-style", "glass");
   await expect(page.getByRole("heading", { name: "Button", level: 1 })).toBeVisible();
   if (!auditActiveGlass) {
     await info.attach("firefox-css-glass-audit-limit", {
@@ -441,7 +441,7 @@ test("CSS Glass changes material independently and respects themes and reduced p
   }
   await sampleAppearance.selectOption("standard");
   await setSitePreference(page, "Appearance", "standard");
-  await expect(root).toHaveAttribute("data-appearance", "standard");
+  await expect(root).toHaveAttribute("data-style", "standard");
   await expect(surface).toHaveCSS("backdrop-filter", "none");
   expect(evidence.requests.filter((request) => request.type === "script").length).toBeGreaterThan(
     0,

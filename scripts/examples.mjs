@@ -22,7 +22,21 @@ const sourcePattern =
   /^(?:src\/(?:catalog\/)?[a-z][a-z0-9-]*\.(?:css|js|ts)|assets\/[a-z][a-z0-9-]*\.(?:png|webp|jpg))$/;
 const quickSourcePattern =
   /^quick-start\/(?:[a-z][a-z0-9-]*\/)*[a-z][a-z0-9-]*\.(?:css|js|ts|png|webp|jpg)$/;
-const packagePattern = /^@abgin\/(?:core|css|glass|ui)(?:\/[a-z0-9][a-z0-9./-]*)?$/;
+const packagePattern = /^@abgin\/(?:core|css|glass|styles|ui)(?:\/[a-z0-9][a-z0-9./-]*)?$/;
+// Icons are written into the page. A drawing holds shapes only, with no links, pictures or scripts.
+const drawingTags = new Set([
+  "circle",
+  "ellipse",
+  "g",
+  "line",
+  "path",
+  "polygon",
+  "polyline",
+  "rect",
+  "title",
+]);
+// A style attribute may only hand a component one of Abgin's own custom properties, in OKLCH or as a number.
+const stylePattern = /^--ab-[a-z0-9-]+:\s*(?:oklch\([\d.%\s/-]+\)|-?[\d.]+(?:[a-z]+|%)?);?$/;
 const localExtensions = {
   image: /\.(?:png|webp|jpg)$/,
   module: /\.(?:js|ts|css)$/,
@@ -71,15 +85,26 @@ function htmlDependencies(source, path) {
   const links = [];
   const classes = new Set();
   visitElements(tree, ({ tagName, properties, children }) => {
+    if (tagName === "svg") {
+      visitElements({ children }, (shape) => {
+        if (
+          !drawingTags.has(shape.tagName) ||
+          shape.properties.href ||
+          shape.properties.xLinkHref
+        ) {
+          throw new Error(`Unapproved content in a drawing in ${path}.`);
+        }
+      });
+    }
     if (typeof properties.id === "string" && properties.id) {
       if (ids.has(properties.id)) throw new Error(`Duplicate HTML ID ${properties.id} in ${path}.`);
       ids.add(properties.id);
     }
     for (const name of properties.className ?? []) classes.add(name);
     if (
-      ["iframe", "embed", "object", "base", "style", "svg", "math"].includes(tagName) ||
+      ["iframe", "embed", "object", "base", "style", "math"].includes(tagName) ||
       Object.keys(properties).some((key) => /^on/i.test(key)) ||
-      properties.style ||
+      (properties.style && !stylePattern.test(properties.style)) ||
       (tagName === "meta" && properties.httpEquiv)
     ) {
       throw new Error(`Unapproved embedded content or executable attribute in ${path}.`);
@@ -411,7 +436,6 @@ export function validateExamples(
       !Array.isArray(example.sources) ||
       !example.sources.every((path) => typeof path === "string" && sourcePattern.test(path)) ||
       !isRecord(example.components) ||
-      !Object.keys(example.components).length ||
       (Object.hasOwn(example, "features") && !isRecord(example.features))
     ) {
       throw new Error("Invalid example inventory record or source path.");

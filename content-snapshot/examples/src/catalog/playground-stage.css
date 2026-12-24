@@ -1,0 +1,68 @@
+/* The frame of the playground. The playground sets data-layout on <html>: `center` puts the component in the middle,
+   `fill` makes it as wide as a column of text, and `page` lets it lay out the whole frame, as bars and screens do. */
+
+body {
+  margin: 0;
+}
+
+#backdrop {
+  display: grid;
+  box-sizing: border-box;
+  min-block-size: 100dvh;
+  padding: 2rem 1.25rem;
+  place-items: center;
+}
+
+#stage {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  inline-size: 100%;
+  max-inline-size: 36rem;
+}
+
+#stage > p {
+  margin-block: 0;
+}
+
+[data-layout="fill"] #stage {
+  align-items: stretch;
+}
+
+/* On a phone, a column of content starts at the top, as an app does. */
+[data-width="phone"][data-layout="fill"] #backdrop {
+  align-items: start;
+}
+
+/* flow-root keeps the first child's top margin inside the frame: it would otherwise pass through to <body> and make the
+   page taller than the frame (a floating sidebar scrolled by its 12px margin). */
+[data-layout="page"] #backdrop {
+  display: flow-root;
+  padding: 0;
+}
+
+[data-layout="page"] #stage {
+  display: block;
+  max-inline-size: none;
+}
+
+/* A picture behind the component in Glass, so the glass has something to show. */
+html[data-style="glass"] {
+  background:
+    radial-gradient(55% 45% at 15% 10%, oklch(0.86 0.13 70), transparent 70%),
+    radial-gradient(50% 50% at 90% 25%, oklch(0.74 0.15 310), transparent 70%),
+    radial-gradient(65% 55% at 25% 95%, oklch(0.78 0.13 195), transparent 70%),
+    linear-gradient(160deg, oklch(0.94 0.04 85), oklch(0.84 0.07 265));
+  background-attachment: fixed;
+}
+
+html[data-style="glass"][data-theme="dark"] {
+  background:
+    radial-gradient(55% 45% at 15% 10%, oklch(0.5 0.13 50), transparent 70%),
+    radial-gradient(50% 50% at 90% 25%, oklch(0.42 0.16 300), transparent 70%),
+    radial-gradient(65% 55% at 25% 95%, oklch(0.45 0.12 210), transparent 70%),
+    linear-gradient(160deg, oklch(0.25 0.04 280), oklch(0.18 0.05 250));
+  background-attachment: fixed;
+}

@@ -1,16 +1,17 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Sidebar navigation with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
     <link rel="stylesheet" href="@abgin/css/components/shell.css" />
     <link rel="stylesheet" href="@abgin/css/components/sidebar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/sidebar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/segmented.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/sidebar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/segmented.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <link rel="stylesheet" href="./src/catalog/sidebar.css" />
     <script type="module" src="./src/catalog/sidebar.ts"></script>
@@ -29,13 +30,11 @@
         Switch to Glass to see the same markup as a frosted panel over the artwork. Make the window narrow and the
         sidebar moves behind a menu button.
       </p>
-      <div class="example-row" role="group" aria-label="Appearance">
-        <button type="button" class="btn btn-outline" data-appearance-choice="standard" aria-pressed="true">
-          Standard
-        </button>
-        <button type="button" class="btn btn-outline" data-appearance-choice="glass" aria-pressed="false">Glass</button>
+      <div class="example-row" role="group" aria-label="Design">
+        <button type="button" class="btn btn-outline" data-style-choice="standard" aria-pressed="true">Standard</button>
+        <button type="button" class="btn btn-outline" data-style-choice="glass" aria-pressed="false">Glass</button>
       </div>
-      <section id="sidebar" class="sidebar-example-scene" aria-label="Sidebar example" data-appearance="standard">
+      <section id="sidebar" class="sidebar-example-scene" aria-label="Sidebar example" data-style="standard">
         <div id="shell" class="shell shell-inset">
           <nav
             class="sidebar sidebar-floating shell-sidebar"

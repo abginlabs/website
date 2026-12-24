@@ -1,0 +1,199 @@
+/* Fern, the sample app. Everything you see comes from Abgin components and tokens; this file only lays the screens out
+   and paints the plant colors. */
+
+.fern {
+  --fern-page: 40rem;
+  --fern-hero-radius: 1.75rem;
+  --fern-card-radius: 1.5rem;
+
+  background-color: var(--ab-color-base-100);
+}
+
+/* Each screen fills the display, so it covers the one under it while they move, and leaves room for the tab bar. */
+.fern .screen {
+  min-block-size: 100dvh;
+  padding-block-end: calc(7rem + env(safe-area-inset-bottom, 0px));
+  background-color: var(--ab-color-base-100);
+}
+
+.fern-page {
+  display: flow-root;
+  inline-size: min(100% - 2rem, var(--fern-page));
+  margin-inline: auto;
+}
+
+.fern-page > * + * {
+  margin-block-start: var(--ab-gap-group);
+}
+
+.fern-page > .list-section,
+.fern-page > .list-section + * {
+  margin-block-start: var(--ab-gap-section);
+}
+
+.fern-date {
+  margin-block-start: var(--ab-gap-tight);
+  color: var(--ab-color-muted);
+  font-weight: 600;
+}
+
+/* The colorful panels the big glass numbers sit on. */
+.fern-hero {
+  display: grid;
+  align-content: end;
+  min-block-size: 11rem;
+  padding: 1.25rem 1.5rem;
+  overflow: hidden;
+  border-radius: var(--fern-hero-radius);
+  color: oklch(100% 0 0);
+  --ab-display-text-color: oklch(100% 0 0);
+}
+
+.fern-hero-text {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.fern-hero-today {
+  background:
+    radial-gradient(circle at 18% 12%, oklch(0.86 0.16 125 / 0.85), transparent 42%),
+    radial-gradient(circle at 88% 78%, oklch(0.72 0.14 195 / 0.9), transparent 48%),
+    linear-gradient(150deg, oklch(0.56 0.13 155), oklch(0.36 0.08 205));
+}
+
+/* The plant's own color. The card in the list and the top of the plant screen share it, so the card grows into a screen
+   that starts like it. */
+.fern-card,
+.fern-hero-plant {
+  --fern-hue: 150;
+
+  background:
+    radial-gradient(circle at 85% 10%, oklch(0.88 0.12 calc(var(--fern-hue) - 30) / 0.7), transparent 45%),
+    linear-gradient(160deg, oklch(0.6 0.14 var(--fern-hue)), oklch(0.36 0.1 calc(var(--fern-hue) + 30)) 85%);
+  background-position: center;
+  background-size: cover;
+  color: oklch(100% 0 0);
+}
+
+.fern-card[data-photo],
+.fern-hero-plant[data-photo] {
+  background-image: linear-gradient(to top, oklch(0% 0 0 / 0.65), transparent 70%), var(--fern-photo);
+}
+
+.fern-hero-plant {
+  min-block-size: 17rem;
+  /* stylelint-disable-next-line abgin/named-gap -- the picture runs under the app bar */
+  margin-block-start: -4rem;
+  border-radius: 0;
+}
+
+.fern-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: var(--ab-gap-group);
+}
+
+.fern-card {
+  --ab-card-radius: var(--fern-card-radius);
+  --ab-card-padding: 1rem;
+  /* stylelint-disable-next-line abgin/named-gap -- two lines of one text */
+  --ab-card-gap: 0.125rem;
+  --ab-card-title-size: 1.0625rem;
+
+  display: flex;
+  min-block-size: 10.5rem;
+  flex-direction: column;
+  text-decoration: none;
+}
+
+/* The name sits at the bottom, on the darker end of the colors. */
+.fern-card .card-body {
+  justify-content: end;
+}
+
+.fern-card .badge {
+  --ab-badge-bg: oklch(0% 0 0 / 0.5);
+  --ab-badge-fg: oklch(100% 0 0);
+
+  align-self: start;
+  margin-block-start: var(--ab-gap-related);
+  border-color: transparent;
+}
+
+.fern-card-room {
+  font-size: 0.875rem;
+  opacity: 0.85;
+}
+
+.fern-skeleton {
+  min-block-size: 10.5rem;
+  border-radius: var(--fern-card-radius);
+}
+
+.fern-rooms {
+  flex-wrap: nowrap;
+  /* stylelint-disable-next-line abgin/named-gap -- the row scrolls to the edges of the screen */
+  margin-inline: -1rem;
+  padding-inline: 1rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.fern-rooms .chip {
+  flex: none;
+}
+
+.fern-every {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+/* A row of tips you swipe through, one at a time, with the page control under it. */
+.fern-tips {
+  display: flex;
+  gap: var(--ab-gap-group);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.fern-tips > * {
+  flex: 0 0 100%;
+  scroll-snap-align: center;
+}
+
+.fern-tips + .page-control {
+  margin-block-start: var(--ab-gap-related);
+}
+
+/* The wheels of the time sheet sit in the middle, as on a phone. */
+.fern .picker {
+  margin-inline: auto;
+}
+
+/* Messages sit above the tab bar. */
+.fern .toast-region {
+  inset-block-end: calc(6rem + env(safe-area-inset-bottom, 0px));
+}
+
+.fern-destructive {
+  color: color-mix(in oklab, var(--ab-color-base-content) 55%, var(--ab-color-error));
+}
+
+.fern-form {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+
+.fern-form .chip-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+}

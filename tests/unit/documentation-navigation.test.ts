@@ -36,20 +36,12 @@ describe("documentation navigation", () => {
     expect(getDocumentationIndexLinks().map(({ route }) => route)).toContain("/docs/components/");
   });
 
-  it("keeps every registered component in the seven catalog groups", () => {
+  it("keeps every registered component in the group of its job", () => {
     const { navigation } = buildDocumentationNavigation(documentationEntries);
     const components = navigation.find((item) => item.title === "Components");
     if (!components || "route" in components) throw new Error("Missing component Menu");
     expect(components.items.filter((item) => !("route" in item)).map(({ title }) => title)).toEqual(
-      [
-        "Actions",
-        "Form controls",
-        "Data display and layout",
-        "Navigation",
-        "Feedback",
-        "Overlays",
-        "Optional presentation components",
-      ],
+      ["Actions", "Form controls", "Data display and layout", "Navigation", "Feedback", "Overlays"],
     );
     const componentRoutes = documentationEntries
       .filter(({ kind }) => kind === "component")
@@ -125,7 +117,7 @@ describe("version-specific documentation navigation", () => {
     expect(model.apiOverview.route).toBe("/docs/0.1.0/api/");
     expect(model.getNeighbors(path)).toMatchObject({
       previous: { route: "/docs/0.1.0/components/" },
-      next: { route: "/docs/0.1.0/components/join/" },
+      next: { route: "/docs/0.1.0/components/button-extra/" },
     });
     expect(model.getBreadcrumbs(path)).toMatchObject([
       { title: "Documentation", route: "/docs/0.1.0/" },

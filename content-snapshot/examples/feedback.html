@@ -1,10 +1,16 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Task feedback with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/indicator.css" />
+    <link rel="stylesheet" href="@abgin/css/components/meter.css" />
+    <link rel="stylesheet" href="@abgin/css/components/skeleton.css" />
+    <link rel="stylesheet" href="@abgin/css/components/spinner-kinds.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/feedback.ts"></script>
   </head>
@@ -27,10 +33,94 @@
           <progress class="progress progress-primary" id="task-progress" value="0" max="4"></progress>
         </div>
         <p id="spinner" class="example-row" hidden>
-          <span class="spinner spinner-sm" aria-hidden="true"></span><span id="activity">Working…</span>
+          <span class="spinner spinner-sm spinner-dots" aria-hidden="true"></span><span id="activity">Working…</span>
         </p>
       </section>
       <p id="task-result" role="status" aria-atomic="true">Ready to check the release.</p>
+
+      <section id="meter" aria-labelledby="storage-title">
+        <h2 id="storage-title">Release storage</h2>
+        <p>A meter shows how much there is. It turns amber as the space runs low, and red when it is almost full.</p>
+        <div class="example-row">
+          <meter
+            class="meter meter-circle meter-lg meter-warning"
+            id="storage-ring"
+            value="7.8"
+            min="0"
+            max="10"
+            aria-labelledby="storage-title"
+          ></meter>
+          <div class="field">
+            <label for="storage" class="field-label" id="storage-text">7.8 GB of 10 GB used</label>
+            <meter
+              class="meter"
+              id="storage"
+              value="7.8"
+              min="0"
+              max="10"
+              low="6"
+              high="9"
+              optimum="2"
+              aria-describedby="storage-text"
+            ></meter>
+          </div>
+        </div>
+        <div class="example-row">
+          <button type="button" class="btn" id="storage-free">Delete old builds</button>
+          <button type="button" class="btn btn-outline" id="storage-add">Add a build</button>
+        </div>
+      </section>
+
+      <section id="skeleton" aria-labelledby="people-title">
+        <h2 id="people-title">Reviewers</h2>
+        <p>Gray shapes hold the place of the list while it loads, so nothing jumps when the names arrive.</p>
+        <ul class="example-people" id="people" aria-labelledby="people-title" aria-busy="true">
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+          <li aria-hidden="true">
+            <span class="skeleton skeleton-circle"></span>
+            <span
+              ><span class="skeleton">A reviewer's full name</span><br /><span class="skeleton">Their role</span></span
+            >
+          </li>
+        </ul>
+        <p class="visually-hidden" id="people-status" role="status">Loading reviewers…</p>
+        <button type="button" class="btn" id="load-people">Load again</button>
+      </section>
+
+      <section id="indicator" aria-labelledby="notices-title">
+        <h2 id="notices-title">Notifications</h2>
+        <p>A count or a dot on a corner says that something is waiting. The news is in the name of what it marks.</p>
+        <div class="example-row">
+          <span class="indicator">
+            <button type="button" class="btn btn-square" aria-label="Inbox, 3 unread">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path
+                  d="M4 13h4l1.5 2.5h5L16 13h4M5.5 6.5 4 13v5h16v-5l-1.5-6.5h-13Z"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <span class="indicator-item" aria-hidden="true">3</span>
+          </span>
+          <span class="indicator indicator-circle indicator-bottom indicator-success">
+            <span class="avatar" role="img" aria-label="Mina Rahimi, online">MR</span>
+            <span class="indicator-item" aria-hidden="true"></span>
+          </span>
+        </div>
+      </section>
 
       <section id="toast" aria-labelledby="toast-title">
         <h2 id="toast-title">Send a completion notice</h2>

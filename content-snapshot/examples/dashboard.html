@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Harbor Roasters, a dashboard built with Abgin</title>
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab.css" />
+    <link rel="stylesheet" href="@abgin/css/components/icon.css" />
+    <link rel="stylesheet" href="@abgin/css/components/meter.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/segmented.css" />
+    <link rel="stylesheet" href="@abgin/css/components/shell.css" />
+    <link rel="stylesheet" href="@abgin/css/components/sidebar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stat.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/segmented.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/sidebar.css" />
+    <link rel="stylesheet" href="./src/catalog/dashboard.css" />
+    <script type="module" src="./src/catalog/dashboard.ts"></script>
+  </head>
+  <body class="dash">
+    <div class="shell shell-inset">
+      <nav
+        class="sidebar sidebar-floating shell-sidebar"
+        id="app-sidebar"
+        aria-label="Main"
+        data-material="frosted"
+        data-persist="harbor-sidebar"
+        popover
+      >
+        <div class="sidebar-header">
+          <a class="sidebar-brand" href="#overview">
+            <span class="dash-logo" aria-hidden="true"></span>
+            <span class="sidebar-label">Harbor Roasters <small>Coffee shop</small></span>
+          </a>
+          <button type="button" class="btn btn-ghost btn-square btn-sm sidebar-toggle" aria-label="Collapse sidebar">
+            <span class="icon" data-icon="collapse" aria-hidden="true"></span>
+          </button>
+        </div>
+        <button type="button" class="btn btn-primary sidebar-action" command="show-modal" commandfor="new-order">
+          <span class="icon" data-icon="plus-round" aria-hidden="true"></span>
+          <span class="sidebar-label">New order</span>
+        </button>
+        <ul class="sidebar-menu">
+          <li>
+            <a class="sidebar-item" href="#overview" aria-current="page">
+              <span class="icon" data-icon="home" aria-hidden="true"></span>
+              <span class="sidebar-label">Overview</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-item" href="#sales">
+              <span class="icon" data-icon="chart" aria-hidden="true"></span>
+              <span class="sidebar-label">Sales</span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-item" href="#orders">
+              <span class="icon" data-icon="receipt" aria-hidden="true"></span>
+              <span class="sidebar-label">Orders</span>
+              <span class="badge badge-primary badge-sm sidebar-badge" id="waiting"></span>
+            </a>
+          </li>
+          <li>
+            <a class="sidebar-item" href="#products">
+              <span class="icon" data-icon="box" aria-hidden="true"></span>
+              <span class="sidebar-label">Products</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+
+      <div class="shell-main">
+        <header class="shell-header">
+          <div class="navbar navbar-floating dash-header">
+            <button
+              type="button"
+              class="btn btn-ghost btn-square shell-toggle"
+              popovertarget="app-sidebar"
+              aria-label="Menu"
+            >
+              <span class="icon" data-icon="menu" aria-hidden="true"></span>
+            </button>
+            <form class="search dash-search" role="search" id="find">
+              <span class="search-icon" data-icon="search-thin"></span>
+              <input
+                class="search-input"
+                type="search"
+                name="q"
+                placeholder="Search orders"
+                aria-label="Search orders"
+                autocomplete="off"
+              />
+            </form>
+            <div class="navbar-end">
+              <fieldset class="segmented segmented-sm dash-look" aria-label="Look">
+                <label class="segmented-item"
+                  ><input type="radio" name="look" value="standard" checked />Standard</label
+                >
+                <label class="segmented-item"><input type="radio" name="look" value="glass" />Glass</label>
+              </fieldset>
+              <button
+                type="button"
+                class="btn btn-ghost btn-square"
+                id="dark"
+                aria-pressed="false"
+                aria-label="Dark mode"
+              >
+                <span class="icon" data-icon="moon" aria-hidden="true"></span>
+              </button>
+              <span class="avatar avatar-sm avatar-secondary" role="img" aria-label="Signed in as Sara Navid">SN</span>
+            </div>
+          </div>
+        </header>
+
+        <main class="dash-page" id="overview">
+          <div class="dash-heading">
+            <div>
+              <h1>Good morning, Sara</h1>
+              <p class="dash-muted" id="today"></p>
+            </div>
+            <fieldset class="segmented" aria-label="Period" id="period">
+              <label class="segmented-item"><input type="radio" name="period" value="week" checked />Week</label>
+              <label class="segmented-item"><input type="radio" name="period" value="month" />Month</label>
+              <label class="segmented-item"><input type="radio" name="period" value="year" />Year</label>
+            </fieldset>
+          </div>
+
+          <section aria-label="Key figures">
+            <dl class="stat" id="stat">
+              <div>
+                <dt>Revenue</dt>
+                <dd data-stat="revenue"></dd>
+                <dd data-change="revenue"></dd>
+              </div>
+              <div>
+                <dt>Orders</dt>
+                <dd data-stat="orders"></dd>
+                <dd data-change="orders"></dd>
+              </div>
+              <div>
+                <dt>Average order</dt>
+                <dd data-stat="average"></dd>
+                <dd data-change="average"></dd>
+              </div>
+              <div>
+                <dt>New customers</dt>
+                <dd data-stat="customers"></dd>
+                <dd data-change="customers"></dd>
+              </div>
+            </dl>
+          </section>
+
+          <div class="dash-panels">
+            <article class="card" id="sales" aria-labelledby="sales-title">
+              <div class="card-body">
+                <h2 class="card-title" id="sales-title">Sales</h2>
+                <p class="dash-muted" id="sales-note"></p>
+                <ol class="dash-chart" id="chart" aria-labelledby="sales-title sales-note"></ol>
+              </div>
+            </article>
+
+            <article class="card" id="products" aria-labelledby="products-title">
+              <div class="card-body">
+                <h2 class="card-title" id="products-title">Best sellers</h2>
+                <p class="dash-muted">Share of the bags sold</p>
+                <ul class="dash-products" id="best"></ul>
+              </div>
+            </article>
+          </div>
+
+          <article class="card" id="orders" aria-labelledby="orders-title">
+            <div class="card-body">
+              <div class="dash-card-head">
+                <h2 class="card-title" id="orders-title">Recent orders</h2>
+                <button type="button" class="btn btn-sm" command="show-modal" commandfor="new-order">
+                  <span class="icon" data-icon="plus" aria-hidden="true"></span>New order
+                </button>
+              </div>
+              <div class="table-scroll" role="region" aria-labelledby="orders-title" tabindex="0">
+                <table class="table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Order</th>
+                      <th scope="col">Customer</th>
+                      <th scope="col">Coffee</th>
+                      <th scope="col" class="dash-number">Total</th>
+                      <th scope="col">Status</th>
+                      <th scope="col"><span class="visually-hidden">Actions</span></th>
+                    </tr>
+                  </thead>
+                  <tbody id="rows"></tbody>
+                </table>
+              </div>
+              <p class="dash-muted dash-empty" id="empty" hidden>No orders match your search.</p>
+              <nav class="pagination" aria-label="Pages of orders" id="pages">
+                <ul></ul>
+              </nav>
+            </div>
+          </article>
+
+          <!-- On a phone the sidebar's New order button is out of sight, so a floating one takes its place. -->
+          <button
+            type="button"
+            class="btn btn-primary btn-circle btn-xl fab dash-fab"
+            id="fab"
+            command="show-modal"
+            commandfor="new-order"
+            aria-label="New order"
+          >
+            <span class="icon" data-icon="plus" aria-hidden="true"></span>
+          </button>
+        </main>
+      </div>
+    </div>
+
+    <dialog class="modal" id="new-order" aria-labelledby="new-order-title">
+      <form class="modal-box" method="dialog" id="order-form">
+        <h2 class="modal-title" id="new-order-title">New order</h2>
+        <div class="field">
+          <label class="field-label" for="order-customer">Customer</label>
+          <input class="input" id="order-customer" name="customer" required pattern=".*\S.*" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="order-coffee">Coffee</label>
+          <select class="select" id="order-coffee" name="coffee"></select>
+        </div>
+        <div class="field">
+          <label class="field-label" for="order-bags">Bags</label>
+          <input class="input" id="order-bags" name="bags" type="number" min="1" max="50" value="2" required />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-ghost" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn btn-primary" value="add">Add order</button>
+        </div>
+      </form>
+    </dialog>
+  </body>
+</html>

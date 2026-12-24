@@ -5,10 +5,10 @@ title: "Standalone distribution"
 description: "Use @abgin/abgin to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes minified stylesheets, a browser-ready ES module, and the chunks it loads on demand."
 kind: "guide"
 category: "Integrations"
-order: 48
+order: 103
 sourcePath: "packages/abgin/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/abgin
@@ -29,6 +29,7 @@ The copied `css/` directory contains the minified stylesheets from `@abgin/css`.
 | `css/abgin.css` | The same with the glass appearance (CSS only) | about 17 KB |
 | `css/components/<name>.css`, `css/glass/<name>.css` | One component; `tokens.css` and `base.css` first | |
 | `css/prose.css` | Optional scoped article typography | |
+| `css/type.css` | Optional text classes for the named text styles | |
 | `css/background.css` | Optional decorative scene backgrounds | |
 
 ```html
@@ -39,9 +40,9 @@ The CSS styles native elements such as popovers and dialogs. Use the
 [component examples](../../docs/components/README.md) for the markup and add the module for keyboard
 behaviors, compatibility helpers, and toasts.
 
-Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, or `css/background.css` to opt in to
-those styles. The package exports the same files as `@abgin/abgin/components/code.css`, `@abgin/abgin/components/kbd.css`,
-`@abgin/abgin/prose.css`, and `@abgin/abgin/background.css`.
+Add `css/components/code.css`, `css/components/kbd.css`, `css/prose.css`, `css/type.css`, or `css/background.css` to
+opt in to those styles. The package exports the same files as `@abgin/abgin/components/code.css`,
+`@abgin/abgin/components/kbd.css`, `@abgin/abgin/prose.css`, `@abgin/abgin/type.css`, and `@abgin/abgin/background.css`.
 
 ## The module
 
@@ -62,7 +63,7 @@ the code for each behavior from the neighboring `chunks/` directory when the pag
 - Automatic mounting follows insertions, removals, and class changes, including those made by Livewire, htmx, and
   Turbo. Call `app.refresh(node)` for a shadow root or after replacing the internal parts of a mounted component.
 - **`app.stop()`** releases every behavior, observer, toaster, and the glass engine.
-- For CSS Glass, load `css/abgin.css` and set `data-appearance="glass"`. To opt in to optical rendering, use
+- For CSS Glass, load `css/abgin.css` and set `data-style="glass"`. To opt in to optical rendering, use
   `start({ glass: true })`. The engine starts when a visible surface and the device meet its loading conditions.
   Tests can opt in to software rendering with `start({ glass: { allowSoftware: true } })`.
 - A local [Background scene](../../docs/BACKGROUND.md#using-the-image-with-optical-glass) can use its visible image

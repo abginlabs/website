@@ -10,7 +10,7 @@ const frames = new Set<HTMLIFrameElement>();
 function examplePreferences() {
   return {
     theme: readTheme(root.dataset["theme"]),
-    appearance: root.dataset["appearance"] === "standard" ? "standard" : "glass",
+    appearance: root.dataset["style"] === "standard" ? "standard" : "glass",
   };
 }
 
@@ -46,7 +46,7 @@ const lazy = scope.track(
   ),
 );
 const preferences = scope.track(new MutationObserver(() => frames.forEach(updateFrame)));
-preferences.observe(root, { attributeFilter: ["data-theme", "data-appearance"] });
+preferences.observe(root, { attributeFilter: ["data-theme", "data-style"] });
 
 // The Button specimen also mounts the same document-level behavior; Abgin mounts it just once.
 mountClipboard(document, scope);

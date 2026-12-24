@@ -15,6 +15,6 @@
   if (new URLSearchParams(location.search).get("appearance") === "standard") {
     appearance = "standard";
   }
-  if (appearance === "standard") root.dataset.appearance = "standard";
+  if (appearance === "standard") root.dataset.style = "standard";
   if (appearance === "optical") root.setAttribute("data-site-optical", "");
 })();

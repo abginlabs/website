@@ -62,7 +62,7 @@ if (settings && appearance && scene && surface && status) {
   let imageTheme = "";
   const update = () => {
     const current = mode();
-    configure({ appearance: current === "standard" ? "standard" : "glass" }, { root: scene });
+    configure({ style: current === "standard" ? "standard" : "glass" }, { root: scene });
     if (current === "standard") {
       image.remove();
     } else {

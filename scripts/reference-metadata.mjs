@@ -6,13 +6,14 @@ import classes from "@abgin/css/classes.json" with { type: "json" };
 import components from "@abgin/css/components.json" with { type: "json" };
 import surfaces from "@abgin/css/surfaces.json" with { type: "json" };
 import tokens from "@abgin/css/tokens.json" with { type: "json" };
+import styles from "@abgin/styles/styles.json" with { type: "json" };
 import publicApi from "../content-snapshot/public-api.json" with { type: "json" };
 import framework from "../framework.lock.json" with { type: "json" };
 
 const require = createRequire(import.meta.url);
 
 export { framework, publicApi };
-export const packedMetadata = { components, classes, surfaces, tokens };
+export const packedMetadata = { components, classes, surfaces, tokens, styles };
 
 export function packageEntryPoints(entry) {
   return Object.keys(entry.exports)
@@ -39,21 +40,13 @@ export function createReferenceMetadata({ publicApi, metadata: packedMetadata, r
   function getComponentReference(componentId) {
     const component = componentsById.get(componentId);
     if (!component) throw new Error("No packed Abgin component is named " + componentId + ".");
-    const {
-      base,
-      native,
-      optional,
-      javascript,
-      module,
-      requires,
-      css,
-      glass,
-      modifiers,
-      surfaces,
-    } = component;
+    const { base, native, optional, javascript, module, requires, css, modifiers, surfaces } =
+      component;
     const stylesheets = {
       standard: "@abgin/css/" + css,
-      glass: glass ? "@abgin/css/" + glass : null,
+      styles: Object.values(packedMetadata.styles.designs).flatMap(({ label, patches }) =>
+        patches[componentId] ? [{ label, entryPoint: patches[componentId] }] : [],
+      ),
     };
     const supportedClasses = packedMetadata.classes.components[componentId].classes;
     const declaredProperties = new Set(

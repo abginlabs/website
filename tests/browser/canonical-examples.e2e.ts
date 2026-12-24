@@ -142,13 +142,13 @@ test.describe("canonical examples with an active documentation pin", () => {
     const example = page.locator("#example-navigation-pagination");
     await example.scrollIntoViewIfNeeded();
     const frame = example.frameLocator("iframe[data-canonical-preview]");
-    await expect(frame.locator("html")).toHaveAttribute("data-appearance", "standard");
+    await expect(frame.locator("html")).toHaveAttribute("data-style", "standard");
     await frame.getByRole("link", { name: "Next", exact: true }).click();
     await expect(frame.getByRole("link", { name: "Page 2" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    await expect(frame.locator("html")).toHaveAttribute("data-appearance", "standard");
+    await expect(frame.locator("html")).toHaveAttribute("data-style", "standard");
     await expect(page).toHaveURL(/\/docs\/components\/pagination\//);
   });
 });

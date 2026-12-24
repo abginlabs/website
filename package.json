@@ -39,13 +39,15 @@
     "@astrojs/markdown-remark": "7.3.10",
     "@hugeicons/core-free-icons": "4.4.0",
     "astro": "7.4.13",
-    "@abgin/abgin": "0.1.2",
-    "@abgin/core": "0.1.2",
-    "@abgin/css": "0.1.2",
-    "@abgin/glass": "0.1.2",
-    "@abgin/icons": "0.1.2",
-    "@abgin/tailwind": "0.1.2",
-    "@abgin/ui": "0.1.2"
+    "@abgin/abgin": "0.4.0",
+    "@abgin/core": "0.4.0",
+    "@abgin/create": "0.4.0",
+    "@abgin/css": "0.4.0",
+    "@abgin/glass": "0.4.0",
+    "@abgin/icons": "0.4.0",
+    "@abgin/styles": "0.4.0",
+    "@abgin/tailwind": "0.4.0",
+    "@abgin/ui": "0.4.0"
   },
   "devDependencies": {
     "@astrojs/check": "0.9.12",

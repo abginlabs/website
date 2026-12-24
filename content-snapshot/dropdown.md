@@ -6,10 +6,10 @@ description: "Use a dropdown to open a nearby panel of commands, links, or form 
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 31
+order: 96
 sourcePath: "docs/components/dropdown.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "dropdown"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Dropdown
 
 Use a dropdown to open a nearby panel of commands, links, or form controls.
+
+**Any screen.**
 
 ```html
 <div class="dropdown">
@@ -29,6 +31,9 @@ Use a dropdown to open a nearby panel of commands, links, or form controls.
   </div>
 </div>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=dropdown), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 In the [review commands example](../../examples/documentation/navigation.html#dropdown), press Down Arrow on **Review status**, choose a command, and check where focus returns.
 
@@ -106,6 +111,36 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | Escape | Closes one menu and returns focus |
 | Tab | Closes all menus and goes on from the button |
 
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-dropdown-bg` | the page color | The fill. Glass makes it see-through |
+| `--ab-dropdown-fg` | the text color | The text |
+| `--ab-dropdown-border` | the border color | The line around it |
+| `--ab-dropdown-shadow` | `--ab-elevation-3` | The shadow |
+| `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
+| `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
+| `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
+| `--ab-dropdown-offset` | `--ab-gap-tight` (6px) | The space between the button and the menu |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-dropdown-face` | Unset | The dropdown: its painted face |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Use it for actions on one thing: Rename, Duplicate, Delete. | Use it to choose a value in a form. A [select](select.md) does that and sends it. |
+| Label the button with what it opens, such as "More actions". | Put more than about seven items in one menu. |
+| Put destructive actions last. | Open a menu from inside a menu. |
+
 ## Accessibility
 
 - Give a command menu a name and put `aria-haspopup="menu"` on its trigger. For ordinary content, use the native popover
@@ -120,6 +155,19 @@ The panel fits within the viewport, and excess content scrolls inside it.
 ## Direction
 
 Placement, submenus, and arrow keys follow the direction, also when it changes while a menu is open.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Open | The menu grows out of its button, from half its size, on the smooth spring, and fades in quickly |
+| Close | It shrinks back toward the button and fades out, faster than it came |
+| Submenu | Grows out of its item, beside it |
+
+The menu grows from the side it sits on: below the button it grows downward, and when there is no room and it opens above,
+it grows upward. With `@abgin/ui/dropdown` it grows out of the middle of the button, wherever the browser put it. Without
+the script it grows from the corner that lines up with the button. With reduced motion it appears in place, at full size.
+Firefox can't keep a closing menu on top of the page yet, so there it disappears at once instead of shrinking.
 
 ## Standard and glass
 

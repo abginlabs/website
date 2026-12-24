@@ -25,17 +25,17 @@
 @import "@abgin/css/components/popover.css";
 /* The Glass rendering sample in component guides is a navbar. */
 @import "@abgin/css/components/navbar.css";
-@import "@abgin/css/glass/base.css";
-@import "@abgin/css/glass/vivid.css";
-@import "@abgin/css/glass/sidebar.css";
-@import "@abgin/css/glass/appbar.css";
-@import "@abgin/css/glass/tabbar.css";
-@import "@abgin/css/glass/sheet.css";
-@import "@abgin/css/glass/segmented.css";
-@import "@abgin/css/glass/card.css";
-@import "@abgin/css/glass/button.css";
-@import "@abgin/css/glass/popover.css";
-@import "@abgin/css/glass/navbar.css";
+@import "@abgin/styles/glass/base.css";
+@import "@abgin/styles/glass/vivid.css";
+@import "@abgin/styles/glass/sidebar.css";
+@import "@abgin/styles/glass/appbar.css";
+@import "@abgin/styles/glass/tabbar.css";
+@import "@abgin/styles/glass/sheet.css";
+@import "@abgin/styles/glass/segmented.css";
+@import "@abgin/styles/glass/card.css";
+@import "@abgin/styles/glass/button.css";
+@import "@abgin/styles/glass/popover.css";
+@import "@abgin/styles/glass/navbar.css";
 
 /* ---------------------------------------------------------------------------------------------------------------
    Tokens. The site is drawn over the estuary artwork: teal water and pale salt by day, deep sea by night. The paper
@@ -255,11 +255,11 @@
   display: none;
 }
 
-.site-appbar .appbar-button {
+.site-appbar .site-bar-button {
   color: inherit;
 }
 
-.site-appbar .appbar-button:focus-visible,
+.site-appbar .site-bar-button:focus-visible,
 .site-tabbar :focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 2px;

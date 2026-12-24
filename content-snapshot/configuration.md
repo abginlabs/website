@@ -2,18 +2,18 @@
 id: "configuration"
 route: "/docs/api/configuration/"
 title: "Configuration and lifecycle"
-description: "Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are safe to import during server rendering. Functions check or use browser capabilities when called."
+description: "Dependency-free configuration, lifecycle, feature detection, frame scheduling, and motion for Abgin. The entry points are safe to import during server rendering. Functions check or use browser capabilities when called."
 kind: "guide"
 category: "API reference"
-order: 50
+order: 105
 sourcePath: "packages/core/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/core
 
-Dependency-free configuration, lifecycle, feature detection, and frame scheduling for Abgin. The entry points are
+Dependency-free configuration, lifecycle, feature detection, frame scheduling, and motion for Abgin. The entry points are
 safe to import during server rendering. Functions check or use browser capabilities when called.
 
 ## Entry points
@@ -25,6 +25,7 @@ safe to import during server rendering. Functions check or use browser capabilit
 | `@abgin/core/lifecycle` | `createScope`, `createMountRegistry`, `LifecycleDisposedError`, `isDisposedError` |
 | `@abgin/core/features` | `supportsCSS`, `matchesMedia`, `supportsMediaFeature`, `supportsBackdropFilter` |
 | `@abgin/core/scheduler` | `createFrameScheduler` |
+| `@abgin/core/motion` | `createSpring`, `readSpring`, `motionScale`, `animate`, `velocityOf`, `rubberBand`, `enterTogether`, `leaveTogether`, `moveTogether`, `staggerOf` |
 
 ## Configuration
 
@@ -33,7 +34,7 @@ JavaScript, and these functions read and write the same attributes.
 
 | Attribute | Values | Default |
 |---|---|---|
-| `data-appearance` | `standard`, `glass` | `standard` |
+| `data-style` | `standard`, `glass` | `standard` |
 | `data-theme` | `light`, `dark`, `auto`, or a custom theme name | `auto` |
 | `data-quality` | `lite`, `balanced`, `ultra`, `auto` | `auto` |
 | `data-material` | `regular`, `clear`, `frosted`, or a custom preset name | `regular` |
@@ -43,11 +44,11 @@ JavaScript, and these functions read and write the same attributes.
 ```ts
 import { configure, resolve, readPrefix } from "@abgin/core/config";
 
-configure({ theme: "dark", appearance: "glass" }); // writes data-theme and data-appearance on <html>
+configure({ theme: "dark", style: "glass" }); // writes data-theme and data-style on <html>
 configure({ theme: null }); // removes data-theme; the root inherits the default again
 
 const config = resolve(element, { prefix: readPrefix() });
-// { appearance, theme, colorScheme, direction, quality, material, reducedTransparency, reducedMotion }
+// { design, theme, colorScheme, direction, quality, material, reducedTransparency, reducedMotion }
 ```
 
 - `resolve()` takes the nearest recognized value of each dimension, walking out of shadow roots to their hosts as
@@ -88,3 +89,34 @@ scope.dispose(); // idempotent; later registrations run their cleanup at once
 
 `createFrameScheduler()` batches tasks into one animation frame and requests a frame only while tasks are pending,
 so it never runs idle frames.
+
+## Motion
+
+The springs and drag arithmetic that the Glass engine and the component scripts share (D-109). A spring takes its
+settings from the same tokens as the stylesheets, so changing `--ab-spring-snappy-response` changes CSS and script motion
+together.
+
+```ts
+import { animate, createSpring, motionScale, readSpring } from "@abgin/core/motion";
+
+const knob = createSpring({ value: 0, parameters: readSpring(element, "snappy") });
+const scale = motionScale(element); // 0 with reduced motion
+
+if (scale === 0) knob.set(1); // no motion: put it there at once
+else {
+  knob.to(1); // call it again before it arrives and it turns around, keeping its speed
+  animate((dt) => {
+    knob.step(dt / scale);
+    element.style.setProperty("--x", String(knob.value));
+    return !knob.settled; // the frame loop stops when nothing moves
+  });
+}
+```
+
+- `createSpring()` is exact for any frame rate. `to()` keeps the current position and speed; `to(x, { velocity })` starts
+  it with a finger's speed.
+- `readSpring(element, "snappy")` reads `--ab-spring-snappy-response` and `--ab-spring-snappy-damping` as the element sees
+  them. `motionScale(element)` is 0 under reduced motion, when the value should change at once.
+- `animate(step)` runs every moving part of the page in one frame loop, which stops when the last one comes to rest.
+- `velocityOf(samples, now)` is how fast a pointer moved when it let go, and `rubberBand(distance, limit, elasticity)`
+  how far a dragged part follows past its end.

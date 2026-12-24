@@ -1,11 +1,25 @@
 import { join, resolve } from "node:path";
 import { resolveCoreLink } from "./content-links.mjs";
+import { isSourcePath } from "./content-source.mjs";
 import { readDocumentationVersions } from "./documentation-versions.mjs";
 
 export const articleIntroMarker = "abgin-article-intro";
 
 function sourcePath(file) {
   return file?.data?.astro?.frontmatter?.sourcePath;
+}
+
+// An old release can mention a file that is gone since. Its name stays in the text, without a link.
+export function unlinkRemovedFiles(node, find) {
+  if (!node.children) return;
+  node.children = node.children.flatMap((child) => {
+    unlinkRemovedFiles(child, find);
+    const relative = child.type === "link" && !/^(?:[a-z][a-z\d+.-]*:|[/#?])/i.test(child.url);
+    const [path] = relative ? child.url.split(/[?#]/, 1) : [];
+    return path && isSourcePath(path.replace(/\/$/, "")) && !find(path.replace(/\/$/, ""))
+      ? child.children
+      : [child];
+  });
 }
 
 export function validateMarkdown(tree, path, context) {
@@ -37,8 +51,10 @@ export function coreLinks() {
   );
   return (tree, file) => {
     const member = file?.path && members.get(resolve(file.path));
-    if (member) validateMarkdown(tree, member.sourcePath, member.context);
-    else if (sourcePath(file))
+    if (member) {
+      if (member.sourcePath === "CHANGELOG.md") unlinkRemovedFiles(tree, member.context.find);
+      validateMarkdown(tree, member.sourcePath, member.context);
+    } else if (sourcePath(file))
       throw new Error(`No verified documentation context for ${file.path}.`);
   };
 }

@@ -8,13 +8,13 @@
   {
     "route": "/docs/styling/",
     "title": "Styling and customization",
-    "description": "Find Abgin stylesheets and tokens, and style articles and long-form documentation with Prose.",
+    "description": "Switch between six styles, make your own theme, and lay out pages, text and icons.",
     "category": "Styling and customization"
   },
   {
     "route": "/docs/glass/",
     "title": "Glass and rendering",
-    "description": "Set up a Background and use Abgin's optical renderer on supported surfaces.",
+    "description": "Place artwork behind your page and turn on Abgin's glass renderer.",
     "category": "Glass and rendering"
   },
   {

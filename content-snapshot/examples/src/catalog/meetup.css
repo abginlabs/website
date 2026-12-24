@@ -1,0 +1,62 @@
+/* The event page. Everything you see comes from Abgin components and tokens; this file only lays out the pictures and
+   the speakers, and paints the pictures of the place. */
+
+.meetup-pictures,
+.meetup-people {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.meetup-pictures {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--ab-gap-group);
+}
+
+.meetup-pictures .cutout {
+  inline-size: 7rem;
+}
+
+/* The pictures of the place, drawn with gradients so the example needs no files. */
+.meetup-hall {
+  background:
+    radial-gradient(circle at 70% 30%, oklch(92.318% 0.08055 84.32) 0 8%, transparent 8.5%),
+    linear-gradient(transparent 62%, oklch(28.533% 0.0595 291.94) 62%),
+    linear-gradient(oklch(44.008% 0.10469 268.97), oklch(67.207% 0.09399 4.99) 60%, oklch(84.525% 0.10765 74.49));
+}
+
+.meetup-garden {
+  background:
+    radial-gradient(60% 40% at 30% 100%, oklch(47.458% 0.09978 147.7) 60%, transparent 61%),
+    radial-gradient(55% 45% at 85% 100%, oklch(57.612% 0.1096 145) 60%, transparent 61%),
+    linear-gradient(oklch(89.47% 0.04299 224.98), oklch(95.352% 0.04026 125.52));
+}
+
+.meetup-river {
+  background:
+    radial-gradient(circle at 25% 28%, oklch(95.198% 0.04327 102.92) 0 7%, transparent 7.5%),
+    linear-gradient(transparent 55%, oklch(32.764% 0.0678 257.27) 55% 70%, oklch(39.914% 0.09556 257.89) 70%),
+    linear-gradient(oklch(22.259% 0.05147 264.67), oklch(36.131% 0.08721 268.22));
+}
+
+.meetup-people {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: var(--ab-gap-group);
+}
+
+.meetup-people > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+.meetup-person {
+  display: grid;
+}
+
+.meetup-person small {
+  color: var(--ab-color-muted);
+}

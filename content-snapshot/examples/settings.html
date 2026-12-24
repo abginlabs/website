@@ -1,18 +1,21 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>Settings screen with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/appbar.css" />
     <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/color-well.css" />
     <link rel="stylesheet" href="@abgin/css/components/list.css" />
     <link rel="stylesheet" href="@abgin/css/components/sheet.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/search.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/appbar.css" />
-    <link rel="stylesheet" href="@abgin/css/glass/sheet.css" />
+    <link rel="stylesheet" href="@abgin/css/components/swipe.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/search.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/appbar.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/sheet.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <link rel="stylesheet" href="./src/catalog/settings.css" />
     <script type="module" src="./src/catalog/settings.ts"></script>
@@ -20,7 +23,7 @@
   <body class="settings-example-page">
     <header id="appbar" class="appbar">
       <div class="appbar-leading">
-        <a class="appbar-button" href="./index.html" aria-label="All examples">
+        <a class="btn btn-soft btn-circle" href="./index.html" aria-label="All examples">
           <span class="icon icon-flip" data-icon="back" aria-hidden="true"></span>
         </a>
       </div>
@@ -31,9 +34,7 @@
       <form id="search" class="search settings-example-search" role="search">
         <span class="search-icon" data-icon="search" aria-hidden="true"></span>
         <input class="search-input" type="search" name="q" placeholder="Search" aria-label="Search settings" />
-        <button class="search-clear" type="reset" aria-label="Clear search">
-          <span data-icon="clear" aria-hidden="true"></span>
-        </button>
+        <button class="search-clear" type="reset" aria-label="Clear search"></button>
       </form>
       <div id="list" class="settings-example">
         <ul class="list" aria-label="Account">
@@ -57,7 +58,8 @@
                 ><span class="list-leading settings-tile-orange"
                   ><span data-icon="airplane" aria-hidden="true"></span></span
                 ><span class="list-content"><span class="list-title">Airplane mode</span></span
-                ><span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span
+                ><span class="list-trailing"
+                  ><input class="toggle toggle-success" type="checkbox" role="switch" switch /></span
               ></label>
             </li>
             <li>
@@ -76,6 +78,36 @@
               ></a>
             </li>
           </ul>
+        </section>
+
+        <section id="devices" class="list-section" aria-labelledby="devices-title">
+          <h2 id="devices-title" class="list-header">My devices</h2>
+          <ul class="list">
+            <li class="swipe">
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Headphones</span></span
+                ><span class="list-trailing">Connected</span></a
+              >
+              <div class="swipe-actions">
+                <button class="btn btn-neutral" type="button" data-device="disconnect">Disconnect</button>
+                <button class="btn btn-error" type="button" data-device="forget">Forget</button>
+              </div>
+            </li>
+            <li class="swipe">
+              <a class="list-item" href="#list"
+                ><span class="list-leading settings-tile-blue"
+                  ><span data-icon="bluetooth" aria-hidden="true"></span></span
+                ><span class="list-content"><span class="list-title">Car</span></span
+                ><span class="list-trailing">Not connected</span></a
+              >
+              <div class="swipe-actions">
+                <button class="btn btn-error" type="button" data-device="forget">Forget</button>
+              </div>
+            </li>
+          </ul>
+          <p class="list-footer">Swipe a device to disconnect it or forget it.</p>
         </section>
 
         <section class="list-section" aria-labelledby="general-title">
@@ -114,7 +146,7 @@
         </section>
 
         <section class="list-section" aria-labelledby="look-title">
-          <h2 id="look-title" class="list-header">Appearance</h2>
+          <h2 id="look-title" class="list-header">Design</h2>
           <ul class="list" role="radiogroup" aria-labelledby="look-title">
             <li>
               <label class="list-item"
@@ -145,13 +177,13 @@
             <li>
               <label class="list-item"
                 ><span class="list-content"><span class="list-title">Standard</span></span
-                ><input class="list-check" type="radio" name="appearance" value="standard" checked
+                ><input class="list-check" type="radio" name="design" value="standard" checked
               /></label>
             </li>
             <li>
               <label class="list-item"
                 ><span class="list-content"><span class="list-title">Glass</span></span
-                ><input class="list-check" type="radio" name="appearance" value="glass"
+                ><input class="list-check" type="radio" name="design" value="glass"
               /></label>
             </li>
           </ul>
@@ -162,13 +194,13 @@
       <span class="sheet-grabber" aria-hidden="true"></span>
       <div class="sheet-header">
         <div>
-          <button class="sheet-button" type="button" command="close" commandfor="profile" aria-label="Close">
+          <button class="btn btn-soft btn-circle" type="button" command="close" commandfor="profile" aria-label="Close">
             <span data-icon="close" aria-hidden="true"></span>
           </button>
         </div>
         <h2 id="profile-title" class="sheet-title">Account</h2>
         <div>
-          <button class="sheet-button" type="submit" form="profile-form" aria-label="Done">
+          <button class="btn btn-primary btn-circle" type="submit" form="profile-form" aria-label="Done">
             <span data-icon="done" aria-hidden="true"></span>
           </button>
         </div>
@@ -176,6 +208,51 @@
       <form id="profile-form" class="sheet-body settings-example-sheet" method="dialog">
         <span class="settings-example-avatar settings-example-avatar-large" aria-hidden="true">AB</span>
         <p class="settings-example-name">Ava Brooks</p>
+        <fieldset id="color-well" class="color-well-group settings-example-colors">
+          <legend class="visually-hidden">Profile color</legend>
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.55 0.2 270)"
+            aria-label="Indigo"
+            style="--ab-color-well-color: oklch(0.55 0.2 270)"
+            checked
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.6 0.16 165)"
+            aria-label="Green"
+            style="--ab-color-well-color: oklch(0.6 0.16 165)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.72 0.17 55)"
+            aria-label="Orange"
+            style="--ab-color-well-color: oklch(0.72 0.17 55)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.63 0.22 15)"
+            aria-label="Pink"
+            style="--ab-color-well-color: oklch(0.63 0.22 15)"
+          />
+          <input
+            class="color-well color-well-lg"
+            type="radio"
+            name="profile-color"
+            value="oklch(0.5 0.02 260)"
+            aria-label="Graphite"
+            style="--ab-color-well-color: oklch(0.5 0.02 260)"
+          />
+          <input class="color-well color-well-lg" type="color" value="#0a84ff" aria-label="Any color" />
+        </fieldset>
         <ul class="list" aria-label="Account">
           <li>
             <div class="list-item">
@@ -187,14 +264,16 @@
             <label class="list-item">
               <span class="list-content"><span class="list-title">Show me in search</span></span>
               <span class="list-trailing"
-                ><input class="toggle toggle-success" type="checkbox" role="switch" checked
+                ><input class="toggle toggle-success" type="checkbox" role="switch" switch checked
               /></span>
             </label>
           </li>
           <li>
             <label class="list-item">
               <span class="list-content"><span class="list-title">Share my status</span></span>
-              <span class="list-trailing"><input class="toggle toggle-success" type="checkbox" role="switch" /></span>
+              <span class="list-trailing"
+                ><input class="toggle toggle-success" type="checkbox" role="switch" switch
+              /></span>
             </label>
           </li>
         </ul>

@@ -160,7 +160,7 @@ function mountPreferences(
     return {
       appearance: root.hasAttribute("data-site-optical")
         ? "optical"
-        : readAppearance(root.dataset["appearance"]),
+        : readAppearance(root.dataset["style"]),
       theme: readTheme(root.dataset["theme"]),
     };
   }
@@ -198,7 +198,7 @@ function mountPreferences(
 
   function apply(value: WebsitePreferences) {
     configure({
-      appearance: value.appearance === "standard" ? "standard" : "glass",
+      style: value.appearance === "standard" ? "standard" : "glass",
       theme: value.theme,
     });
     root.toggleAttribute("data-site-optical", value.appearance === "optical");

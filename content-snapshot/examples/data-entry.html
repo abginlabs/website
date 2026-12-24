@@ -1,10 +1,33 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Form validation and table selection with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/calendar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chip.css" />
+    <link rel="stylesheet" href="@abgin/css/components/code-entry.css" />
+    <link rel="stylesheet" href="@abgin/css/components/color-field.css" />
+    <link rel="stylesheet" href="@abgin/css/components/combobox.css" />
+    <link rel="stylesheet" href="@abgin/css/components/data-table.css" />
+    <link rel="stylesheet" href="@abgin/css/components/date-field.css" />
+    <link rel="stylesheet" href="@abgin/css/components/empty-state.css" />
+    <link rel="stylesheet" href="@abgin/css/components/file-input.css" />
+    <link rel="stylesheet" href="@abgin/css/components/input-group.css" />
+    <link rel="stylesheet" href="@abgin/css/components/knob.css" />
+    <link rel="stylesheet" href="@abgin/css/components/picker.css" />
+    <link rel="stylesheet" href="@abgin/css/components/rating.css" />
+    <link rel="stylesheet" href="@abgin/css/components/search.css" />
+    <link rel="stylesheet" href="@abgin/css/components/stepper.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tile.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/color-field.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/combobox.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/date-field.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/input-group.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/knob.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/stepper.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/data-entry.ts"></script>
   </head>
@@ -38,6 +61,14 @@
             <option value="accessibility">Accessibility</option>
           </select>
         </div>
+        <div class="field">
+          <label for="site" class="field-label">Page to review <span class="field-optional">Optional</span></label>
+          <div class="input input-group" id="input-group">
+            <span class="input-addon">https://</span>
+            <input id="site" name="site" autocomplete="off" />
+            <button type="button" class="input-clear" aria-label="Clear the page to review"></button>
+          </div>
+        </div>
         <fieldset class="field" id="radio">
           <legend class="field-label">Turnaround</legend>
           <label class="field-inline"
@@ -51,14 +82,206 @@
             ></label
           >
         </fieldset>
+        <fieldset class="field" id="chip">
+          <legend class="field-label">Check for</legend>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" name="check" value="spelling" checked /> Spelling</label>
+            <label class="chip"><input type="checkbox" name="check" value="links" /> Broken links</label>
+            <label class="chip"><input type="checkbox" name="check" value="contrast" checked /> Color contrast</label>
+            <label class="chip"><input type="checkbox" name="check" value="alt-text" /> Alt text</label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="watchers-title">Watchers</span>
+          <div class="chip-group" id="watchers" role="list" aria-labelledby="watchers-title" tabindex="-1">
+            <span class="chip" role="listitem"
+              >Mina Rahimi<button type="button" class="chip-remove" aria-label="Remove Mina Rahimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Arash Karimi<button type="button" class="chip-remove" aria-label="Remove Arash Karimi"></button
+            ></span>
+            <span class="chip" role="listitem"
+              >Sara Nouri<button type="button" class="chip-remove" aria-label="Remove Sara Nouri"></button
+            ></span>
+          </div>
+          <div class="combobox" id="combobox">
+            <input
+              class="input"
+              id="add-watcher"
+              list="people"
+              placeholder="Add a watcher"
+              aria-label="Add a watcher"
+            />
+            <datalist id="people">
+              <option value="Mina Rahimi" disabled>Design</option>
+              <option value="Arash Karimi" disabled>Engineering</option>
+              <option value="Sara Nouri" disabled>Writing</option>
+              <option value="Leila Ahmadi">Research</option>
+              <option value="Omid Farahani">Support</option>
+              <option value="Neda Sadeghi">Marketing</option>
+              <option value="Kian Moradi">Product</option>
+            </datalist>
+          </div>
+        </div>
         <div class="field">
           <label for="range" class="field-label">Preferred review length in minutes</label>
           <input id="range" class="range" name="minutes" type="range" min="15" max="60" step="15" value="30" />
           <output for="range" id="review-length" class="field-hint">30 minutes</output>
         </div>
+        <fieldset class="field" id="tile">
+          <legend class="field-label">Review format</legend>
+          <div class="tile-group">
+            <label class="tile tile-sm">
+              <input type="radio" name="format" value="call" checked />
+              <span class="tile-media" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M4 7h10v10H4zM14 10l6-3v10l-6-3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <span class="tile-label">Call</span>
+            </label>
+            <label class="tile tile-sm">
+              <input type="radio" name="format" value="written" />
+              <span class="tile-media" aria-hidden="true"
+                ><svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path
+                    d="M6 3h9l3 3v15H6zM9 10h6M9 14h6M9 18h3"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></span>
+              <span class="tile-label">Written notes</span>
+            </label>
+          </div>
+        </fieldset>
+        <div class="field">
+          <span class="field-label" id="strictness-title">Strictness</span>
+          <div class="knob knob-sm" id="knob">
+            <input
+              class="knob-input"
+              type="range"
+              name="strictness"
+              min="0"
+              max="10"
+              value="6"
+              aria-labelledby="strictness-title"
+            />
+            <span class="knob-value" aria-hidden="true">6</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="review-day" class="field-label">Review date</label>
+          <div class="calendar" id="calendar">
+            <input
+              id="review-day"
+              type="date"
+              name="day"
+              value="2026-12-18"
+              min="2026-12-01"
+              aria-describedby="review-date"
+            />
+          </div>
+          <output id="review-date" class="field-hint">Friday, December 18</output>
+        </div>
+        <div class="field">
+          <label for="window-from" class="field-label">Review window</label>
+          <div
+            class="date-field"
+            id="date-field"
+            data-presets="this-week last-7 this-month"
+            data-disabled-days="weekend"
+          >
+            <input class="input" id="window-from" type="date" name="window-from" value="2026-12-14" aria-label="From" />
+            <input id="window-to" type="date" name="window-to" value="2026-12-18" aria-label="To" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="label-code" class="field-label">Label color</label>
+          <div class="color-field" id="color-field">
+            <input class="color-field-swatch" type="color" name="label-color" aria-label="Pick a color" />
+            <input
+              class="color-field-code"
+              id="label-code"
+              value="oklch(75.555% 0.20825 146.98)"
+              spellcheck="false"
+              autocomplete="off"
+            />
+          </div>
+          <p class="field-hint">The review gets a label in this color. Type or paste a code in oklch(), or a hex.</p>
+        </div>
+        <div class="field">
+          <p class="field-label" id="time-title">Review time</p>
+          <fieldset class="picker" id="picker" aria-labelledby="time-title" aria-describedby="review-time">
+            <div class="picker-wheel" role="radiogroup" aria-label="Hour">
+              <label class="picker-item"><input type="radio" name="hour" value="1" /><span>1</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="2" /><span>2</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="3" /><span>3</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="4" /><span>4</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="5" /><span>5</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="6" /><span>6</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="7" /><span>7</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="8" /><span>8</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="9" checked /><span>9</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="11" /><span>11</span></label>
+              <label class="picker-item"><input type="radio" name="hour" value="12" /><span>12</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="Minute">
+              <label class="picker-item"><input type="radio" name="minute" value="00" /><span>00</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="05" /><span>05</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="10" /><span>10</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="15" /><span>15</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="20" /><span>20</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="25" /><span>25</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="30" checked /><span>30</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="35" /><span>35</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="40" /><span>40</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="45" /><span>45</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="50" /><span>50</span></label>
+              <label class="picker-item"><input type="radio" name="minute" value="55" /><span>55</span></label>
+            </div>
+            <div class="picker-wheel" role="radiogroup" aria-label="AM or PM">
+              <label class="picker-item"><input type="radio" name="half" value="am" checked /><span>AM</span></label>
+              <label class="picker-item"><input type="radio" name="half" value="pm" /><span>PM</span></label>
+            </div>
+          </fieldset>
+          <output id="review-time" class="field-hint">9:30 AM</output>
+        </div>
+        <div class="field">
+          <label for="reviewers" class="field-label">Reviewers</label>
+          <div class="stepper" id="stepper">
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="Fewer reviewers">−</button>
+            <input id="reviewers" class="stepper-input" name="reviewers" type="number" value="2" min="1" max="5" />
+            <button type="button" class="stepper-button" tabindex="-1" aria-label="More reviewers">+</button>
+          </div>
+        </div>
         <div class="field">
           <label for="textarea" class="field-label">Notes</label>
           <textarea id="textarea" class="textarea" name="notes" rows="3"></textarea>
+        </div>
+        <div class="field">
+          <span class="field-label" id="attachments-title">Attachments</span>
+          <label class="file-input-zone" id="file-input">
+            <input type="file" class="file-input" name="attachments" multiple aria-labelledby="attachments-title" />
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                d="M12 15V4m0 0L8 8m4-4 4 4M5 14v4a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <strong>Drop screenshots or files here</strong>
+            <span>or click to choose them</span>
+          </label>
         </div>
         <label class="field-inline"
           ><input id="checkbox" class="checkbox" type="checkbox" name="include-draft" /><span class="field-label"
@@ -66,13 +289,49 @@
           ></label
         >
         <label class="field-inline"
-          ><input id="toggle" class="toggle" type="checkbox" role="switch" name="updates" /><span class="field-label"
+          ><input id="toggle" class="toggle" type="checkbox" role="switch" switch name="updates" /><span
+            class="field-label"
             >Send review updates</span
           ></label
         >
         <p>This example confirms the request locally.</p>
         <button class="btn btn-primary" type="submit">Request review</button>
         <p id="form-status" role="status" aria-atomic="true"></p>
+      </form>
+
+      <form id="rate-form" aria-labelledby="rate-title">
+        <h2 id="rate-title">Rate your last review</h2>
+        <fieldset class="rating rating-lg" id="rating">
+          <legend>How helpful was it?</legend>
+          <input type="radio" name="helpful" value="1" aria-label="1 star" />
+          <input type="radio" name="helpful" value="2" aria-label="2 stars" />
+          <input type="radio" name="helpful" value="3" aria-label="3 stars" />
+          <input type="radio" name="helpful" value="4" aria-label="4 stars" />
+          <input type="radio" name="helpful" value="5" aria-label="5 stars" />
+        </fieldset>
+        <p id="rate-status" role="status"></p>
+      </form>
+
+      <form id="code-form" aria-labelledby="code-title">
+        <h2 id="code-title">Confirm it's you</h2>
+        <div class="field">
+          <label class="field-label" for="code">Enter the code we sent to ••• 4567</label>
+          <div class="code-entry" id="code-entry">
+            <input
+              id="code"
+              name="code"
+              type="text"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              maxlength="6"
+              pattern="[0-9]{6}"
+              required
+              aria-describedby="code-hint"
+            />
+          </div>
+          <p class="field-hint" id="code-hint">Six digits. This example takes 123456.</p>
+        </div>
+        <p id="code-status" role="status"></p>
       </form>
 
       <section aria-labelledby="selection-title">
@@ -111,6 +370,101 @@
           </table>
         </div>
         <p id="selection-status" role="status" aria-atomic="true">0 reports selected</p>
+      </section>
+
+      <section aria-labelledby="find-title">
+        <h2 id="find-title">Find a report</h2>
+        <p>Sort by a title, search, or pick a state. The table works on the rows in the page.</p>
+        <section class="data-table" id="data-table" aria-labelledby="reports">
+          <header class="data-table-bar"><h3 class="data-table-title" id="reports">Reports</h3></header>
+          <div class="data-table-tools" hidden>
+            <form class="search search-sm" role="search">
+              <input class="search-input" type="search" placeholder="Search reports" aria-label="Search reports" />
+            </form>
+            <select class="select select-sm" data-column="state" aria-label="State">
+              <option value="">Any state</option>
+              <option>Ready</option>
+              <option>Draft</option>
+              <option>Late</option>
+            </select>
+          </div>
+          <div class="table-scroll" role="group" aria-labelledby="reports" tabindex="0">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th scope="col"><button type="button" class="data-table-sort">Report</button></th>
+                  <th scope="col"><button type="button" class="data-table-sort">Owner</button></th>
+                  <th scope="col" data-sort="date"><button type="button" class="data-table-sort">Updated</button></th>
+                  <th scope="col" data-column="state"><button type="button" class="data-table-sort">State</button></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Release summary</th>
+                  <td>Lee Park</td>
+                  <td><time datetime="2026-07-21">July 21</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Accessibility notes</th>
+                  <td>Robin Shah</td>
+                  <td><time datetime="2026-07-18">July 18</time></td>
+                  <td>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Color contrast</th>
+                  <td>Mina Rahimi</td>
+                  <td><time datetime="2026-07-20">July 20</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Install guide</th>
+                  <td>Sara Nouri</td>
+                  <td><time datetime="2026-07-09">July 9</time></td>
+                  <td>Late</td>
+                </tr>
+                <tr>
+                  <th scope="row">Migration steps</th>
+                  <td>Lee Park</td>
+                  <td><time datetime="2026-07-15">July 15</time></td>
+                  <td>Draft</td>
+                </tr>
+                <tr>
+                  <th scope="row">Size budgets</th>
+                  <td>Arash Karimi</td>
+                  <td><time datetime="2026-07-22">July 22</time></td>
+                  <td>Ready</td>
+                </tr>
+                <tr>
+                  <th scope="row">Browser support</th>
+                  <td>Robin Shah</td>
+                  <td><time datetime="2026-07-11">July 11</time></td>
+                  <td>Late</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="empty-state data-table-none" hidden>
+            <h4 class="empty-state-title">No reports found</h4>
+            <button type="button" class="btn btn-sm data-table-reset">Show all reports</button>
+          </div>
+          <div class="data-table-foot" hidden>
+            <p class="data-table-range"><span></span> of <span></span></p>
+            <label
+              >Rows
+              <select class="select select-sm data-table-size">
+                <option>5</option>
+                <option>10</option>
+              </select></label
+            >
+            <nav class="pagination pagination-sm" aria-label="Pages of reports">
+              <ul>
+                <li><button type="button" data-page="previous" aria-label="Previous page">‹</button></li>
+                <li><button type="button" data-page="next" aria-label="Next page">›</button></li>
+              </ul>
+            </nav>
+          </div>
+        </section>
       </section>
     </main>
   </body>

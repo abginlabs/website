@@ -59,7 +59,7 @@ test("ranks matching component names and technical identifiers at their official
     "@abgin/ui/modal": [component("modal"), api, behaviors],
     "@abgin/ui/drawer": [component("drawer"), api, behaviors],
     "@abgin/glass/loader": [renderer, api],
-    "data-appearance": [configuration, api],
+    "data-style": [configuration, api],
     "data-theme": [configuration, api, "/docs/styling/css/"],
     createScope: [configuration, behaviors, api],
     mountClipboard: [component("code"), behaviors, api],

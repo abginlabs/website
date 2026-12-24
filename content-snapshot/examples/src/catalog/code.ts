@@ -20,8 +20,8 @@ function line(text: string, marker?: "added" | "removed") {
 
 const sourceLines = source.textContent!.split("\n");
 for (const [index, text] of sourceLines.entries()) {
-  const changed = text === '  appearance: "glass",';
-  if (changed) display.append(line('  appearance: "standard",', "removed"), "\n");
+  const changed = text === '  style: "glass",';
+  if (changed) display.append(line('  style: "standard",', "removed"), "\n");
   if (text || index < sourceLines.length - 1) display.append(line(text, changed ? "added" : undefined));
   if (index < sourceLines.length - 1) display.append("\n");
 }

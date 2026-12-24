@@ -1,0 +1,25 @@
+---
+import type { ComponentProps } from "astro/types";
+import ColoredCode from "./ColoredCode.astro";
+import Remember from "./Remember.astro";
+
+type Props = Omit<ComponentProps<typeof ColoredCode>, "caption"> & {
+  /** The id of the caption that names this code. */
+  labelledBy: string;
+};
+
+const { source, syntax, labelledBy } = Astro.props;
+
+// One example file shows up on the pages of many components. Coloring it is slow, so each file is colored once.
+const placeholder = "source-code-caption";
+const store = globalThis as typeof globalThis & { abginSourceCode?: Map<string, string> };
+const colored = (store.abginSourceCode ??= new Map<string, string>());
+---
+
+<Remember
+  store={colored}
+  name={syntax + "\n" + source}
+  finish={(html: string) => html.replace(placeholder, () => labelledBy)}
+>
+  <ColoredCode {source} {syntax} caption={placeholder} />
+</Remember>

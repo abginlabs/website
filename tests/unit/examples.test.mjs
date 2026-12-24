@@ -20,7 +20,7 @@ function fixture({ publicPackages = false } = {}) {
     .map(({ css }) => cssLink(`@abgin/css/${css}`))
     .join("");
   const styles =
-    cssLink("@abgin/css/abgin.css") +
+    cssLink("@abgin/css/standard.css") +
     cssLink("@abgin/css/prose.css") +
     cssLink("@abgin/css/background.css") +
     cssLink(`./${style}`) +

@@ -1,0 +1,155 @@
+/* The component playground. The controls are Abgin components; this sheet only lays them out. */
+
+body {
+  margin: 0;
+}
+
+#playground {
+  display: grid;
+  box-sizing: border-box;
+  gap: var(--ab-gap-group);
+  inline-size: min(100%, 60rem);
+  margin-inline: auto;
+  padding: 1.5rem 1rem 3rem;
+}
+
+[data-embed] #playground {
+  padding: 0.25rem 0 1rem;
+}
+
+#top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+}
+
+#top h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.1;
+}
+
+#pick {
+  min-inline-size: 14rem;
+}
+
+#view {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+}
+
+#hint {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+/* The preview. Phone width gets the round corners of a phone. */
+#frame {
+  overflow: hidden;
+  border: var(--ab-border-width) solid var(--ab-color-border);
+  border-radius: var(--ab-radius-container);
+  background-color: var(--ab-color-base-200);
+}
+
+#frame iframe {
+  display: block;
+  box-sizing: border-box;
+  margin-inline: auto;
+  border: 0;
+  background-color: var(--ab-color-base-100);
+  transition: block-size var(--ab-duration-normal) var(--ab-ease-standard);
+}
+
+#frame iframe[data-width="phone"] {
+  margin-block: var(--ab-gap-group);
+  border: 0.5rem solid oklch(0.22 0 0);
+  border-radius: 3rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #frame iframe {
+    transition: none;
+  }
+}
+
+/* Each group of chips is a row: its name, then the choices. */
+#options {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+
+#options fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+#options legend {
+  /* stylelint-disable-next-line property-disallowed-list -- a logical value, and only a float puts a legend beside its options */
+  float: inline-start;
+  inline-size: 5.5rem;
+  padding: 0;
+  color: var(--ab-color-muted);
+  font-size: 0.875rem;
+}
+
+#code,
+#tokens {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+
+#code h2,
+#tokens h2 {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+#code-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+
+#code-bar h2 {
+  margin-inline-end: auto;
+}
+
+#copied:empty {
+  display: none;
+}
+
+#code figure {
+  margin: 0;
+}
+
+#snippet {
+  white-space: pre;
+}
+
+#setup,
+#tokens-intro {
+  margin: 0;
+  color: var(--ab-color-muted);
+}
+
+#tokens td:last-child {
+  min-inline-size: 10rem;
+}
+
+#tokens code {
+  font-size: 0.8125rem;
+  white-space: nowrap;
+}
+
+#reset {
+  justify-self: start;
+}

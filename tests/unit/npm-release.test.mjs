@@ -16,7 +16,7 @@ import {
 
 const core = { id: 1480513076, full_name: "abginlabs/abgin", private: false };
 const coreApi = "https://api.github.com/repos/abginlabs/abgin";
-const names = ["abgin", "core", "css", "glass", "icons", "tailwind", "ui"];
+const names = ["abgin", "core", "create", "css", "glass", "icons", "styles", "tailwind", "ui"];
 const version = "1.2.3";
 const tag = "v" + version;
 const commit = "1".repeat(40);
@@ -139,7 +139,7 @@ function fetchReads(read) {
     new Response(JSON.stringify(read.get(url)), { status: read.has(url) ? 200 : 404 });
 }
 
-test("the signed release and successful exact publish job bind all seven npm packages", async () => {
+test("the signed release and successful exact publish job bind every npm package", async () => {
   const authenticated = await verifyPublicationEvent(dispatch(), fetchReads(observations()));
   expect(authenticated.receipt).toEqual(receipt());
 });

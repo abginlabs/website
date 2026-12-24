@@ -5,10 +5,10 @@ title: "Tailwind CSS"
 description: "Use Abgin tokens, themes, and component classes in Tailwind CSS 4. Tailwind scans your sources for component classes, including variants such as md:btn-lg."
 kind: "guide"
 category: "Integrations"
-order: 49
+order: 104
 sourcePath: "packages/tailwind/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/tailwind
@@ -52,12 +52,17 @@ Tailwind emits Code and Kbd styles when it finds their classes. Include `code` a
 ```css
 @plugin "@abgin/tailwind" {
   components: button, modal, tabs; /* default: all; what a component requires is added (toast adds button) */
-  glass: true;                     /* the glass appearance, CSS only; default: false */
+  languages: glass;                /* design packs to add, by name: glass; default: none */
+  themes: nilufar;                   /* ready-made themes of @abgin/css to add, by name; default: none */
   prefix: "ab-";                   /* .ab-btn and [data-ab-theme]; default: none */
 }
 ```
 
-The `prefix` option uses Abgin's class and configuration attribute names. CSS-only markup can combine it with
+`languages` also takes the styles of [`@abgin/styles`](../../docs/STYLES.md), which the plugin carries:
+`clay`, `jelly`, `neumorphism` and `skeuo`, alone or with Glass (`languages: glass, clay;`). A style comes with its
+rules for the components your sources use, and draws as `@abgin/css` does with the style's file.
+
+The `prefix` option uses Abgin's class and configuration attribute names, for the styles too. CSS-only markup can combine it with
 Tailwind's `@import "tailwindcss" prefix(tw);` and use candidates such as `tw:ab-btn` and `tw:ab-btn-primary`.
 Use Abgin's prefix alone when using Abgin behaviors or the optical engine. They discover components by their
 Abgin class names and use the same names when adding elements and presentation state.
@@ -78,7 +83,7 @@ the baseline. CI installs the workspace lockfile frozen and runs the unit and br
 ```css
 [data-theme="brand"] {
   --ab-color-primary: oklch(55% 0.2 300);
-  --ab-color-primary-content: white;
+  --ab-color-primary-content: oklch(100% 0 0);
 }
 ```
 
@@ -104,6 +109,9 @@ The mark of tabs (`.tabs-indicator`), which the tabs behavior creates, comes wit
 ## Limits
 
 - Tailwind's preflight styles the root element (its font family, for example), and takes precedence over Abgin's base styles there.
-- With `glass: true`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
+- With `languages: glass`, 12 rules the glass engine relies on are repeated for each glass component a page uses (about 1.8 KB
   minified and 70 B Brotli each).
-- The output nests component rules in cascade layers (up to 17 deep); Tailwind's production build flattens and merges them.
+- With a style, its rules that can meet a component's are repeated for each component the style restyles and a page uses,
+  as Glass's are.
+- The output nests component rules in cascade layers (up to 22 deep, 26 with Glass, 33 with every style); Tailwind's
+  production build flattens and merges them.

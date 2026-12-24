@@ -1,0 +1,265 @@
+/* Harbor Roasters, the dashboard starter. Everything you see comes from Abgin components and tokens; this file only
+   lays the page out and draws the sales chart. */
+
+.dash {
+  background-color: var(--ab-color-base-200);
+}
+
+/* Glass needs something behind it to show. */
+html[data-style="glass"] .dash {
+  background: none;
+}
+
+html[data-style="glass"] .dash::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(50% 60% at 10% 0%, oklch(0.78 0.12 60 / 0.55), transparent 70%),
+    radial-gradient(45% 55% at 90% 15%, oklch(0.7 0.14 250 / 0.45), transparent 70%),
+    radial-gradient(60% 70% at 60% 100%, oklch(0.72 0.12 170 / 0.4), transparent 70%), var(--ab-color-base-200);
+}
+
+.dash-logo {
+  inline-size: var(--ab-sidebar-brand-size);
+  block-size: var(--ab-sidebar-brand-size);
+  flex: none;
+  border-radius: var(--ab-radius-control);
+  background:
+    radial-gradient(circle at 35% 30%, oklch(0.85 0.09 70), transparent 55%),
+    linear-gradient(150deg, oklch(0.55 0.1 50), oklch(0.32 0.06 40));
+}
+
+/* The bar at the top stays in view while the page scrolls. */
+.dash-header {
+  flex: 1;
+  flex-wrap: nowrap;
+}
+
+.dash-search {
+  flex: 1 1 8rem;
+  min-inline-size: 0;
+  max-inline-size: 24rem;
+}
+
+/* On a phone the look switch makes room for the search field. */
+@container (inline-size < 34rem) {
+  .dash-look {
+    display: none;
+  }
+}
+
+.dash-page {
+  container: dash / inline-size;
+  display: grid;
+  gap: var(--ab-gap-group);
+  inline-size: min(100%, 80rem);
+  margin-inline: auto;
+  padding-block: calc(var(--ab-space) * 4) calc(var(--ab-space) * 8);
+}
+
+.dash-page h1 {
+  margin: 0;
+  font-size: var(--ab-text-2xl);
+  line-height: var(--ab-leading-tight);
+}
+
+.dash-muted {
+  margin: 0;
+  color: var(--ab-text-bare-muted, var(--ab-color-muted));
+  font-size: var(--ab-text-sm);
+}
+
+.dash-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+}
+
+.dash-panels {
+  display: grid;
+  gap: var(--ab-gap-group);
+}
+
+@container dash (inline-size >= 52rem) {
+  .dash-panels {
+    grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  }
+}
+
+/* The chart: one bar for each day, week or month, as tall as its share of the highest. */
+.dash-chart {
+  --dash-chart-height: 12rem;
+  --dash-label-room: 1.75rem;
+
+  display: grid;
+  grid-template-columns: repeat(var(--dash-bars, 7), minmax(0, 1fr));
+  /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the bars of the chart */
+  gap: 2px;
+  align-items: end;
+  block-size: calc(var(--dash-chart-height) + 1.5rem + var(--dash-label-room));
+  margin: var(--ab-gap-related) 0 0;
+  padding: 0 0 var(--dash-label-room);
+  list-style: none;
+  /* A baseline, and faint lines at a quarter, a half and three quarters of the highest bar. */
+  background-image:
+    linear-gradient(to top, var(--ab-color-border-strong) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--ab-color-border) 1px, transparent 1px);
+  background-position:
+    0 100%,
+    0 100%;
+  background-size:
+    100% 1px,
+    100% calc(var(--dash-chart-height) / 4);
+  background-repeat: no-repeat, repeat-y;
+  background-origin: content-box;
+  background-clip: content-box;
+}
+
+.dash-bar {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: end;
+  block-size: 100%;
+}
+
+.dash-bar-fill {
+  inline-size: min(60%, 2.5rem);
+  block-size: calc(var(--dash-chart-height) * var(--dash-value, 0));
+  min-block-size: 2px;
+  border-radius: 4px 4px 0 0;
+  background-color: var(--ab-color-primary);
+  transition: block-size var(--ab-duration-normal) var(--ab-ease-emphasized);
+}
+
+.dash-bar:hover .dash-bar-fill {
+  background-color: color-mix(in oklab, var(--ab-color-primary), var(--ab-color-base-content) 18%);
+}
+
+.dash-bar-label {
+  position: absolute;
+  inset-block-start: calc(100% + 0.375rem);
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-xs);
+  white-space: nowrap;
+}
+
+.dash-bar-value {
+  position: absolute;
+  inset-block-end: calc(var(--dash-chart-height) * var(--dash-value, 0) + 0.25rem);
+  padding: 0.125rem 0.375rem;
+  border-radius: var(--ab-radius-indicator);
+  background-color: var(--ab-color-base-100);
+  box-shadow: var(--ab-elevation-1);
+  font-size: var(--ab-text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity var(--ab-duration-fast) var(--ab-ease-standard);
+}
+
+.dash-bar-top .dash-bar-value,
+.dash-bar:hover .dash-bar-value {
+  opacity: 1;
+}
+
+/* When another bar is hovered, the top bar's value steps back so two values never overlap. */
+.dash-chart:has(.dash-bar:not(.dash-bar-top):hover) .dash-bar-top .dash-bar-value {
+  opacity: 0;
+}
+
+/* Many bars on a narrow card: label every other one. */
+@container dash (inline-size < 40rem) {
+  .dash-chart[data-many] .dash-bar:nth-child(even) .dash-bar-label {
+    visibility: hidden;
+  }
+}
+
+/* Best sellers. */
+.dash-products {
+  display: grid;
+  gap: var(--ab-gap-group);
+  margin: var(--ab-gap-related) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dash-products li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ab-gap-tight);
+  font-size: var(--ab-text-sm);
+}
+
+.dash-products meter {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+}
+
+.dash-product-share {
+  color: var(--ab-color-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Orders. Cells keep to one line; the table scrolls sideways on a narrow screen. */
+.dash-page .table :where(th, td) {
+  vertical-align: middle;
+  white-space: nowrap;
+}
+
+.dash-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+
+.dash-card-head .card-title {
+  margin: 0;
+}
+
+.dash-person {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  white-space: nowrap;
+}
+
+.dash-number {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}
+
+.dash-actions {
+  inline-size: 1%;
+  text-align: end;
+}
+
+.dash-empty {
+  padding-block: calc(var(--ab-space) * 4);
+  text-align: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-bar-fill {
+    transition: none;
+  }
+}
+
+/* The floating New order button is for phones, where the sidebar is tucked away. The page leaves room under the last
+   card, so the button never covers it. */
+@media (width >= 48rem) {
+  .dash-fab {
+    display: none;
+  }
+}
+@media (width < 48rem) {
+  .dash-page {
+    padding-block-end: calc(var(--ab-control-height-xl) + var(--ab-space) * 8);
+  }
+}

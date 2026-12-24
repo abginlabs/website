@@ -6,10 +6,10 @@ description: "Use pagination to navigate result pages. Your server or applicatio
 kind: "component"
 category: "Components"
 group: "Navigation"
-order: 23
+order: 74
 sourcePath: "docs/components/pagination.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "pagination"
 optional: false
@@ -17,6 +17,8 @@ optional: false
 # Pagination
 
 Use pagination to navigate result pages. Your server or application generates the page links and marks the current page.
+
+**Any screen.**
 
 ```html
 <nav class="pagination" aria-label="Results pages">
@@ -31,6 +33,9 @@ Use pagination to navigate result pages. Your server or application generates th
 </nav>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=pagination), with every color, size,
+and look, and its code for HTML, React, and Vue.
+
 Follow **Next** in the [release updates example](../../examples/documentation/navigation.html#pagination). Page 2 marks itself current and disables Next at the boundary.
 
 ## Classes
@@ -41,8 +46,45 @@ Element: `<nav> with <ul>`. JavaScript: none.
 |---|---|
 | `pagination` | Base class |
 | `pagination-xs`, `pagination-sm`, `pagination-md`, `pagination-lg`, `pagination-xl` | Size; `md` is the default |
+| `pagination-primary`, `pagination-secondary`, `pagination-accent`, `pagination-neutral`, `pagination-info`, `pagination-success`, `pagination-warning`, `pagination-error` | Color of the current page; `primary` is the default |
 
 Use `<button type="button">` when changing pages in place. Use a `<span>` for non-interactive text such as an ellipsis.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Hover a page | It tints |
+| Press a page | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-pagination-color` | primary | The fill and line of the current page. The color classes set it |
+| `--ab-pagination-content` | primary content | The number on the current page |
+| `--ab-pagination-height` | `--ab-control-height-md` | The size of each button. The size classes set it |
+| `--ab-pagination-font-size` | `--ab-control-text-md` | The size of the numbers. The size classes set it |
+| `--ab-pagination-target` | `24px`, `44px` for a finger | The least size that reacts to a press |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-pagination-current-fill`, `--ab-pagination-current-ink`, `--ab-pagination-current-ink-shadow`, `--ab-pagination-current-weight` | Unset | The current: its fill color, letter color, letter shadow and font weight |
+| `--ab-pagination-item-depth`, `--ab-pagination-item-edge`, `--ab-pagination-item-face`, `--ab-pagination-item-fill`, `--ab-pagination-item-ink-shadow`, `--ab-pagination-item-motion`, `--ab-pagination-item-origin`, `--ab-pagination-item-scale`, `--ab-pagination-item-translate` | Unset | The item: its shadow, outline, painted face, fill color, letter shadow, motion, transform origin, scale and shift |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Show where people are, and keep Previous and Next in the same place on every page. | Show every page number of a long list. Show the first, the last, and a few around this one. |
+| Keep the page in the address, so a link and the Back button work. | Split a short list into pages. |
 
 ## Accessibility
 

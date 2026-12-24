@@ -194,7 +194,7 @@ test("the home page card uses genuine optical Glass, follows the theme, and rele
   expect(requests.filter((path) => opticalRequest.test(path))).toEqual([]);
 
   await setSitePreference(page, "Appearance", "optical");
-  await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
+  await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
   await expect.poll(read, { timeout: 12000 }).toMatchObject({
     ...sharedLayer,
     source: { state: "ready", url: expect.stringMatching(/estuary-light(?:-compact)?\.jpg$/) },
@@ -316,7 +316,7 @@ test("blocked shared artwork retains CSS Glass without importing the optical mod
   const blocked = page.waitForEvent("requestfailed", (request) => request.url().endsWith(".jpg"));
   await setSitePreference(page, "Appearance", "optical");
   await blocked;
-  await expect(page.locator("html")).toHaveAttribute("data-appearance", "glass");
+  await expect(page.locator("html")).toHaveAttribute("data-style", "glass");
   await expect(navbar).toHaveCSS("backdrop-filter", /blur\(/);
   await expect(navbar.locator("canvas")).toHaveCount(0);
   expect(requests.filter((path) => opticalRequest.test(path))).toEqual([]);

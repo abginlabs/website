@@ -24,6 +24,8 @@ const policy = [
   "default-src 'none'",
   `script-src 'self' 'sha256-${signature}'`,
   "style-src 'self'",
+  // The source check only lets a style attribute set one of Abgin's own custom properties.
+  "style-src-attr 'unsafe-inline'",
   "img-src 'self' data:",
   "connect-src 'self'",
   "base-uri 'none'",
@@ -102,7 +104,7 @@ export async function buildExampleDocuments(outDirectory, context) {
       resolve: {
         alias: [
           {
-            find: /^(?:abgin|@abgin\/(?:abgin|core|css|glass|icons|tailwind|ui))(?:\/.*)?$/,
+            find: /^(?:abgin|@abgin\/(?:abgin|core|css|glass|icons|styles|tailwind|ui))(?:\/.*)?$/,
             replacement: "$&",
             customResolver(id) {
               return resolvePackage(id);

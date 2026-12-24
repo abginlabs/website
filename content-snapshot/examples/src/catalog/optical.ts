@@ -117,7 +117,7 @@ export function mountOpticalExample(root: HTMLElement, scope: Scope) {
     stopRenderer();
     failureNote = "";
     mode = next;
-    configure({ appearance: next === "standard" ? "standard" : "glass" }, { root: scene! });
+    configure({ style: next === "standard" ? "standard" : "glass" }, { root: scene! });
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset["mode"] === next));
     if (next === "optical") void enableOptics();
     refreshStatus();

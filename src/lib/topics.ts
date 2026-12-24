@@ -6,7 +6,9 @@ import type { IconName } from "../components/site/Icon.astro";
  */
 const topics: Record<string, { icon: IconName; tint: string }> = {
   Overview: { icon: "home", tint: "gray" },
+  "Getting started": { icon: "rocket", tint: "orange" },
   Installation: { icon: "rocket", tint: "orange" },
+  "Start a new app": { icon: "sparkles", tint: "red" },
   "Styling and customization": { icon: "brush", tint: "pink" },
   Components: { icon: "components", tint: "blue" },
   "Glass and rendering": { icon: "droplet", tint: "teal" },

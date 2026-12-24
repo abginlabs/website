@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Tooltips and drawers with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/list.css" />
+    <link rel="stylesheet" href="@abgin/css/components/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/context-menu.css" />
+    <link rel="stylesheet" href="@abgin/css/components/command.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass/command.css" />
+    <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab.css" />
+    <link rel="stylesheet" href="@abgin/css/components/fab-openings.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/overlays.ts"></script>
   </head>
@@ -80,6 +89,120 @@
               Close review filters
             </button>
           </div>
+        </div>
+      </section>
+
+      <section id="context-menu" aria-labelledby="context-menu-title">
+        <h2 id="context-menu-title">Act on a file</h2>
+        <p>
+          Right-click a file to see what you can do with it. On a phone, press and hold it. With the keyboard, focus a
+          file and press Shift+F10.
+        </p>
+        <ul class="list" aria-label="Files">
+          <li>
+            <a class="list-item" href="#context-menu" data-context-menu="file-menu">
+              <span class="list-content">
+                <span class="list-title">Review notes.pdf</span>
+                <span class="list-subtitle">Edited today</span>
+              </span>
+            </a>
+          </li>
+          <li>
+            <a class="list-item" href="#context-menu" data-context-menu="file-menu">
+              <span class="list-content">
+                <span class="list-title">Budget.xlsx</span>
+                <span class="list-subtitle">Edited yesterday</span>
+              </span>
+            </a>
+          </li>
+        </ul>
+        <div class="context-menu" popover id="file-menu" role="menu" aria-label="File">
+          <ul class="menu" role="none">
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Open</button></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Rename</button></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Share</button></li>
+            <li role="separator"></li>
+            <li role="none"><button type="button" class="menu-item" role="menuitem">Delete</button></li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="command" aria-labelledby="command-title">
+        <h2 id="command-title">Find any page or action</h2>
+        <p>
+          Press <kbd class="kbd" id="command-key">Ctrl K</kbd> or the button, and type what you are looking for. Up and
+          Down pick a row, and Enter runs it.
+        </p>
+        <button type="button" class="btn" command="show-modal" commandfor="commands">Search this page</button>
+        <p id="command-status" role="status"></p>
+        <dialog class="command" id="commands" aria-label="Search this page" closedby="any">
+          <input
+            class="command-input"
+            type="search"
+            placeholder="Search pages and actions"
+            aria-label="Search pages and actions"
+          />
+          <div class="command-list">
+            <section class="command-group" aria-labelledby="commands-pages">
+              <h3 id="commands-pages">On this page</h3>
+              <ul>
+                <li>
+                  <a class="command-item" href="#tooltip">Add a control description <small>Tooltip</small></a>
+                </li>
+                <li>
+                  <a class="command-item" href="#drawer">Open review details <small>Drawer</small></a>
+                </li>
+                <li>
+                  <a class="command-item" href="#context-menu">Act on a file <small>Context menu</small></a>
+                </li>
+              </ul>
+            </section>
+            <section class="command-group" aria-labelledby="commands-actions">
+              <h3 id="commands-actions">Actions</h3>
+              <ul>
+                <li>
+                  <button type="button" class="command-item" command="show-modal" commandfor="review-notes">
+                    Show the review notes
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" id="command-theme" data-keywords="theme night light">
+                    Switch to dark mode
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" id="command-archive" data-keywords="done close">
+                    Archive the review <kbd>E</kbd>
+                  </button>
+                </li>
+                <li>
+                  <button type="button" class="command-item" disabled>Export to PDF <small>Pro plan</small></button>
+                </li>
+              </ul>
+            </section>
+          </div>
+          <p class="command-empty">No results</p>
+        </dialog>
+      </section>
+
+      <section id="fab-openings" aria-labelledby="jump-title">
+        <h2 id="jump-title">Jump to a part of this page</h2>
+        <p>The button in the corner grows into a panel of the parts of this page, and shrinks back into itself.</p>
+        <button
+          type="button"
+          class="btn btn-primary btn-circle btn-xl fab fab-morph"
+          popovertarget="jump"
+          aria-label="Jump to"
+        >
+          <svg class="fab-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+            <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <div class="fab-dial" popover id="jump" role="group" aria-label="Jump to">
+          <a class="btn fab-action" href="#tooltip">Control description</a>
+          <a class="btn fab-action" href="#drawer">Review details</a>
+          <a class="btn fab-action" href="#context-menu">File actions</a>
+          <a class="btn fab-action" href="#command">Search</a>
         </div>
       </section>
     </main>

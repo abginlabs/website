@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Code and Clipboard with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/code.css" />
     <link rel="stylesheet" href="@abgin/css/components/kbd.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
@@ -41,19 +42,14 @@
           <pre class="code-scroll" dir="ltr" tabindex="0" role="region" aria-labelledby="source-title"><code id="canonical-source">import { configure } from "@abgin/core/config";
 
 configure({
-  appearance: "glass",
+  style: "glass",
   theme: "auto",
 });
-// Use your system theme and keep the preview's appearance set to Glass.
+// Use your system theme and keep the preview's style set to Glass.
 </code></pre>
         </figure>
         <div id="copy-controls" hidden>
-          <button
-            class="btn btn-primary"
-            type="button"
-            data-copy-from="canonical-source"
-            data-copy-status="copy-status"
-          >
+          <button class="btn" type="button" data-copy-from="canonical-source" data-copy-status="copy-status">
             Copy source
           </button>
         </div>

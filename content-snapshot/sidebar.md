@@ -5,11 +5,11 @@ title: "Sidebar"
 description: "A sidebar holds the main navigation of an app or a documentation site: a few sections, each with an icon and a label, and room for a logo, a main action, and a footer. On wide screens it sits beside the content. When space is tight, people can collapse it to a slim rail of icons and still reach every page."
 kind: "component"
 category: "Components"
-group: "Optional presentation components"
-order: 45
+group: "Navigation"
+order: 76
 sourcePath: "docs/components/sidebar.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "sidebar"
 optional: true
@@ -20,8 +20,10 @@ A sidebar holds the main navigation of an app or a documentation site: a few sec
 label, and room for a logo, a main action, and a footer. On wide screens it sits beside the content. When space is
 tight, people can collapse it to a slim rail of icons and still reach every page.
 
+**Any screen.** On a phone, the [application shell](shell.md) slides it in from a menu button.
+
 Import `@abgin/css/components/sidebar.css` or `abgin/components/sidebar.css` alongside the tokens and base stylesheet.
-For Glass, also import `@abgin/css/glass/sidebar.css`.
+For Glass, also import `@abgin/styles/glass/sidebar.css`.
 
 ```html
 <nav class="sidebar sidebar-floating" id="app-sidebar" aria-label="Main" data-persist="app-sidebar">
@@ -65,6 +67,9 @@ For Glass, also import `@abgin/css/glass/sidebar.css`.
   </ul>
 </nav>
 ```
+
+[Try it in the playground](../../examples/documentation/playground.html?component=sidebar), with every color, size, and
+look, and its code for HTML, React, and Vue.
 
 The example uses inline SVG so it works anywhere. In a real project, render icons from the set you use with
 [`@abgin/icons`](icon.md#use-the-icons-from-your-set), for example Hugeicons or Font Awesome.
@@ -130,6 +135,20 @@ tells you whether it is collapsed now. `setCollapsed(element, force)` from the s
 | `sidebar-collapsed` | Shows the rail of icons. |
 | `sidebar-floating`, `sidebar-sticky` | Placement. |
 | `sidebar-xs`, `sidebar-sm`, `sidebar-md`, `sidebar-lg`, `sidebar-xl` | Item height and text size from the control scale. `md` is the default. |
+| `sidebar-primary`, `sidebar-secondary`, `sidebar-accent`, `sidebar-neutral`, `sidebar-info`, `sidebar-success`, `sidebar-warning`, `sidebar-error` | Color of the current page's pill. `primary` is the default. |
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Collapse or expand | The sidebar narrows to a rail or widens again, and the page follows. The toggle's chevrons turn around |
+| Open a group | The chevron turns. The items show at once |
+| Hover an item | It tints |
+| Press an item | It tints a little more |
+| Keyboard focus | A focus ring fades in |
+| Disabled | Faded, no press |
+
+With reduced motion the width and the chevrons change at once.
 
 ## Customize it
 
@@ -140,13 +159,19 @@ or on any ancestor.
 |---|---|---|
 | `--ab-sidebar-width` | `17rem` | Width when expanded |
 | `--ab-sidebar-rail-width` | item height plus padding | Width when collapsed |
-| `--ab-sidebar-inset` | 12 px | Padding inside the panel |
-| `--ab-sidebar-gap` | 4 px | Space between items |
+| `--ab-sidebar-inset` | `12px` | Padding inside the panel |
+| `--ab-sidebar-gap` | `--ab-gap-tight` (6px) | Space between items |
 | `--ab-sidebar-icon-size` | `1.25em` | Size of icons in items |
 | `--ab-sidebar-radius`, `--ab-sidebar-item-radius` | `0`, concentric | Corners of the panel and of the items |
 | `--ab-sidebar-bg`, `--ab-sidebar-fg`, `--ab-sidebar-border`, `--ab-sidebar-shadow` | theme colors | Panel colors |
 | `--ab-sidebar-current-bg`, `--ab-sidebar-current-fg` | soft primary | The current page |
 | `--ab-sidebar-badge-margin` | `0` | Set to `auto` to push badges to the end of the row |
+| `--ab-sidebar-color` | primary | The tint of the current page. The color classes set it |
+| `--ab-sidebar-height` | `--ab-control-height-md` | The height of a row, and the width of the collapsed rail. The size classes set it |
+| `--ab-sidebar-font-size` | `--ab-control-text-md` | The size of the text. The size classes set it |
+| `--ab-sidebar-muted` | the quiet text color | Section titles, the second line of the brand, and disabled rows |
+| `--ab-sidebar-item-bg` | `transparent` | The fill of a row. Hover, press, and the current page change it |
+| `--ab-sidebar-brand-size` | 1.2 × the row height | The size of the logo |
 
 ```css
 .sidebar {
@@ -155,11 +180,23 @@ or on any ancestor.
 }
 ```
 
+## Disabled
+
+An item people can't open yet takes `aria-disabled="true"`. It fades and doesn't follow its link, but it stays in the
+list, so people know it exists.
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Group links under short section titles. | Nest links more than one level deep. |
+| Mark the current page. | Show icons without words, unless the sidebar is collapsed to a rail. |
+
 ## Accessibility
 
 - Give the `<nav>` an `aria-label` that says what it navigates, such as "Main" or "Documentation".
-- Mark the current page with `aria-current="page"` on its item. The item gets a filled background and a heavier
-  weight, so the state does not depend on color.
+- Mark the current page with `aria-current="page"` on its item. The item gets a line at its start and a
+  heavier weight besides the soft fill, so the state does not depend on color.
 - Give the toggle an `aria-label`, such as "Collapse sidebar". The behavior adds `aria-expanded`.
 - Decorative icons take `aria-hidden="true"`. The `.sidebar-label` is the name of each item, also in the rail.
 - Items are at least 24 px tall, and 44 px on touch screens. With increased contrast the panel and the current item
@@ -172,10 +209,10 @@ other side, and the toggle's chevrons point the other way. Put it first in the r
 
 ## Standard and glass
 
-In Standard, the sidebar is a solid panel in the theme's base color. With `data-appearance="glass"`, it becomes a bar
+In Standard, the sidebar is a solid panel in the theme's base color. With `data-style="glass"`, it becomes a bar
 surface: CSS glass in the `lite` quality and optical glass in `balanced` and `ultra`, over a declared
 [Background](../BACKGROUND.md). Buttons and badges inside it draw no glass of their own, which avoids glass on glass.
 Large glass panels read best with `data-material="frosted"` on the sidebar. For the see-through look of iOS 27, use
-`data-material="vivid"` and import `@abgin/css/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
+`data-material="vivid"` and import `@abgin/styles/glass/vivid.css`: the artwork behind the sidebar shows through, softened,
 and the labels switch to the full text color so they stay as readable as on the other materials. The current item's highlight follows the
 text color, so it adapts to light and dark backdrops along with the labels.

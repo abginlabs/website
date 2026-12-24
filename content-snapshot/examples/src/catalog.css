@@ -6,21 +6,34 @@ body > main {
 
 main > * + *,
 main > section > * + *,
-main > form > * + * {
-  margin-block-start: 1rem;
+main > form:not(.search) > * + * {
+  margin-block-start: var(--ab-gap-group);
 }
 
 main > section + section {
-  margin-block-start: 2rem;
+  margin-block-start: var(--ab-gap-section);
 }
 
 main > form {
   max-inline-size: 42rem;
 }
 
+/* A title with buttons at its end, such as the previous and next buttons of a carousel. */
+.example-heading-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  margin-block-end: var(--ab-gap-group);
+}
+
+.example-heading-row > :first-child {
+  flex: 1;
+  margin: 0;
+}
+
 .example-list {
   display: grid;
-  gap: 0.5rem;
+  gap: var(--ab-gap-related);
   padding-inline-start: 1.5rem;
 }
 
@@ -28,9 +41,29 @@ main > form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: var(--ab-gap-related);
+}
+
+/* A file tree as wide as a sidebar, so the chosen row doesn't stretch across the page. */
+.example-tree {
+  max-inline-size: 20rem;
 }
 
 .example-wide-table {
   min-inline-size: 39rem;
+}
+
+/* A short list of people, for the skeleton in the feedback example. */
+.example-people {
+  display: grid;
+  gap: var(--ab-gap-related);
+  padding: 0;
+  list-style: none;
+}
+
+.example-people > li {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  line-height: 1.4;
 }

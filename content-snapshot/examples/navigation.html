@@ -1,10 +1,15 @@
 <!doctype html>
-<html lang="en" data-theme="auto" data-appearance="standard">
+<html lang="en" data-theme="auto" data-style="standard">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Navigation and commands with Abgin</title>
-    <link rel="stylesheet" href="@abgin/css/abgin.css" />
+    <link rel="stylesheet" href="@abgin/css/standard.css" />
+    <link rel="stylesheet" href="@abgin/styles/glass.css" />
+    <link rel="stylesheet" href="@abgin/css/components/carousel.css" />
+    <link rel="stylesheet" href="@abgin/css/components/page-control.css" />
+    <link rel="stylesheet" href="@abgin/css/components/steps.css" />
+    <link rel="stylesheet" href="@abgin/css/components/tree.css" />
     <link rel="stylesheet" href="./src/catalog.css" />
     <script type="module" src="./src/catalog/navigation.ts"></script>
   </head>
@@ -24,6 +29,69 @@
           <a class="btn btn-outline join-item" href="./reading.html#release-card">Summary</a>
           <a class="btn btn-outline join-item" href="#tabs">Updates</a>
         </div>
+      </section>
+
+      <section>
+        <div
+          class="carousel"
+          id="carousel"
+          role="region"
+          aria-roledescription="carousel"
+          aria-labelledby="navigation-highlights-title"
+        >
+          <div class="example-heading-row">
+            <h2 id="navigation-highlights-title">Highlights</h2>
+            <button
+              class="btn btn-soft btn-circle carousel-previous"
+              type="button"
+              aria-label="Previous highlight"
+            ></button>
+            <button class="btn btn-soft btn-circle carousel-next" type="button" aria-label="Next highlight"></button>
+          </div>
+          <div class="carousel-track" id="highlights" tabindex="0">
+            <article
+              class="card carousel-item"
+              id="highlight-1"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="1 of 3"
+            >
+              <div class="card-body">
+                <h3 class="card-title">Glass everywhere</h3>
+                <p>Every bar and control can float on glass, and text stays readable over any picture.</p>
+              </div>
+            </article>
+            <article
+              class="card carousel-item"
+              id="highlight-2"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="2 of 3"
+            >
+              <div class="card-body">
+                <h3 class="card-title">Softer motion</h3>
+                <p>Presses squeeze, sheets settle on a spring, and reduced motion is always respected.</p>
+              </div>
+            </article>
+            <article
+              class="card carousel-item"
+              id="highlight-3"
+              role="group"
+              aria-roledescription="slide"
+              aria-label="3 of 3"
+            >
+              <div class="card-body">
+                <h3 class="card-title">New components</h3>
+                <p>A stepper, a picker, a calendar, swipe actions, and the dots under this very card.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <nav class="page-control" id="page-control" aria-label="Highlights">
+          <a class="page-control-dot" href="#highlight-1" aria-label="Highlight 1 of 3" aria-current="true"></a>
+          <a class="page-control-dot" href="#highlight-2" aria-label="Highlight 2 of 3"></a>
+          <a class="page-control-dot" href="#highlight-3" aria-label="Highlight 3 of 3"></a>
+        </nav>
       </section>
 
       <section aria-labelledby="navigation-updates-title">
@@ -66,6 +134,55 @@
             <li><a href="./navigation-next.html">Next</a></li>
           </ul>
         </nav>
+      </section>
+
+      <section aria-labelledby="navigation-files-title">
+        <h2 id="navigation-files-title">Release files</h2>
+        <ul class="tree example-tree" id="tree" aria-label="Release files">
+          <li>
+            <details open>
+              <summary class="tree-item">notes</summary>
+              <ul>
+                <li><button type="button" class="tree-item" aria-current="true">summary.md</button></li>
+                <li>
+                  <details>
+                    <summary class="tree-item">translations</summary>
+                    <ul>
+                      <li><button type="button" class="tree-item">de.md</button></li>
+                      <li><button type="button" class="tree-item">fa.md</button></li>
+                    </ul>
+                  </details>
+                </li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary class="tree-item">assets</summary>
+              <ul>
+                <li><button type="button" class="tree-item">cover.png</button></li>
+                <li><button type="button" class="tree-item">tour.mp4</button></li>
+              </ul>
+            </details>
+          </li>
+          <li><button type="button" class="tree-item">CHANGELOG.md</button></li>
+        </ul>
+        <p id="tree-status" role="status">Showing notes/summary.md</p>
+      </section>
+
+      <section aria-labelledby="navigation-publish-title">
+        <h2 id="navigation-publish-title">Publish the release</h2>
+        <ol class="steps" id="steps" aria-label="Publishing steps">
+          <li>Notes</li>
+          <li aria-current="step">Review</li>
+          <li>Translate</li>
+          <li>Publish</li>
+        </ol>
+        <p id="steps-status" role="status">Step 2 of 4: Review</p>
+        <div class="join">
+          <button type="button" class="btn join-item" id="steps-back">Back</button>
+          <button type="button" class="btn btn-primary join-item" id="steps-next">Next</button>
+        </div>
       </section>
 
       <section aria-labelledby="navigation-actions-title">

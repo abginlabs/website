@@ -2,18 +2,18 @@
 id: "css"
 route: "/docs/styling/css/"
 title: "Stylesheets and tokens"
-description: "Design tokens, themes, base styles, component CSS, the CSS Glass material, and build-time manifests. The styles apply without JavaScript in static HTML and server-rendered templates."
+description: "Design tokens, themes, base styles, component CSS in the Standard style, and build-time manifests. The styles apply without JavaScript in static HTML and server-rendered templates."
 kind: "guide"
 category: "Styling and customization"
-order: 2
+order: 8
 sourcePath: "packages/css/README.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # @abgin/css
 
-Design tokens, themes, base styles, component CSS, the CSS Glass material, and build-time manifests. The styles apply
+Design tokens, themes, base styles, component CSS in the Standard style, and build-time manifests. The styles apply
 without JavaScript in static HTML and server-rendered templates.
 
 See the [component reference](../../docs/components/README.md) for bundled and selectable components.
@@ -22,25 +22,25 @@ See the [component reference](../../docs/components/README.md) for bundled and s
 
 | Import | Contents |
 |---|---|
-| `@abgin/css` (`abgin.css`) | The Standard bundle and glass `lite` CSS |
-| `@abgin/css/standard.css` | Tokens, themes, base, 31 required components, and utilities |
+| `@abgin/css` (`standard.css`) | Tokens, themes, base, 31 required components, and utilities |
 | `@abgin/css/layers.css` | The cascade-layer order statement only |
 | `@abgin/css/tokens.css` | System tokens, light and dark themes, direction and motion tokens |
-| `@abgin/css/themes/light.css`, `themes/dark.css` | One theme each |
+| `@abgin/css/themes/light.css`, `themes/dark.css` | One built-in theme each |
+| `@abgin/css/themes/<name>.css`, `@abgin/css/themes.json` | One [ready-made theme](../../docs/THEMES.md#ready-made-themes), light and dark: `clay`, `jelly`, `skeuo`; and the list of them |
 | `@abgin/css/base.css` | Reset, typography defaults, focus indicator |
 | `@abgin/css/prose.css` | Optional [scoped article typography](../../docs/PROSE.md) |
+| `@abgin/css/type.css` | Optional [text classes](../../docs/TYPE.md) for the named text styles |
 | `@abgin/css/background.css` | Optional [decorative scene backgrounds](../../docs/BACKGROUND.md) |
 | `@abgin/css/utilities.css` | `visually-hidden`, `skip-link`, `mirror-rtl`, `responsive` (also part of `standard.css`) |
 | `@abgin/css/components/<name>.css` | One component, including opt-in `code.css` and `kbd.css` |
-| `@abgin/css/glass.css` | Glass `lite` tier: material tokens, nested-surface rules, every component's glass rules |
-| `@abgin/css/glass/base.css`, `glass/<name>.css` | Glass material base, and the glass rules of button, card, checkbox, drawer, dropdown, join, modal, navbar, popover, radio, range, tabs, toast, toggle, toolbar, and tooltip |
 | `@abgin/css/select`, `@abgin/css/classes.json` | Build-time component selection and its class manifest |
+| `@abgin/css/theme` | [Makes a light and dark theme](../../docs/THEMES.md) from a few choices and checks its contrast |
 | `@abgin/css/surfaces.json` | Surface manifest (component selectors and their surface roles) |
 | `@abgin/css/components.json` | Component registry: classes, modifier families, elements, roles, files |
 | `@abgin/css/tokens.json` | Resolved token values and legibility floors per theme |
 
 Every stylesheet declares the same cascade order
-(`abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.appearance, abgin.utilities`).
+(`abgin.reset, abgin.tokens, abgin.base, abgin.components, abgin.design, abgin.utilities`).
 Unlayered application CSS takes precedence over Abgin's layered rules.
 
 For a bundled application, import the stylesheet in the application entry point.
@@ -53,13 +53,13 @@ With a static page, serve the built styles from the [standalone distribution](..
 
 ```html
 <button type="button" class="btn btn-primary">Save changes</button>
-<button type="button" class="btn btn-error btn-sm">Delete</button>
+<button type="button" class="btn btn-soft btn-error btn-sm">Delete</button>
 ```
 
 ## Only what an application uses
 
-Import by component (`tokens.css`, `base.css`, `components/<name>.css`, and for glass `glass/base.css` and
-`glass/<name>.css`), or let a build script find the components:
+Import by component (`tokens.css`, `base.css`, `components/<name>.css`, and for Glass `@abgin/styles/glass/base.css` and
+`@abgin/styles/glass/<name>.css`), or let a build script find the components:
 
 ```js
 import manifest from "@abgin/css/classes.json" with { type: "json" };
@@ -82,9 +82,9 @@ Import Prose and Background explicitly even when a build script selects componen
 ## Themes, appearance, and direction
 
 - `data-theme="light" | "dark" | "auto"` on any element; `auto` follows `prefers-color-scheme` at any depth.
-- With the glass stylesheet loaded, `data-appearance="glass"` switches a subtree to the CSS Glass material
+- With `@abgin/styles/glass.css` loaded, `data-style="glass"` switches a subtree to the CSS Glass material
   with a backdrop filter and translucent fill. The built-in themes calculate the fill's legibility floor
-  against black and white backdrops. `data-appearance="standard"` restores Standard at any depth. Controls inside
+  against black and white backdrops. `data-style="standard"` restores Standard at any depth. Controls inside
   a glass bar share its backdrop.
 - Reduced transparency, increased contrast, and forced colors replace glass with opaque material.
 - `data-material="regular" | "clear" | "frosted"`, or any custom name defined in application CSS, selects a material
@@ -119,18 +119,26 @@ Import Prose and Background explicitly even when a build script selects componen
 .checkout { --ab-color-primary: oklch(55% 0.16 145); }
 .btn.square { --ab-btn-radius: 0; }
 
-/* A custom theme: set color tokens under a theme name. */
-@layer abgin.tokens {
-  [data-theme="brand"] { color-scheme: dark; --ab-color-primary: oklch(70% 0.15 145); }
-}
 ```
 
-A custom theme inherits every token it does not set from its parent, including the glass legibility floors, which
-the build computes for the built-in themes only. Verify the contrast of custom colors.
+For a theme of your own, use `@abgin/css/theme`, or the theme builder that runs it. It starts from the built-in
+themes, works out what your colors need (their text colors, a dark version, the glass legibility floors, and the
+share of the text color in colored text), and checks the contrast as the build checks the built-in themes:
+
+```js
+import { createTheme, themeCss } from "@abgin/css/theme";
+import tokens from "@abgin/css/tokens.json" with { type: "json" };
+
+const css = themeCss(createTheme({ primary: "oklch(62% 0.21 255)", grays: "warm" }, tokens));
+```
+
+Load the CSS after the Abgin stylesheets. A color token you set by hand keeps the floors of the color it replaces, so
+check its contrast yourself. See [Make your own theme](../../docs/THEMES.md).
 
 ## Token workflow
 
-Source tokens are DTCG 2025.10 JSON files in `tokens/` (`reference`, `system`, `material`, and `themes/*`). The
+Source tokens are DTCG 2025.10 JSON files in `tokens/` (`reference`, `system`, `material`, and `themes/*`: the
+built-in `light` and `dark`, and one file for each light or dark half of a [ready-made theme](../../docs/THEMES.md#ready-made-themes)). The
 build (`node scripts/build.ts`, run by `pnpm run build`) resolves aliases, validates types, checks that every
 color is in the sRGB gamut and every content color reaches 4.5:1, computes the legibility floors, generates
 `dist/`, and lowers the CSS with Lightning CSS for the support targets (`baseline widely available with

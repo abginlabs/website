@@ -2,21 +2,24 @@
 id: "table"
 route: "/docs/components/table/"
 title: "Table"
-description: "Use a table for data that readers compare across rows and columns."
+description: "Use a table for data that readers compare across rows and columns. To sort, choose, search, or page through the rows, put it in a data table."
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 19
+order: 64
 sourcePath: "docs/components/table.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 componentId: "table"
 optional: false
 ---
 # Table
 
-Use a table for data that readers compare across rows and columns.
+Use a table for data that readers compare across rows and columns. To sort, choose, search, or page through the rows, put
+it in a [data table](data-table.md).
+
+**Any screen.** On a narrow screen, a wide table scrolls sideways inside its wrapper.
 
 ```html
 <div class="table-scroll" role="region" aria-label="Invoices" tabindex="0">
@@ -35,6 +38,9 @@ Use a table for data that readers compare across rows and columns.
 </div>
 ```
 
+[Try it in the playground](../../examples/documentation/playground.html?component=table), with every color, size, and
+look, and its code for HTML, React, and Vue.
+
 The [selection example](../../examples/documentation/data-entry.html#table) uses a checkbox in each row, with application code updating the selected-row presentation. At narrow widths, the wrapper scrolls horizontally.
 
 ## Classes
@@ -49,6 +55,42 @@ Element: `<table>`. JavaScript: none.
 | `table-zebra` | Every second row has a quiet fill |
 
 Size modifiers set the row density. Use `table-scroll` to keep a wide table’s horizontal scrolling within its wrapper.
+
+## How it moves
+
+| Moment | What you see |
+|---|---|
+| Anything | A table doesn't move. A wide one scrolls inside its wrapper |
+
+## Customize it
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-table-padding-block` | `10px` | The space above and below the text of a cell |
+| `--ab-table-padding-inline` | `16px` | The space at the start and end of a cell |
+| `--ab-table-font-size` | `--ab-text-sm` | The size of the text. The size classes set it |
+| `--ab-table-border` | `--ab-color-separator` | The lines between rows |
+
+## Style slots
+
+These are [Look Contract](../LOOK_CONTRACT.md) slots. Standard leaves them unset and draws its own look; a style
+such as Clay or Skeuo sets them to draw its own.
+
+| Token | Default | What it changes |
+|---|---|---|
+| `--ab-table-cell-fill`, `--ab-table-cell-ink-shadow`, `--ab-table-cell-tracking` | Unset | The cell: its fill color, letter shadow and letter spacing |
+| `--ab-table-fill` | Unset | The table: its fill color |
+| `--ab-table-scroll-face`, `--ab-table-scroll-radius` | Unset | The scroll: its painted face and corners |
+| `--ab-table-thead-depth` | Unset | The header row: its shadow |
+| `--ab-table-tr-depth`, `--ab-table-tr-ink` | Unset | The row: its shadow and letter color |
+
+## Do and don't
+
+| Do | Don't |
+|---|---|
+| Line up numbers at the end, so the digits line up. | Put long paragraphs in cells. |
+| Give the table a caption or a heading. | Use a table to lay out a page. |
+| Let a wide table scroll sideways on a phone. | Squeeze every column into a phone screen until it can't be read. |
 
 ## Accessibility
 
@@ -70,4 +112,5 @@ own material. Use `btn-ghost` where a dense table benefits from lighter actions.
 
 ## Unsupported
 
-Colors, variants, shapes, sticky headers, and sorting. There is no grid script.
+Colors, variants, and shapes. Titles that stay, sorting, and the rest of what a script can do are in the
+[data table](data-table.md).

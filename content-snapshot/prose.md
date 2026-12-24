@@ -5,10 +5,10 @@ title: "Prose"
 description: "Use prose on a section or article to give native HTML a consistent reading rhythm. Add prose-reading for a maximum width of 68ch. Without it, the scope follows the surrounding layout."
 kind: "guide"
 category: "Styling and customization"
-order: 1
+order: 7
 sourcePath: "docs/PROSE.md"
-sourceRevision: "bc2d4db6a270a1452238d91c42ebdb4d9c4ba680"
-frameworkVersion: "0.1.2"
+sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
+frameworkVersion: "0.4.0"
 releaseStatus: "stable"
 ---
 # Prose

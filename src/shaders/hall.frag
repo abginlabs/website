@@ -10,7 +10,6 @@ uniform float uEye;    // how high the eye is
 uniform float uTime;
 uniform float uWalk; // 0 outside the first arch, 1 behind the last one
 uniform float uNight;
-uniform float uPointed; // the arch under the pointer, or -1
 uniform vec2 uLook;     // the pointer moves the eye a little
 uniform vec3 uPaint[7]; // the color of each arch; the first is the wall of the page
 uniform vec3 uSkyTop, uSkyMiddle, uSkyLow, uSun, uRoomLight, uSunLight, uWater, uHaze;
@@ -268,7 +267,6 @@ void main() {
       vec3 p = ro + rd * t;
       vec3 a = arch(p.xy, i);
       int m = i - 1;
-      float lift = 1. + .10 * step(abs(float(i) - uPointed), .5);
       if (front && a.x > 0.) {
         float ds = (far + t) / (DISTANCE / 1.);
         ds = max(ds, .05);
@@ -302,8 +300,7 @@ void main() {
           e += uRoomLight * .07 * smoothstep(.30, .31, sh) * smoothstep(.52, .51, sh);
           float dp = arch(p.xy, i - 1).x;
           vec3 occ = dark(.35 + .65 * smoothstep(.10, -.20, dp));
-          col +=
-              thr * lift * (e * occ + uPaint[i] * (uRoomLight * .20 + uSunLight * .10 * x) * occ);
+          col += thr * (e * occ + uPaint[i] * (uRoomLight * .20 + uSunLight * .10 * x) * occ);
           thr *= tint * mix(.66, .92, smoothstep(.0, .5, x)) * occ;
           rd = normalize(rd + vec3(a.yz * x * x * -.75, 0.));
           far += t;
@@ -312,7 +309,7 @@ void main() {
           ro.z = zb;
           continue;
         }
-        col += thr * lift * shade(i, m, p, a.x, a.yz, false, 0., rd, ds);
+        col += thr * shade(i, m, p, a.x, a.yz, false, 0., rd, ds);
         done = true;
         break;
       }
@@ -350,7 +347,7 @@ void main() {
           tw = rd.y < -1e-4 ? -ro.y / rd.y : 1e5;
           continue;
         }
-        col += thr * lift * 1.25 * shade(i, m, h, 0., ah.yz, true, dz, rd, 1.);
+        col += thr * 1.25 * shade(i, m, h, 0., ah.yz, true, dz, rd, 1.);
         done = true;
         break;
       }

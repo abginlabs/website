@@ -117,7 +117,6 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   let hourTo = Number(slider.value) / 100;
   let hour = hourTo;
   let [lookX, lookY, lookToX, lookToY] = [0, 0, 0, 0];
-  let pointed = 0; // the arch under the pointer, 0 for none
   let shownRoom = -1;
   let shownNight: boolean | undefined;
   /** The sun comes up once, if the page opens at the top. */
@@ -148,9 +147,9 @@ export function hall(section: HTMLElement, page: HTMLElement) {
     }
     return 1;
   }
-  /** The small card names the arch you look at, and wears its style. */
+  /** The small card names the arch you walk to, and wears its style. Only scrolling changes it, not the pointer. */
   function tell() {
-    const index = walk > 0.02 ? roomAt() : pointed || 1;
+    const index = walk > 0.02 ? roomAt() : 1;
     const night = hour > 0.8;
     if (index === shownRoom && night === shownNight) return;
     shownRoom = index;
@@ -184,7 +183,6 @@ export function hall(section: HTMLElement, page: HTMLElement) {
     gl.uniform1f(place("uTime"), calm.matches ? 8 : 8 + (now - began) / 1000);
     gl.uniform1f(place("uWalk"), walk);
     gl.uniform1f(place("uNight"), night);
-    gl.uniform1f(place("uPointed"), walk > 0.02 ? -1 : pointed || -1);
     gl.uniform2f(place("uLook"), lookX, lookY);
     for (const [uniform, lights] of Object.entries(day)) {
       gl.uniform3fv(place(uniform), lightAt(lights, hour));
@@ -282,25 +280,13 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   });
   pin.addEventListener("pointermove", (event) => {
     const box = pin.getBoundingClientRect();
-    if (event.pointerType === "mouse") {
-      lookToX = clamp(((event.clientX - box.left) / width) * 2 - 1, -1, 1);
-      lookToY = clamp(1 - ((event.clientY - box.top) / height) * 2, -1, 1);
-    }
-    if (event.target instanceof Element && event.target.closest("[data-dock]")) return;
-    const x = (event.clientX - box.left - width / 2) / unit;
-    const y = (ground - (event.clientY - box.top)) / unit;
-    pointed = 0;
-    if (y > 0 && fromArch(x, y, 0) < 0) {
-      const hit = DEPTH.findIndex((depth, index) => {
-        const scale = (DISTANCE + depth) / DISTANCE;
-        return index > 0 && fromArch(x * scale, EYE + (y - EYE) * scale, index) > 0;
-      });
-      pointed = hit < 0 ? 6 : hit;
-    }
+    if (event.pointerType !== "mouse") return;
+    lookToX = clamp(((event.clientX - box.left) / width) * 2 - 1, -1, 1);
+    lookToY = clamp(1 - ((event.clientY - box.top) / height) * 2, -1, 1);
     request();
   });
   pin.addEventListener("pointerleave", () => {
-    lookToX = lookToY = pointed = 0;
+    lookToX = lookToY = 0;
     request();
   });
 

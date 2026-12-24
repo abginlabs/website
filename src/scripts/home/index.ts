@@ -14,16 +14,16 @@ import { install } from "./install";
 import { sponsors } from "./sponsors";
 import { onSeen } from "./page";
 
-type Section = (section: HTMLElement, page: HTMLElement) => void;
+type Section = (section: HTMLElement, page: HTMLElement) => void | Promise<void>;
 
 const page = document.querySelector<HTMLElement>(".home");
 
 /** One broken section must not stop the ones after it. */
-function run(name: string, start: Section) {
+async function run(name: string, start: Section) {
   const section = page?.querySelector<HTMLElement>(`[data-${name}]`);
   if (!page || !section) return;
   try {
-    start(section, page);
+    await start(section, page);
   } catch (error) {
     console.error(`The ${name} section did not start:`, error);
   }
@@ -39,7 +39,7 @@ function near(name: string, load: () => Promise<Section>) {
       if (!seen || asked) return;
       asked = true;
       load().then(
-        (start) => run(name, start),
+        (start) => void run(name, start),
         (error: unknown) => console.error(`The ${name} section did not load:`, error),
       );
     },
@@ -48,18 +48,18 @@ function near(name: string, load: () => Promise<Section>) {
 }
 
 if (page) {
-  run("hall", hall);
+  void run("hall", hall);
   controls(page);
-  run("looks", looks);
-  run("styles", styles);
-  run("themes", themes);
-  run("lights", lights);
-  run("pieces-room", pieces);
-  run("size", size);
-  run("compare", desktops);
-  run("moulds", pour);
-  run("install", install);
-  run("sponsors", sponsors);
+  void run("looks", looks);
+  void run("styles", styles);
+  void run("themes", themes);
+  void run("lights", lights);
+  void run("pieces-room", pieces);
+  void run("size", size);
+  void run("compare", desktops);
+  void run("moulds", pour);
+  void run("install", install);
+  void run("sponsors", sponsors);
   near("color", async () => (await import("./one-color")).oneColor);
   near("glass", async () => (await import("./glass")).glass);
   near("year", async () => (await import("./year")).year);

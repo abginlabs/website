@@ -16,13 +16,13 @@ const steps: Readonly<Record<string, readonly [number, number]>> = {
   ArrowDown: [0, 24],
 };
 
-export function glass(section: HTMLElement) {
+export async function glass(section: HTMLElement) {
   const canvas = find<HTMLCanvasElement>(section, "canvas");
   const lens = find<HTMLButtonElement>(section, "[data-lens]");
   const title = find(section, ".lens-title");
   const text = find(section, "[data-glass-text]");
-  const painter = createPainter(canvas, shader);
-  const night = painter?.under(nightShader, "uNight");
+  const painter = await createPainter(canvas, shader);
+  const night = await painter?.under(nightShader, "uNight");
   const tooHeavy = createPace();
   const began = performance.now();
 

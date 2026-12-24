@@ -18,7 +18,7 @@ export interface Painter extends Brush {
   readonly gl: WebGL2RenderingContext;
   resize(width: number, height: number): void;
   /** A picture under this one. It is as large as the canvas, and the shader reads it as `name`. */
-  under(fragment: string, name: string): Brush;
+  under(fragment: string, name: string): Promise<Brush>;
   /** Uploads a drawing, such as a word, as the picture the shader reads. */
   upload(drawing: HTMLCanvasElement): void;
 }
@@ -28,30 +28,39 @@ function compile(gl: WebGL2RenderingContext, kind: GLenum, source: string) {
   if (!shader) throw new Error("The graphics card gave no shader.");
   gl.shaderSource(shader, source);
   gl.compileShader(shader);
-  if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS) && !gl.isContextLost()) {
-    throw new Error(gl.getShaderInfoLog(shader) ?? "The shader did not compile.");
-  }
   return shader;
 }
 
+/** Waits until the graphics card has a program ready. Asking for the result earlier would stop the whole page. */
+async function linked(gl: WebGL2RenderingContext, program: WebGLProgram, shaders: WebGLShader[]) {
+  const parallel = gl.getExtension("KHR_parallel_shader_compile");
+  const ready = () =>
+    !parallel ||
+    gl.isContextLost() ||
+    gl.getProgramParameter(program, parallel.COMPLETION_STATUS_KHR);
+  while (!ready()) await new Promise(requestAnimationFrame);
+  if (gl.getProgramParameter(program, gl.LINK_STATUS) || gl.isContextLost()) return;
+  const reasons = [...shaders.map((shader) => gl.getShaderInfoLog(shader)), "It did not link."];
+  throw new Error(reasons.filter(Boolean).join("\n"));
+}
+
 /** Nothing when the browser has no WebGL 2 or the shader fails: the page then keeps its still picture. */
-export function createPainter(canvas: HTMLCanvasElement, fragment: string): Painter | undefined {
+export async function createPainter(
+  canvas: HTMLCanvasElement,
+  fragment: string,
+): Promise<Painter | undefined> {
   try {
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
     if (!gl) return undefined;
     const vertex = compile(gl, gl.VERTEX_SHADER, everywhere);
-    const makeBrush = (source: string, target: WebGLFramebuffer | null): Brush => {
+    const makeBrush = async (source: string, target: WebGLFramebuffer | null): Promise<Brush> => {
       const program = gl.createProgram();
+      const picture = compile(gl, gl.FRAGMENT_SHADER, "#version 300 es\n" + shaderColors(source));
       gl.attachShader(program, vertex);
-      gl.attachShader(
-        program,
-        compile(gl, gl.FRAGMENT_SHADER, "#version 300 es\n" + shaderColors(source)),
-      );
+      gl.attachShader(program, picture);
       gl.bindAttribLocation(program, 0, "corner");
       gl.linkProgram(program);
-      if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
-        throw new Error(gl.getProgramInfoLog(program) ?? "The shaders did not link.");
-      }
+      await linked(gl, program, [vertex, picture]);
       const places = new Map<string, WebGLUniformLocation | null>();
       return {
         pick() {
@@ -83,7 +92,7 @@ export function createPainter(canvas: HTMLCanvasElement, fragment: string): Pain
     gl.enableVertexAttribArray(0);
     gl.vertexAttribPointer(0, 2, gl.FLOAT, false, 0, 0);
 
-    const main = makeBrush(fragment, null);
+    const main = await makeBrush(fragment, null);
     main.pick();
     let drawn: WebGLTexture | undefined;
     let below: WebGLTexture | undefined;
@@ -102,7 +111,7 @@ export function createPainter(canvas: HTMLCanvasElement, fragment: string): Pain
         gl.viewport(0, 0, canvas.width, canvas.height);
         if (below) stretch();
       },
-      under(source, name) {
+      async under(source, name) {
         below = gl.createTexture();
         gl.activeTexture(gl.TEXTURE1);
         gl.bindTexture(gl.TEXTURE_2D, below);
@@ -111,7 +120,7 @@ export function createPainter(canvas: HTMLCanvasElement, fragment: string): Pain
         const frame = gl.createFramebuffer();
         gl.bindFramebuffer(gl.FRAMEBUFFER, frame);
         gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, below, 0);
-        const brush = makeBrush(source, frame);
+        const brush = await makeBrush(source, frame);
         main.pick();
         gl.uniform1i(main.place(name), 1);
         return brush;

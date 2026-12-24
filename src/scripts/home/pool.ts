@@ -6,10 +6,10 @@ import { createPainter } from "./painter";
 /** How many rings the pointer can leave on the water at once. */
 const RINGS = 8;
 
-export function pool(section: HTMLElement) {
+export async function pool(section: HTMLElement) {
   const canvas = find<HTMLCanvasElement>(section, "canvas");
   const word = find<SVGSVGElement>(section, "[data-word]");
-  const painter = createPainter(canvas, shader);
+  const painter = await createPainter(canvas, shader);
   if (!painter) return;
   const { gl } = painter;
   const outline = new Path2D(find(word, "path").getAttribute("d") ?? "");

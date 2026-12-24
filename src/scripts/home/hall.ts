@@ -98,7 +98,7 @@ function lightAt(lights: Day, hour: number): Vector {
   return light(before.map((value, i) => mix(value, after[i] ?? value, amount)) as Vector);
 }
 
-export function hall(section: HTMLElement, page: HTMLElement) {
+export async function hall(section: HTMLElement, page: HTMLElement) {
   const pin = find(section, ".hall-pin");
   const canvas = find<HTMLCanvasElement>(section, "canvas");
   const wall = find(section, ".hall-wall");
@@ -108,7 +108,7 @@ export function hall(section: HTMLElement, page: HTMLElement) {
   const slider = find<HTMLInputElement>(section, "[data-hour]");
   /** The wall of switches slides over the hall. */
   const cover = page.querySelector("[data-wall]");
-  const painter = createPainter(canvas, shader);
+  const painter = await createPainter(canvas, shader);
   const tooHeavy = createPace();
 
   const began = performance.now();

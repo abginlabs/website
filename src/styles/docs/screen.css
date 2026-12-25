@@ -26,3 +26,12 @@ body {
 .docs-screen-around:not(:empty) {
   padding: var(--ab-gap-group);
 }
+.docs-screen-room [data-sample] {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-group);
+}
+.docs-screen-room [data-sample] > :not(.btn) {
+  inline-size: 100%;
+}

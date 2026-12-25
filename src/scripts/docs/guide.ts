@@ -39,6 +39,12 @@ export function keepHere(scope: Scope) {
   });
 }
 
+/** Runs what the samples of a component do by script: `from` names the component, `place` has the samples. */
+export async function startDemo(from: HTMLElement, place: HTMLElement, scope: Scope) {
+  const demo = await demos[`../../samples/${from.dataset["document"]}.demo.ts`]?.();
+  if (!scope.disposed) demo?.start(place, scope);
+}
+
 /** Brings the samples of a component page to life. */
 export async function mountGuide(page: HTMLElement, scope: Scope) {
   keepHere(scope);
@@ -48,6 +54,5 @@ export async function mountGuide(page: HTMLElement, scope: Scope) {
   mountClipboard(document, scope);
   scope.listen(window, "hashchange", openTarget);
   openTarget();
-  const demo = await demos[`../../samples/${page.dataset["document"]}.demo.ts`]?.();
-  if (!scope.disposed) demo?.start(page, scope);
+  await startDemo(page, page, scope);
 }

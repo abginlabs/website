@@ -1,6 +1,7 @@
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
-import { keepHere } from "./guide";
+import { startRefresh } from "@abgin/ui/refresh";
+import { keepHere, startDemo } from "./guide";
 import { mountPhotos } from "./photos";
 
 const scope = createScope();
@@ -22,13 +23,19 @@ function fill(name: "around" | "sample") {
   if (from) stage?.querySelector(`[data-${name}]`)?.append(from.content.cloneNode(true));
 }
 
+function open(target: HTMLElement) {
+  if (target.popover) target.showPopover();
+  else if (target.matches(".refresh")) startRefresh(target);
+  else target.click();
+}
+
 /** Opens something once, when the reader first sees the sample. */
 function openWhenSeen(selector: string) {
   const watcher = new IntersectionObserver(
     (entries) => {
       if (!entries.some(({ isIntersecting }) => isIntersecting)) return;
       watcher.disconnect();
-      document.querySelector<HTMLElement>(selector)?.showPopover();
+      document.querySelectorAll<HTMLElement>(selector).forEach(open);
     },
     { threshold: 0.9 },
   );
@@ -43,8 +50,9 @@ if (stage && device) {
     window.abginDocs.match(page.dataset["theme"] ?? "auto", outside.abginDocs.look);
   scope.listen(page, "docs:look", () => void follow());
 
-  const { sheets = "", glassSheets = "", opens, plain } = device.dataset;
+  const { sheets = "", glassSheets = "", opens, plain, room } = device.dataset;
   if (plain) stage.querySelector("[data-stage-photo]")?.remove();
+  stage.classList.toggle("docs-screen-room", room !== undefined);
   const names = (list: string) => list.split(" ").filter(Boolean);
   window.abginDocs.add("glass", names(glassSheets));
   await Promise.all([follow(), ...names(sheets).map(stylesheet)]);
@@ -54,5 +62,6 @@ if (stage && device) {
   keepHere(scope);
   mountPhotos(scope);
   autoInit(scope);
+  await startDemo(device, stage, scope);
   if (opens) openWhenSeen(opens);
 }

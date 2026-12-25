@@ -39,8 +39,10 @@ export interface Screen {
   around?: string;
   /** What the screen is, for people who can't see it. */
   title: string;
-  /** Something to open once, when the sample is first seen. */
+  /** What to open, press or pull once, when the sample is first seen. */
   opens?: string;
+  /** Space around the component, which would touch the edges of the screen otherwise. */
+  room?: boolean;
   /** How tall it is, in rem. */
   height?: number;
   /** No photo in the Glass style, for a page with text on it. */

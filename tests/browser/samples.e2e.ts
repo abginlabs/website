@@ -40,13 +40,15 @@ for (const { id, route } of pages) {
     // The combobox sets this value itself, on purpose: only a word they don't know keeps browsers from adding a list.
     // The page of the big letters says that two of the colors are too pale for a light page. A phone shows no
     // titles of columns, where the row they stand in keeps its role. And the dots under a carousel are narrow on
-    // purpose, because people swipe the pages themselves.
+    // purpose, because people swipe the pages themselves. The words under a skeleton are never seen: they only say how
+    // long its bar is.
     const known: [rule: string, part: string][] = [
       ["autocomplete-valid", 'autocomplete="abgin-off"'],
       ["color-contrast", "display-text-neutral"],
       ["color-contrast", "display-text-warning"],
       ["aria-required-children", '<tr role="row">'],
       ["target-size", "page-control-dot"],
+      ["color-contrast", 'class="skeleton"'],
     ];
     const own = (rule: string, html: string) =>
       known.some(([name, part]) => rule === name && html.includes(part));
@@ -409,6 +411,38 @@ test("the samples of the navigation work", async ({ page }) => {
     "aria-current",
     "page",
   );
+});
+
+test("the samples of the feedback work", async ({ page }) => {
+  await open(page, "toast");
+  const seen = async (name: string) => {
+    await sample(page, name).locator("iframe").scrollIntoViewIfNeeded();
+    return screen(page, name);
+  };
+  const deleted = await seen("With an undo button");
+  await expect(deleted.getByText("Message deleted")).toBeVisible();
+  await deleted.getByRole("button", { name: "Undo" }).click();
+  await expect(deleted.getByText("Message deleted")).toBeHidden();
+  await deleted.getByRole("button", { name: "Delete the message" }).click();
+  await expect(deleted.getByText("Message deleted")).toBeVisible();
+
+  const both = await seen("Success and error");
+  await expect(both.locator(".toast-success")).toBeVisible();
+  await expect(both.locator(".toast-error")).toContainText("The photo is too big");
+
+  const corner = await seen("In another corner");
+  await expect(corner.locator(".toast")).toBeInViewport({ ratio: 0.9 });
+  await expect(corner.locator(".toast-region")).toHaveAttribute(
+    "data-placement",
+    "block-start end",
+  );
+
+  await open(page, "refresh");
+  const mails = await seen("With a refresh button");
+  await mails.getByRole("button", { name: "Check for mail" }).click();
+  await expect(mails.locator(".refresh")).toHaveAttribute("aria-busy", "true");
+  await expect(mails.getByText("Tara Jalali")).toBeVisible();
+  await expect(mails.locator(".refresh")).toHaveAttribute("aria-busy", "false");
 });
 
 test("a countdown never counts to a day that has passed", async ({ page }) => {

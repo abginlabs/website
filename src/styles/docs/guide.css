@@ -70,8 +70,13 @@
   padding: var(--ab-gap-section) 0;
 }
 /* The smallest ones are 14 pixels wide, so a finger needs more room between them. */
-.docs-pieces:has(> :is(.checkbox, .radio)) {
+.docs-pieces:has(> :is(.checkbox, .radio)),
+.docs-pieces:has(> .status-label) {
   gap: var(--ab-gap-group);
+}
+/* A count stands half outside of its button. */
+.docs-pieces:has(> .indicator) {
+  gap: var(--ab-gap-section);
 }
 .docs-pieces-wide {
   display: grid;

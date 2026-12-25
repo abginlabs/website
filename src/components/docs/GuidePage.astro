@@ -89,7 +89,13 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
           )}
         </div>
         {sample.screen ? (
-          <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} {glassSheets} />
+          <Screen
+            id={entry.id}
+            html={liveMarkup(sample)}
+            screen={sample.screen}
+            {sheets}
+            {glassSheets}
+          />
         ) : (
           <Stage
             html={liveMarkup(sample)}

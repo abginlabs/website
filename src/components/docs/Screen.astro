@@ -4,6 +4,8 @@
 import { aroundMarkup, type Screen } from "../../lib/docs/sample";
 
 interface Props {
+  /** The component the page is about. */
+  id: string;
   html: string;
   screen: Screen;
   sheets?: readonly string[];
@@ -11,13 +13,15 @@ interface Props {
   glassSheets?: readonly string[];
 }
 
-const { html, screen, sheets = [], glassSheets = [] } = Astro.props;
-const { title, width, height, plain } = screen;
+const { id, html, screen, sheets = [], glassSheets = [] } = Astro.props;
+const { title, width, height, plain, room } = screen;
 ---
 
 <div
   class:list={["docs-device", width && "docs-device-wide"]}
+  data-document={id}
   data-opens={screen.opens}
+  data-room={room}
   data-plain={plain}
   data-sheets={sheets.join(" ")}
   data-glass-sheets={glassSheets.join(" ")}

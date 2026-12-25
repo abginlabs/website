@@ -9,9 +9,9 @@ const glass = new Set(
 
 /**
  * Labels, hints, the words of a timeline and what a tab shows stand on the page itself, and nobody reads small text on a
- * photo. A card, a list and a data table are solid.
+ * photo. A card, a list, an alert and a data table are solid.
  */
-const calm = / class="(?:field|card|list|data-table|timeline|tabs)[" ]/;
+const calm = / class="(?:field|card|list|alert|empty-state|data-table|timeline|tabs)[" ]/;
 
 /** A sample that is about standing on a photo brings one along. */
 const own = / data-backdrop-source/;

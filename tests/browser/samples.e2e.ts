@@ -32,8 +32,13 @@ for (const { id, route } of pages) {
     const { violations } = await new AxeBuilder({ page } as never)
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
+    // The combobox sets this value itself, on purpose: only a word they don't know keeps browsers from adding a list.
+    const own = (rule: string, html: string) =>
+      rule === "autocomplete-valid" && html.includes('autocomplete="abgin-off"');
     expect(
-      violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html.slice(0, 160))]),
+      violations.flatMap(({ id, nodes }) =>
+        nodes.filter(({ html }) => !own(id, html)).map(({ html }) => [id, html.slice(0, 160)]),
+      ),
     ).toEqual([]);
     expect(problems).toEqual([]);
   });
@@ -142,4 +147,32 @@ test("the samples of the text fields work", async ({ page }) => {
   await expect(cities.getByRole("listitem")).toHaveText(["Shiraz"]);
   await cities.getByRole("button", { name: "Clear search" }).click();
   await expect(cities.getByRole("listitem")).toHaveCount(5);
+});
+
+test("the samples of the choices work", async ({ page }) => {
+  await open(page, "checkbox");
+  const extras = sample(page, "A list with one for all");
+  const everything = extras.getByRole("checkbox", { name: "Everything" });
+  await expect(everything).toBeChecked({ indeterminate: true });
+  await extras.getByRole("checkbox", { name: "Tea" }).check();
+  await expect(everything).toBeChecked();
+  await everything.uncheck();
+  await expect(extras.getByRole("checkbox", { name: "Honey" })).not.toBeChecked();
+
+  await open(page, "color-field");
+  await expect(page.locator("#wrong")).toHaveValue("light blue");
+  await expect(page.locator("#wrong")).toHaveAttribute("aria-invalid", "true");
+  await sample(page, "With ready colors").getByRole("radio", { name: "Rose" }).check();
+  await expect(page.locator("#tag")).toHaveValue(/^oklch\(65% 0\.2\d* \d/);
+
+  await open(page, "combobox");
+  const server = sample(page, "From a server");
+  await server.getByRole("combobox").click();
+  await page.keyboard.type("mina");
+  await page.getByRole("option", { name: "Mina Rahimi" }).click();
+  await expect(page.locator("#person")).toHaveValue("Mina Rahimi");
+
+  await open(page, "range");
+  await page.locator("#light").fill("35");
+  await expect(page.locator("#shown")).toHaveText("35");
 });

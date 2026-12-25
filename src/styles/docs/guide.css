@@ -51,6 +51,10 @@
   min-block-size: 0;
   padding: var(--ab-gap-section) 0;
 }
+/* The smallest ones are 14 pixels wide, so a finger needs more room between them. */
+.docs-pieces:has(> :is(.checkbox, .radio)) {
+  gap: var(--ab-gap-group);
+}
 .docs-pieces-wide {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

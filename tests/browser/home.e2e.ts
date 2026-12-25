@@ -132,10 +132,10 @@ test("below the names of the themes, two buttons lead to their page and to the g
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const window = page.locator("#themes");
-  await expect(window.getByRole("link", { name: "Open the theme generator" })).toHaveAttribute(
+  await expect(window.getByRole("link", { name: "Theme generator" })).toHaveAttribute(
     "href",
     "/themes/generator/",
   );
-  await window.getByRole("link", { name: "Meet the twenty themes" }).click();
+  await window.getByRole("link", { name: "Explore themes" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Twenty ways to be remembered");
 });

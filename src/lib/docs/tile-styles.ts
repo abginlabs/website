@@ -15,9 +15,10 @@ const glassFiles = import.meta.glob<string>("~abgin/styles/dist/glass/*.css", {
   import: "default",
 });
 
+const { context, documentation } = documentationPage(reading.id, "/docs/");
+
 /** The two stylesheets of the page of all components: what its tiles need, and what they need besides in Glass. */
 export function tileStyles() {
-  const { documentation } = documentationPage(reading.id, "/docs/");
   const names = new Set(
     componentGroups(documentation.map).flatMap(({ places }) =>
       places.flatMap(({ id }) => guideFor(id)?.sheets ?? []),
@@ -32,6 +33,6 @@ export function tileStyles() {
 
 /** Where they are. The version makes a browser fetch them again after an update. */
 export const tileSheets = {
-  all: [`/docs/files/components.css?v=${version}`],
-  glass: [`/docs/files/components-glass.css?v=${version}`],
+  all: [`${context.docsNamespace}files/components.css?v=${version}`],
+  glass: [`${context.docsNamespace}files/components-glass.css?v=${version}`],
 };

@@ -3,11 +3,7 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import {
-  coreRepository,
-  coreRepositoryId,
-  publicPackages as packages,
-} from "../repository-identity.mjs";
+import { coreRepository, coreRepositoryId, releasedPackages } from "../repository-identity.mjs";
 import { boundedRequest, discardResponse, githubApi, readGitHubJson } from "./github-rest.mjs";
 
 const coreApi = `${githubApi}/repos/${coreRepository}`;
@@ -49,7 +45,7 @@ export function readPublicationEvent(event) {
   assert(typeof publishedAt === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(publishedAt));
   assert.equal(new Date(publishedAt).toISOString(), publishedAt.replace(/Z$/, ".000Z"));
   assert.deepEqual(run, { id: runId, attempt: runAttempt, workflowId, conclusion: "success" });
-  assert.deepEqual(receipt.packages.map(({ name }) => name).sort(), packages);
+  releasedPackages(receipt.packages.map(({ name }) => name));
   for (const item of receipt.packages) {
     assert.equal(item.version, version);
     assert.equal(item.latest, version);

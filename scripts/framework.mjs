@@ -18,7 +18,7 @@ import {
   coreGitUrl,
   coreRepository,
   coreRepositoryId,
-  publicPackages as registryNames,
+  releasedPackages,
 } from "./repository-identity.mjs";
 
 const root = fileURLToPath(new URL("../", import.meta.url));
@@ -27,7 +27,8 @@ const scopedNames = ["@abgin/core", "@abgin/css", "@abgin/glass", "@abgin/tailwi
 const legacyNames = [...scopedNames, "abgin"];
 const corePublicationWorkflowId = 439709868;
 const hasRegistryPublication = (lock) => Object.hasOwn(lock, "registryPublication");
-const packageNames = (lock) => (hasRegistryPublication(lock) ? registryNames : legacyNames);
+const packageNames = (lock) =>
+  hasRegistryPublication(lock) ? releasedPackages(Object.keys(lock.packages)) : legacyNames;
 const sha = (algorithm, bytes, encoding = "hex") =>
   createHash(algorithm).update(bytes).digest(encoding);
 const parseJson = (bytes) => JSON.parse(bytes.toString("utf8"));
@@ -316,8 +317,8 @@ function verifyRegistryPublication(installRoot, lock) {
   );
   assert.deepEqual(
     receipt.packages.map(({ name }) => name).sort(),
-    registryNames,
-    `The registry receipt must record all ${registryNames.length} published packages`,
+    packageNames(lock),
+    "The registry receipt must record the same packages as the lock",
   );
   for (const { name, version, latest, integrity, tarball } of receipt.packages) {
     const basename = name.split("/")[1];

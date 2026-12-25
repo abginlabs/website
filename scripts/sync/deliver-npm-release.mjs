@@ -33,7 +33,7 @@ const packageFiles = [
   "src/scripts/site.ts",
   "src/styles/site.css",
 ];
-const changedRoots = [...packageFiles, "content-snapshot", "documentation-contexts"];
+const changedRoots = [...packageFiles, "content-snapshot", "documentation-contexts", "documents"];
 const sha256 = (bytes) => createHash("sha256").update(bytes).digest("hex");
 const json = (file) => JSON.parse(readFileSync(file, "utf8"));
 const git = (args, options = {}) =>
@@ -48,7 +48,7 @@ export function isReleaseUpdatePath(path) {
   return (
     !path.split("/").some((part) => !part || part.startsWith(".")) &&
     !/\.(?:tgz|zip|pem|key)$/i.test(path) &&
-    /^(?:content-snapshot\/[\w./-]+|documentation-contexts\/[a-z][a-z0-9-]*\/(?:framework\.lock\.json|registry-publication\.json|package(?:-lock)?\.json|content-snapshot\/[\w./-]+))$/.test(
+    /^(?:content-snapshot\/[\w./-]+|documentation-contexts\/[a-z][a-z0-9-]*\/(?:framework\.lock\.json|registry-publication\.json|package(?:-lock)?\.json)|documents\/(?:pages\/[a-z][a-z0-9-]*\/\d+\.\d+\.\d+(?:\.demo\.js|\.json)|pictures\/[a-z0-9-]+\.jpg|releases\/\d+\.\d+\.\d+\.json))$/.test(
       path,
     )
   );
@@ -142,6 +142,31 @@ export function matchesReleasePull(pull, branch, version, coreCommit) {
   );
 }
 
+const mergeMethods = ["squash", "merge", "rebase"];
+
+/**
+ * Merges the pull request of a release. Its exact files were built and tested before it was opened, so nobody has to
+ * look at it. GitHub answers 405 while a required check still runs, and for a way of merging that the repository
+ * doesn't allow. `send` resolves to the status and the message of the answer.
+ */
+export async function mergeReleasePull(send, number, sha, { wait, attempts = 20 }) {
+  const methods = [...mergeMethods];
+  for (let attempt = 0; attempt < attempts;) {
+    const { status, message = "" } = await send(`/pulls/${number}/merge`, {
+      sha,
+      merge_method: methods[0],
+    });
+    if (status === 200) return;
+    assert.equal(status, 405, `GitHub did not merge PR #${number} (HTTP ${status}).`);
+    if (/not allowed/i.test(message) && methods.length > 1) methods.shift();
+    else {
+      attempt++;
+      await wait();
+    }
+  }
+  throw new Error(`PR #${number} is ready, but its checks did not end in time. Merge it by hand.`);
+}
+
 async function deliver(directory) {
   assert(
     process.env.GITHUB_ACTIONS === "true" &&
@@ -197,12 +222,41 @@ async function deliver(directory) {
     }
     return readGitHubJson(response);
   }
+  async function sendMerge(path, data) {
+    const response = await boundedRequest(fetch, websiteApi + path, {
+      method: "PUT",
+      headers: { ...githubHeaders(token), "Content-Type": "application/json" },
+      body: JSON.stringify(data),
+    });
+    assert(response, "GitHub is unavailable.");
+    const { message } = await readGitHubJson(response);
+    return { status: response.status, message };
+  }
+  const merge = async (number, sha) => {
+    await mergeReleasePull(sendMerge, number, sha, {
+      wait: () => new Promise((done) => setTimeout(done, 15_000)),
+    });
+    console.log(`Merged Website PR #${number} for ${metadata.tag}.`);
+  };
   const repo = await github("");
   assert(
     repo.id === websiteRepositoryId &&
       repo.full_name === websiteRepository &&
       repo.default_branch === "main",
   );
+  const title = proposalTitle(metadata.version);
+  const commit = gitText(["commit-tree", metadata.tree, "-p", metadata.base, "-m", title], {
+    env: {
+      ...process.env,
+      GIT_AUTHOR_NAME: "Abgin Website Bot",
+      GIT_COMMITTER_NAME: "Abgin Website Bot",
+      GIT_AUTHOR_EMAIL: "abgin-website-bot[bot]@users.noreply.github.com",
+      GIT_COMMITTER_EMAIL: "abgin-website-bot[bot]@users.noreply.github.com",
+      GIT_AUTHOR_DATE: metadata.publishedAt,
+      GIT_COMMITTER_DATE: metadata.publishedAt,
+    },
+  });
+  assert(oid.test(commit));
   const branch = `release/abgin-${metadata.tag}`;
   const query = new URLSearchParams({
     state: "all",
@@ -219,25 +273,15 @@ async function deliver(directory) {
       matchesReleasePull(existing[0], branch, metadata.version, metadata.coreCommit),
       "The release branch belongs to a different PR",
     );
-    console.log(`Reused Website PR #${existing[0].number} for ${metadata.tag}.`);
+    const [{ number, state, head }] = existing;
+    console.log(`Reused Website PR #${number} for ${metadata.tag}.`);
+    // An earlier run opened it, and stopped before it was merged.
+    if (state === "open" && head.sha === commit) await merge(number, commit);
     return;
   }
 
   const base = await github("/git/ref/heads/main");
   assert.equal(base.object?.sha, metadata.base, "Website main advanced during verification");
-  const title = proposalTitle(metadata.version);
-  const commit = gitText(["commit-tree", metadata.tree, "-p", metadata.base, "-m", title], {
-    env: {
-      ...process.env,
-      GIT_AUTHOR_NAME: "Abgin Website Bot",
-      GIT_COMMITTER_NAME: "Abgin Website Bot",
-      GIT_AUTHOR_EMAIL: "abgin-website-bot[bot]@users.noreply.github.com",
-      GIT_COMMITTER_EMAIL: "abgin-website-bot[bot]@users.noreply.github.com",
-      GIT_AUTHOR_DATE: metadata.publishedAt,
-      GIT_COMMITTER_DATE: metadata.publishedAt,
-    },
-  });
-  assert(oid.test(commit));
   const ref = await github("/git/ref/heads/" + branch, { allowMissing: true });
   if (ref) {
     assert.equal(ref.object?.sha, commit, "The release branch already points to different changes");
@@ -288,6 +332,7 @@ async function deliver(directory) {
   );
   assert.equal(pull.head.sha, commit);
   console.log(`Opened Website PR #${pull.number} for ${metadata.tag}.`);
+  await merge(pull.number, commit);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

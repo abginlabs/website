@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
-import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { brotliCompressSync } from "node:zlib";
 import { transform } from "lightningcss";
+import { documentationPage, reading } from "../documentation-context";
 
 /**
  * How much of Abgin a page loads. Everything is measured while this website is built, in the packages it uses, so a new
@@ -10,8 +10,8 @@ import { transform } from "lightningcss";
  */
 export type Size = readonly [name: string, bytes: number];
 
-const require = createRequire(import.meta.url);
-const read = (file: string) => readFileSync(require.resolve(file), "utf8");
+const { resolvePackage } = documentationPage(reading.id, "/docs/").context;
+const read = (file: string) => readFileSync(resolvePackage(file), "utf8");
 const packed = (text: string | Uint8Array) => brotliCompressSync(text).length;
 
 /** Stylesheets as one file. The browsers are new enough to keep every color as it was written. */
@@ -29,7 +29,7 @@ const base = ["layers", "tokens", "base"].map((name) => `@abgin/css/${name}.css`
 const page = (...components: readonly string[]) =>
   css(...base, ...components.map((name) => `@abgin/css/components/${name}.css`));
 
-const bundle = dirname(require.resolve("@abgin/abgin"));
+const bundle = dirname(resolvePackage("@abgin/abgin"));
 const chunks = readdirSync(join(bundle, "chunks")).filter((name) => name.endsWith(".js"));
 const script = (name: string) => readFileSync(join(bundle, name), "utf8");
 const chunk = (name: string) =>

@@ -2,3 +2,5 @@
 *.png binary
 *.zip binary
 *.tgz binary
+# Written by the tool of the framework, which leaves the places of the types empty.
+documents/** -whitespace

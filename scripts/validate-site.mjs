@@ -11,6 +11,7 @@ import {
 } from "./content-links.mjs";
 import { mapDocumentationRoute } from "./documentation-routes.mjs";
 import { readDocumentationVersions } from "./documentation-versions.mjs";
+import { screenAddress } from "./reading-version.mjs";
 
 // Use the HTML parser already installed with Astro's pinned Markdown processor.
 const markdownRequire = createRequire(import.meta.resolve("@astrojs/markdown-remark"));
@@ -100,7 +101,9 @@ function readPage(bytes, route, file, document) {
       href,
       label: textIn(el).trim(),
       navigation:
-        ancestors.findLast(({ tagName }) => tagName === "nav")?.properties.ariaLabel ?? null,
+        ancestors.findLast(
+          ({ tagName, properties }) => tagName === "nav" || properties.role === "navigation",
+        )?.properties.ariaLabel ?? null,
       accessibleName: typeof ariaLabel === "string" ? ariaLabel : undefined,
     });
   });
@@ -185,6 +188,7 @@ export function inspectSite(
   const recordError = (route, message, href) =>
     errors.push({ route, message, ...(href ? { href } : {}) });
   const expected = new Set(docsOwners.keys());
+  const screens = new Set(contexts.map(({ docsNamespace }) => screenAddress(docsNamespace)));
   for (const route of expected)
     if (!pages.has(route)) recordError(route, "Expected static route is missing");
   const expectedExamplePages = new Set(exampleOwners.keys());
@@ -228,7 +232,7 @@ export function inspectSite(
     const repositories = (route === "/changelog/" ? contexts : [context]).map(({ lock }) =>
       sourceLinkRepository(lock),
     );
-    if (route.startsWith("/docs/") && !expected.has(route))
+    if (route.startsWith("/docs/") && !expected.has(route) && !screens.has(route))
       recordError(route, "Unexpected documentation page");
     if (route.startsWith("/examples/") && !expectedExamplePages.has(route)) {
       recordError(route, "Unexpected example document");

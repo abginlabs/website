@@ -1,4 +1,4 @@
-name: Prepare Website npm release PR
+name: Update Website to a release of Abgin
 
 on:
   repository_dispatch:
@@ -15,7 +15,7 @@ jobs:
   prepare:
     if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main' && github.event.sender.login == 'abgin-dispatcher[bot]'
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     env:
       ASTRO_TELEMETRY_DISABLED: "1"
     outputs:
@@ -40,14 +40,14 @@ jobs:
           git -C "$RUNNER_TEMP/core" remote add origin https://github.com/abginlabs/abgin.git
           git -C "$RUNNER_TEMP/core" fetch --no-tags --depth=1 origin "$revision"
           git -C "$RUNNER_TEMP/core" checkout --detach FETCH_HEAD
-      - name: Prepare npm pins and tagged documentation together
+      - name: Take the packages, and the pages that are new or changed
         id: project
         shell: bash
         run: |
           npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.2
           test "$(npm --version)" = 12.2.2
           node scripts/sync/registry-release.mjs prepare "$RUNNER_TEMP/registry-publication.json" "$RUNNER_TEMP/core"
-      - name: Build and verify the Website and Pagefind
+      - name: Build and test the Website
         if: steps.project.outputs.updated == 'true'
         shell: bash
         run: |
@@ -55,6 +55,8 @@ jobs:
           npm run build
           npm run search:verify
           node scripts/sync/verify-release-search.mjs
+          npm test
+          npm run test:browser -- --project chromium
       - name: Record the exact verified Website tree
         if: steps.project.outputs.updated == 'true'
         shell: bash
@@ -89,7 +91,7 @@ jobs:
         with:
           artifact-ids: ${{ needs.prepare.outputs.artifact-id }}
           path: ${{ runner.temp }}/website-proposal
-      - name: Open or reuse the verified release PR
+      - name: Open the release PR and merge it
         env:
           ABGIN_WEBSITE_BOT_PRIVATE_KEY: ${{ secrets.ABGIN_WEBSITE_BOT_PRIVATE_KEY }}
         shell: bash

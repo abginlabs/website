@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { candidateStatus } from "../../scripts/content-source.mjs";
 import { readFrameworkLock, verifyCandidate } from "../../scripts/framework.mjs";
-import { publicPackages } from "../../scripts/repository-identity.mjs";
+import { releasedPackages } from "../../scripts/repository-identity.mjs";
 
 const rootStatuses = [candidateStatus, "stable"];
 
@@ -12,7 +12,9 @@ describe("accepted framework packages", () => {
   it("records the approved package set and validates each tarball", () => {
     const lock = readFrameworkLock(undefined, rootStatuses);
     const privateCandidate = lock.releaseStatus === candidateStatus;
-    expect(Object.keys(lock.packages)).toHaveLength(privateCandidate ? 6 : publicPackages.length);
+    const names = Object.keys(lock.packages);
+    if (privateCandidate) expect(names).toHaveLength(6);
+    else expect(releasedPackages(names)).toContain("@abgin/styles");
     for (const [name, path] of Object.entries<string>(lock.packageTarballs)) {
       const { manifest } = verifyCandidate(lock, name, readFileSync(path));
       expect(manifest.private === true).toBe(privateCandidate);

@@ -1,7 +1,9 @@
 ---
 // A sample that needs a whole screen, such as a button in its corner: a small screen of its own, at the size of a
 // phone. `src/pages/screen.astro` is what it shows, and takes the component from here.
+import { screenAddress } from "../../../scripts/reading-version.mjs";
 import { aroundMarkup, type Screen } from "../../lib/docs/sample";
+import { documentationPage, reading } from "../../lib/documentation-context";
 
 interface Props {
   /** The component the page is about. */
@@ -15,6 +17,7 @@ interface Props {
 
 const { id, html, screen, sheets = [], glassSheets = [] } = Astro.props;
 const { title, width, height, plain, room, tall } = screen;
+const { context } = documentationPage(reading.id, Astro.url.pathname);
 ---
 
 <div
@@ -30,7 +33,7 @@ const { title, width, height, plain, room, tall } = screen;
     "--docs-device-width": width && `${width}rem`,
   }}
 >
-  <iframe src="/screen/" title={title} loading="lazy"></iframe>
+  <iframe src={screenAddress(context.docsNamespace)} title={title} loading="lazy"></iframe>
   <template data-around set:html={aroundMarkup(screen)} />
   <template data-sample set:html={html} />
 </div>

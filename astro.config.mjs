@@ -1,7 +1,6 @@
 import { unified } from "@astrojs/markdown-remark";
-import ui from "@abgin/ui/package.json" with { type: "json" };
 import { defineConfig } from "astro/config";
-import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
+import { createReadStream, mkdtempSync, readFileSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -9,6 +8,7 @@ import { abginVersion } from "./scripts/abgin-vite.mjs";
 import { buildExampleDocuments } from "./scripts/build-examples.mjs";
 import { abginMarkdown, coreLinks } from "./scripts/content-markdown.mjs";
 import { readDocumentationVersions } from "./scripts/documentation-versions.mjs";
+import { followPages } from "./scripts/local-documents.mjs";
 import { readingVersion } from "./scripts/reading-version.mjs";
 
 const origin = process.env.ABGIN_SITE_ORIGIN;
@@ -33,12 +33,13 @@ const contentTypes = {
   ".woff2": "font/woff2",
 };
 
-async function buildAllExamples(output) {
-  const versions = readDocumentationVersions(process.cwd());
-  await buildExampleDocuments(output, versions.default);
-  for (const context of versions.contexts) {
-    if (context.id !== versions.default.id) await buildExampleDocuments(output, context);
-  }
+const reading = readingVersion();
+const ui = JSON.parse(readFileSync(join(reading.packages, "ui", "package.json"), "utf8"));
+
+async function buildExamples(output) {
+  const { contexts } = readDocumentationVersions(process.cwd());
+  const context = contexts.find(({ id }) => id === reading.id);
+  if (context.examples) await buildExampleDocuments(output, context);
 }
 
 /** The built file for a request path, or nothing when the path leaves the folder or is missing. */
@@ -57,29 +58,35 @@ function exampleFile(output, pathname) {
 export default defineConfig({
   site: origin,
   output: "static",
+  ...(reading.older && { outDir: `.review/versions/${reading.id}` }),
   trailingSlash: "always",
   build: { format: "directory" },
   server: { host: "127.0.0.1" },
   devToolbar: { enabled: false },
   // The example previews are built in `.review`. Windows refuses to move a folder that is being watched.
   vite: {
-    plugins: [abginVersion(readingVersion())],
-    server: { watch: { ignored: ["**/.review/**"] } },
+    plugins: [abginVersion(reading)],
+    server: {
+      watch: { ignored: ["**/.review/**"] },
+      ...(reading.framework && { fs: { allow: [".", reading.framework] } }),
+    },
+    ...(reading.framework && { cacheDir: ".review/local-vite" }),
     // Prepared in one go, so a behavior that a sample loads later is the same one that mounts by itself.
     optimizeDeps: { include: Object.keys(ui.exports).map((path) => "@abgin/ui" + path.slice(1)) },
   },
   integrations: [
+    ...(reading.framework ? [followPages(reading)] : []),
     {
       name: "abgin-canonical-examples",
       hooks: {
         "astro:build:done": async ({ dir }) => {
-          await buildAllExamples(fileURLToPath(dir));
+          await buildExamples(fileURLToPath(dir));
         },
         // `astro dev` has no build output, so every example frame would show "Page not found".
         // Build the same verified example documents once into a temporary folder and serve them.
         "astro:server:setup": ({ server, logger }) => {
           const output = mkdtempSync(join(tmpdir(), "abgin-dev-examples-"));
-          const ready = buildAllExamples(output).then(
+          const ready = buildExamples(output).then(
             () => true,
             (error) => {
               logger.error(`The example previews could not be built: ${error.message}`);

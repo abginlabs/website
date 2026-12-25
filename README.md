@@ -2,7 +2,7 @@
 
 The Website is the documentation application for Abgin. It generates static HTML with Astro, TypeScript, Content Collections, and Markdown. Abgin provides the interface, and Shiki highlights code during the build. Vitest and Playwright verify the application.
 
-[Abgin Core](https://github.com/abginlabs/abgin) owns the documentation, examples, changelog, public API, and packages. This repository owns the routes, layouts, navigation, and presentation. [Contribution guide](CONTRIBUTING.md)
+[Abgin Core](https://github.com/abginlabs/abgin) owns the documentation, examples, changelog, public API, and packages. This repository owns the layouts and the presentation. [Contribution guide](CONTRIBUTING.md)
 
 ## Set up a checkout
 
@@ -33,6 +33,37 @@ index. The release search check uses Chromium to verify that Quick Start and the
 
 Set `ABGIN_SITE_ORIGIN` only when an approved HTTPS origin is available. The candidate pages carry `noindex,nofollow`.
 
+## Pages
+
+Every page of the documentation is written in the framework, in `docs/pages` of its repository, and names the version it
+is written for. It serves every later version until it changes. So this website keeps one copy of every writing, in
+`documents/`, and takes only what is new or changed from a release:
+
+| Place                               | What it is                                              |
+| ----------------------------------- | ------------------------------------------------------- |
+| `documents/pages/<id>/<since>.json` | A page, by the version it is written for                |
+| `documents/pages/<id>/*.demo.js`    | What its samples do by script                           |
+| `documents/pictures/`               | The pictures of the samples                             |
+| `documents/releases/<version>.json` | The pages of a release, and their places in the sidebar |
+
+Don't change these files here. Change the page in the framework, and the next release brings it. To see it before that,
+build the packages of the framework once and run:
+
+```sh
+npm run docs:local
+```
+
+It shows the pages and the packages of the framework in `../abgin-framework` or `../abgin`, and again after every change
+there. Another folder is `npm run docs:local -- <folder>`.
+
+People can read the documentation of older versions too, under `/docs/<version>/`. `npm run build` makes the website once
+with the newest Abgin, and then once more for each older version with the packages it had, so its samples look and work
+as they did. An older version is only a few small files in `documentation-contexts/`: which packages it had, and which
+commit of the framework its texts are from. A correction such as `0.5.1` takes the place of `0.5.0`.
+
+The scripts of the samples know the website only through `src/scripts/docs/site.ts`. Old pages stay, so what is in there
+keeps its name and its meaning.
+
 ## Documentation search
 
 The production build generates a local Pagefind index from the rendered guides, component reference, API reference, and
@@ -50,7 +81,8 @@ preview prompt when search is opened. Ordinary documentation links remain availa
 `framework.lock.json` pins the package commit, package tree and archive digests. A documentation-only refresh has its own
 approved `documentationRevision` and `documentationSourceTree`. Its portable proof verifies both raw Git commit objects
 and authenticates the Markdown, API data and examples through the documentation tree. The documentation build uses the committed
-`content-snapshot/` and the verified npm packages without a Core checkout.
+`content-snapshot/` and the verified npm packages without a Core checkout. For an older version, `hydrate` fetches the
+same files from the commit in its lock and compares every one of them.
 
 `documentation-versions.json` selects the default documentation and records approved contexts. The current stable release is
 canonical at `/docs/`, with previews under `/examples/`. Additional contexts provide their own lock, verified snapshot and
@@ -60,7 +92,7 @@ See [registering documentation versions](CONTRIBUTING.md#register-an-approved-do
 
 `scripts/content-registry.mjs` defines the approved standalone guides. The preparation step discovers components from the
 pinned Core catalog and confirms their membership against the installed component manifest. Astro reads the resulting
-registry to generate articles, and catalog links. `src/lib/docs/map.ts` gives every article its place in the sidebar. The API index uses build-time
+registry to generate articles, and catalog links. `docs/pages/map.json` in Core gives every page its place in the sidebar. The API index uses build-time
 package metadata and selected shipped TypeScript signatures. Existing class tables stay in their Core articles.
 
 ```sh

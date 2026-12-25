@@ -1,3 +1,5 @@
+import assert from "node:assert/strict";
+
 export const coreRepository = "abginlabs/abgin";
 export const coreRepositoryId = 1480513076;
 export const coreInitialCommit = "a9cafbcb0bed15107628badcb3a9e30b91aa91da";
@@ -13,8 +15,8 @@ export function isOfficialCoreOrigin(url) {
   return url === coreGitUrl || url === coreGitUrl.slice(0, -4);
 }
 
-// Every package the framework publishes together, under one version number.
-export const publicPackages = [
+// The packages of the framework's first public releases. They always come together, under one version number.
+const firstPackages = [
   "abgin",
   "core",
   "create",
@@ -24,4 +26,19 @@ export const publicPackages = [
   "styles",
   "tailwind",
   "ui",
-].map((name) => "@abgin/" + name);
+];
+
+/**
+ * The names of a release in order. A release may bring new packages, such as the widgets, and an older one stays as it
+ * was, so the names come from the release itself.
+ */
+export function releasedPackages(names) {
+  const sorted = [...names].sort();
+  assert(
+    sorted.every((name) => typeof name === "string" && /^@abgin\/[a-z][a-z0-9-]*$/.test(name)) &&
+      new Set(sorted).size === sorted.length &&
+      firstPackages.every((name) => sorted.includes("@abgin/" + name)),
+    "The release must name every Abgin package once",
+  );
+  return sorted;
+}

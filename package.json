@@ -9,7 +9,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "build": "node scripts/documentation-versions.mjs verify && node scripts/metadata-validation.mjs verify && node scripts/changelog.mjs verify && astro build --force && node scripts/validate-site.mjs && node scripts/search-index.mjs build",
+    "docs:local": "node scripts/local-documents.mjs",
+    "build": "node scripts/documentation-versions.mjs verify && node scripts/metadata-validation.mjs verify && node scripts/changelog.mjs verify && node scripts/build.mjs && node scripts/validate-site.mjs && node scripts/search-index.mjs build",
     "preview": "astro preview",
     "check": "astro check",
     "lint": "eslint .",
@@ -32,6 +33,7 @@
     "content:validate": "node scripts/validate-site.mjs",
     "verify": "node scripts/framework.mjs verify-installed && npm run content:verify && npm run check && npm run lint && npm run format:check && npm test && npm run build",
     "predev": "node scripts/sync/registry-release.mjs hydrate --use-root-install",
+    "predocs:local": "node scripts/sync/registry-release.mjs hydrate --use-root-install",
     "prebuild": "node scripts/sync/registry-release.mjs hydrate --use-root-install",
     "preverify": "node scripts/sync/registry-release.mjs hydrate --use-root-install"
   },

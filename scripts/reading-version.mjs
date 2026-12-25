@@ -8,6 +8,10 @@ import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { readDocumentationRegistry } from "./documentation-versions.mjs";
 
+/** The small screen that some samples stand on. Every version has its own, with the stylesheets it had. */
+export const screenAddress = (docsNamespace) =>
+  docsNamespace === "/docs/" ? "/screen/" : docsNamespace + "screen/";
+
 export function readingVersion(root = process.cwd(), environment = process.env) {
   const { ABGIN_VERSION: id, ABGIN_FRAMEWORK: framework } = environment;
   const { versions } = readDocumentationRegistry(root);
@@ -27,5 +31,7 @@ export function readingVersion(root = process.cwd(), environment = process.env) 
       ? resolve(root, framework, "packages")
       : join(folder, "node_modules", "@abgin"),
     installed: !framework && record.root === ".",
+    /** Whether this is an older version, which gets only its documentation. */
+    older: record.root !== ".",
   };
 }

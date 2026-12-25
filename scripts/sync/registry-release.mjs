@@ -1,7 +1,16 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { cpSync, existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import {
+  cpSync,
+  existsSync,
+  mkdirSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
+import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { readChangelog, verifyChangelogAdvancement } from "../changelog.mjs";
@@ -9,21 +18,21 @@ import { articlePlan } from "../content-registry.mjs";
 import { gitObjectId, readSourceProof } from "../content-source.mjs";
 import { prepareSnapshot } from "../content.mjs";
 import {
+  prepareDocumentationVersion,
   readDocumentationRegistry,
   readDocumentationVersions,
 } from "../documentation-versions.mjs";
-import { newerStable } from "../documents.mjs";
+import { newerStable, takeFromFramework } from "../documents.mjs";
 import { readFrameworkLock, verifyPackageInstall } from "../framework.mjs";
 import {
   coreGitUrl,
   coreRepository,
   coreRepositoryId,
   isOfficialCoreOrigin,
-  publicPackages as publicNames,
+  releasedPackages,
 } from "../repository-identity.mjs";
 import { boundedRequest, discardResponse, readBoundedBody } from "./github-rest.mjs";
 
-const aliases = ["@abgin/css-release", "@abgin/ui-release"];
 const registry = "https://registry.npmjs.org";
 const oid = /^[a-f0-9]{40}$/;
 const stable = /^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$/;
@@ -64,7 +73,7 @@ function publication(path) {
   );
   assert(receipt.run?.conclusion === "success" && stable.test(version) && tag === `v${version}`);
   assert(oid.test(commit) && oid.test(tree));
-  assert.deepEqual(receipt.packages.map(({ name }) => name).sort(), publicNames);
+  releasedPackages(receipt.packages.map(({ name }) => name));
   for (const { name, version: actualVersion, latest, integrity, tarball } of receipt.packages) {
     const basename = name.split("/")[1];
     assert(
@@ -121,13 +130,18 @@ function sourceObjects(core, commit) {
   return records;
 }
 
-function pinPackages(root, version) {
+function pinPackages(root, { version, packages }) {
   const path = join(root, "package.json");
   const manifest = readJson(path);
   for (const field of ["dependencies", "devDependencies"]) {
-    for (const name of ["abgin", ...aliases, ...publicNames]) delete manifest[field][name];
+    for (const name of Object.keys(manifest[field] ?? {}))
+      if (name === "abgin" || name.startsWith("@abgin/")) delete manifest[field][name];
   }
-  for (const name of publicNames) manifest.dependencies[name] = version;
+  manifest.dependencies = Object.fromEntries(
+    [...Object.entries(manifest.dependencies), ...packages.map(({ name }) => [name, version])].sort(
+      ([a], [b]) => a.localeCompare(b, "en"),
+    ),
+  );
   if (manifest.overrides) {
     delete manifest.overrides["@abgin/core"];
     if (!Object.keys(manifest.overrides).length) delete manifest.overrides;
@@ -220,14 +234,16 @@ function readPriorChangelog(root, lock) {
   return bytes.toString("utf8");
 }
 
+/**
+ * What an older version needs: which packages it had, and which commit of the framework its texts are from. The packages
+ * come from npm again, and the texts from that commit, so nothing is stored twice.
+ */
 function archiveSource(root, old) {
   const archived = `documentation-contexts/${old.id}`;
   const destination = join(root, archived);
   assert(!existsSync(destination), "The current documentation context already has an archive");
   mkdirSync(destination, { recursive: true });
-  for (const file of ["framework.lock.json", "content-snapshot"]) {
-    cpSync(join(root, file), join(destination, file), { recursive: true });
-  }
+  cpSync(join(root, "framework.lock.json"), join(destination, "framework.lock.json"));
   if (old.status === "stable") {
     cpSync(join(root, "registry-publication.json"), join(destination, "registry-publication.json"));
     const original = readJson(join(root, "package.json"));
@@ -235,12 +251,29 @@ function archiveSource(root, old) {
       name: `abgin-docs-${old.id}`,
       private: true,
       dependencies: Object.fromEntries(
-        publicNames.map((name) => [name, original.dependencies[name]]),
+        Object.entries(original.dependencies).filter(([name]) => name.startsWith("@abgin/")),
       ),
     });
     npm(destination, "lock");
   }
   return archived;
+}
+
+/** The texts of an older version, from the commit of the framework that its lock names. Every file is compared with it. */
+function restoreSnapshot(root, { id, root: directory }) {
+  const { sourceRepository, documentationRevision, commitSha } = readJson(
+    join(root, directory, "framework.lock.json"),
+  );
+  assert(isOfficialCoreOrigin(sourceRepository) && oid.test(documentationRevision));
+  const core = mkdtempSync(join(tmpdir(), "abgin-core-"));
+  try {
+    execFileSync("git", ["init", "--quiet", core]);
+    const revisions = [...new Set([documentationRevision, commitSha])];
+    git(core, ["fetch", "--quiet", "--no-tags", "--depth=1", sourceRepository, ...revisions]);
+    prepareDocumentationVersion(id, core, { root, includePackageTrees: true });
+  } finally {
+    rmSync(core, { recursive: true, force: true });
+  }
 }
 
 async function installPublishedContext(root, install) {
@@ -265,10 +298,15 @@ async function hydrate(root, { includeRoot = true, useRootInstall = false } = {}
     const install =
       !useRootInstall || (entry.root !== "." && !existsSync(join(context, "node_modules")));
     await installPublishedContext(context, install);
+    if (!existsSync(join(context, "content-snapshot"))) restoreSnapshot(root, entry);
   }
 }
 
-async function prepare(root, receiptPath, core, documentationRevision, { replace = false } = {}) {
+/** `0.5.1` corrects `0.5.0` and takes its place. `0.6.0` is a new version, and the older one can still be read. */
+export const correctsVersion = (version, old) =>
+  version.split(".").slice(0, 2).join(".") === old.split(".").slice(0, 2).join(".");
+
+async function prepare(root, receiptPath, core, documentationRevision, { replace } = {}) {
   const { receipt, bytes } = publication(receiptPath);
   const documentation = documentationSource(core, receipt, documentationRevision);
   const registry = readDocumentationRegistry(root);
@@ -284,6 +322,8 @@ async function prepare(root, receiptPath, core, documentationRevision, { replace
       receipt.version,
     );
   }
+  replace ??=
+    old.status === "stable" && correctsVersion(receipt.version, previous.frameworkVersion);
   const archive = replace ? undefined : archiveSource(root, old);
   const context = "v" + receipt.version.replaceAll(".", "-");
   const historical = registry.versions
@@ -295,7 +335,7 @@ async function prepare(root, receiptPath, core, documentationRevision, { replace
     !historical.some(({ id }) => id === context),
     "The released version already has an archived context",
   );
-  pinPackages(root, receipt.version);
+  pinPackages(root, receipt);
   npm(root, "lock");
   verifyNpmLock(root, receipt);
   const archives = await downloadPackages(root, receipt);
@@ -357,6 +397,9 @@ async function prepare(root, receiptPath, core, documentationRevision, { replace
       publicPackages: true,
     },
   });
+  const { taken, gone } = takeFromFramework(core, join(root, "documents"), receipt.version);
+  console.log(`Pages that are new or changed: ${taken.join(", ") || "none"}.`);
+  if (gone.length) console.log(`Pages that stay for older versions only: ${gone.join(", ")}.`);
   writeJson(join(root, "documentation-versions.json"), {
     schemaVersion: 1,
     default: context,
@@ -400,18 +443,21 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     await hydrate(root, { useRootInstall: args.length > 0 });
   } else if (
     action === "prepare" &&
-    (args.length === 2 || args.length === 3 || (args.length === 4 && args[3] === "--replace"))
+    (args.length === 2 ||
+      args.length === 3 ||
+      (args.length === 4 && ["--replace", "--keep"].includes(args[3])))
   ) {
-    // --replace drops the documentation of the version it moves on from, in place of an archive.
+    // --replace drops the documentation of the version it moves on from, and --keep keeps it. Without them, a
+    // correction such as 0.5.1 takes the place of 0.5.0.
     const updated = await prepare(root, resolve(args[0]), resolve(args[1]), args[2], {
-      replace: args[3] === "--replace",
+      replace: args[3] && args[3] === "--replace",
     });
     if (process.env.GITHUB_OUTPUT)
       writeFileSync(process.env.GITHUB_OUTPUT, `updated=${updated}\n`, { flag: "a" });
     if (!updated) console.log("Website main already represents this or a newer version.");
   } else {
     throw new Error(
-      "Run hydrate [--use-root-install] or prepare <verified receipt> <Core checkout> [documentation commit [--replace]].",
+      "Run hydrate [--use-root-install] or prepare <verified receipt> <Core checkout> [documentation commit [--replace | --keep]].",
     );
   }
 }

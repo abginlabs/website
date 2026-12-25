@@ -45,6 +45,11 @@ export function documentationPage(versionId: string, pathname: string) {
   return {
     context,
     documentation,
-    versions: getDocumentationVersionChoices(documentationVersions.contexts, versionId, pathname),
+    // The dev server has one version only.
+    versions: getDocumentationVersionChoices(
+      import.meta.env.DEV ? [context] : documentationVersions.contexts,
+      versionId,
+      pathname,
+    ),
   };
 }

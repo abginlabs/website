@@ -5,6 +5,7 @@ dist/
 test-results/
 playwright-report/
 package-candidates/
+documentation-contexts/*/content-snapshot/
 .env
 .env.*
 !.env.example

@@ -6,9 +6,11 @@ import { expect, test } from "vitest";
 import { verifyPackageInstall } from "../../scripts/framework.mjs";
 import {
   isReleaseUpdatePath,
+  mergeReleasePull,
   matchesReleasePull,
 } from "../../scripts/sync/deliver-npm-release.mjs";
 import { newerStable } from "../../scripts/documents.mjs";
+import { correctsVersion } from "../../scripts/sync/registry-release.mjs";
 import {
   readPublicationEvent,
   verifyPublicationEvent,
@@ -203,7 +205,20 @@ test("a modified dispatch, unknown sender or incomplete package set is rejected"
   expect(() => readPublicationEvent(unknown)).toThrow(/Unofficial/);
   const partial = receipt();
   partial.packages.pop();
-  expect(() => readPublicationEvent(dispatch(partial))).toThrow();
+  expect(() => readPublicationEvent(dispatch(partial))).toThrow(/every Abgin package/);
+});
+
+test("a release may bring new packages", () => {
+  const add = (name) => {
+    const records = receipt();
+    records.packages.push({ ...records.packages[0], name });
+    const [entry] = records.packages.slice(-1);
+    entry.tarball = `https://registry.npmjs.org/${name}/-/${name.split("/")[1]}-${version}.tgz`;
+    return () => readPublicationEvent(dispatch(records)).receipt.packages.map(({ name }) => name);
+  };
+  expect(add("@abgin/widgets")()).toContain("@abgin/widgets");
+  for (const name of ["@abgin/core", "@other/widgets", "@abgin/../x"])
+    expect(add(name), name).toThrow(/every Abgin package/);
 });
 
 test("failing publication, lightweight tag and different registry bytes stop preparation", async () => {
@@ -227,13 +242,30 @@ test("failing publication, lightweight tag and different registry bytes stop pre
   );
 });
 
+test("a correction takes the place of its version, and a new version keeps the older one", () => {
+  expect(correctsVersion("0.5.1", "0.5.0")).toBe(true);
+  expect(correctsVersion("0.6.0", "0.5.1")).toBe(false);
+  expect(correctsVersion("1.5.0", "0.5.0")).toBe(false);
+});
+
 test("repeat versions stay in place and delivery protects the change scope", () => {
   expect(newerStable("1.2.10", "1.2.9")).toBe(true);
   expect(newerStable("1.2.9", "1.2.9")).toBe(false);
   expect(newerStable("0.9.9", "1.0.0")).toBe(false);
+  for (const path of [
+    "documentation-contexts/v1-2-2/framework.lock.json",
+    "documents/pages/card/1.3.0.json",
+    "documents/pages/card/1.3.0.demo.js",
+    "documents/pictures/tulips.jpg",
+    "documents/releases/1.3.0.json",
+  ])
+    expect(isReleaseUpdatePath(path), path).toBe(true);
+  // The texts of an older version come from its commit again, so they are never stored twice.
   expect(
     isReleaseUpdatePath("documentation-contexts/v1-2-2/content-snapshot/installation.md"),
-  ).toBe(true);
+  ).toBe(false);
+  expect(isReleaseUpdatePath("documents/pages/card/next.json")).toBe(false);
+  expect(isReleaseUpdatePath("documents/../package.json")).toBe(false);
   expect(isReleaseUpdatePath(".github/workflows/npm-release.yml")).toBe(false);
   expect(isReleaseUpdatePath("content-snapshot/../.npmrc")).toBe(false);
   expect(isReleaseUpdatePath("documentation-contexts/candidate/content-snapshot/local.pem")).toBe(
@@ -250,4 +282,33 @@ test("repeat versions stay in place and delivery protects the change scope", () 
   };
   expect(matchesReleasePull(pull, branch, version, commit)).toBe(true);
   expect(matchesReleasePull(pull, branch, version, "4".repeat(40))).toBe(false);
+});
+
+test("a release pull request is merged when GitHub allows it", async () => {
+  const waits = [];
+  const merge = (answers, attempts = 5) => {
+    const asked = [];
+    const send = async (path, { merge_method: method, sha }) => {
+      asked.push(`${path} ${method} ${sha}`);
+      return answers.shift() ?? { status: 405, message: "Required status check is expected." };
+    };
+    const wait = async () => waits.push(1);
+    return { asked, done: mergeReleasePull(send, 42, commit, { wait, attempts }) };
+  };
+  const pending = { status: 405, message: "Required status check is expected." };
+  const checks = merge([pending, pending, { status: 200 }]);
+  await checks.done;
+  expect(checks.asked).toEqual(Array(3).fill(`/pulls/42/merge squash ${commit}`));
+  expect(waits).toHaveLength(2);
+
+  const other = merge([
+    { status: 405, message: "Squash merges are not allowed on this repository." },
+    { status: 200 },
+  ]);
+  await other.done;
+  expect(other.asked.at(-1)).toContain(" merge ");
+  await expect(merge([{ status: 409, message: "Head branch was modified." }]).done).rejects.toThrow(
+    /did not merge/,
+  );
+  await expect(merge([], 2).done).rejects.toThrow(/by hand/);
 });

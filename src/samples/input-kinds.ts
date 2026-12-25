@@ -15,6 +15,11 @@ const notes: Record<Kind, string> = {
 
 export const guide: ComponentGuide = {
   lead: "A text field comes in eight kinds. Put the class on one field, or on a form to reach every field in it.",
+  tile: {
+    also: "variants filled outline underline ghost solo",
+    html: `<input class="input field-underline" placeholder="Underline" />
+<input class="input field-filled" placeholder="Filled" />`,
+  },
   sheets: ["input-group"],
   samples: kinds.map(([kind, label]) => ({
     title: label,

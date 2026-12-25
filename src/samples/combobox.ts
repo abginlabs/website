@@ -2,6 +2,14 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A field that suggests what to type, or a select you can search.",
+  tile: {
+    also: "autocomplete multiselect typeahead",
+    size: "small",
+    html: `<div class="combobox">
+  <input class="input" list="tile-cities" value="Shiraz" />
+  <datalist id="tile-cities"><option value="Shiraz"></option></datalist>
+</div>`,
+  },
   sheets: ["chip", "avatar", "combobox"],
   kinds: true,
   samples: [

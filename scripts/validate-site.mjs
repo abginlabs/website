@@ -53,6 +53,7 @@ function readPage(bytes, route, file, document) {
   let title = "";
   let description = "";
   let sampleCount = 0;
+  let moved = false;
   let mainCount = 0;
   elementsIn(fromHtml(bytes.toString("utf8")), (el, ancestors) => {
     const { id, href, name, content, dataDocument, ariaLabel, rel } = el.properties;
@@ -72,7 +73,10 @@ function readPage(bytes, route, file, document) {
     ) {
       headings.push({ depth: Number(el.tagName[1]), id: id ?? null, text: textIn(el).trim() });
     }
-    if (el.tagName === "article" && typeof dataDocument === "string") entries.push(dataDocument);
+    if (el.tagName === "article" && typeof dataDocument === "string") {
+      entries.push(dataDocument);
+      moved = "dataMoved" in el.properties;
+    }
     if (el.tagName === "iframe" && typeof el.properties.dataCanonicalPreview === "string") {
       previews.push({ location: el.properties.dataCanonicalPreview, title: el.properties.title });
     }
@@ -107,6 +111,7 @@ function readPage(bytes, route, file, document) {
     description,
     mainCount,
     sampleCount,
+    moved,
     bytes: bytes.length,
     ids,
     duplicates: [...duplicates],
@@ -275,8 +280,9 @@ export function inspectSite(
         if (!heading.id || !ids.has(heading.id))
           recordError(route, `Heading has no anchor: ${heading.text}`);
       }
-      // A component page shows samples of its own, or else the verified example of the component.
-      if (examples && document.componentId && page.sampleCount === 0) {
+      // A component page shows samples of its own, or else the verified example of the component. A page that moved
+      // only leads to the other one.
+      if (examples && document.componentId && page.sampleCount === 0 && !page.moved) {
         const associations = examples.examples.flatMap(({ page, components }) => {
           const entry = components[document.componentId];
           return entry
@@ -382,6 +388,7 @@ export function inspectSite(
           }
         : {}),
       samples: page.sampleCount,
+      ...(page.moved ? { moved: true } : {}),
       headings: page.headings,
     }));
   return {

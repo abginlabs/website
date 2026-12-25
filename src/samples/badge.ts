@@ -5,6 +5,11 @@ const badge = (names: string, text: string) => `<span class="badge ${names}">${t
 
 export const guide: ComponentGuide = {
   lead: "A word or a number beside the thing it is about.",
+  tile: {
+    also: "tag label count",
+    html: `<span class="badge badge-primary">New</span>
+<span class="badge badge-accent">Sale</span>`,
+  },
   samples: [
     { title: "Basic", code: `<span class="[[badge]]">New</span>` },
     { title: "Colors", code: each(colors, (color) => badge(`[[badge-${color}]]`, label(color))) },

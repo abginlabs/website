@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A month of days to pick a date from.",
+  tile: {
+    also: "date picker range month",
+    size: "mini",
+  },
   sheets: ["calendar"],
   samples: [
     {

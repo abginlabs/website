@@ -83,7 +83,8 @@ export function collectSearchPages(dist, routeManifest) {
     const { route } = row;
     const content = readFileSync(join(dist, row.file), "utf8");
     const { searchBodies, metadata, anchors, about, names } = inspectSearchMarkup(content);
-    if (row.kind === "website") {
+    // A page that only leads to another one is no result.
+    if (row.kind === "website" || row.moved) {
       if (searchBodies.length || metadata.length) {
         throw new Error(`Unexpected search markup on excluded route ${route}.`);
       }

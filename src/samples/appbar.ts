@@ -19,6 +19,15 @@ ${list}
 
 export const guide: ComponentGuide = {
   lead: "The top of an app screen: a way back, the name of the screen, and one or two actions.",
+  tile: {
+    also: "top bar header title",
+    plain: true,
+    size: "tiny",
+    html: `<header class="appbar">
+  <h3 class="appbar-title">Playlists</h3>
+  <div class="appbar-trailing"><button class="btn btn-soft btn-pill">Edit</button></div>
+</header>`,
+  },
   sheets: ["appbar", "icon", "list"],
   samples: [
     {

@@ -14,6 +14,9 @@ const person = (status: string, picture: string) =>
 
 export const guide: ComponentGuide = {
   lead: "A count or a dot on the corner of something, to say that something new is waiting.",
+  tile: {
+    also: "count notification badge dot",
+  },
   sheets: ["indicator", "avatar", "status"],
   samples: [
     {

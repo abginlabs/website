@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A choice to check or leave.",
+  tile: {
+    also: "tick check",
+    html: `<input class="checkbox checkbox-primary checkbox-xl" type="checkbox" checked />`,
+  },
   samples: [
     {
       title: "Basic",

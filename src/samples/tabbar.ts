@@ -34,6 +34,15 @@ const photos = ["field", "waves", "window", "lake", "field", "waves"]
 
 export const guide: ComponentGuide = {
   lead: "The three to five parts of a phone app, at the bottom, where the thumb is.",
+  tile: {
+    also: "bottom navigation dock",
+    size: "small",
+    html: `<div class="tabbar-dock"><nav class="tabbar">
+  <a class="tabbar-item" href="/home" aria-current="page">{{home.icon}}<span class="tabbar-label">Home</span></a>
+  <a class="tabbar-item" href="/library">{{music.icon}}<span class="tabbar-label">Library</span></a>
+  <a class="tabbar-item" href="/liked">{{heart.icon}}<span class="tabbar-label">Liked</span></a>
+</nav></div>`,
+  },
   sheets: ["tabbar", "indicator", "icon"],
   samples: [
     {

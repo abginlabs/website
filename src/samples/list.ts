@@ -32,6 +32,10 @@ const choice = (title: string, checked = "") => `    <li>
 
 export const guide: ComponentGuide = {
   lead: "Rows in one rounded box, as in the settings of a phone.",
+  tile: {
+    also: "settings rows inset",
+    size: "small",
+  },
   sheets: ["list", "avatar"],
   samples: [
     {

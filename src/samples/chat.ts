@@ -2,6 +2,14 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A talk between people, in bubbles.",
+  tile: {
+    also: "message bubble conversation",
+    size: "small",
+    html: `<ol class="chat">
+  <li class="chat-group"><div class="chat-stack"><p class="chat-bubble">Lunch at noon?</p></div></li>
+  <li class="chat-group chat-mine"><div class="chat-stack"><p class="chat-bubble">Yes!</p></div></li>
+</ol>`,
+  },
   sheets: ["chat", "avatar"],
   samples: [
     {

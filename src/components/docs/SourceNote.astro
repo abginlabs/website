@@ -1,0 +1,17 @@
+---
+import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
+import type { documentationPage } from "../../lib/documentation-context";
+
+interface Props {
+  context: ReturnType<typeof documentationPage>["context"];
+  sourcePath: string | undefined;
+  label?: string;
+}
+
+const { context, sourcePath, label = "The source of this page, on GitHub" } = Astro.props;
+const source = pinnedCoreUrl(context.lock, sourcePath);
+---
+
+<p class="source-note">
+  <a href={source}>{isRehearsalSourceReference(source) ? "Rehearsal source reference" : label}</a>
+</p>

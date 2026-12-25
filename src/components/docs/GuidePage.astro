@@ -1,7 +1,6 @@
 ---
 // The page of one component: its name, one sentence, the samples with their code, and all classes. What few people need
 // waits in closed rows at the end.
-import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { filesOf, sheetFiles } from "../../lib/docs/files";
 import { withKindPlaces } from "../../lib/docs/kinds";
@@ -16,6 +15,7 @@ import KindMenu from "./KindMenu.astro";
 import Knobs from "./Knobs.astro";
 import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
+import SourceNote from "./SourceNote.astro";
 import Stage from "./Stage.astro";
 
 interface Props {
@@ -26,7 +26,6 @@ interface Props {
 
 const { entry, guide, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
-const source = pinnedCoreUrl(context.lock, entry.sourcePath);
 const { name = entry.title, classes = [], settings = [] } = guide;
 const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
 // A page where every sample is glass is about the engine, which loads its own files.
@@ -171,12 +170,10 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
       ))}
     </div>
 
-    <p class="source-note">
-      <a href={source}>
-        {isRehearsalSourceReference(source)
-          ? "Rehearsal source reference"
-          : `Everything about ${name}, on GitHub`}
-      </a>
-    </p>
+    <SourceNote
+      {context}
+      sourcePath={entry.sourcePath}
+      label={`Everything about ${name}, on GitHub`}
+    />
   </article>
 </DocsLayout>

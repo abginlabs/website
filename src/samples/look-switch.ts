@@ -22,6 +22,15 @@ const themes = [
 
 export const guide: ComponentGuide = {
   lead: "Lets visitors choose the style, the colors, and light or dark. Your site remembers it.",
+  tile: {
+    also: "theme switcher dark mode style",
+    size: "small",
+    html: `<div class="chip-group">
+  <label class="chip"><input type="radio" name="look" checked />Glass</label>
+  <label class="chip"><input type="radio" name="look" />Clay</label>
+  <label class="chip"><input type="radio" name="look" />Jelly</label>
+</div>`,
+  },
   sheets: ["look-switch", "swap", "chip"],
   samples: [
     {

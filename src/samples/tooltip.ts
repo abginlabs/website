@@ -25,6 +25,10 @@ const onSides = [
 
 export const guide: ComponentGuide = {
   lead: "A few words that show when people point at a button, or reach it with the keyboard.",
+  tile: {
+    also: "hint hover",
+    html: `<span class="tooltip docs-tile-open">Saves the document</span>`,
+  },
   sheets: ["kbd"],
   samples: [
     {

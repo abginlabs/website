@@ -48,3 +48,6 @@ mountDocumentationSearch(scope);
 
 const guide = document.querySelector<HTMLElement>("[data-guide]");
 if (guide) void import("./guide").then(({ mountGuide }) => mountGuide(guide, scope));
+
+const tiles = document.querySelector<HTMLElement>("[data-tiles]");
+if (tiles) void import("./tiles").then(({ mountTiles }) => mountTiles(tiles, scope));

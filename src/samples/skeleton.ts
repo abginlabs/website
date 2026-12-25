@@ -15,6 +15,15 @@ const row = (name: string) => `  <li class="list-item">
 
 export const guide: ComponentGuide = {
   lead: "Holds the place of what is still loading, so nothing jumps when it arrives.",
+  tile: {
+    also: "placeholder loading shimmer",
+    size: "small",
+    html: `<div class="docs-tile-lines">
+  <span class="skeleton" style="block-size: 4.5rem"></span>
+  <span class="skeleton" style="block-size: 0.875rem"></span>
+  <span class="skeleton" style="block-size: 0.875rem; inline-size: 60%"></span>
+</div>`,
+  },
   sheets: ["skeleton", "list"],
   samples: [
     {

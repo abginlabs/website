@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A round button that shows a color and opens the color window of the device.",
+  tile: {
+    also: "color picker swatch",
+    html: `<input class="color-well color-well-xl" type="color" value="#0a84ff" />`,
+  },
   sheets: ["color-well"],
   samples: [
     {

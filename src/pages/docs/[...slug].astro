@@ -2,13 +2,16 @@
 import type { GetStaticPaths } from "astro";
 import { createReferenceMetadata } from "../../../scripts/reference-metadata.mjs";
 import ComponentMetadata from "../../components/docs/ComponentMetadata.astro";
+import ComponentTiles from "../../components/docs/ComponentTiles.astro";
 import DocumentationApi from "../../components/docs/DocumentationApi.astro";
 import DocumentationCategory from "../../components/docs/DocumentationCategory.astro";
 import DocumentationHome from "../../components/docs/DocumentationHome.astro";
 import GuidePage from "../../components/docs/GuidePage.astro";
+import MovedPage from "../../components/docs/MovedPage.astro";
 import MarkdownPage from "../../layouts/MarkdownPage.astro";
 import { documentationPage, documentationVersions } from "../../lib/documentation-context";
 import type { DocumentationEntry, DocumentationIndex } from "../../lib/documentation";
+import { partOf } from "../../lib/docs/map";
 import { guideFor } from "../../samples";
 
 export const getStaticPaths = (() =>
@@ -38,6 +41,11 @@ const componentId = entry?.componentId;
 // The samples are written for the newest version; an older one keeps its own page.
 const guide = entry && context.configuredRoot === "." ? guideFor(entry.id) : undefined;
 const own = section?.guide && context.configuredRoot === "." ? guideFor(section.guide) : undefined;
+// What was a small page of its own is told on the page of its component now.
+const bigger =
+  entry && context.configuredRoot === "."
+    ? documentation.entries.find(({ id }) => id === partOf[entry.id])
+    : undefined;
 const reference =
   componentId && createReferenceMetadata(context).getComponentReference(componentId);
 const referenceHeadings = [{ text: "Reference details", slug: "component-reference" }];
@@ -67,6 +75,10 @@ const referenceHeadings = [{ text: "Reference details", slug: "component-referen
       </p>
     </div>
   </MarkdownPage>
+) : entry && bigger ? (
+  <MovedPage {entry} to={bigger} {versionId} />
+) : entry?.kind === "catalog" && context.configuredRoot === "." ? (
+  <ComponentTiles {entry} {versionId} />
 ) : entry && guide ? (
   <GuidePage {entry} {guide} {versionId} />
 ) : entry && componentId && reference ? (

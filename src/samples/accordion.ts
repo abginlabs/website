@@ -23,6 +23,10 @@ ${questions.map(([title, text], index) => item(title, text, extra(index))).join(
 
 export const guide: ComponentGuide = {
   lead: "Sections that open and close, for text people read one part at a time.",
+  tile: {
+    also: "collapse faq disclosure details",
+    size: "small",
+  },
   samples: [
     {
       title: "Basic",

@@ -21,6 +21,20 @@ const opener = `<button class="btn btn-ghost btn-square [[shell-toggle]]" [[popo
 
 export const guide: ComponentGuide = {
   lead: "The page of an app: a sidebar, the content, and a column at the end. On a phone the sidebar slides in.",
+  tile: {
+    also: "app layout sidebar drawer",
+    size: "tiny",
+    html: `<div class="docs-tile-shell">
+  <nav class="sidebar sidebar-floating">
+    <ul class="sidebar-menu">
+      <li><a class="sidebar-item" href="/today" aria-current="page">{{home.icon}}<span class="sidebar-label">Today</span></a></li>
+      <li><a class="sidebar-item" href="/calendar">{{calendar.icon}}<span class="sidebar-label">Calendar</span></a></li>
+      <li><a class="sidebar-item" href="/projects">{{folder.icon}}<span class="sidebar-label">Projects</span></a></li>
+    </ul>
+  </nav>
+  <div class="card"></div>
+</div>`,
+  },
   sheets: ["shell", "sidebar", "list"],
   samples: [
     {

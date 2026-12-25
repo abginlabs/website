@@ -6,6 +6,14 @@ const mina = (names: string) =>
 
 export const guide: ComponentGuide = {
   lead: "Shows who someone is, with a picture or with initials.",
+  tile: {
+    also: "profile picture user",
+    html: `<div class="avatar-group">
+  <img class="avatar" src="/tulips.jpg" alt="" />
+  <img class="avatar" src="/lupines.jpg" alt="" />
+  <span class="avatar">+5</span>
+</div>`,
+  },
   sheets: ["avatar", "indicator"],
   samples: [
     {

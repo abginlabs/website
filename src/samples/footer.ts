@@ -20,6 +20,10 @@ const centered = (names: string) => `<footer class="footer ${names}">
 
 export const guide: ComponentGuide = {
   lead: "The end of a page: who made it, where else to go, and the small print.",
+  tile: {
+    also: "bottom links",
+    size: "tiny",
+  },
   sheets: ["footer"],
   samples: [
     {

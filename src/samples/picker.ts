@@ -49,6 +49,10 @@ const months = [
 
 export const guide: ComponentGuide = {
   lead: "Wheels to turn, for a time, a date or a short list with an order.",
+  tile: {
+    also: "wheel spinner time",
+    size: "tiny",
+  },
   sheets: ["picker"],
   samples: [
     {

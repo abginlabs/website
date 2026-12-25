@@ -29,6 +29,10 @@ const weather = (hours: number, more = "") => {
 
 export const guide: ComponentGuide = {
   lead: "Rows and columns to compare. To sort, search or choose rows, take a data table.",
+  tile: {
+    also: "rows columns",
+    size: "tiny",
+  },
   samples: [
     {
       title: "Basic",

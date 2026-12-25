@@ -3,6 +3,16 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Asks how many stars something deserves, or shows its score.",
+  tile: {
+    also: "stars review",
+    html: `<fieldset class="rating">
+  <input type="radio" name="stay" />
+  <input type="radio" name="stay" />
+  <input type="radio" name="stay" />
+  <input type="radio" name="stay" checked />
+  <input type="radio" name="stay" />
+</fieldset>`,
+  },
   sheets: ["rating"],
   samples: [
     {

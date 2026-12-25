@@ -13,6 +13,11 @@ const small = (
 
 export const guide: ComponentGuide = {
   lead: "A small panel next to a button, with something more to read or to do.",
+  tile: {
+    also: "bubble popup hint",
+    size: "small",
+    html: `<div class="popover docs-tile-open">Open until sunset.</div>`,
+  },
   sheets: ["stack"],
   samples: [
     {

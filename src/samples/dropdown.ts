@@ -16,6 +16,19 @@ const small = (id: string, text: string, names = "", place = "") => `<div class=
 
 export const guide: ComponentGuide = {
   lead: "A button that opens a small menu next to it.",
+  tile: {
+    also: "menu popup",
+    size: "small",
+    html: `<div class="docs-tile-lines">
+  <button class="btn">File</button>
+  <div class="dropdown-menu docs-tile-open">
+    <ul class="menu">
+      <li><button class="menu-item">New</button></li>
+      <li><button class="menu-item">Open</button></li>
+    </ul>
+  </div>
+</div>`,
+  },
   sheets: ["icon", "kbd", "stack"],
   samples: [
     {

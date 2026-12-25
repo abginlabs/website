@@ -19,6 +19,15 @@ const field = (extra: string, name: string, value: string) => `<div class="color
 
 export const guide: ComponentGuide = {
   lead: "Picks an exact color: from the color window of the device, or as a code.",
+  tile: {
+    also: "hex color picker code",
+    plain: true,
+    size: "tiny",
+    html: `<div class="color-field">
+  <input class="color-field-swatch" type="color" />
+  <input class="color-field-code" value="oklch(62% 0.2 255)" />
+</div>`,
+  },
   sheets: ["color-field", "color-well"],
   kinds: true,
   samples: [

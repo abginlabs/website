@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Shows how far a task has come, or that it is still going on.",
+  tile: {
+    also: "bar loading upload",
+    html: `<progress class="progress progress-primary" value="60" max="100"></progress>`,
+  },
   sheets: ["stack"],
   samples: [
     {

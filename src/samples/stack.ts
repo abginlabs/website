@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Puts things in a column, a row or on top of each other, with even space between them.",
+  tile: {
+    also: "space gap column row layout",
+    size: "small",
+  },
   sheets: ["stack"],
   samples: [
     {

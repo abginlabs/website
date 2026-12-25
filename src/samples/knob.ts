@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A dial to turn, as on a mixing desk.",
+  tile: {
+    also: "dial rotary",
+    html: `<div class="knob knob-lg"><input class="knob-input" type="range" value="65" /></div>`,
+  },
   sheets: ["knob"],
   samples: [
     {

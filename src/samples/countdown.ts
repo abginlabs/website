@@ -7,6 +7,14 @@ const units = (...names: string[]) => names.map(unit).join("\n");
 
 export const guide: ComponentGuide = {
   lead: "The time left until a moment. The digits roll as they change.",
+  tile: {
+    also: "timer clock",
+    size: "small",
+    html: `<div class="countdown">
+  <span class="countdown-unit"><span class="countdown-value">12</span><span class="countdown-label">days</span></span>
+  <span class="countdown-unit"><span class="countdown-value">08</span><span class="countdown-label">hours</span></span>
+</div>`,
+  },
   sheets: ["countdown"],
   samples: [
     {

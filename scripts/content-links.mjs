@@ -1,4 +1,5 @@
 import { posix } from "node:path";
+import partOf from "../src/lib/docs/part-of.json" with { type: "json" };
 import { documentationIndexRoutes, mapDocumentationRoute } from "./documentation-routes.mjs";
 
 // Compact frames retain the entire named specimen while giving small examples less surrounding space.
@@ -135,6 +136,10 @@ export function resolveCoreLink(url, sourcePath, context) {
     );
   }
   const document = documents.find((record) => record.sourcePath === target);
+  // A small page that the website tells on the page of its component. An older version still has it.
+  const bigger =
+    context.configuredRoot === "." && documents.find(({ id }) => id === partOf[document?.id]);
+  if (bigger) return bigger.route;
   return (
     (document?.route ?? examplePages?.get(target) ?? pinnedCoreUrl(lock, target, object.kind)) +
     suffix

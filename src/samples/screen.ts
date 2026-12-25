@@ -18,6 +18,17 @@ const size = `<style>
 
 export const guide: ComponentGuide = {
   lead: "The screens of an app on one page, and the way it moves between them, as on a phone.",
+  tile: {
+    also: "page push back navigation",
+    plain: true,
+    size: "small",
+    html: `<header class="appbar">
+  <div class="appbar-leading">
+    <a class="btn btn-soft btn-circle" href="/">{{arrow-left.icon}}</a>
+  </div>
+  <h3 class="appbar-title">Lunch</h3>
+</header>`,
+  },
   sheets: ["screen", "appbar", "list"],
   samples: [
     {

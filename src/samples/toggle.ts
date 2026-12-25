@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Turns a setting on or off, and it takes effect at once.",
+  tile: {
+    also: "switch on off",
+    html: `<input class="toggle toggle-success toggle-xl" type="checkbox" checked />`,
+  },
   sheets: ["list"],
   samples: [
     {

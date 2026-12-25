@@ -25,6 +25,10 @@ const photos = (...names: string[]) =>
 
 export const guide: ComponentGuide = {
   lead: "The bar at the top of a site: its name, the main links, and one action.",
+  tile: {
+    also: "header top navigation",
+    size: "tiny",
+  },
   samples: [
     {
       title: "Basic",

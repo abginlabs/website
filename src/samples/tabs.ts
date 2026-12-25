@@ -32,6 +32,16 @@ ${list
 
 export const guide: ComponentGuide = {
   lead: "Several panels in one place. People see one at a time.",
+  tile: {
+    also: "panels tablist",
+    size: "small",
+    html: `<div class="tabs">
+  <div class="tabs-list">
+    <button class="tab" aria-selected="true">Profile</button>
+    <button class="tab">Billing</button>
+  </div>
+</div>`,
+  },
   sheets: ["icon"],
   samples: [
     {

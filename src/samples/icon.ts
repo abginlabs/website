@@ -10,6 +10,12 @@ const leaf = `data:image/svg+xml,${encodeURIComponent(
 
 export const guide: ComponentGuide = {
   lead: "Makes any icon fit the text beside it. Abgin brings no icons of its own, so you take the set you like.",
+  tile: {
+    also: "svg symbol",
+    html: `{{heart.icon icon-xl icon-error}}
+{{sun.icon icon-xl icon-warning}}
+{{leaf.icon icon-xl icon-success}}`,
+  },
   sheets: ["icon"],
   samples: [
     {

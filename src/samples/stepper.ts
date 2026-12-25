@@ -14,6 +14,9 @@ const stepper = (
 
 export const guide: ComponentGuide = {
   lead: "Changes a small number one step at a time.",
+  tile: {
+    also: "number quantity plus minus",
+  },
   sheets: ["stepper"],
   kinds: true,
   samples: [

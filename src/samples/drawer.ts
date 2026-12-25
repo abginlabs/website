@@ -22,6 +22,11 @@ const choice = (text: string, checked = "") =>
 
 export const guide: ComponentGuide = {
   lead: "A panel that slides in from an edge of the screen.",
+  tile: {
+    also: "side panel offcanvas",
+    size: "tiny",
+    html: `<div class="drawer docs-tile-open">Two tickets to Shiraz.</div>`,
+  },
   sheets: ["stack"],
   samples: [
     {

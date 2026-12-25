@@ -8,6 +8,10 @@ const storage = (id: string, value: string, text: string) => `<div class="stack 
 
 export const guide: ComponentGuide = {
   lead: "Shows how much of something there is, such as the space left on a phone.",
+  tile: {
+    also: "gauge level ring",
+    html: `<meter class="meter meter-circle meter-xl" value="0.72"></meter>`,
+  },
   sheets: ["meter", "stack"],
   samples: [
     {

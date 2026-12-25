@@ -26,6 +26,26 @@ ${panel}
 
 export const guide: ComponentGuide = {
   lead: "Many pages in one wide panel, under the bar of a big site.",
+  tile: {
+    also: "mega menu dropdown panel",
+    size: "tiny",
+    html: `<div class="docs-tile-mega">
+  <section class="navbar-mega-group">
+    <h4 class="navbar-mega-title">Build</h4>
+    <ul class="navbar-mega-list">
+      <li><a class="navbar-mega-link" href="/components">Components</a></li>
+      <li><a class="navbar-mega-link" href="/styles">Styles</a></li>
+    </ul>
+  </section>
+  <section class="navbar-mega-group">
+    <h4 class="navbar-mega-title">Learn</h4>
+    <ul class="navbar-mega-list">
+      <li><a class="navbar-mega-link" href="/docs">Guides</a></li>
+      <li><a class="navbar-mega-link" href="/templates">Templates</a></li>
+    </ul>
+  </section>
+</div>`,
+  },
   sheets: ["navbar-mega"],
   samples: [
     {

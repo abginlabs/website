@@ -4,6 +4,14 @@ const sizes = ["xs", "sm", "md", "lg", "xl"];
 
 export const guide: ComponentGuide = {
   lead: "Joins buttons and fields that work together into one piece.",
+  tile: {
+    also: "button group",
+    size: "small",
+    html: `<div class="join">
+  <button class="btn join-item">Day</button>
+  <button class="btn join-item">Week</button>
+</div>`,
+  },
   samples: [
     {
       title: "Basic",

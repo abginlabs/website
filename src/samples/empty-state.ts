@@ -2,6 +2,14 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Fills the place of a list that has nothing to show yet, and says what to do next.",
+  tile: {
+    also: "no results blank zero",
+    size: "small",
+    html: `<div class="empty-state">
+  {{mail.empty-state-icon}}
+  <h3 class="empty-state-title">No messages</h3>
+</div>`,
+  },
   sheets: ["empty-state"],
   samples: [
     {

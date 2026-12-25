@@ -11,6 +11,13 @@ const toaster = `  import { createScope } from "@abgin/core/lifecycle";
 
 export const guide: ComponentGuide = {
   lead: "A short message that floats above the page and goes away by itself.",
+  tile: {
+    also: "snackbar notification",
+    size: "small",
+    html: `<div class="toast">
+  <div class="toast-body">Draft saved</div>
+</div>`,
+  },
   samples: [
     {
       title: "Basic",

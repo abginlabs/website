@@ -3,6 +3,15 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A box above the page. People answer it before they go on.",
+  tile: {
+    also: "dialog popup",
+    size: "tiny",
+    html: `<div class="modal-box docs-tile-open">
+  <h3 class="modal-title">House rules</h3>
+  <p>The garden closes at sunset.</p>
+  <div class="modal-actions"><button class="btn btn-primary">Got it</button></div>
+</div>`,
+  },
   samples: [
     {
       title: "Basic",

@@ -1,4 +1,5 @@
 import type { DocumentationEntry, DocumentationModel } from "../documentation";
+import parts from "./part-of.json" with { type: "json" };
 
 /** One line of the sidebar: the id of a document, with a shorter name when its title is too long for a menu. */
 type Place = string | readonly [id: string, title: string];
@@ -191,13 +192,19 @@ export const sections: readonly Section[] = [
   },
 ];
 
-/** Small pages that belong to a bigger one. They have no line of their own; the bigger one is marked instead. */
-export const partOf: Readonly<Record<string, string>> = {
-  "button-extra": "button",
-  "fab-openings": "fab",
-  "spinner-kinds": "spinner",
-  "status-motion": "status",
-};
+/** Small pages that belong to a bigger one. They have no line of their own; the bigger one tells what they told. */
+export const partOf: Readonly<Record<string, string>> = parts;
+
+/** The groups of components, for the page that shows them all. */
+export const componentGroups = sections
+  .filter(({ part }) => part === "components")
+  .map(({ title, places }) => ({
+    title,
+    places: places.map((place) => {
+      const [id, name] = typeof place === "string" ? [place] : place;
+      return { id, name };
+    }),
+  }));
 
 export interface SidebarLink {
   title: string;

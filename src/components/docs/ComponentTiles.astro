@@ -1,0 +1,103 @@
+---
+// All components, as small real ones in the groups of the sidebar. They wear the style and theme of the top bar.
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { hasGlass } from "../../lib/docs/glass";
+import { componentGroups } from "../../lib/docs/map";
+import { slug, tileMarkup } from "../../lib/docs/sample";
+import { tileSheets } from "../../lib/docs/tile-styles";
+import type { DocumentationEntry } from "../../lib/documentation";
+import { documentationPage } from "../../lib/documentation-context";
+import { searchMetadata } from "../../lib/search-metadata";
+import { guideFor } from "../../samples";
+import Icon from "../site/Icon.astro";
+import SourceNote from "./SourceNote.astro";
+
+interface Props {
+  entry: DocumentationEntry;
+  versionId: string;
+}
+
+const { entry, versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+const routes = new Map([
+  ...documentation.entries.map(({ id, title, route }) => [id, { title, route }] as const),
+  ...documentation.indexes.flatMap(({ guide, title, route }) =>
+    guide ? [[guide, { title, route }] as const] : [],
+  ),
+]);
+const groups = componentGroups.map(({ title, places }) => ({
+  title,
+  tiles: places.flatMap(({ id, name }) => {
+    const page = routes.get(id);
+    const guide = guideFor(id);
+    if (!page || !guide) return [];
+    return [
+      {
+        id,
+        name: name ?? guide.name ?? page.title,
+        route: page.route,
+        guide,
+        html: tileMarkup(id, guide),
+      },
+    ];
+  }),
+}));
+const all = groups.flatMap(({ tiles }) => tiles);
+// The page about the kinds of input is in the list, but it is no component.
+const count = all.filter(({ id }) => id !== "input-kinds").length;
+const lead = `${count} of them, each in six styles. Choose a style above, and they all put it on.`;
+---
+
+<DocsLayout
+  title={entry.title}
+  description={lead}
+  toc={groups.map(({ title }) => ({ text: title, slug: slug(title) }))}
+  {documentation}
+  {versions}
+  sheets={tileSheets.all}
+  glassSheets={tileSheets.glass}
+  looks="all"
+>
+  <article
+    class="docs-guide docs-all"
+    data-document={entry.id}
+    data-tiles
+    {...searchMetadata(entry.title, entry.category, context.id)}
+  >
+    <header data-pagefind-body>
+      <h1>{entry.title}</h1>
+      <p class="docs-lead">{lead}</p>
+    </header>
+    <label class="docs-filter" data-docs-filter hidden>
+      <Icon name="search" />
+      <span class="visually-hidden">Find a component</span>
+      <input type="search" placeholder="Find a component" autocomplete="off" spellcheck="false" />
+    </label>
+    <p class="docs-found" role="status"></p>
+
+    {groups.map(({ title, tiles }) => (
+      <section class="docs-tiles" aria-labelledby={slug(title)}>
+        <h2 id={slug(title)}>{title}</h2>
+        <ul>
+          {tiles.map(({ id, name, route, guide, html }) => (
+            <li data-words={[name, id, guide.tile?.also].join(" ").toLowerCase()}>
+              <docs-stage
+                class="docs-stage docs-tile"
+                data-tile={guide.tile?.size ?? ""}
+                data-bare={guide.tile?.plain || !hasGlass(html) || undefined}
+                data-quality="lite"
+                inert
+                aria-hidden="true"
+              >
+                <div class="docs-tile-in" set:html={html} />
+              </docs-stage>
+              <a href={route}>{name}</a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+
+    <SourceNote {context} sourcePath={entry.sourcePath} />
+  </article>
+</DocsLayout>

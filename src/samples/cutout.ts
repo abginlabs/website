@@ -12,6 +12,10 @@ const shapes = [
 
 export const guide: ComponentGuide = {
   lead: "Cuts a picture to a shape.",
+  tile: {
+    also: "mask shape hexagon image",
+    html: `<img class="cutout cutout-hexagon" src="/magnolia.jpg" alt="" width="104" />`,
+  },
   sheets: ["cutout"],
   samples: [
     {

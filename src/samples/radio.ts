@@ -3,6 +3,11 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "One choice from a few that stand next to each other.",
+  tile: {
+    also: "option choice",
+    html: `<input class="radio radio-primary radio-xl" type="radio" name="tile" checked />
+<input class="radio radio-primary radio-xl" type="radio" name="tile" />`,
+  },
   samples: [
     {
       title: "Basic",

@@ -73,11 +73,25 @@ export interface GuideRow {
   code?: string;
 }
 
+/** A small, still picture of the component: real markup, but nobody can press it. The whole tile leads to its page. */
+export interface Tile {
+  /** Other words people look for, such as “switch” for a toggle. */
+  also?: string;
+  /** Without it, the first sample. */
+  html?: string;
+  /** For what would not fit otherwise. */
+  size?: "small" | "tiny" | "mini";
+  /** Words that stand on the page itself get no photo in Glass. */
+  plain?: boolean;
+}
+
 export interface ComponentGuide {
   /** What the page is called, when the framework's own document has a more technical title. */
   name?: string;
   /** One sentence under the name. */
   lead: string;
+  /** How it looks on the page of all components. */
+  tile?: Tile;
   /** The component stylesheets the samples need besides `@abgin/css/standard.css`. */
   sheets?: readonly string[];
   /** A text field, which comes in several kinds. The page gets a button to choose one for all its samples. */
@@ -125,6 +139,22 @@ const ours = (html: string) =>
 /** The real component. Scripts in the code are for the reader's own app and don't run here. */
 export function liveMarkup({ code, live }: Sample) {
   return ours(withIcons(withoutMarks(live ?? code)).replace(/<script[\s\S]*?<\/script>/g, ""));
+}
+
+/** Ids, names and what points to them. Many tiles are on one page, so each one gets ids of its own. */
+const pointers =
+  / (id|for|name|list|popovertarget|commandfor|aria-(?:controls|labelledby|describedby))="([^"]+)"/g;
+
+/** The component on its tile. */
+export function tileMarkup(id: string, { tile = {}, samples }: ComponentGuide) {
+  const html = tile.html
+    ? liveMarkup({ title: id, code: tile.html })
+    : samples[0]
+      ? liveMarkup(samples[0])
+      : "";
+  return html
+    .replace(pointers, (_, name: string, value: string) => ` ${name}="tile-${id}-${value}"`)
+    .replace(/ (?:tabindex|autofocus)="[^"]*"/g, "");
 }
 
 /** What stands around the component on a screen of its own. */

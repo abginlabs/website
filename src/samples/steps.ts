@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Shows how far people are in a task with a few parts.",
+  tile: {
+    also: "wizard progress stepper",
+    size: "tiny",
+  },
   sheets: ["steps"],
   samples: [
     {

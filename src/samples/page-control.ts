@@ -36,6 +36,15 @@ ${dots(color, "Page", 3)}
 
 export const guide: ComponentGuide = {
   lead: "The dots under pages that people swipe. The bright one is the page they see.",
+  tile: {
+    also: "dots carousel pages",
+    html: `<nav class="page-control">
+  <a class="page-control-dot" href="/" aria-current="true"></a>
+  <a class="page-control-dot" href="/"></a>
+  <a class="page-control-dot" href="/"></a>
+  <a class="page-control-dot" href="/"></a>
+</nav>`,
+  },
   sheets: ["page-control", "carousel"],
   samples: [
     {

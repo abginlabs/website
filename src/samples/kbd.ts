@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A key on the keyboard.",
+  tile: {
+    also: "key shortcut keyboard",
+    html: `<span class="kbd-group"><kbd class="kbd">Ctrl</kbd> + <kbd class="kbd">K</kbd></span>`,
+  },
   sheets: ["kbd"],
   samples: [
     { title: "Basic", code: `<kbd class="[[kbd]]">Esc</kbd>` },

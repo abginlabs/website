@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A line between two things.",
+  tile: {
+    also: "separator line hr",
+    html: `<div><p>Breakfast</p><hr class="divider" /><p>Dinner</p></div>`,
+  },
   sheets: ["stack"],
   samples: [
     {

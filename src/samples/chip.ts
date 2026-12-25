@@ -13,6 +13,9 @@ const colors = [
 
 export const guide: ComponentGuide = {
   lead: "A small filter to turn on and off, or a value to remove.",
+  tile: {
+    also: "tag filter",
+  },
   sheets: ["chip"],
   samples: [
     {

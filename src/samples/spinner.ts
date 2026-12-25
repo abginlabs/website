@@ -8,6 +8,10 @@ const spinner = (names: string, name: string) =>
 
 export const guide: ComponentGuide = {
   lead: "Says that something is busy, when nobody knows how long it takes.",
+  tile: {
+    also: "loading loader busy",
+    html: `<span class="spinner spinner-primary spinner-xl"></span>`,
+  },
   sheets: ["spinner-kinds", "stack"],
   samples: [
     {

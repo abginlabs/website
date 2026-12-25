@@ -8,6 +8,15 @@ const event = (time: string, name: string, more = "", extra = "") => `  <li${ext
 
 export const guide: ComponentGuide = {
   lead: "What happened, and when, one thing under the other.",
+  tile: {
+    also: "history steps events",
+    size: "small",
+    html: `<ol class="timeline">
+  <li><strong>Ordered</strong></li>
+  <li><strong>On its way</strong></li>
+  <li><strong>Delivered</strong></li>
+</ol>`,
+  },
   sheets: ["timeline"],
   samples: [
     {

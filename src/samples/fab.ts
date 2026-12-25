@@ -26,6 +26,10 @@ const words = `  <button class="btn btn-ghost fab-action" popovertarget="create"
 
 export const guide: ComponentGuide = {
   lead: "The main action of a screen, always in reach. Best on phones.",
+  tile: {
+    also: "floating action button",
+    html: `<button class="btn btn-primary btn-circle btn-xl">{{plus}}</button>`,
+  },
   sheets: ["fab", "fab-openings"],
   samples: [
     {

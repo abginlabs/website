@@ -19,6 +19,17 @@ const button = `    <div class="hero-actions">
 
 export const guide: ComponentGuide = {
   lead: "The big opening of a page: what this is, and the one thing to do next.",
+  tile: {
+    also: "landing header banner",
+    plain: true,
+    size: "tiny",
+    html: `<section class="hero hero-center hero-xs">
+  <div class="hero-content">
+    <h1 class="hero-title">Notes your team can find</h1>
+    <div class="hero-actions"><span class="btn btn-primary btn-lg">Start free</span></div>
+  </div>
+</section>`,
+  },
   sheets: ["hero"],
   samples: [
     {

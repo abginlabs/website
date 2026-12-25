@@ -1,0 +1,34 @@
+---
+// The page of a small part that is told on the page of its component now. An old link still arrives there.
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import type { DocumentationEntry } from "../../lib/documentation";
+import { documentationPage } from "../../lib/documentation-context";
+import SourceNote from "./SourceNote.astro";
+
+interface Props {
+  entry: DocumentationEntry;
+  to: DocumentationEntry;
+  versionId: string;
+}
+
+const { entry, to, versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+---
+
+<DocsLayout
+  title={entry.title}
+  description={`${entry.title}: now on the page ${to.title}.`}
+  {documentation}
+  {versions}
+  movedTo={to.route}
+>
+  <article class="docs-guide" data-document={entry.id} data-moved>
+    <header>
+      <h1>{entry.title}</h1>
+      <p class="docs-lead">
+        Now on the page <a href={to.route}>{to.title}</a>.
+      </p>
+    </header>
+    <SourceNote {context} sourcePath={entry.sourcePath} />
+  </article>
+</DocsLayout>

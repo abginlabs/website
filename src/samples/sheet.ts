@@ -9,6 +9,20 @@ const row = (icon: string, title: string) => `      <li>
 
 export const guide: ComponentGuide = {
   lead: "A card that slides up from the bottom of a phone. On a wide screen it stands in the middle.",
+  tile: {
+    also: "bottom sheet share",
+    size: "tiny",
+    html: `<div class="sheet docs-tile-open">
+  <span class="sheet-grabber"></span>
+  <div class="sheet-header"><h3 class="sheet-title">Share</h3></div>
+  <div class="sheet-body">
+    <ul class="list">
+      <li><span class="list-item">{{mail.icon}}<span class="list-title">Send by mail</span></span></li>
+      <li><span class="list-item">{{copy.icon}}<span class="list-title">Copy the link</span></span></li>
+    </ul>
+  </div>
+</div>`,
+  },
   sheets: ["sheet", "list", "icon", "stack"],
   samples: [
     {

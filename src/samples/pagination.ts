@@ -17,6 +17,10 @@ ${page(3)}
 
 export const guide: ComponentGuide = {
   lead: "Goes through long results, page by page.",
+  tile: {
+    also: "pages numbers next",
+    size: "small",
+  },
   samples: [
     {
       title: "Basic",

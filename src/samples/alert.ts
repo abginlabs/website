@@ -6,6 +6,11 @@ const alert = (names: string, text: string) =>
 
 export const guide: ComponentGuide = {
   lead: "Tells people how something went, next to the place where it happened.",
+  tile: {
+    also: "message notice banner",
+    size: "small",
+    html: `<div class="alert alert-success alert-soft">{{check.icon}}<span>It is paid.</span></div>`,
+  },
   sheets: ["icon"],
   samples: [
     {

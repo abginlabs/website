@@ -81,6 +81,10 @@ const wide = ["Date", "Status", "City", "Sent with", "Paid with", "Weight", "Pho
 
 export const guide: ComponentGuide = {
   lead: "A table for rows people work with: they sort it, search it and choose from it. It works on the rows in your HTML.",
+  tile: {
+    also: "sort filter grid rows",
+    size: "tiny",
+  },
   sheets: ["data-table", "search", "empty-state", "skeleton"],
   samples: [
     {

@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "One choice from a list that opens, drawn by the device itself.",
+  tile: {
+    also: "dropdown options",
+    html: `<select class="select"><option>Shiraz</option></select>`,
+  },
   kinds: true,
   samples: [
     {

@@ -13,6 +13,10 @@ const colors = [
 
 export const guide: ComponentGuide = {
   lead: "Takes people to another page. For an action, use a button.",
+  tile: {
+    also: "anchor",
+    html: `<a class="link link-primary" href="/refunds">Read more</a>`,
+  },
   samples: [
     {
       title: "Basic",

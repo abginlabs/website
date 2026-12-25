@@ -20,6 +20,16 @@ ${buttons.map(([color, text]) => `      <button class="btn btn-${color}">${text}
 
 export const guide: ComponentGuide = {
   lead: "Swipe a row to the side, and its buttons appear. Best on phones.",
+  tile: {
+    also: "row actions delete",
+    size: "small",
+    html: `<ul class="list">
+  <li class="docs-tile-swipe">
+    <span class="list-item"><span class="list-title">Lunch</span></span>
+    <span class="btn btn-sm btn-error">Delete</span>
+  </li>
+</ul>`,
+  },
   sheets: ["list", "swipe"],
   samples: [
     {

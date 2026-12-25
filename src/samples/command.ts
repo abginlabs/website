@@ -23,6 +23,19 @@ const screen = { width: 46, tall: true, room: true } as const;
 export const guide: ComponentGuide = {
   name: "Command palette",
   lead: "Type a few letters, and go to any page or do anything in an app.",
+  tile: {
+    also: "palette search spotlight shortcut",
+    size: "small",
+    html: `<div class="command docs-tile-open">
+  <input class="command-input" placeholder="Search" />
+  <div class="command-list">
+    <ul>
+      <li><a class="command-item" href="/orders">Orders</a></li>
+      <li><a class="command-item" href="/customers">Customers</a></li>
+    </ul>
+  </div>
+</div>`,
+  },
   sheets: ["command", "kbd", "icon"],
   samples: [
     {

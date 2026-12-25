@@ -8,6 +8,10 @@ const figure = (name: string, value: string, note = "") => `  <div>
 
 export const guide: ComponentGuide = {
   lead: "A few numbers that matter, each with its name.",
+  tile: {
+    also: "number metric kpi",
+    size: "small",
+  },
   sheets: ["stat"],
   samples: [
     {

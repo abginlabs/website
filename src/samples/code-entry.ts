@@ -3,6 +3,11 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A box for each digit of a code from a message or an email.",
+  tile: {
+    also: "otp pin one-time code",
+    size: "small",
+    html: `<div class="code-entry"><input maxlength="4" value="27" /></div>`,
+  },
   sheets: ["code-entry"],
   kinds: true,
   samples: [

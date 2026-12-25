@@ -16,6 +16,10 @@ ${mail("Navid Karimi", "Photos of the garden")}
 
 export const guide: ComponentGuide = {
   lead: "Pull a list down to get what is new. For phones and tablets.",
+  tile: {
+    also: "pull to refresh reload",
+    html: `<span class="spinner spinner-lg"></span>`,
+  },
   sheets: ["refresh", "list"],
   samples: [
     {

@@ -13,6 +13,9 @@ const colors = [
 
 export const guide: ComponentGuide = {
   lead: "Starts an action, like sending an invoice or saving a change.",
+  tile: {
+    also: "action submit press",
+  },
   sheets: ["button-extra", "indicator", "kbd"],
   samples: [
     {

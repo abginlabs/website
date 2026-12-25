@@ -11,6 +11,17 @@ const file = (id: string, title: string, menu: string) => `  <li>
 
 export const guide: ComponentGuide = {
   lead: "What people can do with one thing, right where it is. A right click opens it, or a long press.",
+  tile: {
+    also: "right click",
+    size: "small",
+    html: `<div class="context-menu docs-tile-open">
+  <ul class="menu">
+    <li><button class="menu-item">Rename</button></li>
+    <li><button class="menu-item">Copy</button></li>
+    <li><button class="menu-item">Delete</button></li>
+  </ul>
+</div>`,
+  },
   sheets: ["context-menu", "list", "icon"],
   samples: [
     {

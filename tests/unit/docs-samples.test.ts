@@ -6,13 +6,14 @@ import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { filesOf } from "../../src/lib/docs/files";
 import { kindPlace, withKindPlaces } from "../../src/lib/docs/kinds";
-import { partOf } from "../../src/lib/docs/map";
+import { componentGroups, partOf } from "../../src/lib/docs/map";
 import {
   classesIn,
   copiedCode,
   liveMarkup,
   shownCode,
   slug,
+  tileMarkup,
   type ComponentGuide,
 } from "../../src/lib/docs/sample";
 import { guide as engine } from "../../src/samples/renderer";
@@ -209,6 +210,47 @@ describe.each(pages.filter(([, guide]) => !onlyGlass(guide)))("the page of %s", 
       ...new Set([...html.matchAll(/type="radio" name="([^"]+)"/g)].map(([, name]) => name)),
     ]);
     expect(groups).toEqual([...new Set(groups)]);
+  });
+});
+
+describe("the page of all components", () => {
+  const tiles = componentGroups.flatMap(({ places }) =>
+    places.map(({ id }) => {
+      const guide = guides[`../../src/samples/${id}.ts`];
+      if (!guide) throw new Error(`There is no page for ${id}.`);
+      return { id, guide, html: tileMarkup(id, guide) };
+    }),
+  );
+
+  it("has a tile for each one, with other words to find it by", () => {
+    expect(tiles.filter(({ guide }) => !guide.tile?.also).map(({ id }) => id)).toEqual([]);
+    expect(new Set(tiles.map(({ id }) => id))).toEqual(
+      new Set(pages.filter(([, { tile }]) => tile).map(([id]) => id)),
+    );
+  });
+
+  it("uses only classes that Abgin ships, and those of the tiles", () => {
+    for (const { id, html } of tiles)
+      expect(
+        [...classesIn(html)].filter((name) => !everyClass.has(name) && !name.startsWith("docs-")),
+        id,
+      ).toEqual([]);
+  });
+
+  it("has the stylesheet of everything it shows", () => {
+    const sheets = new Set(tiles.flatMap(({ guide }) => guide.sheets ?? []));
+    const used = new Set(tiles.flatMap(({ html }) => [...classesIn(html)]));
+    const needed = extra
+      .filter(([, { classes }]) => classes.some((name) => used.has(name)))
+      .map(([component]) => component);
+    expect(needed.filter((component) => !sheets.has(component))).toEqual([]);
+  });
+
+  it("gives every id once", () => {
+    const ids = tiles.flatMap(({ html }) =>
+      [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id),
+    );
+    expect(ids).toEqual([...new Set(ids)]);
   });
 });
 

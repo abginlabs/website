@@ -14,6 +14,10 @@ const trail = (
 
 export const guide: ComponentGuide = {
   lead: "The way from the first page to this one.",
+  tile: {
+    also: "path trail",
+    size: "small",
+  },
   samples: [
     {
       title: "Basic",

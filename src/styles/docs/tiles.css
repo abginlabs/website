@@ -1,0 +1,250 @@
+/* All components on one page: small real ones on tiles, with their names below. */
+.docs-page:has(.docs-all) .docs-main {
+  inline-size: min(100%, 68rem);
+}
+.docs-filter {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-block-size: 3rem;
+  margin-block-start: var(--ab-gap-section);
+  padding-inline: var(--ab-gap-group);
+  border-radius: 0.875rem;
+  background: var(--docs-field);
+  color: var(--docs-quiet);
+}
+.docs-filter[hidden] {
+  display: none;
+}
+.docs-filter:focus-within {
+  outline: 2px solid var(--docs-ink);
+}
+.docs-filter input {
+  flex: 1;
+  min-inline-size: 0;
+  block-size: 3rem;
+  border: 0;
+  background: none;
+  color: var(--docs-ink);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.docs-filter input::placeholder {
+  color: inherit;
+  opacity: 1;
+}
+.docs-found:not(:empty) {
+  margin-block-start: var(--ab-gap-section);
+  color: var(--docs-quiet);
+}
+
+.docs-tiles {
+  margin-block-start: var(--ab-gap-page);
+}
+.docs-tiles[hidden],
+.docs-tiles li[hidden] {
+  display: none;
+}
+.docs-tiles h2 {
+  font-size: 1.25rem;
+  font-weight: 640;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+.docs-tiles ul:not(docs-stage *) {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.75rem), 1fr));
+  gap: var(--ab-gap-section) var(--ab-gap-group);
+  margin-block-start: var(--ab-gap-group);
+}
+@media (width >= 40rem) {
+  .docs-tiles {
+    --docs-tile-fit: 1;
+  }
+  .docs-tiles ul:not(docs-stage *) {
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 11.5rem), 1fr));
+  }
+}
+.docs-tiles li:not(docs-stage *) {
+  position: relative;
+  display: grid;
+  gap: var(--ab-gap-related);
+  /* Tiles that nobody sees yet cost nothing. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 12.5rem;
+}
+/* The whole tile leads to the page, and says its name once. */
+.docs-tiles li > a:not(docs-stage *) {
+  color: var(--docs-ink);
+  font-weight: 560;
+  text-decoration: none;
+}
+.docs-tiles li > a:not(docs-stage *)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--docs-corner-large);
+}
+.docs-tiles li > a:not(docs-stage *):focus-visible {
+  outline: none;
+}
+.docs-tiles li > a:not(docs-stage *):focus-visible::after {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: 2px;
+}
+
+.docs-tiles .docs-tile.docs-stage[data-style] {
+  display: grid;
+  place-items: center;
+  block-size: 10.5rem;
+  margin: 0;
+  overflow: clip;
+  border-radius: var(--docs-corner-large);
+  background: var(--ab-color-base-200);
+  user-select: none;
+}
+/* Real glass gets the photo of the other pages behind it. */
+.docs-tiles .docs-tile.docs-stage[data-style="glass"]:not([data-bare]) {
+  background: url("../../assets/docs/magnolia-small.jpg") var(--docs-crop, 0%) 50% / auto 150%;
+}
+.docs-tiles li:nth-child(4n + 1) {
+  --docs-crop: 68%;
+}
+.docs-tiles li:nth-child(4n + 3) {
+  --docs-crop: 38%;
+}
+.docs-tiles li:nth-child(4n) {
+  --docs-crop: 14%;
+}
+.docs-tiles .docs-tile.docs-stage[data-style="glass"]:not([data-bare])::after {
+  content: none;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] .docs-tiles .docs-tile.docs-stage[data-style="glass"]:not([data-bare]) {
+    background-image: url("../../assets/docs/lake-small.jpg");
+  }
+}
+:root[data-theme="dark"] .docs-tiles .docs-tile.docs-stage[data-style="glass"]:not([data-bare]) {
+  background-image: url("../../assets/docs/lake-small.jpg");
+}
+.docs-tile-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  inline-size: calc(100% - 2 * var(--docs-tile-room, var(--ab-gap-group)));
+  zoom: calc(var(--docs-tile-zoom, 1) * var(--docs-tile-fit, 0.8));
+  transition: scale 0.3s var(--ab-ease-standard);
+}
+.docs-tile[data-tile="small"] {
+  --docs-tile-zoom: 0.78;
+}
+.docs-tile[data-tile="tiny"] {
+  --docs-tile-zoom: 0.55;
+}
+.docs-tile[data-tile="mini"] {
+  --docs-tile-zoom: 0.42;
+}
+.docs-tiles li:has(> a:hover) .docs-tile-in {
+  scale: 1.05;
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-tile-in {
+    transition: none;
+  }
+}
+.docs-tile-in > * {
+  max-inline-size: 100%;
+}
+.docs-tile-in
+  > :is(
+    .accordion,
+    .alert,
+    .appbar,
+    .card,
+    .carousel,
+    .chat,
+    .code-block,
+    .color-field,
+    .combobox,
+    .data-table,
+    .field,
+    .footer,
+    .hero,
+    .input,
+    .list,
+    .navbar,
+    .progress,
+    .range,
+    .search,
+    .select,
+    .sidebar,
+    .steps,
+    .tabbar-dock,
+    .table,
+    .textarea,
+    .timeline,
+    .toast,
+    .tree,
+    div:not([class]),
+    nav:not([class])
+  ) {
+  inline-size: 100%;
+}
+/* What floats over a page stands still here, as if it were open. */
+.docs-tile-open {
+  position: static !important;
+  display: grid !important;
+  inset: auto !important;
+  box-sizing: border-box;
+  max-inline-size: 100%;
+  margin: 0 !important;
+  opacity: 1 !important;
+  scale: none !important;
+  translate: none !important;
+  visibility: visible !important;
+}
+.docs-tile-open:is(.command, .sheet) {
+  inline-size: 100%;
+}
+.docs-tile-open.sheet {
+  display: flex !important;
+  flex-direction: column;
+}
+.docs-tile-mega {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  inline-size: 100%;
+  padding: var(--ab-gap-section);
+  border: var(--ab-border-width) solid var(--ab-surface-overlay-edge, var(--ab-color-border));
+  border-radius: var(--ab-radius-container);
+  background: var(--ab-surface-overlay-fill, var(--ab-color-base-100));
+  box-shadow: var(--ab-elevation-3);
+}
+.docs-tile-lines {
+  display: grid;
+  gap: var(--ab-gap-related);
+  inline-size: 100%;
+}
+.docs-tile-shell {
+  display: grid;
+  grid-template-columns: 11rem 1fr;
+  gap: var(--ab-gap-group);
+  inline-size: 100%;
+}
+.docs-tile-swipe .list-item {
+  flex: 1;
+  inline-size: auto;
+}
+.docs-tile-swipe .btn {
+  flex: none;
+}
+.docs-tile-swipe {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}

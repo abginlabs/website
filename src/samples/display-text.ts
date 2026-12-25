@@ -5,6 +5,10 @@ const clock = (names: string) => `<time class="display-text ${names}" datetime="
 
 export const guide: ComponentGuide = {
   lead: "One very big thing on a screen. In Glass its letters are made of glass.",
+  tile: {
+    also: "big glass letters headline",
+    size: "small",
+  },
   sheets: ["display-text"],
   samples: [
     { title: "Basic", code: `<p class="[[display-text]]">Salam</p>` },

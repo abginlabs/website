@@ -2,6 +2,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Puts icons, units, buttons and a counter inside a field.",
+  tile: {
+    also: "addon prefix suffix floating label",
+    size: "small",
+  },
   sheets: ["input-group"],
   kinds: true,
   samples: [

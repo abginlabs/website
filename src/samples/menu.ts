@@ -3,6 +3,10 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A list of places to go, or of things to do.",
+  tile: {
+    also: "navigation list",
+    size: "small",
+  },
   sheets: ["icon"],
   samples: [
     {

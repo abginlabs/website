@@ -3,6 +3,9 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "One line of text: a name, an email address, a number, a password.",
+  tile: {
+    also: "text field textbox",
+  },
   kinds: true,
   samples: [
     {

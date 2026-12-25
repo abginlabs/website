@@ -5,6 +5,10 @@ const skyAndScreen = `<span class="[[swap swap-theme]]" aria-hidden="true">{{sun
 
 export const guide: ComponentGuide = {
   lead: "One button that turns into another when you press it, like play and pause.",
+  tile: {
+    also: "toggle icon flip",
+    html: `<button class="btn btn-circle btn-lg">{{sound}}</button>`,
+  },
   sheets: ["swap", "dropdown", "menu"],
   samples: [
     {

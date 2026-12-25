@@ -5,6 +5,10 @@ const cities = ["Isfahan", "Kashan", "Shiraz", "Tabriz", "Yazd"];
 
 export const guide: ComponentGuide = {
   lead: "A round field to find something, with a button that clears it.",
+  tile: {
+    also: "searchbox find",
+    size: "small",
+  },
   sheets: ["search", "list"],
   kinds: true,
   samples: [

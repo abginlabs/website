@@ -10,6 +10,10 @@ const small = (names: string, title: string, text: string) => `<article class="c
 
 export const guide: ComponentGuide = {
   lead: "Keeps what belongs together in one box: a picture, a title, a text and what to do next.",
+  tile: {
+    also: "panel box",
+    size: "small",
+  },
   samples: [
     {
       title: "Basic",

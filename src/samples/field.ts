@@ -4,6 +4,9 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Puts a control, its label, a hint and an error together.",
+  tile: {
+    also: "label hint error form",
+  },
   sheets: ["stack"],
   kinds: true,
   samples: [

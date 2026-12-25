@@ -8,6 +8,10 @@ const icon = (name: string, drawing: string) =>
 
 export const guide: ComponentGuide = {
   lead: "Buttons that work on the same thing, in one bar.",
+  tile: {
+    also: "buttons bar actions",
+    size: "small",
+  },
   sheets: ["icon"],
   samples: [
     {

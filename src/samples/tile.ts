@@ -29,6 +29,9 @@ const colors = [
 
 export const guide: ComponentGuide = {
   lead: "A square to press, with a picture or an icon above a short name.",
+  tile: {
+    also: "app grid icon",
+  },
   sheets: ["tile", "cutout"],
   samples: [
     {

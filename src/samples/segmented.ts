@@ -11,6 +11,10 @@ const plan = (name: string, extra: string) =>
 
 export const guide: ComponentGuide = {
   lead: "Picks one of a few choices that are all in view, such as day, week or month.",
+  tile: {
+    also: "control switch tabs",
+    size: "small",
+  },
   sheets: ["segmented"],
   samples: [
     {

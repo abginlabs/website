@@ -3,6 +3,9 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "A handle to drag along a track, for a rough amount.",
+  tile: {
+    also: "slider",
+  },
   samples: [
     {
       title: "Basic",

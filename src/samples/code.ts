@@ -2,6 +2,14 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "Code to read: a word in a sentence, a few lines, or a command.",
+  tile: {
+    also: "snippet pre syntax",
+    size: "small",
+    html: `<figure class="code-block">
+  <pre class="code-scroll" dir="ltr"><code>npm install
+npm start</code></pre>
+</figure>`,
+  },
   sheets: ["code"],
   samples: [
     {

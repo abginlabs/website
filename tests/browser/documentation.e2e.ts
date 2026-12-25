@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import registry from "../../content-snapshot/registry.json" with { type: "json" };
+import { partOf } from "../../src/lib/docs/map";
 
 const button = "/docs/components/button/";
 const guides = registry.documents.filter(({ kind }) => kind === "component");
@@ -26,10 +27,23 @@ test("the list of components leads to every guide, and the menu opens the group 
     .getByRole("link", { name: "Components" })
     .click();
   const article = page.locator("article[data-document=components]");
+  await expect(article).toBeVisible();
   const links = await article
     .locator('a[href^="/docs/components/"]')
     .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
-  expect(new Set(links)).toEqual(new Set(guides.map(({ route }) => route)));
+  expect([...links, ...Object.keys(partOf).map((id) => `/docs/components/${id}/`)].sort()).toEqual(
+    [...guides.map(({ route }) => route), "/docs/components/input-kinds/"].sort(),
+  );
+
+  // Other words for a component find it too, and one result is a press of Enter away.
+  const field = article.getByRole("searchbox", { name: "Find a component" });
+  await field.fill("switch");
+  await expect(article.getByRole("link", { name: "Toggle", exact: true })).toBeVisible();
+  await expect(article.getByRole("link", { name: "Button", exact: true })).toBeHidden();
+  await field.fill("unicorn");
+  await expect(article.getByRole("status")).toContainText("No component is called “unicorn”.");
+  await field.fill("");
+  await expect(article.getByRole("status")).toBeEmpty();
 
   await article.getByRole("link", { name: "Tabs", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Tabs", level: 1 })).toBeVisible();
@@ -178,6 +192,7 @@ for (const colorScheme of ["light", "dark"] as const) {
     for (const route of [
       "/docs/",
       "/docs/installation/",
+      "/docs/components/",
       "/docs/glass/renderer/",
       button,
       "/changelog/",

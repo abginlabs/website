@@ -30,6 +30,10 @@ const indented = (code: string) => code.replace(/^/gm, "  ");
 
 export const guide: ComponentGuide = {
   lead: "A row of photos or cards that people browse sideways.",
+  tile: {
+    also: "slider gallery slideshow",
+    size: "small",
+  },
   sheets: ["carousel", "page-control", "stack"],
   samples: [
     {

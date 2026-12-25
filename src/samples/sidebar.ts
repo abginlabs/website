@@ -16,6 +16,10 @@ const count = (number: number) =>
 
 export const guide: ComponentGuide = {
   lead: "The main links of an app, at its side.",
+  tile: {
+    also: "side navigation",
+    size: "small",
+  },
   sheets: ["sidebar", "avatar"],
   samples: [
     {

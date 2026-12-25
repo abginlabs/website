@@ -22,6 +22,10 @@ const folders = (names: string, name: string) => `<ul class="tree${names}" aria-
 
 export const guide: ComponentGuide = {
   lead: "Folders and what is in them, one inside the other.",
+  tile: {
+    also: "files folders nested",
+    size: "small",
+  },
   sheets: ["tree"],
   samples: [
     {

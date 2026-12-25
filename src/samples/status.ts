@@ -9,6 +9,9 @@ const dot = (names: string, text: string, around = "status-label") => `<span cla
 export const guide: ComponentGuide = {
   name: "Status dot",
   lead: "A small dot that says whether someone is there, or how something is going.",
+  tile: {
+    also: "dot online presence",
+  },
   sheets: ["status", "status-motion"],
   samples: [
     {

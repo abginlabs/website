@@ -7,6 +7,10 @@ interface SearchRoute {
   anchors: string[];
   title?: string;
   category?: string;
+  /** What the page is about, in one sentence. */
+  about?: string;
+  /** The classes that the page explains. */
+  names?: string[];
 }
 
 export type SearchRoutes = Record<string, SearchRoute>;
@@ -69,7 +73,7 @@ export function readSearchRoutes(manifest: unknown): SearchRoutes {
       ) {
         throw new Error("Invalid search route entry");
       }
-      const { context, kind, anchors, title, category } = value;
+      const { context, kind, anchors, title, category, about, names } = value;
       const documentation = route.startsWith("/docs/") && kind === "documentation";
       const changelog = route === "/changelog/" && kind === "changelog";
       if (
@@ -86,6 +90,8 @@ export function readSearchRoutes(manifest: unknown): SearchRoutes {
           anchors,
           ...(typeof title === "string" && { title }),
           ...(typeof category === "string" && { category }),
+          ...(typeof about === "string" && { about }),
+          ...(Array.isArray(names) && names.every((name) => typeof name === "string") && { names }),
         },
       ];
     }),
@@ -110,6 +116,22 @@ export function resolveSearchDestination(value: string, routes: SearchRoutes, sc
   } catch {
     return;
   }
+}
+
+/** The page that a component or a class belongs to. Many pages use a button, but one is about it, so it comes first. */
+export function ownResult(
+  query: string,
+  routes: SearchRoutes,
+  scope: SearchScope,
+): SearchResult | undefined {
+  const name = query.replace(/^"([^"]+)"$/, "$1").toLowerCase();
+  for (const [route, { title, category = "", about = "", names }] of Object.entries(routes)) {
+    const heading = names?.includes(name.replace(/^\./, "")) ? "All classes" : undefined;
+    if (!title || (!heading && title.toLowerCase() !== name)) continue;
+    const place = resolveSearchDestination(route + (heading ? "#all-classes" : ""), routes, scope);
+    if (place) return { ...place, title, category, excerpt: about, ...(heading && { heading }) };
+  }
+  return undefined;
 }
 
 export function toSearchResult(

@@ -60,7 +60,7 @@ See [registering documentation versions](CONTRIBUTING.md#register-an-approved-do
 
 `scripts/content-registry.mjs` defines the approved standalone guides. The preparation step discovers components from the
 pinned Core catalog and confirms their membership against the installed component manifest. Astro reads the resulting
-registry to generate articles, catalog links, navigation, breadcrumbs, and reading order. The API index uses build-time
+registry to generate articles, and catalog links. `src/lib/docs/map.ts` gives every article its place in the sidebar. The API index uses build-time
 package metadata and selected shipped TypeScript signatures. Existing class tables stay in their Core articles.
 
 ```sh
@@ -71,7 +71,7 @@ npm run content:validate
 ```
 
 Preparation reads the pinned commit from Git and checks the replacement before changing the snapshot. Build validation
-examines the rendered HTML for missing routes, anchors, and incorrect source or reading links. See the [source inventory](contracts/documentation-source-inventory.md)
+examines the rendered HTML for missing routes, anchors, and incorrect source links. See the [source inventory](contracts/documentation-source-inventory.md)
 and [contribution guide](CONTRIBUTING.md) to add a supported guide after approval.
 
 ## Changelog

@@ -80,18 +80,6 @@ function omitMaintainerSection(tree, path) {
   });
 }
 
-const languages = {
-  bash: "Shell",
-  sh: "Shell",
-  shell: "Shell",
-  css: "CSS",
-  html: "HTML",
-  js: "JavaScript",
-  javascript: "JavaScript",
-  ts: "TypeScript",
-  typescript: "TypeScript",
-};
-
 function addClass(node, name) {
   node.properties.className = [...(node.properties.className ?? []), name];
 }
@@ -131,18 +119,7 @@ export function abginMarkdown() {
           node.properties.ariaLabel = `${heading} code example ${++codeNumber}`;
           node.properties.tabIndex = 0;
         }
-        const language = languages[node.properties.dataLanguage];
-        if (!language) return element("div", { className: ["code-block"] }, [node]);
-
-        const label = element("span", { className: ["code-label"], dir: "ltr" }, [
-          { type: "text", value: language },
-        ]);
-        return element("figure", { className: ["code-block"] }, [
-          element("figcaption", { className: ["code-caption"], dataPagefindIgnore: "all" }, [
-            label,
-          ]),
-          node,
-        ]);
+        return element("div", { className: ["code-block"] }, [node]);
       }
       if (node.type === "element" && node.tagName === "table") {
         addClass(node, "table");

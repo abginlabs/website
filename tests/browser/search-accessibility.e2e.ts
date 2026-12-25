@@ -3,8 +3,6 @@ import { expect, test, type Page, type TestInfo } from "@playwright/test";
 
 const wcagTags = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const triggerSelector = "#documentation-search-trigger";
-// On phones search moves out of the app bar to the button beside the tab bar.
-const phoneTriggerSelector = "#site-tabbar [data-search-open]";
 const dialogSelector = "[data-documentation-search]";
 const routeManifest = "**/pagefind/routes.json";
 
@@ -28,6 +26,7 @@ async function audit(page: Page, info: TestInfo, target: string, state: string) 
 async function auditResultContrast(page: Page, info: TestInfo, state: string) {
   const ratios = await page
     .locator("[data-search-results] a")
+    .filter({ has: page.locator("mark") })
     .first()
     .evaluate((link) => {
       const surface = link.closest(".search-content")!;
@@ -99,37 +98,37 @@ test("search trigger and initial, loading, results and empty states pass WCAG ax
       await releaseManifest;
       await route.continue();
     });
-    await auditPage.goto("/docs/?theme=light&appearance=standard");
+    await auditPage.goto("/docs/");
     const trigger = auditPage.locator(triggerSelector);
     await expect(trigger).toBeVisible();
-    await audit(auditPage, info, triggerSelector, "desktop-light-standard-trigger");
+    await audit(auditPage, info, triggerSelector, "desktop-light-trigger");
     await trigger.click();
     const dialog = auditPage.locator(dialogSelector);
     const input = dialog.getByRole("searchbox", { name: "Search terms" });
     await expect(dialog.locator('[data-search-state="initial"]')).toBeVisible();
-    await audit(auditPage, info, dialogSelector, "desktop-light-standard-initial");
+    await audit(auditPage, info, dialogSelector, "desktop-light-initial");
 
     try {
       await input.fill("Button");
       await expect(dialog.locator('[data-search-state="loading"]')).toBeVisible();
-      await audit(auditPage, info, dialogSelector, "desktop-light-standard-loading");
+      await audit(auditPage, info, dialogSelector, "desktop-light-loading");
     } finally {
       resumeManifest();
     }
 
     const results = dialog.locator("[data-search-results] a");
     await expect(results.first()).toHaveAttribute("href", "/docs/components/button/");
-    await audit(auditPage, info, dialogSelector, "desktop-light-standard-results");
-    await auditResultContrast(auditPage, info, "desktop-light-standard-results");
+    await audit(auditPage, info, dialogSelector, "desktop-light-results");
+    await auditResultContrast(auditPage, info, "desktop-light-results");
     await input.fill("florpzmurk24719");
     await expect(dialog.locator('[data-search-state="empty"]')).toBeVisible();
-    await audit(auditPage, info, dialogSelector, "desktop-light-standard-empty");
+    await audit(auditPage, info, dialogSelector, "desktop-light-empty");
   } finally {
     await context.close();
   }
 });
 
-test("search results and recovery pass WCAG axe checks at a narrow dark CSS Glass viewport", async ({
+test("search results and recovery pass WCAG axe checks at a narrow dark viewport", async ({
   browser,
   baseURL,
 }, info) => {
@@ -141,29 +140,28 @@ test("search results and recovery pass WCAG axe checks at a narrow dark CSS Glas
     reducedMotion: "reduce",
   });
   try {
-    const url = "/docs/?theme=dark&appearance=glass";
+    const url = "/docs/";
     const auditPage = await context.newPage();
     await auditPage.goto(url);
-    await expect(auditPage.locator("html")).toHaveAttribute("data-style", "glass");
-    await auditPage.locator(phoneTriggerSelector).click();
+    await auditPage.locator(triggerSelector).click();
     const dialog = auditPage.locator(dialogSelector);
     await dialog.getByRole("searchbox", { name: "Search terms" }).fill("btn-primary");
     await expect(dialog.locator("[data-search-results] a").first()).toHaveAttribute(
       "href",
-      "/docs/components/button/#classes",
+      "/docs/components/button/#all-classes",
     );
-    await audit(auditPage, info, dialogSelector, "narrow-dark-css-glass-results");
-    await auditResultContrast(auditPage, info, "narrow-dark-css-glass-results");
+    await audit(auditPage, info, dialogSelector, "narrow-dark-results");
+    await auditResultContrast(auditPage, info, "narrow-dark-results");
     await auditPage.close();
 
     const recoveryPage = await context.newPage();
     await recoveryPage.route(routeManifest, (route) => route.abort());
     await recoveryPage.goto(url);
-    await recoveryPage.locator(phoneTriggerSelector).click();
+    await recoveryPage.locator(triggerSelector).click();
     const recoveryDialog = recoveryPage.locator(dialogSelector);
     await recoveryDialog.getByRole("searchbox", { name: "Search terms" }).fill("Button");
     await expect(recoveryDialog.locator('[data-search-state="failure"]')).toBeVisible();
-    await audit(recoveryPage, info, dialogSelector, "narrow-dark-css-glass-failure");
+    await audit(recoveryPage, info, dialogSelector, "narrow-dark-failure");
   } finally {
     await context.close();
   }

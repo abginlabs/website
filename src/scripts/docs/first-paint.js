@@ -1,0 +1,120 @@
+/* global customElements, document, HTMLElement, window */
+// Runs in the head, before anything is drawn: light or dark for the page, and the chosen style and theme for the
+// components on it. `<docs-stage>` is where a component stands; it puts on the chosen look the moment it appears, so a
+// page never shows one look first and another one after.
+(() => {
+  const root = document.documentElement;
+  const files = JSON.parse(document.currentScript.dataset.files);
+  const pageKey = "abgin.website.preferences";
+  const lookKey = "abgin.docs.look";
+  const first = { style: "standard", theme: "abgineh" };
+
+  function read(key) {
+    try {
+      return JSON.parse(localStorage.getItem(key) || "null") || {};
+    } catch {
+      // Storage can be blocked, or hold something else. The page then starts as it is.
+      return {};
+    }
+  }
+  function saved() {
+    const { style, theme } = read(lookKey);
+    return {
+      style: Object.hasOwn(files.styles, style) ? style : first.style,
+      theme: Object.hasOwn(files.themes, theme) ? theme : first.theme,
+    };
+  }
+
+  const loading = new Map();
+  function load(kind, name) {
+    const href = files[kind][name];
+    if (!href) return Promise.resolve();
+    if (!loading.has(href)) {
+      const link = document.createElement("link");
+      link.rel = "stylesheet";
+      link.href = href;
+      link.setAttribute("blocking", "render");
+      loading.set(
+        href,
+        new Promise((resolve, reject) => {
+          link.onload = () => resolve();
+          link.onerror = () => {
+            loading.delete(href);
+            link.remove();
+            reject(new Error("The look " + name + " could not be loaded."));
+          };
+        }),
+      );
+      document.head.append(link);
+    }
+    return loading.get(href);
+  }
+
+  let look = saved();
+  function dress(stage) {
+    const mode = root.dataset.theme;
+    stage.dataset.style = stage.dataset.as || look.style;
+    if (look.theme === first.theme) stage.dataset.theme = mode;
+    else stage.dataset.theme = mode === "auto" ? look.theme : look.theme + "-" + mode;
+  }
+  function dressAll() {
+    root.dataset.lookStyle = look.style;
+    root.dataset.lookTheme = look.theme;
+    for (const stage of document.querySelectorAll("docs-stage")) dress(stage);
+    root.dispatchEvent(new CustomEvent("docs:look"));
+  }
+
+  let turn = 0;
+  async function wear(next) {
+    const mine = ++turn;
+    await Promise.all([load("styles", next.style), load("themes", next.theme)]);
+    if (mine !== turn) return;
+    look = next;
+    dressAll();
+  }
+
+  window.abginDocs = {
+    get look() {
+      return look;
+    },
+    /** Changes the components, once the files of the new look are here. */
+    async choose(change) {
+      const next = { ...look, ...change };
+      await wear(next);
+      try {
+        localStorage.setItem(lookKey, JSON.stringify(next));
+      } catch {
+        // The choice still holds for this page.
+      }
+    },
+    /** Light, dark, or `auto` for the device's own, for the page and everything on it. */
+    setMode(mode) {
+      root.dataset.theme = mode;
+      dressAll();
+    },
+    /** Reads the saved choices again, after another tab changed them. */
+    restore() {
+      const { theme } = read(pageKey);
+      root.dataset.theme = theme === "light" || theme === "dark" ? theme : "auto";
+      return wear(saved());
+    },
+    /** Fetches every style ahead, for the pictures in the menu. */
+    prepare: () =>
+      Promise.allSettled(Object.keys(files.styles).map((name) => load("styles", name))),
+  };
+
+  const { theme } = read(pageKey);
+  if (theme === "light" || theme === "dark") root.dataset.theme = theme;
+  root.dataset.lookStyle = look.style;
+  root.dataset.lookTheme = look.theme;
+  wear(look).catch(() => wear(first));
+
+  customElements.define(
+    "docs-stage",
+    class extends HTMLElement {
+      connectedCallback() {
+        dress(this);
+      }
+    },
+  );
+})();

@@ -13,6 +13,7 @@ import {
 import {
   excerptParts,
   normalizeSearchQuery,
+  ownResult,
   pagefindQuery,
   searchFilters,
   toSearchResult,
@@ -162,10 +163,11 @@ export async function mountSearchDialog(
       const batch = active.matches.slice(active.offset, active.offset + searchBatchSize);
       const documents = await withinSearchTime(Promise.all(batch.map((match) => match.data())));
       if (!current(active.request)) return;
-      active.offset += batch.length;
       const results = documents.map((data) =>
         toSearchResult(data, active.query, active.routes, active.scope),
       );
+      if (!active.offset) results.unshift(ownResult(active.query, active.routes, active.scope));
+      active.offset += batch.length;
       for (const result of uniqueSearchResults(results, active.seen))
         list.append(renderResult(result));
 

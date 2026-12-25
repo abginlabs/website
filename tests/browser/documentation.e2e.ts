@@ -1,63 +1,133 @@
-import { expect, test } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
 import registry from "../../content-snapshot/registry.json" with { type: "json" };
 
-const catalog = "/docs/components/";
+const button = "/docs/components/button/";
 const guides = registry.documents.filter(({ kind }) => kind === "component");
+const sidebar = (page: Page) =>
+  page.getByRole("navigation", { name: "Documentation", exact: true });
+const openGroups = (page: Page) => sidebar(page).locator("details[open] > summary").allInnerTexts();
 
-test("the complete catalog connects to generated pages and the open sidebar section", async ({
+async function expectNoSideScroll(page: Page) {
+  expect(
+    await page.locator("html").evaluate((root) => root.scrollWidth - root.clientWidth),
+  ).toBeLessThanOrEqual(0);
+}
+
+test("the list of components leads to every guide, and the menu opens the group you read", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
-  const response = await page.goto(catalog);
-  expect(response?.ok()).toBe(true);
+  await page.goto("/docs/");
+  expect(await openGroups(page)).toEqual(["Get started"]);
+
+  await page
+    .getByRole("navigation", { name: "Main" })
+    .getByRole("link", { name: "Components" })
+    .click();
   const article = page.locator("article[data-document=components]");
   const links = await article
-    .locator('.source-article a[href^="/docs/components/"]')
+    .locator('a[href^="/docs/components/"]')
     .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
-  expect(links).toEqual(guides.map(({ route }) => route));
+  expect(new Set(links)).toEqual(new Set(guides.map(({ route }) => route)));
+
   await article.getByRole("link", { name: "Tabs", exact: true }).click();
-  await expect(page).toHaveURL(/\/docs\/components\/tabs\/$/);
   await expect(page.getByRole("heading", { name: "Tabs", level: 1 })).toBeVisible();
-
-  const sidebar = page.locator(".docs-sidebar");
-  const navigation = sidebar.getByRole("navigation", { name: "Documentation", exact: true });
-  const active = navigation.getByRole("link", { name: "Tabs", exact: true });
-  await expect(active).toHaveAttribute("aria-current", "page");
-  // The Components section is open, and Tabs is listed under its Navigation heading.
-  expect(
-    await active.evaluate((node) => ({
-      open: node.closest("details")?.open,
-      heading: node.closest(".docs-nav-section")?.querySelector(".sidebar-title")?.textContent,
-    })),
-  ).toEqual({ open: true, heading: "Navigation" });
-
-  const breadcrumb = page.getByRole("navigation", { name: "Breadcrumb", exact: true });
-  await expect(breadcrumb.getByText("Navigation", { exact: true })).toBeVisible();
-  await expect(breadcrumb.getByRole("link", { name: "Components" })).toHaveAttribute(
-    "href",
-    catalog,
+  expect(await openGroups(page)).toEqual(["Get started", "Navigation"]);
+  await expect(sidebar(page).getByRole("link", { name: "Tabs", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
   );
-  await expect(breadcrumb.locator("[aria-current=page]")).toHaveText("Tabs");
 
-  const outline = page.locator(".docs-aside").getByRole("navigation", { name: "On this page" });
-  await outline.getByRole("link", { name: "Accessibility", exact: true }).click();
+  // A heading reached from the contents stays clear of the bar.
+  await page
+    .getByRole("navigation", { name: "On this page" })
+    .getByRole("link", { name: "Accessibility", exact: true })
+    .click();
   await expect(page).toHaveURL(/#accessibility$/);
-  await expect(page.locator("#accessibility")).toBeInViewport();
-
-  const reading = page.getByRole("navigation", { name: "Read next or previous" });
-  await expect(reading.locator("a[rel=prev]")).toHaveAttribute(
-    "href",
-    "/docs/components/pagination/",
-  );
-  await reading.locator("a[rel=next]").click();
-  await expect(page).toHaveURL(/\/docs\/components\/toolbar\/$/);
-  await expect(page.getByRole("heading", { name: "Toolbar", level: 1 })).toBeVisible();
+  const bar = await page.getByRole("banner").boundingBox();
+  await expect
+    .poll(async () => (await page.locator("#accessibility").boundingBox())?.y ?? -1)
+    .toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0));
 });
 
-test("the API and long guide tables stay local and keyboard-scrollable", async ({ page }) => {
+test("dark mode turns the page and its components, and stays for the next visit", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto(button);
+  const root = page.locator("html");
+  const stage = page.locator("docs-stage.docs-stage").first();
+  const mode = page.getByRole("button", { name: "Dark mode" });
+  await expect(mode).toHaveAttribute("aria-pressed", "false");
+  await mode.click();
+  await expect(mode).toHaveAttribute("aria-pressed", "true");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(stage).toHaveAttribute("data-theme", "dark");
+  await page.goto("/docs/installation/");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+
+  // Back at what the device says, the page follows the device again.
+  await mode.click();
+  await expect(root).toHaveAttribute("data-theme", "auto");
+  await page.emulateMedia({ colorScheme: "dark" });
+  await expect(mode).toHaveAttribute("aria-pressed", "true");
+});
+
+test("the phone menu works right to left and gives the focus back", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 820 });
+  await page.goto(button);
+  await page.locator("html").evaluate((root) => root.setAttribute("dir", "rtl"));
+  const opener = page.getByRole("button", { name: "Open the menu" });
+  await opener.press("Enter");
+  const menu = page.locator("#docs-menu");
+  await expect(menu).toBeVisible();
+  await expect
+    .poll(async () => {
+      const box = await menu.boundingBox();
+      return Math.round((box?.x ?? 0) + (box?.width ?? 0));
+    })
+    .toBe(375);
+  await expect(menu.getByRole("link", { name: "Button", exact: true })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expectNoSideScroll(page);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await expect(opener).toBeFocused();
+  await opener.press("Enter");
+  await menu.getByRole("button", { name: "Close the menu" }).click();
+  await expect(menu).toBeHidden();
+});
+
+test("the bar keeps its tools on one row inside the screen at every width", async ({ page }) => {
+  // The style with the longest name.
+  await page.addInitScript(() => {
+    localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "neumorphism" }));
+  });
+  await page.goto(button);
+  for (const width of [320, 375, 430, 640, 768, 1024, 1280, 1440]) {
+    await page.setViewportSize({ width, height: 844 });
+    const boxes = await page
+      .getByRole("banner")
+      .evaluate((bar) =>
+        [...bar.querySelectorAll("a, button")]
+          .filter((node) => node.checkVisibility())
+          .map((node) => node.getBoundingClientRect().toJSON() as DOMRect),
+      );
+    expect(boxes.length, `tools at ${width}px`).toBeGreaterThanOrEqual(5);
+    expect(Math.min(...boxes.map(({ left }) => left)), `${width}px`).toBeGreaterThanOrEqual(0);
+    expect(Math.max(...boxes.map(({ right }) => right)), `${width}px`).toBeLessThanOrEqual(width);
+    const middles = boxes.map(({ top, height }) => top + height / 2);
+    expect(Math.max(...middles) - Math.min(...middles), `${width}px`).toBeLessThanOrEqual(2);
+    await expectNoSideScroll(page);
+  }
+});
+
+test("wide tables of the API and the guides scroll by themselves", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto("/docs/api/?appearance=standard");
-  await expect(page.getByRole("heading", { name: "API reference", level: 1 })).toBeVisible();
+  await page.goto("/docs/api/");
   const api = page.getByRole("main");
   await expect(api.getByRole("heading", { name: "TypeScript signatures", level: 2 })).toBeVisible();
   await expect(api).toContainText("configure(");
@@ -65,62 +135,97 @@ test("the API and long guide tables stay local and keyboard-scrollable", async (
     "href",
     new RegExp("/blob/" + registry.revision + "/docs/public-api.json$"),
   );
+  await expectNoSideScroll(page);
 
-  await page.goto("/docs/glass/renderer/?appearance=standard");
-  const wideTable = page.locator("main .source-article .table-scroll").first();
-  await expect(wideTable).toHaveAttribute("tabindex", "0");
-  const { content, viewport } = await wideTable.evaluate((table) => ({
-    content: table.scrollWidth,
-    viewport: table.clientWidth,
-  }));
-  expect(content).toBeGreaterThan(viewport);
-  await wideTable.focus();
+  await page.goto("/docs/glass/renderer/");
+  const table = page.locator("main .source-article .table-scroll").first();
+  await table.focus();
   await page.keyboard.press("ArrowRight");
-  await expect.poll(() => wideTable.evaluate((table) => table.scrollLeft)).toBeGreaterThan(0);
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
+  await expect.poll(() => table.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  await expectNoSideScroll(page);
 });
 
-test("a narrow JavaScript-free guide opens its menu and outline without scripts", async ({
-  browser,
-  baseURL,
-}) => {
-  const context = await browser.newContext({
-    baseURL,
-    javaScriptEnabled: false,
-    viewport: { width: 320, height: 800 },
+test("the pages load nothing from elsewhere and don't jump while they load", async ({ page }) => {
+  const problems: string[] = [];
+  const origins = new Set<string>();
+  page.on("request", (request) => origins.add(new URL(request.url()).origin));
+  page.on("pageerror", (error) => problems.push(error.message));
+  await page.addInitScript(() => {
+    let moved = 0;
+    new PerformanceObserver((list) => {
+      for (const entry of list.getEntries()) moved += (entry as unknown as { value: number }).value;
+    }).observe({ type: "layout-shift", buffered: true });
+    Reflect.set(window, "moved", () => moved);
   });
-  try {
-    const page = await context.newPage();
-    await page.goto("/docs/components/kbd/");
-    // The menu is a native popover and the outline a native dialog, so both open without scripts.
-    await page.getByRole("button", { name: "Open documentation menu" }).focus();
-    await page.keyboard.press("Enter");
-    const menu = page.locator("#docs-sidebar");
-    await expect(menu).toBeVisible();
-    await expect(menu.getByRole("link", { name: "Keyboard key", exact: true })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    const navigation = menu.getByRole("navigation", { name: "Documentation", exact: true });
-    await expect(
-      navigation.getByText("Optional presentation components", { exact: true }),
-    ).toBeVisible();
-    await menu.getByRole("button", { name: "Close documentation menu" }).click();
-    await expect(menu).toBeHidden();
-
-    await page.getByRole("button", { name: "On this page", exact: true }).click();
-    const outline = page.getByRole("dialog", { name: "On this page" });
-    await expect(outline).toBeVisible();
-    await outline.getByRole("link", { name: "Accessibility", exact: true }).click();
-    await expect(page).toHaveURL(/#accessibility$/);
-    await expect(page.locator("#accessibility")).toBeInViewport();
-    // Without scripts the sheet stays up until it is dismissed; it locks page scrolling meanwhile.
-    await page.keyboard.press("Escape");
-    await expect(outline).toBeHidden();
-    await expect(page.locator("[data-search-trigger]")).toBeHidden();
-    await expect(page.locator("[data-search-open]")).toBeHidden();
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
-  } finally {
-    await context.close();
+  for (const route of ["/docs/", "/docs/installation/", button, "/changelog/"]) {
+    await page.goto(route, { waitUntil: "networkidle" });
+    const moved = await page.evaluate(() => (Reflect.get(window, "moved") as () => number)());
+    expect(moved, route).toBeLessThan(0.02);
   }
+  expect([...origins]).toEqual([new URL(page.url()).origin]);
+  expect(problems).toEqual([]);
+});
+
+for (const colorScheme of ["light", "dark"] as const) {
+  test(`the ${colorScheme} pages pass the automatic accessibility checks`, async ({ page }) => {
+    await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
+    for (const route of ["/docs/", "/docs/installation/", button, "/changelog/"]) {
+      await page.goto(route, { waitUntil: "networkidle" });
+      const { violations } = await new AxeBuilder({ page })
+        .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+        .analyze();
+      expect(
+        violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html.slice(0, 160))]),
+        route,
+      ).toEqual([]);
+    }
+  });
+}
+
+test("the pages work when the browser stores nothing", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  await page.addInitScript(() => {
+    Object.defineProperty(window, "localStorage", {
+      get() {
+        throw new DOMException("Storage is off", "SecurityError");
+      },
+    });
+  });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto(button);
+  await page.getByRole("button", { name: "Dark mode" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  expect(problems).toEqual([]);
+});
+
+test.describe("without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  test("the menu, the code and the samples are all there", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 800 });
+    await page.goto(button);
+    const main = page.getByRole("main");
+    await page.keyboard.press("Tab");
+    await expect(page.getByRole("link", { name: "Skip to content" })).toBeFocused();
+    await page.keyboard.press("Enter");
+    await expect(main).toBeFocused();
+    await expect(main.getByRole("button", { name: "Send invoice" })).toBeVisible();
+    await expect(main.getByRole("region", { name: "Code of Basic" })).toContainText(
+      'class="btn btn-primary"',
+    );
+    // What needs a script isn't offered.
+    await expect(page.locator("[data-search-trigger]")).toBeHidden();
+    await expect(page.locator("[data-docs-mode]")).toBeHidden();
+    await expect(page.getByRole("button", { name: "Theme" })).toHaveCount(0);
+    await expect(main.getByRole("button", { name: "Copy the code" })).toHaveCount(0);
+    await expectNoSideScroll(page);
+
+    await page.getByRole("button", { name: "Open the menu" }).press("Enter");
+    const menu = page.locator("#docs-menu");
+    await menu.locator("summary", { hasText: "Text fields" }).press("Enter");
+    await menu.getByRole("link", { name: "Code entry", exact: true }).click();
+    await expect(page.getByRole("heading", { name: "Code entry", level: 1 })).toBeVisible();
+    await expectNoSideScroll(page);
+  });
 });

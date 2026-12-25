@@ -1,0 +1,25 @@
+---
+import { copiedCode, shownCode } from "../../lib/docs/sample";
+import Icon from "../site/Icon.astro";
+
+interface Props {
+  code: string;
+  /** What the code is, for people who can't see it: “Code of Sizes”. */
+  label: string;
+}
+
+const { code, label } = Astro.props;
+---
+
+<div class="docs-code" dir="ltr">
+  <pre tabindex="0" role="region" aria-label={label}><code set:html={shownCode(code)} /></pre>
+  <button
+    class="docs-tool docs-copy"
+    type="button"
+    aria-label="Copy the code"
+    data-docs-copy={copiedCode(code)}
+  >
+    <Icon name="copy" />
+    <Icon name="check" strokeWidth={2.4} />
+  </button>
+</div>

@@ -1,27 +1,41 @@
 ---
+// The first page: what Abgin is, one piece of a page to try, and where to go next.
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { liveMarkup } from "../../lib/docs/sample";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
-import { topic } from "../../lib/topics";
 import Icon from "../site/Icon.astro";
-import Logo from "../site/Logo.astro";
+import CodeCard from "./CodeCard.astro";
+import Stage from "./Stage.astro";
 
 interface Props {
   versionId: string;
 }
 const { versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
-const { overview } = documentation;
-const topics = documentation.getIndexLinks();
-const installation = documentation.entries.find(({ id }) => id === "installation")?.route;
-const start =
-  installation && installation + (context.configuredRoot === "." ? "#choose-a-package" : "");
-const version = versions.find(({ selected }) => selected);
-// Three places to begin, when the documentation has them.
-const starters = ["Installation", "Components", "Glass and rendering"]
-  .map((title) => topics.find((link) => link.title === title))
-  .filter((link) => link !== undefined);
-const components = topics.find(({ title }) => title === "Components")?.route;
+const { overview, entries } = documentation;
+
+const sample = {
+  title: "One page, endless styles",
+  code: `<div class="[[card]]">
+  <div class="[[card-body]]">
+    <p class="[[card-title]]">Invoice 2048</p>
+    <p>Sent to Mahtab Studio. Due on Friday.</p>
+    <div class="[[card-actions]]">
+      <button class="[[btn btn-primary]]">Remind</button>
+      <button class="[[btn btn-ghost]]">Open</button>
+    </div>
+  </div>
+</div>`,
+};
+const next = [
+  ["installation", "Installation", "Add Abgin to a page or an app."],
+  ["components", "Components", "Find the piece you need."],
+  ["styles", "Styles and themes", "Choose what your page is made of."],
+].flatMap(([id, title, text]) => {
+  const route = entries.find((entry) => entry.id === id)?.route;
+  return route ? [{ title, text, route }] : [];
+});
 ---
 
 <DocsLayout
@@ -29,78 +43,38 @@ const components = topics.find(({ title }) => title === "Components")?.route;
   description={overview.description}
   {documentation}
   {versions}
-  pageClass="docs-home-page"
+  looks
 >
-  <div class="docs-home" {...searchMetadata(overview.title, overview.category, context.id)}>
-    <header class="docs-home-hero">
-      <p class="docs-home-eyebrow">
-        <Logo />
-        Abgin {version?.label ?? context.lock.frameworkVersion}
+  <article
+    class="docs-guide"
+    data-guide
+    {...searchMetadata(overview.title, overview.category, context.id)}
+  >
+    <header data-pagefind-body>
+      <h1>Abgin</h1>
+      <p class="docs-lead">
+        A free and open source UI kit. Write plain HTML with a few class names, then choose a style
+        and a theme for the whole page.
       </p>
-      <h1 class="page-title" data-pagefind-body>
-        Documentation
-      </h1>
-      <p class="docs-home-lede" data-pagefind-body>
-        Build with Abgin's components, tokens, and Glass materials. Start with the distribution that
-        fits your project.
-      </p>
-      {(start || components) && (
-        <div class="site-actions">
-          {start && (
-            <a class="site-button site-button-primary" href={start}>
-              Getting started
-              <Icon name="arrow-right" />
-            </a>
-          )}
-          {components && (
-            <a class="site-button site-button-soft" href={components}>
-              Browse components
-            </a>
-          )}
-        </div>
-      )}
     </header>
-    {starters.length > 0 && (
-      <section aria-labelledby="docs-start">
-        <h2 class="site-heading" id="docs-start">
-          Start here
-        </h2>
-        <ul class="docs-tiles">
-          {starters.map(({ title, route, description }) => (
-            <li>
-              <a class:list={["docs-tile", "tint-" + topic(title).tint]} href={route}>
-                <span class="symbol-tile">
-                  <Icon name={topic(title).icon} strokeWidth={1.8} />
-                </span>
-                <span class="docs-tile-title">{title}</span>
-                <span class="docs-tile-text">{description}</span>
-                <Icon name="arrow-right" class="docs-tile-arrow" />
-              </a>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
-    <section aria-labelledby="docs-guides">
-      <h2 class="site-heading" id="docs-guides">
-        All topics
-      </h2>
-      <ul class="list docs-topics" data-pagefind-body data-pagefind-weight="0.25">
-        {topics.map(({ title, route, description }) => (
-          <li>
-            <a class:list={["list-item", "tint-" + topic(title).tint]} href={route}>
-              <span class="list-leading">
-                <Icon name={topic(title).icon} strokeWidth={1.8} />
-              </span>
-              <span class="list-content">
-                <span class="list-title">{title}</span>
-                <span class="list-subtitle">{description}</span>
-              </span>
-              <span class="list-chevron" aria-hidden="true"></span>
-            </a>
-          </li>
-        ))}
-      </ul>
+    <section class="docs-sample" aria-labelledby="try">
+      <div data-pagefind-body>
+        <h2 id="try">Try it</h2>
+        <p>Change the style and the theme in the bar above. The code stays the same.</p>
+      </div>
+      <Stage html={liveMarkup(sample)} />
+      <CodeCard code={sample.code} label={"Code of " + sample.title} />
     </section>
-  </div>
+    <ul class="docs-next">
+      {next.map(({ title, text, route }) => (
+        <li>
+          <a href={route}>
+            <strong>{title}</strong>
+            <span>{text}</span>
+            <Icon name="arrow-right" strokeWidth={2} />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </article>
 </DocsLayout>

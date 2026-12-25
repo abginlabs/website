@@ -3,12 +3,13 @@ import type { GetStaticPaths } from "astro";
 import { createReferenceMetadata } from "../../../scripts/reference-metadata.mjs";
 import ComponentMetadata from "../../components/docs/ComponentMetadata.astro";
 import DocumentationApi from "../../components/docs/DocumentationApi.astro";
-import DocumentationButton from "../../components/docs/DocumentationButton.astro";
 import DocumentationCategory from "../../components/docs/DocumentationCategory.astro";
 import DocumentationHome from "../../components/docs/DocumentationHome.astro";
+import GuidePage from "../../components/docs/GuidePage.astro";
 import MarkdownPage from "../../layouts/MarkdownPage.astro";
 import { documentationPage, documentationVersions } from "../../lib/documentation-context";
 import type { DocumentationEntry, DocumentationIndex } from "../../lib/documentation";
+import { guideFor } from "../../samples";
 
 export const getStaticPaths = (() =>
   documentationVersions.contexts.flatMap((context) => {
@@ -34,6 +35,8 @@ interface Props {
 const { entry, section, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
 const componentId = entry?.componentId;
+// The samples are written for the newest version; an older one keeps its own page.
+const guide = entry && context.configuredRoot === "." ? guideFor(entry.id) : undefined;
 const reference =
   componentId && createReferenceMetadata(context).getComponentReference(componentId);
 const referenceHeadings = [{ text: "Reference details", slug: "component-reference" }];
@@ -57,8 +60,8 @@ const referenceHeadings = [{ text: "Reference details", slug: "component-referen
       </p>
     </div>
   </MarkdownPage>
-) : entry?.id === "button" && context.configuredRoot === "." ? (
-  <DocumentationButton {versionId} />
+) : entry && guide ? (
+  <GuidePage {entry} {guide} {versionId} />
 ) : entry && componentId && reference ? (
   <MarkdownPage entryId={entry.id} {versionId} {referenceHeadings}>
     <ComponentMetadata {componentId} {reference} slot="reference" />

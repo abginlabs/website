@@ -49,7 +49,7 @@ function readPage(bytes, route, file, document) {
   const assets = [];
   let title = "";
   let description = "";
-  let breadcrumbCount = 0;
+  let sampleCount = 0;
   let mainCount = 0;
   elementsIn(fromHtml(bytes.toString("utf8")), (el, ancestors) => {
     const { id, href, name, content, dataDocument, ariaLabel, rel } = el.properties;
@@ -60,7 +60,8 @@ function readPage(bytes, route, file, document) {
     if (el.tagName === "title") title = textIn(el).trim();
     if (el.tagName === "meta" && name === "description") description = content ?? "";
     if (el.tagName === "main") mainCount++;
-    if (el.tagName === "nav" && el.properties.className?.includes("breadcrumbs")) breadcrumbCount++;
+    if (el.tagName === "docs-stage" && el.properties.className?.includes("docs-stage"))
+      sampleCount++;
     if (/^h[1-6]$/.test(el.tagName) && ancestors.some(({ tagName }) => tagName === "main")) {
       headings.push({ depth: Number(el.tagName[1]), id: id ?? null, text: textIn(el).trim() });
     }
@@ -89,7 +90,6 @@ function readPage(bytes, route, file, document) {
       label: textIn(el).trim(),
       navigation:
         ancestors.findLast(({ tagName }) => tagName === "nav")?.properties.ariaLabel ?? null,
-      relations: Array.isArray(rel) ? rel : [],
       accessibleName: typeof ariaLabel === "string" ? ariaLabel : undefined,
     });
   });
@@ -99,7 +99,7 @@ function readPage(bytes, route, file, document) {
     title,
     description,
     mainCount,
-    breadcrumbCount,
+    sampleCount,
     bytes: bytes.length,
     ids,
     duplicates: [...duplicates],
@@ -129,22 +129,6 @@ function resolveBuiltTarget(href, route, origin) {
   }
 }
 
-function readingSequence(documents, indexes, namespace) {
-  const precedingIndexes = new Map(
-    indexes
-      .filter(({ route }) => route !== namespace)
-      .map(({ category, route }) => [category, route]),
-  );
-  return [...documents]
-    .sort((a, b) => a.order - b.order)
-    .filter(({ kind }) => kind !== "changelog")
-    .flatMap(({ category, route }) => {
-      const index = precedingIndexes.get(category);
-      precedingIndexes.delete(category);
-      return index ? [index, route] : [route];
-    });
-}
-
 export function inspectSite(
   dist,
   registered,
@@ -161,7 +145,6 @@ export function inspectSite(
   const documentsByRoute = new Map(documents.map((record) => [record.route, record]));
   const docsOwners = new Map();
   const exampleOwners = new Map();
-  const sequences = new Map();
   for (const context of contexts) {
     const mappedIndexes = indexes.map((index) => ({
       ...index,
@@ -170,10 +153,6 @@ export function inspectSite(
     for (const { route } of [...mappedIndexes, ...context.documents])
       docsOwners.set(route, context);
     for (const route of context.examplePages?.values() ?? []) exampleOwners.set(route, context);
-    sequences.set(
-      context,
-      readingSequence(context.documents, mappedIndexes, context.docsNamespace),
-    );
   }
   const pages = new Map();
   for (const entry of readdirSync(folder, { recursive: true, withFileTypes: true })) {
@@ -233,11 +212,10 @@ export function inspectSite(
     } = page;
     const owner = docsOwners.get(route) ?? exampleOwners.get(route);
     const context = owner ?? primary;
-    const { lock, examples, exampleNamespace, docsNamespace } = context;
+    const { lock, examples, exampleNamespace } = context;
     const repositories = (route === "/changelog/" ? contexts : [context]).map(({ lock }) =>
       sourceLinkRepository(lock),
     );
-    const sequence = sequences.get(context);
     if (route.startsWith("/docs/") && !expected.has(route))
       recordError(route, "Unexpected documentation page");
     if (route.startsWith("/examples/") && !expectedExamplePages.has(route)) {
@@ -268,29 +246,9 @@ export function inspectSite(
     }
     if (expected.has(route)) {
       useTitle(titles, page.title, route, context, "page title");
-      if (route !== docsNamespace && page.breadcrumbCount !== 1)
-        recordError(route, "Expected one breadcrumb");
       useTitle(descriptions, page.description, route, context, "page description");
       if (page.mainCount !== 1 || headings.filter(({ depth }) => depth === 1).length !== 1) {
         recordError(route, "Expected one main landmark and one main level-one heading");
-      }
-    }
-    const position = sequence.indexOf(route);
-    const reading = [
-      { relation: "prev", target: position > 0 ? sequence[position - 1] : undefined },
-      { relation: "next", target: position >= 0 ? sequence[position + 1] : undefined },
-    ];
-    for (const { relation, target } of reading) {
-      const candidates = anchors.filter(({ relations }) => relations.includes(relation));
-      if (
-        (target && (candidates.length !== 1 || candidates[0].href !== target)) ||
-        (!target && candidates.length > 0)
-      ) {
-        recordError(
-          route,
-          `Expected ${relation} destination ${target ?? "(none)"}`,
-          candidates[0]?.href,
-        );
       }
     }
     for (const id of duplicates) recordError(route, `Duplicate element ID ${id}`);
@@ -310,7 +268,8 @@ export function inspectSite(
         if (!heading.id || !ids.has(heading.id))
           recordError(route, `Heading has no anchor: ${heading.text}`);
       }
-      if (examples && document.componentId) {
+      // A component page shows samples of its own, or else the verified example of the component.
+      if (examples && document.componentId && page.sampleCount === 0) {
         const associations = examples.examples.flatMap(({ page, components }) => {
           const entry = components[document.componentId];
           return entry
@@ -327,7 +286,7 @@ export function inspectSite(
         }
       }
     }
-    for (const { href, relations, navigation } of anchors) {
+    for (const { href, navigation } of anchors) {
       const target = resolveBuiltTarget(href, route, origin);
       if (target.error) recordError(route, target.error, href);
       else if (target.external) {
@@ -384,9 +343,6 @@ export function inspectSite(
           if (destination && !destination.ids.has(target.fragment))
             recordError(route, "Internal anchor does not exist", href);
         }
-        if (relations.some((rel) => rel === "prev" || rel === "next") && target.route === route) {
-          recordError(route, "Reading navigation links to itself", href);
-        }
       }
     }
   }
@@ -418,11 +374,8 @@ export function inspectSite(
             componentId: page.document.componentId,
           }
         : {}),
-      breadcrumbs: page.breadcrumbCount,
+      samples: page.sampleCount,
       headings: page.headings,
-      reading: page.anchors.filter(
-        ({ relations }) => relations.includes("prev") || relations.includes("next"),
-      ),
     }));
   return {
     routeManifest: {

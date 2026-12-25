@@ -1,100 +1,65 @@
-@import "@abgin/css/components/accordion.css";
-@import "@abgin/css/components/tabs.css";
-@import "@abgin/styles/glass/tabs.css";
-
+/* The older examples: a preview in a frame of its own, with its files in tabs. */
 .canonical-example {
   min-inline-size: 0;
-  margin-block: 2rem;
+  margin-block: var(--ab-gap-page);
 }
-
 .canonical-example [hidden] {
   display: none;
 }
-
-.canonical-example-heading {
-  margin-block-end: 0.9rem;
+/* Without scripts there are no tabs, and every file is shown. With them only the first one is, from the start. */
+@media (scripting: none) {
+  .canonical-example :is(.tabs-list, [data-canonical-preview]) {
+    display: none;
+  }
 }
-
+@media (scripting: enabled) {
+  .canonical-example .tabs:not([data-ready]) > .tabs-panel ~ .tabs-panel {
+    display: none;
+  }
+}
 .canonical-example-heading h2 {
-  margin: 0;
-  color: var(--site-ink);
-  font-size: clamp(1.3rem, 3vi, 1.65rem);
-  line-height: 1.2;
+  margin-block: 0;
 }
-
 .canonical-example-heading p {
-  margin: 0.45rem 0 0;
-  color: var(--site-muted);
+  color: var(--docs-quiet);
 }
-
+.canonical-example-heading,
+.canonical-example .tabs-list {
+  margin-block-end: var(--ab-gap-group);
+}
 .canonical-preview {
-  --ab-card-bg: var(--site-paper);
-  --ab-card-border: var(--site-rule);
-
   overflow: clip;
+  border: 1px solid var(--docs-line);
+  border-radius: 0.875rem;
 }
-
 .canonical-preview iframe {
   display: block;
   inline-size: 100%;
   max-inline-size: 100%;
   border: 0;
 }
-
 .canonical-preview iframe:focus-visible {
   outline-offset: calc(-1 * var(--ab-focus-width));
 }
-
-.canonical-example-full,
-.canonical-example-setup {
-  margin-block: 0.65rem 0;
-}
-
 .canonical-example .canonical-source-code {
   max-block-size: min(60vh, 30rem);
-  color: light-dark(
-    var(--shiki-light, var(--ab-color-base-content)),
-    var(--shiki-dark, var(--ab-color-base-content))
-  );
-  background-color: light-dark(
-    var(--shiki-light-bg, var(--ab-color-base-100)),
-    var(--shiki-dark-bg, var(--ab-color-base-100))
-  );
 }
-
-.canonical-example .canonical-source-code span {
-  color: light-dark(var(--shiki-light, inherit), var(--shiki-dark, inherit));
+.canonical-example-full,
+.canonical-source-actions,
+.canonical-example-setup {
+  margin-block-start: var(--ab-gap-group);
 }
-
 .canonical-source-actions,
 .canonical-copy {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.45rem 0.75rem;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
 }
-
-.canonical-source-actions {
-  margin-block-start: 0.6rem;
-}
-
-.canonical-copy p {
-  margin: 0;
-}
-
 .canonical-source-actions .link {
   overflow-wrap: anywhere;
 }
-
 .canonical-example-setup ul {
-  margin-block: 0;
-  padding-inline-start: 1.25rem;
-}
-
-@media (forced-colors: active) {
-  .canonical-example .canonical-source-code,
-  .canonical-example .canonical-source-code span {
-    color: CanvasText;
-    background-color: Canvas;
-  }
+  padding-inline-start: var(--ab-gap-group);
+  list-style: disc;
 }

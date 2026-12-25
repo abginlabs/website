@@ -1,0 +1,70 @@
+---
+import Icon from "../../site/Icon.astro";
+import Logo from "../../site/Logo.astro";
+import LookMenus from "./LookMenus.astro";
+
+interface Props {
+  componentsPath: string;
+  looks: boolean;
+}
+
+const { componentsPath, looks } = Astro.props;
+const path = Astro.url.pathname.replace(/\/?$/, "/");
+const links = [
+  [componentsPath, "Components"],
+  ["/changelog/", "Changelog"],
+] as const;
+const repository = "https://github.com/abginlabs/abgin";
+const current = (href: string) =>
+  path === href ? "page" : path.startsWith(href) ? "location" : undefined;
+---
+
+<header class="docs-bar">
+  <button
+    class="docs-tool docs-menu-button"
+    type="button"
+    popovertarget="docs-menu"
+    aria-label="Open the menu"
+  >
+    <Icon name="menu" />
+  </button>
+  <a class="docs-brand" href="/" aria-label="Abgin, home">
+    <Logo />
+    <span>Abgin</span>
+  </a>
+  <nav class="docs-links" aria-label="Main">
+    {links.map(([href, title]) => (
+      <a {href} aria-current={current(href)}>
+        {title}
+      </a>
+    ))}
+  </nav>
+  <button
+    class="docs-find"
+    id="documentation-search-trigger"
+    type="button"
+    aria-haspopup="dialog"
+    aria-controls="site-search"
+    aria-keyshortcuts="Control+K Meta+K"
+    data-search-trigger
+    hidden
+  >
+    <Icon name="search" />
+    <span>
+      Search<span class="docs-hidden"> documentation</span>
+    </span>
+    <kbd data-search-shortcut aria-hidden="true">
+      Ctrl K
+    </kbd>
+  </button>
+  <div class="docs-tools">
+    {looks && <LookMenus />}
+    <button class="docs-tool docs-mode" type="button" aria-label="Dark mode" data-docs-mode>
+      <Icon name="moon" />
+      <Icon name="sun-rays" />
+    </button>
+    <a class="docs-tool docs-github" href={repository} aria-label="Abgin on GitHub">
+      <Icon name="github" />
+    </a>
+  </div>
+</header>

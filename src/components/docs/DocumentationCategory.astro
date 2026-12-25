@@ -1,12 +1,9 @@
 ---
 import DocsLayout from "../../layouts/DocsLayout.astro";
-import DocumentationBreadcrumbs from "./DocumentationBreadcrumbs.astro";
-import DocumentationReadingLinks from "./DocumentationReadingLinks.astro";
-import Icon from "../site/Icon.astro";
-import { topic } from "../../lib/topics";
 import type { DocumentationVersionChoice } from "../../../scripts/documentation-routes.mjs";
 import type { DocumentationIndex, DocumentationModel } from "../../lib/documentation";
 import { searchMetadata } from "../../lib/search-metadata";
+import Icon from "../site/Icon.astro";
 
 interface Props {
   section: DocumentationIndex;
@@ -22,37 +19,24 @@ if (!version) throw new Error("Missing selected documentation context for " + se
 
 <DocsLayout title={section.title} description={section.description} {documentation} {versions}>
   <article
-    class="docs-article"
+    class="docs-guide"
     data-category={section.category}
     {...searchMetadata(section.title, section.category, version.id)}
   >
-    <DocumentationBreadcrumbs {documentation} />
-    <header class="docs-category-head">
-      <span
-        class:list={["symbol-tile", "docs-category-symbol", "tint-" + topic(section.title).tint]}
-      >
-        <Icon name={topic(section.title).icon} strokeWidth={1.8} />
-      </span>
-      <h1 class="page-title" data-pagefind-body>
-        {section.title}
-      </h1>
-      <p class="page-lede" data-pagefind-body>
-        {section.description}
-      </p>
+    <header data-pagefind-body>
+      <h1>{section.title}</h1>
+      <p class="docs-lead">{section.description}</p>
     </header>
-    <ul class="list docs-topics docs-articles" data-pagefind-body data-pagefind-weight="0.25">
+    <ul class="docs-next" data-pagefind-body data-pagefind-weight="0.25">
       {articles.map(({ title, route, description }) => (
         <li>
-          <a class="list-item" href={route}>
-            <span class="list-content">
-              <span class="list-title">{title}</span>
-              <span class="list-subtitle">{description}</span>
-            </span>
-            <span class="list-chevron" aria-hidden="true"></span>
+          <a href={route}>
+            <strong>{title}</strong>
+            <span>{description}</span>
+            <Icon name="arrow-right" strokeWidth={2} />
           </a>
         </li>
       ))}
     </ul>
-    <DocumentationReadingLinks {documentation} />
   </article>
 </DocsLayout>

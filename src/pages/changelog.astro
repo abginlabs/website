@@ -1,33 +1,20 @@
 ---
 import { readChangelog } from "../../scripts/changelog.mjs";
 import { isRehearsalSourceReference } from "../../scripts/content-links.mjs";
-import DocumentationBreadcrumbs from "../components/docs/DocumentationBreadcrumbs.astro";
-import Icon, { type IconName } from "../components/site/Icon.astro";
 import DocsLayout from "../layouts/DocsLayout.astro";
-import { presentChangelog, releaseStatusLabel, type ChangeKind } from "../lib/changelog-view";
+import { presentChangelog, releaseStatusLabel } from "../lib/changelog-view";
 import { documentationPage, documentationVersions } from "../lib/documentation-context";
 import { searchMetadata } from "../lib/search-metadata";
+import "../styles/docs/reading.css";
 import "../styles/changelog.css";
 
 const { title, titleId, outline, html, source } = await readChangelog(documentationVersions);
 const primary = documentationVersions.default;
-const current = documentationVersions.changelog ?? primary;
 const changelogEntry = primary.documents.find(({ kind }) => kind === "changelog");
 if (!changelogEntry) throw new Error("Missing registered Changelog.");
 const { documentation, versions } = documentationPage(primary.id, Astro.url.pathname);
-const currentStatus: string = current.status;
-const status = currentStatus.charAt(0).toUpperCase() + currentStatus.slice(1);
 
 const { intro, releases } = presentChangelog(html);
-const symbols: Record<ChangeKind, { icon: IconName; tint: string }> = {
-  new: { icon: "sparkles", tint: "green" },
-  improved: { icon: "wrench", tint: "blue" },
-  fixed: { icon: "bug", tint: "orange" },
-  removed: { icon: "close", tint: "red" },
-};
-// The newest release with sorted changes, summed up at the top.
-const latest = releases.find(({ groups }) => groups);
-const latestTitle = latest?.heading.replace(/<[^>]*>/g, "").trim();
 ---
 
 <DocsLayout
@@ -36,51 +23,19 @@ const latestTitle = latest?.heading.replace(/<[^>]*>/g, "").trim();
   toc={outline}
   {documentation}
   {versions}
-  pageClass="changelog-page"
 >
   <article
-    class="docs-article changelog-article"
+    class="docs-article"
     data-document="changelog"
     {...searchMetadata(title, changelogEntry.category)}
   >
-    <DocumentationBreadcrumbs {documentation} />
-    <header class="changelog-head">
-      <div class="changelog-current">
-        <span class="changelog-version">Abgin {current.lock.frameworkVersion}</span>
-        <span class="changelog-status">{status}</span>
-      </div>
-      <h1 class="page-title" id={titleId} data-pagefind-body>
-        {title}
-      </h1>
-      <p class="page-lede changelog-deck">Framework changes and release notes for Abgin.</p>
-    </header>
-    {latest?.groups && (
-      <section class="changelog-summary" aria-label={"At a glance: " + latestTitle}>
-        <p class="changelog-summary-title">
-          {latest.status === "unreleased" ? "Coming next" : latestTitle}
-        </p>
-        <ul class="changelog-summary-tiles">
-          {latest.groups.map(({ kind, label, entries }) => (
-            <li class:list={["changelog-summary-tile", "tint-" + symbols[kind].tint]}>
-              <span class="symbol-tile">
-                <Icon name={symbols[kind].icon} strokeWidth={1.8} />
-              </span>
-              <span class="changelog-summary-count">{entries.length}</span>
-              <span class="changelog-summary-label">{label}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
-    )}
+    <h1 class="page-title" id={titleId} data-pagefind-body>
+      {title}
+    </h1>
     <div class="prose prose-reading source-article changelog-copy" data-pagefind-body>
       {intro.trim() && <Fragment set:html={intro} />}
       {releases.map((release) => (
-        <section
-          aria-labelledby={release.id}
-          class="changelog-section"
-          data-release-status={release.status}
-        >
-          <span class="changelog-node" aria-hidden="true"></span>
+        <section aria-labelledby={release.id} data-release-status={release.status}>
           <div class="changelog-release-head">
             <Fragment set:html={release.heading} />
             {releaseStatusLabel(release.status) && (
@@ -90,30 +45,24 @@ const latestTitle = latest?.heading.replace(/<[^>]*>/g, "").trim();
           {release.links && <Fragment set:html={release.links} />}
           {release.before.trim() && <Fragment set:html={release.before} />}
           {release.groups?.map(({ kind, label, entries }) => (
-            <div class:list={["changelog-group", "tint-" + symbols[kind].tint]}>
-              <h3 class="changelog-group-title" id={release.id + "-" + kind}>
-                <span class="symbol-tile">
-                  <Icon name={symbols[kind].icon} strokeWidth={1.8} />
-                </span>
-                {label}
-                <span class="changelog-group-count">{entries.length}</span>
-              </h3>
+            <>
+              <h3 id={release.id + "-" + kind}>{label}</h3>
               <ul class="changelog-items">
                 {entries.map((entry) => (
                   <li set:html={entry} />
                 ))}
               </ul>
-            </div>
+            </>
           ))}
           {release.after.trim() && <Fragment set:html={release.after} />}
         </section>
       ))}
     </div>
     <p class="source-note">
-      <a class="link" href={source.href}>
+      <a href={source.href}>
         {isRehearsalSourceReference(source.href)
           ? "Rehearsal source reference"
-          : "View the source in Core"}
+          : "The source of this page, on GitHub"}
       </a>
     </p>
   </article>

@@ -7,6 +7,7 @@ import {
 import {
   excerptParts,
   normalizeSearchQuery,
+  ownResult,
   pagefindQuery,
   readSearchRoutes,
   resolveSearchDestination,
@@ -130,6 +131,35 @@ describe("search result validation", () => {
     expect(
       toSearchResult({ ...sample, url: olderButton }, "classes", routes, current),
     ).toBeUndefined();
+  });
+
+  it("puts the page of a component first, for its name and for its classes", () => {
+    const own = readSearchRoutes({
+      routes: {
+        [button]: {
+          kind: "documentation",
+          context: current.context,
+          anchors: ["all-classes"],
+          title: "Button",
+          category: "Components",
+          about: "Starts an action.",
+          names: ["btn", "btn-primary"],
+        },
+      },
+    });
+    const page = { route: button, title: "Button", category: "Components" };
+    const excerpt = "Starts an action.";
+    expect(ownResult("button", own, current)).toEqual({ ...page, href: button, excerpt });
+    for (const query of ["btn-primary", ".btn-primary", '"btn-primary"'])
+      expect(ownResult(query, own, current)).toEqual({
+        ...page,
+        href: button + "#all-classes",
+        heading: "All classes",
+        excerpt,
+      });
+    expect(ownResult("butt", own, current)).toBeUndefined();
+    expect(ownResult("button", own, older)).toBeUndefined();
+    expect(ownResult("button", own, releases)).toBeUndefined();
   });
 
   it("deduplicates article rows across result batches", () => {

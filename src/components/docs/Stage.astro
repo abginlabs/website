@@ -1,0 +1,16 @@
+---
+// Where a sample stands. It wears the style and theme of the top bar, and only it does: the page around it stays as it
+// is. The photo is there for Glass, and is fetched only then.
+interface Props {
+  html: string;
+}
+
+const { html } = Astro.props;
+---
+
+<docs-stage class="docs-stage" data-quality="balanced">
+  <div class="background background-cover docs-scene">
+    <img class="background-media" data-stage-photo data-backdrop-source alt="" hidden />
+    <div class="background-content docs-pieces" set:html={html} />
+  </div>
+</docs-stage>

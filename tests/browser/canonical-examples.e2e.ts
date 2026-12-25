@@ -9,26 +9,6 @@ const live = Object.hasOwn(
   "examples/documentation/examples.json",
 );
 
-test("the Button guide preserves its Website example and only renders pinned canonical examples", async ({
-  page,
-}) => {
-  await page.goto("/docs/components/button/?appearance=standard");
-  await expect(page.getByRole("heading", { name: "Try Button" })).toBeVisible();
-  const section = page.locator("#example-reading-button");
-  if (!live) {
-    await expect(section).toHaveCount(0);
-    return;
-  }
-  await section.scrollIntoViewIfNeeded();
-  await expect(
-    section.frameLocator("iframe[data-canonical-preview]").locator("[data-example-focus=button]"),
-  ).toBeVisible();
-  await expect(section.getByRole("tab", { name: "Preview" })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
-});
-
 test.describe("canonical examples with an active documentation pin", () => {
   test.skip(
     !live,
@@ -42,13 +22,12 @@ test.describe("canonical examples with an active documentation pin", () => {
     const cases = [
       { guide: "alert", document: "feedback", neighbor: "#progress" },
       { guide: "badge", document: "reading", neighbor: "#accordion" },
-      { guide: "button", document: "reading", neighbor: "#release-card-title" },
       { guide: "divider", document: "reading", neighbor: "#release-card" },
       { guide: "kbd", document: "code", neighbor: "#code" },
       { guide: "link", document: "reading", neighbor: "#release-card" },
     ];
     for (const { guide, document, neighbor } of cases) {
-      await page.goto(`/docs/components/${guide}/?appearance=standard`);
+      await page.goto(`/docs/components/${guide}/`);
       const example = page.locator(`#example-${document}-${guide}`);
       const iframe = example.locator("iframe[data-canonical-preview]");
       await iframe.scrollIntoViewIfNeeded();
@@ -84,7 +63,7 @@ test.describe("canonical examples with an active documentation pin", () => {
         },
       });
     });
-    await page.goto("/docs/components/table/?appearance=standard");
+    await page.goto("/docs/components/table/");
     const example = page.locator("#example-data-entry-table");
     const preview = example.getByRole("tab", { name: "Preview" });
     await preview.press("ArrowRight");
@@ -114,7 +93,7 @@ test.describe("canonical examples with an active documentation pin", () => {
     page,
   }) => {
     await page.setViewportSize({ width: 390, height: 840 });
-    await page.goto("/docs/components/field/?appearance=standard");
+    await page.goto("/docs/components/field/");
     const example = page.locator("#example-data-entry-field");
     await example.scrollIntoViewIfNeeded();
     const frame = example.frameLocator("iframe[data-canonical-preview]");
@@ -128,7 +107,7 @@ test.describe("canonical examples with an active documentation pin", () => {
     await expect(input).not.toHaveAttribute("aria-invalid", "true");
     await frame.getByRole("button", { name: "Request review" }).click();
     await expect(frame.locator("#form-status")).toContainText("recorded");
-    const row = frame.getByRole("row").filter({ hasText: "Release summary" });
+    const row = frame.getByRole("row", { name: "Select release summary" });
     await row.getByRole("checkbox").press("Space");
     await expect(row).toHaveAttribute("aria-selected", "true");
     await expect(page).toHaveURL(/\/docs\/components\/field\//);
@@ -138,7 +117,7 @@ test.describe("canonical examples with an active documentation pin", () => {
   test("native pagination navigates within its preview and follows the parent appearance", async ({
     page,
   }) => {
-    await page.goto("/docs/components/pagination/?appearance=standard");
+    await page.goto("/docs/components/pagination/");
     const example = page.locator("#example-navigation-pagination");
     await example.scrollIntoViewIfNeeded();
     const frame = example.frameLocator("iframe[data-canonical-preview]");

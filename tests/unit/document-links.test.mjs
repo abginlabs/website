@@ -106,8 +106,7 @@ describe("static output validation", () => {
         join(folder, "docs/installation/index.html"),
         base(
           "Install",
-          `<nav class="breadcrumbs" aria-label="Breadcrumb"><a href="/docs/">Documentation</a></nav>
-          <article data-document="installation">
+          `<article data-document="installation">
             <h2 id="theme">Theme</h2>${duplicateId ? '<p id="theme">Duplicate</p>' : ""}
             <p class="source-note"><a href="${pinnedCoreUrl(lock, record.sourcePath)}">Source</a></p>
             <pre><code>&lt;a href="/misspelled/"&gt;Example&lt;/a&gt;</code></pre>

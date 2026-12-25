@@ -3,11 +3,10 @@ import { getEntry, render } from "astro:content";
 import { articleIntroMarker } from "../../scripts/content-markdown.mjs";
 import { isRehearsalSourceReference, pinnedCoreUrl } from "../../scripts/content-links.mjs";
 import CanonicalExample from "../components/docs/CanonicalExample.astro";
-import DocumentationBreadcrumbs from "../components/docs/DocumentationBreadcrumbs.astro";
-import DocumentationReadingLinks from "../components/docs/DocumentationReadingLinks.astro";
 import { canonicalExamplesFor } from "../lib/canonical-examples";
 import { documentationPage } from "../lib/documentation-context";
 import { searchMetadata } from "../lib/search-metadata";
+import "../styles/docs/reading.css";
 import DocsLayout from "./DocsLayout.astro";
 
 interface OutlineHeading {
@@ -63,7 +62,6 @@ const toc = splitArticle
     data-document={entryId}
     {...searchMetadata(entry.data.title, entry.data.category, context.id)}
   >
-    <DocumentationBreadcrumbs {documentation} />
     {splitArticle ? (
       <>
         <div class="prose prose-reading source-article article-lead" data-pagefind-body>
@@ -94,12 +92,11 @@ const toc = splitArticle
     )}
     <slot name="reference" />
     <p class="source-note">
-      <a class="link" href={sourceUrl}>
+      <a href={sourceUrl}>
         {isRehearsalSourceReference(sourceUrl)
           ? "Rehearsal source reference"
-          : "View the source in Core"}
+          : "The source of this page, on GitHub"}
       </a>
     </p>
-    <DocumentationReadingLinks {documentation} />
   </article>
 </DocsLayout>

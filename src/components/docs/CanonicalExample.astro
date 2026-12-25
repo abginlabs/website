@@ -33,22 +33,21 @@ const {
 } = Astro.props;
 const titleId = id + "-title";
 const previewId = id + "-preview";
-type Syntax = "html" | "css" | "typescript" | "javascript" | "json" | "sh" | "plaintext";
-const formats = new Map<string, readonly [Syntax, string]>([
-  ["html", ["html", "HTML"]],
-  ["css", ["css", "CSS"]],
-  ["ts", ["typescript", "TypeScript"]],
-  ["typescript", ["typescript", "TypeScript"]],
-  ["js", ["javascript", "JavaScript"]],
-  ["javascript", ["javascript", "JavaScript"]],
-  ["json", ["json", "JSON"]],
-  ["sh", ["sh", "Shell"]],
+const formats = new Map([
+  ["html", "HTML"],
+  ["css", "CSS"],
+  ["ts", "TypeScript"],
+  ["typescript", "TypeScript"],
+  ["js", "JavaScript"],
+  ["javascript", "JavaScript"],
+  ["json", "JSON"],
+  ["sh", "Shell"],
 ]);
-const filesWithIds = files.map((file, index) => {
-  const [syntax, label] =
-    formats.get(file.language.toLowerCase()) ?? (["plaintext", "Text"] as const);
-  return { ...file, syntax, label, panelId: id + "-file-" + (index + 1) };
-});
+const filesWithIds = files.map((file, index) => ({
+  ...file,
+  label: formats.get(file.language.toLowerCase()) ?? "Text",
+  panelId: id + "-file-" + (index + 1),
+}));
 const defaultFile = previewUrl ? undefined : filesWithIds[0];
 ---
 
@@ -58,7 +57,12 @@ const defaultFile = previewUrl ? undefined : filesWithIds[0];
     {description && <p>{description}</p>}
   </header>
   <div class="tabs tabs-soft tabs-sm" data-canonical-tabs>
-    <div class="tabs-list" role="tablist" aria-labelledby={titleId} hidden>
+    <div
+      class="tabs-list"
+      role="tablist"
+      aria-labelledby={titleId}
+      hidden={Number(Boolean(previewUrl)) + files.length < 2}
+    >
       {previewUrl && (
         <button
           id={previewId + "-tab"}
@@ -94,7 +98,6 @@ const defaultFile = previewUrl ? undefined : filesWithIds[0];
             {height}
             loading="lazy"
             tabindex="-1"
-            hidden
           />
           <noscript>
             <iframe src={previewUrl} title={title + " preview"} {height} loading="lazy" />
@@ -109,7 +112,7 @@ const defaultFile = previewUrl ? undefined : filesWithIds[0];
         )}
       </div>
     )}
-    {filesWithIds.map(({ name, source, sourceUrl, syntax, label, panelId }) => (
+    {filesWithIds.map(({ name, source, sourceUrl, label, panelId }) => (
       <div class="tabs-panel" id={panelId} data-canonical-panel>
         <figure class="code-block">
           <figcaption class="code-caption" id={panelId + "-caption"}>
@@ -118,7 +121,7 @@ const defaultFile = previewUrl ? undefined : filesWithIds[0];
               {label}
             </span>
           </figcaption>
-          <SourceCode {source} {syntax} labelledBy={panelId + "-caption"} />
+          <SourceCode {source} labelledBy={panelId + "-caption"} />
         </figure>
         <div class="canonical-source-actions">
           <div class="canonical-copy" data-canonical-copy hidden>
@@ -145,7 +148,7 @@ const defaultFile = previewUrl ? undefined : filesWithIds[0];
           >
             {isRehearsalSourceReference(sourceUrl)
               ? "Rehearsal source reference"
-              : "View source in Core"}
+              : "Source on GitHub"}
           </a>
         </div>
       </div>

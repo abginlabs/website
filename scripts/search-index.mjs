@@ -51,10 +51,15 @@ function inspectSearchMarkup(content) {
   const searchBodies = [];
   const metadata = [];
   const anchors = [];
+  let about;
+  let names;
   function visit(node, inBody = false) {
     if (node.type === "element") {
-      const { id, dataPagefindFilter } = node.properties;
+      const { id, dataPagefindFilter, dataSearchNames } = node.properties;
       if (dataPagefindFilter !== undefined) metadata.push(node.properties);
+      if (typeof dataSearchNames === "string") names = dataSearchNames.split(" ");
+      if (node.tagName === "meta" && node.properties.name === "description")
+        about = node.properties.content;
       if (Object.hasOwn(node.properties, "dataPagefindBody")) {
         searchBodies.push(visibleText(node).trim());
         inBody = true;
@@ -65,7 +70,7 @@ function inspectSearchMarkup(content) {
     for (const child of node.children ?? []) visit(child, inBody);
   }
   visit(fromHtml(content));
-  return { searchBodies, metadata, anchors };
+  return { searchBodies, metadata, anchors, about, names };
 }
 
 export function collectSearchPages(dist, routeManifest) {
@@ -77,7 +82,7 @@ export function collectSearchPages(dist, routeManifest) {
   for (const row of routeManifest.routes) {
     const { route } = row;
     const content = readFileSync(join(dist, row.file), "utf8");
-    const { searchBodies, metadata, anchors } = inspectSearchMarkup(content);
+    const { searchBodies, metadata, anchors, about, names } = inspectSearchMarkup(content);
     if (row.kind === "website") {
       if (searchBodies.length || metadata.length) {
         throw new Error(`Unexpected search markup on excluded route ${route}.`);
@@ -122,7 +127,11 @@ export function collectSearchPages(dist, routeManifest) {
     if (anchors.some((anchor) => !verifiedHeadings.has(anchor))) {
       throw new Error(`Unverified search heading on ${route}.`);
     }
-    pages.push({ route, content, metadata: { context, kind, title, category, anchors } });
+    pages.push({
+      route,
+      content,
+      metadata: { context, kind, title, category, about, names, anchors },
+    });
   }
   if (!pages.length || pages.filter(({ metadata }) => metadata.kind === "changelog").length !== 1) {
     throw new Error("The search index requires verified documentation and one Changelog route.");

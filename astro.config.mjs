@@ -96,8 +96,7 @@ export default defineConfig({
     },
   ],
   markdown: {
-    syntaxHighlight: "shiki",
-    shikiConfig: { theme: "github-dark-high-contrast" },
+    syntaxHighlight: false,
     processor: unified({
       smartypants: false,
       remarkPlugins: [coreLinks],

@@ -61,11 +61,7 @@ for (const example of document.querySelectorAll<HTMLElement>("[data-canonical-ta
   for (const actions of example.querySelectorAll<HTMLElement>("[data-canonical-copy]"))
     actions.hidden = false;
   const frame = example.querySelector<HTMLIFrameElement>("[data-canonical-preview]");
-  if (frame) {
-    frame.hidden = false;
-    lazy.observe(frame);
-  }
-  list.hidden = list.childElementCount < 2;
+  if (frame) lazy.observe(frame);
   if (!list.hidden) {
     for (const panel of example.querySelectorAll<HTMLElement>("[data-canonical-panel]")) {
       panel.setAttribute("role", "tabpanel");
@@ -74,6 +70,7 @@ for (const example of document.querySelectorAll<HTMLElement>("[data-canonical-ta
     tabs.mount(example);
     scope.onDispose(() => tabs.unmount(example));
   }
+  example.dataset["ready"] = "";
 }
 
 window.addEventListener(

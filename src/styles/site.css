@@ -2,44 +2,30 @@
 @import "@abgin/css/tokens.css";
 @import "@abgin/css/base.css";
 @import "@abgin/css/background.css";
-@import "@abgin/css/prose.css";
-@import "@abgin/css/components/shell.css";
-@import "@abgin/css/components/sidebar.css";
 @import "@abgin/css/components/appbar.css";
 @import "@abgin/css/components/tabbar.css";
-@import "@abgin/css/components/sheet.css";
-@import "@abgin/css/components/list.css";
 @import "@abgin/css/components/segmented.css";
 @import "@abgin/css/components/icon.css";
 @import "@abgin/css/components/menu.css";
-@import "@abgin/css/components/breadcrumbs.css";
 @import "@abgin/css/components/button.css";
 @import "@abgin/css/components/link.css";
 @import "@abgin/css/components/card.css";
 @import "@abgin/css/components/badge.css";
 @import "@abgin/css/components/alert.css";
-@import "@abgin/css/components/code.css";
 @import "@abgin/css/components/kbd.css";
-@import "@abgin/css/components/table.css";
-@import "@abgin/css/components/select.css";
 @import "@abgin/css/components/popover.css";
-/* The Glass rendering sample in component guides is a navbar. */
-@import "@abgin/css/components/navbar.css";
 @import "@abgin/styles/glass/base.css";
 @import "@abgin/styles/glass/vivid.css";
-@import "@abgin/styles/glass/sidebar.css";
 @import "@abgin/styles/glass/appbar.css";
 @import "@abgin/styles/glass/tabbar.css";
-@import "@abgin/styles/glass/sheet.css";
 @import "@abgin/styles/glass/segmented.css";
 @import "@abgin/styles/glass/card.css";
 @import "@abgin/styles/glass/button.css";
 @import "@abgin/styles/glass/popover.css";
-@import "@abgin/styles/glass/navbar.css";
 
 /* ---------------------------------------------------------------------------------------------------------------
-   Tokens. The site is drawn over the estuary artwork: teal water and pale salt by day, deep sea by night. The paper
-   is the solid page the docs are read on; everything that floats over the artwork is glass.
+   Tokens. These pages are drawn over the estuary artwork: teal water and pale salt by day, deep sea by night.
+   Everything that floats over it is glass. The documentation has its own plain page, in `styles/docs`.
    --------------------------------------------------------------------------------------------------------------- */
 
 :root {
@@ -76,16 +62,8 @@
     ui-monospace, "SF Mono", "Cascadia Code", "JetBrains Mono", Menlo, Consolas, monospace;
   --site-spring: cubic-bezier(0.32, 0.72, 0, 1);
 
-  /* iOS system tints for symbol tiles. */
-  --tint-gray: oklch(56% 0.02 250);
-  --tint-orange: oklch(72% 0.17 55);
-  --tint-pink: oklch(65% 0.2 10);
-  --tint-blue: oklch(62% 0.18 252);
+  /* The tint of the symbol tile. */
   --tint-teal: oklch(68% 0.11 200);
-  --tint-green: oklch(68% 0.16 150);
-  --tint-indigo: oklch(55% 0.19 275);
-  --tint-purple: oklch(60% 0.2 305);
-  --tint-red: oklch(63% 0.21 25);
 
   --ab-font-sans: var(--site-font);
   --ab-font-mono: var(--site-mono);
@@ -212,11 +190,7 @@
   padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
 }
 
-.site-appbar-docs {
-  padding-inline: 0;
-}
-
-/* Over the artwork the edge stays clear; it appears on the docs once the paper scrolls under the bar. */
+/* Over the artwork the edge stays clear. */
 .site-appbar-site::before {
   display: none;
 }
@@ -229,11 +203,6 @@
 .site-tabbar :focus-visible {
   outline: 2px solid var(--site-accent);
   outline-offset: 2px;
-}
-
-.site-appbar-title {
-  font-family: var(--site-font-display);
-  font-weight: 650;
 }
 
 .site-sections {
@@ -277,11 +246,6 @@
   margin-inline-start: 0.25rem;
   font-size: 0.75rem;
   opacity: 0.7;
-}
-
-.site-menu-button,
-.site-outline-button {
-  display: none;
 }
 
 .appearance-toggle .appearance-icon-dark {
@@ -342,256 +306,11 @@
   line-height: 1.4;
 }
 
-/* ---------------------------------------------------------------------------------------------------------------
-   Documentation shell: a floating glass sidebar, the paper, and an outline panel.
-   --------------------------------------------------------------------------------------------------------------- */
-
-.docs-shell {
-  --ab-shell-aside-width: 15rem;
-}
-
-.docs-sidebar {
-  --ab-sidebar-width: 17.5rem;
-  --ab-sidebar-radius: 1.75rem;
-  --ab-sidebar-inset: 0.75rem;
-  --ab-sidebar-current-bg: var(--site-accent-soft);
-
-  gap: 0.25rem;
-}
-
-.docs-sidebar-header {
-  margin-block-end: 0.25rem;
-  padding-inline: 0.375rem;
-}
-
-.docs-sidebar-close {
-  display: none;
-  margin-inline-start: auto;
-}
-
-.docs-sidebar:popover-open .docs-sidebar-close {
-  display: inline-flex;
-}
-
-.docs-sidebar .docs-version {
-  margin: 0 0.5rem 0.5rem;
-  font-size: 0.8125rem;
-}
-
-.docs-nav .sidebar-item {
-  font-size: 0.9375rem;
-  font-weight: 500;
-}
-
-.docs-nav .sidebar-item > .icon {
-  --ab-icon-size: 1.25rem;
-}
-
-.docs-nav .sidebar-item[aria-current="page"] {
-  font-weight: 650;
-}
-
-.docs-nav .sidebar-item > [class*="tint-"] {
-  color: var(--site-tint);
-}
-
-.docs-nav .sidebar-title {
-  margin-block-start: 0.75rem;
-}
-
-.tint-gray {
-  --site-tint: var(--tint-gray);
-}
-.tint-orange {
-  --site-tint: var(--tint-orange);
-}
-.tint-pink {
-  --site-tint: var(--tint-pink);
-}
-.tint-blue {
-  --site-tint: var(--tint-blue);
-}
 .tint-teal {
   --site-tint: var(--tint-teal);
 }
-.tint-green {
-  --site-tint: var(--tint-green);
-}
-.tint-indigo {
-  --site-tint: var(--tint-indigo);
-}
-.tint-purple {
-  --site-tint: var(--tint-purple);
-}
-.tint-red {
-  --site-tint: var(--tint-red);
-}
 
-.docs-column {
-  container: docs-column / inline-size;
-  display: flex;
-  flex-direction: column;
-}
-
-/* The bar over the content column makes room as the column narrows: first the search loses its label, then the
-   section capsule leaves (the sidebar lists the same places). */
-@container docs-column (inline-size < 50rem) {
-  .site-appbar-docs .search-trigger-label {
-    position: absolute;
-    inline-size: 1px;
-    block-size: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-
-  .site-appbar-docs .search-trigger-key {
-    display: none;
-  }
-}
-
-@container docs-column (inline-size < 33rem) {
-  .site-appbar-docs .site-sections {
-    display: none;
-  }
-}
-
-.docs-paper {
-  flex: 1 0 auto;
-  box-sizing: border-box;
-  min-inline-size: 0;
-  margin-block-end: var(--ab-shell-gap);
-  padding: clamp(1.75rem, 4.5cqi, 3.5rem) clamp(1.25rem, 5cqi, 4.5rem) clamp(2.5rem, 6cqi, 5rem);
-  border-radius: var(--site-radius-paper);
-  corner-shape: superellipse(1.4);
-  background-color: var(--site-paper);
-  box-shadow: var(--site-paper-shadow);
-  color: var(--site-ink);
-}
-
-.docs-paper:focus {
-  outline: none;
-}
-
-.docs-paper > * {
-  max-inline-size: 48rem;
-  margin-inline: auto;
-}
-
-.docs-aside {
-  --ab-sidebar-width: var(--ab-shell-aside-width);
-  --ab-sidebar-radius: 1.5rem;
-  --ab-sidebar-inset: 0.75rem;
-
-  gap: 0.25rem;
-  inline-size: var(--ab-shell-aside-width);
-  margin-block-start: calc(var(--ab-shell-gap) + 4.25rem);
-}
-
-.docs-outline-title {
-  margin: 0.25rem 0.625rem 0.375rem;
-  color: var(--site-muted);
-  font-size: 0.75rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-}
-
-.docs-outline-list {
-  display: grid;
-  gap: 0.0625rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.docs-outline-list .docs-outline-link {
-  position: relative;
-  display: block;
-  padding: 0.4375rem 0.625rem;
-  border-radius: 0.75rem;
-  color: color-mix(in oklab, currentcolor 78%, transparent);
-  font-size: 0.875rem;
-  line-height: 1.3;
-  text-decoration: none;
-  transition:
-    background-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.docs-outline-list .docs-outline-link:hover {
-  background-color: color-mix(in oklab, currentcolor 7%, transparent);
-  color: inherit;
-}
-
-.docs-outline-list .docs-outline-link[aria-current] {
-  background-color: var(--site-accent-soft);
-  color: inherit;
-  font-weight: 620;
-}
-
-.docs-outline-list .docs-outline-link[aria-current]::before {
-  content: "";
-  position: absolute;
-  inset-block: 0.5rem;
-  inset-inline-start: 0.1875rem;
-  inline-size: 0.1875rem;
-  border-radius: 1rem;
-  background-color: var(--site-accent);
-}
-
-.docs-back-to-top {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.375rem;
-  margin: 0.5rem 0.625rem 0.25rem;
-  color: color-mix(in oklab, currentcolor 70%, transparent);
-  font-size: 0.8125rem;
-  text-decoration: none;
-}
-
-.docs-back-to-top:hover {
-  color: inherit;
-}
-
-.docs-back-to-top .icon {
-  --ab-icon-size: 1rem;
-}
-
-/* The outline sheet on smaller screens. */
-.docs-outline-sheet {
-  --ab-sheet-size: 30rem;
-}
-
-.docs-outline-sheet-list {
-  --ab-list-bg: color-mix(in oklab, currentcolor 6%, transparent);
-}
-
-.docs-outline-sheet-list .list-item[aria-current] .list-title {
-  color: var(--site-accent);
-  font-weight: 650;
-}
-
-/* ---------------------------------------------------------------------------------------------------------------
-   Reading: the type on the paper.
-   --------------------------------------------------------------------------------------------------------------- */
-
-.docs-breadcrumbs {
-  margin-block-end: 1.25rem;
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-}
-
-.docs-breadcrumbs a {
-  color: inherit;
-}
-
-.docs-breadcrumbs a:hover {
-  color: var(--site-accent);
-}
-
-.page-title,
-.source-article > h1:first-child,
-.article-lead > h1:first-child {
+.page-title {
   margin-block: 0 1rem;
   font-family: var(--site-font-display);
   font-size: clamp(2.25rem, 1.6rem + 2.4cqi, 3.25rem);
@@ -601,397 +320,13 @@
   text-wrap: balance;
 }
 
-.source-article > h1:first-child + p,
-.article-lead > h1:first-child + p,
-.page-lede {
-  margin-block: 0 1.75rem;
-  color: var(--site-muted);
-  font-size: clamp(1.125rem, 1rem + 0.4cqi, 1.3125rem);
-  line-height: 1.5;
-  letter-spacing: -0.008em;
-  text-wrap: pretty;
-}
-
-.docs-article {
-  min-inline-size: 0;
-}
-
-.source-article,
-.button-reference {
-  --ab-prose-color: var(--site-ink);
-
-  max-inline-size: none;
-  min-inline-size: 0;
-  color: var(--site-ink);
-  font-size: 1.0625rem;
-  line-height: 1.68;
-}
-
-.source-article p,
-.source-article li {
-  text-wrap: pretty;
-}
-
-.source-article :is(h2, h3, h4),
-.button-reference :is(h2, h3),
-.canonical-example-heading h2 {
-  font-family: var(--site-font-display);
-  color: var(--site-ink);
-  scroll-margin-block-start: 5.5rem;
-  text-wrap: balance;
-}
-
-.source-article h2,
-.button-reference h2,
-.canonical-example-heading h2 {
-  margin-block: 3rem 0.875rem;
-  font-size: clamp(1.5rem, 1.3rem + 0.8cqi, 1.875rem);
-  font-weight: 700;
-  line-height: 1.18;
-  letter-spacing: -0.022em;
-}
-
-.canonical-example-heading h2 {
-  margin-block-start: 0;
-}
-
-.source-article h3,
-.button-reference h3 {
-  margin-block: 2rem 0.5rem;
-  font-size: 1.25rem;
-  font-weight: 650;
-  line-height: 1.3;
-  letter-spacing: -0.014em;
-}
-
-.source-article a:not(.btn),
-.button-reference a:not(.btn),
-.source-note a,
-.canonical-example .link {
-  color: var(--site-accent);
-  font-weight: 500;
-  text-decoration-line: underline;
-  text-decoration-thickness: 1px;
-  text-decoration-color: color-mix(in oklab, var(--site-accent) 35%, transparent);
-  text-underline-offset: 0.22em;
-  transition: text-decoration-color 0.2s ease;
-}
-
-.source-article a:not(.btn):hover,
-.button-reference a:not(.btn):hover,
-.source-note a:hover {
-  text-decoration-color: currentcolor;
-}
-
-.source-article :not(pre) > code,
-.button-reference :not(pre) > code,
-.code-inline {
-  padding: 0.125em 0.375em;
-  border-radius: 0.4375rem;
-  background-color: var(--site-paper-2);
-  box-shadow: inset 0 0 0 0.5px var(--site-rule);
-  color: inherit;
-  font-family: var(--site-mono);
-  font-size: 0.84em;
-  font-weight: 500;
-}
-
-.source-article a code {
-  color: inherit;
-}
-
-.source-article pre,
-.code-block pre {
-  margin: 0;
-  padding: 1.125rem 1.25rem;
-  border-radius: 1.125rem;
-  corner-shape: superellipse(1.3);
-  box-shadow: inset 0 0 0 0.5px oklch(100% 0 0 / 0.08);
-  font-family: var(--site-mono);
-  font-size: 0.84375rem;
-  line-height: 1.65;
-  scrollbar-width: thin;
-}
-
-.source-article > pre,
-.source-article > .code-block,
-.source-article > :is(.table-scroll, .alert, blockquote) {
-  margin-block: 1.25rem 1.75rem;
-}
-
-.code-block {
-  margin-inline: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 1.125rem;
-  corner-shape: superellipse(1.3);
-  box-shadow: inset 0 0 0 1px var(--site-rule);
-}
-
-.code-block .code-caption {
-  border-block-end: 1px solid var(--site-rule);
-  background-color: var(--site-paper-2);
-  padding: 0.5rem 0.75rem 0.5rem 1.25rem;
-}
-
-.code-block pre {
-  border-radius: 0;
-}
-
-/* Code in the articles is one dark frame with its file name or language on top. */
-.source-article .code-block:not(:has(.canonical-source-code)) {
-  overflow: hidden;
-  border: 0;
-  border-radius: 1.125rem;
-  corner-shape: superellipse(1.3);
-  background-color: #0a0c10;
-  box-shadow:
-    inset 0 0 0 0.5px oklch(100% 0 0 / 0.1),
-    0 10px 30px -18px oklch(0% 0 0 / 0.5);
-  color-scheme: dark;
-}
-
-.source-article .code-block:not(:has(.canonical-source-code)) .code-caption {
-  margin: 0;
-  padding: 0.75rem 1.25rem 0;
-  border: 0;
-  background: none;
-  color: oklch(100% 0 0 / 0.55);
-}
-
-.source-article .code-block:not(:has(.canonical-source-code)) .code-label {
-  background-color: oklch(100% 0 0 / 0.08);
-  color: oklch(100% 0 0 / 0.7);
-}
-
-.source-article .code-block:not(:has(.canonical-source-code)) pre {
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-}
-
-.code-caption {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0 0.375rem 0.5rem;
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-  font-weight: 550;
-}
-
-.code-label {
-  padding: 0.125rem 0.5rem;
-  border-radius: 999px;
-  background-color: var(--site-paper-2);
-  font-size: 0.6875rem;
-  font-weight: 650;
-  letter-spacing: 0.03em;
-}
-
-/* Tables read as grouped lists: a rounded card with hairline rows. */
-.source-article .table-scroll,
-.button-reference .table-scroll {
-  max-inline-size: 100%;
-  border-radius: 1.125rem;
-  background-color: var(--site-paper);
-  box-shadow: inset 0 0 0 1px var(--site-rule);
-  scrollbar-width: thin;
-}
-
-.source-article .table,
-.button-reference .table {
-  --ab-table-border: var(--site-rule);
-
-  inline-size: 100%;
-  margin: 0;
-  border-collapse: collapse;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.source-article .table :is(th, td),
-.button-reference .table :is(th, td) {
-  padding: 0.75rem 1rem;
-  border: 0;
-  border-block-end: 1px solid var(--site-rule);
-  vertical-align: top;
-  text-align: start;
-}
-
-.source-article .table tbody tr:last-child :is(th, td),
-.button-reference .table tbody tr:last-child :is(th, td) {
-  border-block-end: 0;
-}
-
-.source-article .table thead th,
-.button-reference .table thead th {
-  background-color: var(--site-paper-2);
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-  font-weight: 650;
-  letter-spacing: 0.01em;
-  white-space: nowrap;
-}
-
-.source-article .table code {
-  white-space: nowrap;
-  overflow-wrap: normal;
-}
-
-.source-article blockquote {
-  margin-inline: 0;
-  padding: 1rem 1.25rem;
-  border: 0;
-  border-radius: 1.125rem;
-  background-color: var(--site-paper-2);
-  color: var(--site-ink);
-  font-style: normal;
-}
-
-.source-article blockquote > :first-child {
-  margin-block-start: 0;
-}
-
-.source-article blockquote > :last-child {
-  margin-block-end: 0;
-}
-
-.source-article :is(ul, ol) {
-  padding-inline-start: 1.375rem;
-}
-
-.source-article li::marker {
-  color: var(--site-faint);
-}
-
-.source-article li + li {
-  margin-block-start: 0.375rem;
-}
-
-.source-article hr {
-  margin-block: 2.5rem;
-  border: 0;
-  border-block-start: 1px solid var(--site-rule);
-}
-
 .alert {
   border-radius: 1.125rem;
 }
 
-.installation-note {
-  margin-block-end: 1.75rem;
-}
-
-.installation-note p {
-  margin: 0;
-}
-
-/* Previews of live examples sit in a rounded card with the soft gray of iOS grouped backgrounds. */
-.canonical-example {
-  margin-block: 3rem;
-}
-
-.canonical-preview,
-.example-preview {
-  --ab-card-bg: var(--site-paper);
-  --ab-card-border: var(--site-rule);
-
-  overflow: clip;
-  border-radius: 1.375rem;
-  corner-shape: superellipse(1.3);
-  box-shadow: 0 0 0 1px var(--site-rule);
-}
-
-.canonical-example .tabs-list {
-  margin-block-end: 0.75rem;
-}
-
-.source-note {
-  display: flex;
-  margin: 3rem 0 0;
-  padding-block-start: 1.25rem;
-  border-block-start: 1px solid var(--site-rule);
-  font-size: 0.875rem;
-}
-
-/* Previous and next: two grouped-list cards. */
-.docs-reading-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin-block-start: 1.5rem;
-}
-
-.docs-reading-card {
-  --ab-list-bg: var(--site-paper-2);
-  --ab-list-radius: 1.25rem;
-  --ab-list-row-height: 4.25rem;
-
-  margin: 0;
-}
-
-.docs-reading-next {
-  grid-column: 2;
-}
-
-.docs-reading-link .list-subtitle {
-  font-size: 0.8125rem;
-}
-
-.docs-reading-link .list-title {
-  color: var(--site-accent);
-  font-size: 1.0625rem;
-  font-weight: 620;
-}
-
-.docs-reading-back {
-  rotate: 180deg;
-}
-
-.docs-reading-next .list-content {
-  text-align: end;
-}
-
 /* ---------------------------------------------------------------------------------------------------------------
-   Documentation home and section pages
+   Buttons and symbols
    --------------------------------------------------------------------------------------------------------------- */
-
-.docs-home-hero {
-  position: relative;
-  margin-block-end: 2.75rem;
-}
-
-.docs-home-eyebrow {
-  --logo-size: 0.875rem;
-
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 1.25rem;
-  padding: 0.25rem 0.75rem;
-  border-radius: 999px;
-  background-color: var(--site-paper-2);
-  box-shadow: inset 0 0 0 0.5px var(--site-rule);
-  color: var(--site-muted);
-  font-size: 0.8125rem;
-  font-weight: 600;
-}
-
-.docs-home-hero .page-title {
-  font-size: clamp(2.75rem, 1.8rem + 3.6cqi, 4.25rem);
-  letter-spacing: -0.04em;
-}
-
-.docs-home-lede {
-  max-inline-size: 38rem;
-  margin: 0;
-  color: var(--site-muted);
-  font-size: clamp(1.125rem, 1rem + 0.5cqi, 1.375rem);
-  line-height: 1.5;
-  text-wrap: pretty;
-}
 
 .site-actions {
   display: flex;
@@ -1045,115 +380,6 @@
     0 10px 24px -8px color-mix(in oklab, var(--site-accent) 80%, transparent);
 }
 
-.site-button-soft {
-  background-color: var(--site-paper-2);
-  box-shadow: inset 0 0 0 0.5px var(--site-rule);
-  color: var(--site-ink);
-}
-
-.site-button-soft:hover {
-  background-color: var(--site-paper-3);
-}
-
-.site-heading {
-  margin: 0 0 0.875rem 0.25rem;
-  font-family: var(--site-font-display);
-  font-size: 1.375rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-}
-
-/* Start here: three tiles, each with an app-icon symbol. */
-.docs-tiles {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
-  gap: 0.875rem;
-  margin: 0 0 2.75rem;
-  padding: 0;
-  list-style: none;
-}
-
-.docs-tile {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.375rem;
-  block-size: 100%;
-  box-sizing: border-box;
-  padding: 1.25rem 1.25rem 1.375rem;
-  overflow: hidden;
-  border-radius: 1.5rem;
-  corner-shape: superellipse(1.4);
-  background-color: var(--site-paper-2);
-  box-shadow: inset 0 0 0 0.5px var(--site-rule);
-  color: var(--site-ink);
-  text-decoration: none;
-  isolation: isolate;
-  transition:
-    scale 0.45s var(--site-spring),
-    box-shadow 0.3s ease,
-    background-color 0.3s ease;
-}
-
-.docs-tile::before {
-  content: "";
-  position: absolute;
-  z-index: -1;
-  inset: -40% -20% auto auto;
-  inline-size: 70%;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--site-tint) 26%, transparent),
-    transparent
-  );
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
-}
-
-.docs-tile:hover {
-  box-shadow:
-    inset 0 0 0 0.5px var(--site-rule),
-    0 16px 36px -20px color-mix(in oklab, var(--site-tint) 70%, transparent);
-}
-
-.docs-tile:hover::before {
-  opacity: 1;
-}
-
-.docs-tile:active {
-  scale: 0.97;
-}
-
-.docs-tile-title {
-  margin-block-start: 0.875rem;
-  font-size: 1.0625rem;
-  font-weight: 650;
-  letter-spacing: -0.012em;
-}
-
-.docs-tile-text {
-  color: var(--site-muted);
-  font-size: 0.9375rem;
-  line-height: 1.45;
-}
-
-.docs-tile-arrow {
-  position: absolute;
-  inset-block-start: 1.25rem;
-  inset-inline-end: 1.25rem;
-  color: var(--site-faint);
-  transition:
-    translate 0.4s var(--site-spring),
-    color 0.2s ease;
-}
-
-.docs-tile:hover .docs-tile-arrow {
-  translate: 0.1875rem 0;
-  color: var(--site-tint);
-}
-
 /* A symbol tile: the rounded colored square of an iOS app icon or a Settings row. */
 .symbol-tile {
   --site-tile-size: 2.75rem;
@@ -1181,45 +407,6 @@
 
 .symbol-tile .icon {
   --ab-icon-size: calc(var(--site-tile-size) * 0.55);
-}
-
-/* All topics: a grouped list with symbol tiles. */
-.docs-topics {
-  --ab-list-bg: var(--site-paper-2);
-  --ab-list-radius: 1.5rem;
-  --ab-list-row-height: 4.5rem;
-  --ab-list-leading-size: 2.25rem;
-  --ab-list-leading-radius: 0.55rem;
-
-  margin: 0;
-}
-
-.docs-topics .list-leading {
-  --ab-list-leading-bg: var(--site-tint);
-
-  background:
-    radial-gradient(120% 80% at 30% 0%, oklch(100% 0 0 / 0.3), transparent 60%),
-    linear-gradient(
-      170deg,
-      color-mix(in oklab, var(--site-tint) 82%, white),
-      var(--site-tint) 60%,
-      color-mix(in oklab, var(--site-tint) 85%, black)
-    );
-  corner-shape: superellipse(1.6);
-}
-
-.docs-topics .list-title {
-  font-size: 1.0625rem;
-  font-weight: 600;
-}
-
-.docs-topics .list-subtitle {
-  font-size: 0.875rem;
-  white-space: normal;
-}
-
-.docs-topics .list-item {
-  padding-block: 0.75rem;
 }
 
 /* ---------------------------------------------------------------------------------------------------------------
@@ -1274,14 +461,6 @@
   opacity: 1;
 }
 
-/* A glass panel on the artwork. */
-.glass-panel {
-  --ab-card-radius: 2.25rem;
-
-  border-radius: 2.25rem;
-  corner-shape: superellipse(1.5);
-}
-
 .status-page {
   display: grid;
   min-block-size: calc(100dvb - 12rem);
@@ -1329,49 +508,19 @@
    Responsive
    --------------------------------------------------------------------------------------------------------------- */
 
-@container ab-shell (inline-size < 72rem) {
-  .site-outline-button {
-    display: inline-flex;
-  }
-
-  .docs-aside {
-    display: none;
-  }
-}
-
 @media (min-width: 48rem) {
   .site-tabbar {
-    display: none;
-  }
-
-  .site-appbar-docs .site-brand {
-    display: none;
-  }
-
-  .site-appbar-title {
     display: none;
   }
 }
 
 @media (max-width: 47.99rem) {
-  .docs-shell {
-    --ab-shell-gap: 0px;
-  }
-
   .site-appbar {
     min-block-size: 3.5rem;
     padding-inline: max(1rem, env(safe-area-inset-left), env(safe-area-inset-right));
   }
 
   .site-sections {
-    display: none;
-  }
-
-  .site-menu-button {
-    display: inline-flex;
-  }
-
-  .site-appbar-docs .site-brand {
     display: none;
   }
 
@@ -1393,36 +542,9 @@
     display: none;
   }
 
-  .docs-paper {
-    margin-block-start: 0.5rem;
-    margin-block-end: 0;
-    padding: 1.75rem 1.25rem calc(7.5rem + env(safe-area-inset-bottom));
-    border-end-start-radius: 0;
-    border-end-end-radius: 0;
-  }
-
-  .page-title,
-  .source-article > h1:first-child,
-  .article-lead > h1:first-child {
+  .page-title {
     font-size: 2.125rem;
     letter-spacing: -0.026em;
-  }
-
-  .docs-home-hero .page-title {
-    font-size: 2.75rem;
-  }
-
-  .source-article,
-  .button-reference {
-    font-size: 1.0625rem;
-  }
-
-  .docs-reading-links {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .docs-reading-next {
-    grid-column: 1;
   }
 
   .site-main {
@@ -1435,9 +557,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .site-button,
-  .docs-tile,
-  .docs-tile-arrow {
+  .site-button {
     transition: none;
   }
 }
@@ -1455,8 +575,6 @@
     --site-accent: LinkText;
   }
 
-  .docs-paper,
-  .docs-tile,
   .site-button {
     border: 1px solid CanvasText;
   }
@@ -1469,42 +587,10 @@
 @media print {
   .site-environment,
   .site-appbar,
-  .docs-sidebar,
-  .docs-aside,
   .site-tabbar,
-  .site-footer,
-  .docs-reading-links {
+  .site-footer {
     display: none !important;
   }
-
-  .docs-paper {
-    box-shadow: none;
-  }
-}
-
-/* Section pages: the symbol of the section over its title, then its articles. */
-.docs-category-head {
-  margin-block-end: 2rem;
-}
-
-.docs-category-symbol {
-  --site-tile-size: 3.5rem;
-
-  margin-block-end: 1.25rem;
-}
-
-.docs-articles {
-  --ab-list-row-height: 4rem;
-}
-
-.site-button-glass {
-  background-color: color-mix(in oklab, currentcolor 9%, transparent);
-  box-shadow: inset 0 0 0 0.5px color-mix(in oklab, currentcolor 18%, transparent);
-  color: inherit;
-}
-
-.site-button-glass:hover {
-  background-color: color-mix(in oklab, currentcolor 14%, transparent);
 }
 
 .status-symbol {
@@ -1513,17 +599,9 @@
   margin-block-end: 0.5rem;
 }
 
-/* The current page in the sidebar takes the accent, as a selected row in an iPadOS sidebar does. */
-.docs-nav .sidebar-item[aria-current="page"] {
-  --ab-sidebar-item-bg: color-mix(in oklab, var(--site-accent) 22%, transparent);
-
-  color: light-dark(oklch(34% 0.09 200), oklch(92% 0.07 182));
-}
-
 /* The scroll edge under the tab bar: content fades and softens as it goes under the bar, as on iOS. */
 @media (max-width: 47.99rem) {
-  .site-docs::after,
-  .site-site::after {
+  .site-shell::after {
     content: "";
     position: fixed;
     z-index: 25;
@@ -1539,32 +617,5 @@
     backdrop-filter: blur(6px);
     mask-image: linear-gradient(to bottom, transparent, black 55%);
     pointer-events: none;
-  }
-}
-
-@media (max-width: 47.99rem) {
-  /* One line of breadcrumbs that scrolls sideways, so the title stays close to the top. */
-  .docs-breadcrumbs > :is(ol, ul) {
-    flex-wrap: nowrap;
-    padding-inline: 1rem;
-    margin-inline: -1rem;
-    overflow-x: auto;
-    white-space: nowrap;
-    scrollbar-width: none;
-    mask-image: linear-gradient(
-      to right,
-      transparent,
-      black 1rem,
-      black calc(100% - 1rem),
-      transparent
-    );
-  }
-
-  .docs-breadcrumbs > :is(ol, ul) > li {
-    flex: none;
-  }
-
-  .docs-breadcrumbs > :is(ol, ul)::-webkit-scrollbar {
-    display: none;
   }
 }

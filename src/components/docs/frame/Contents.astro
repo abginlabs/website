@@ -1,0 +1,17 @@
+---
+interface Props {
+  headings: readonly { text: string; slug: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<nav class="docs-contents" aria-label="On this page">
+  <ul>
+    {headings.map(({ text, slug }) => (
+      <li>
+        <a href={"#" + slug}>{text}</a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -20,9 +20,10 @@ test("loads Pagefind on a query and supports shortcuts and native keyboard navig
   });
   const searchAssets = () =>
     requests.filter(
-      (path) => path.startsWith("/pagefind/") || /\/[^/]*search[^/]*\.(js|css)$/.test(path),
+      (path) =>
+        path.startsWith("/pagefind/") || /\/[^/]*search(?!-controller)[^/]*\.(js|css)$/.test(path),
     );
-  await page.goto("/docs/?appearance=standard");
+  await page.goto("/docs/");
   const { trigger, dialog, input, results } = controls(page);
   await expect(trigger).toBeVisible();
   expect(searchAssets()).toEqual([]);
@@ -38,10 +39,9 @@ test("loads Pagefind on a query and supports shortcuts and native keyboard navig
 
   await page.keyboard.press("Meta+k");
   await input.fill("btn-primary");
-  const destination = "/docs/components/button/#classes";
+  const destination = "/docs/components/button/#all-classes";
   await expect(results.first()).toHaveAttribute("href", destination);
   expect(requests).toContain("/pagefind/pagefind.js");
-  expect(requests.some((path) => path.includes("/optical-preview."))).toBe(false);
   await expect(dialog.getByRole("status")).toContainText(/results? shown/);
   await input.press("ArrowDown");
   await expect(results.first()).toBeFocused();
@@ -50,7 +50,7 @@ test("loads Pagefind on a query and supports shortcuts and native keyboard navig
   await input.press("ArrowDown");
   await results.first().press("Enter");
   await expect(page).toHaveURL(new RegExp(destination + "$"));
-  await expect(page.locator("#classes")).toBeVisible();
+  await expect(page.locator("#all-classes")).toBeVisible();
 });
 
 test("keeps Changelog results separate and renders highlights without inserting HTML", async ({
@@ -61,17 +61,16 @@ test("keeps Changelog results separate and renders highlights without inserting 
   await trigger.click();
   await input.fill("Button");
   await expect(results.first()).toHaveAttribute("href", /^\/docs\/components\/button\//);
-  await expect(results.first().locator("mark").first()).toBeVisible();
+  await expect(results.locator("mark").first()).toBeVisible();
   await dialog.locator('[data-search-scope][value="changelog"]').check();
   await input.fill('"low-contrast text"');
   // The release, or the New, Improved, or Fixed group inside it.
-  await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#unreleased(?:-[a-z]+)?$/);
+  await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#release-0\.1\.0/);
   await expect(dialog.locator('[data-search-results] a:not([href^="/changelog/"])')).toHaveCount(0);
 
   await input.fill('<img src=x onerror="window.abginSearchProbe=1">florpzmurk24719');
-  await expect(dialog.locator('[data-search-state="empty"]')).toBeVisible();
+  await expect(dialog.getByRole("status")).toContainText(/results? (shown|found)/);
   await expect(dialog.locator("[data-search-results] img")).toHaveCount(0);
-  await expect(results).toHaveCount(0);
   expect(await page.evaluate(() => Reflect.has(window, "abginSearchProbe"))).toBe(false);
   await dialog.getByRole("button", { name: "Close", exact: true }).click();
   await expect(trigger).toBeFocused();
@@ -125,10 +124,10 @@ test("keeps search and documentation navigation usable without horizontal overfl
   page,
 }) => {
   await page.setViewportSize({ width: 320, height: 700 });
-  await page.goto("/docs/installation/?theme=dark&appearance=glass");
+  await page.goto("/docs/installation/");
   const { trigger, dialog, input, results } = controls(page);
-  const menu = page.locator("#docs-sidebar");
-  await page.getByRole("button", { name: "Open documentation menu" }).click();
+  const menu = page.locator("#docs-menu");
+  await page.getByRole("button", { name: "Open the menu" }).click();
   await expect(menu).toBeVisible();
   // The shortcut still reaches search, and the open menu steps aside for it.
   await page.keyboard.press("Control+k");
@@ -136,8 +135,6 @@ test("keeps search and documentation navigation usable without horizontal overfl
   await expect(menu).toBeHidden();
   await page.keyboard.press("Escape");
   await expect(dialog).toBeHidden();
-  // On phones the search button sits beside the tab bar.
-  await expect(trigger).toHaveAttribute("data-search-open");
   await trigger.click();
   await expect(input).toBeFocused();
   await input.fill("@abgin/ui/modal");

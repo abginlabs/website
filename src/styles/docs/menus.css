@@ -1,0 +1,282 @@
+/* The menus in the bar: the language of the code, the style, and the theme. */
+.docs-pick {
+  padding-inline: calc(var(--ab-gap-tight) * 2);
+}
+.docs-pick > .icon {
+  color: var(--docs-quiet);
+  font-size: 0.875rem;
+}
+/* All six names are there from the start, and only the chosen one shows, so nothing changes after the first paint. */
+.docs-style-now > span {
+  display: none;
+}
+:root[data-look-style="standard"] [data-style-name="standard"],
+:root[data-look-style="glass"] [data-style-name="glass"],
+:root[data-look-style="neumorphism"] [data-style-name="neumorphism"],
+:root[data-look-style="clay"] [data-style-name="clay"],
+:root[data-look-style="jelly"] [data-style-name="jelly"],
+:root[data-look-style="skeuo"] [data-style-name="skeuo"],
+:root:not([data-look-style]) [data-style-name="standard"] {
+  display: inline;
+}
+
+/* A theme as three colors. */
+.docs-drop {
+  flex: none;
+  inline-size: 1.875rem;
+  block-size: 1.25rem;
+  overflow: visible;
+}
+.docs-drop circle:first-child {
+  fill: var(--drop-1, var(--ab-color-primary));
+}
+.docs-drop circle {
+  fill: var(--drop-2, var(--ab-color-accent));
+}
+.docs-drop path {
+  fill: var(--drop-3, var(--ab-color-secondary));
+}
+.docs-drop-now {
+  display: flex;
+}
+
+.docs-panel {
+  position: fixed;
+  inset: calc(var(--docs-bar) + var(--ab-gap-related)) var(--docs-edge) auto auto;
+  box-sizing: border-box;
+  max-block-size: calc(100dvb - var(--docs-bar) - var(--ab-gap-group));
+  margin: 0;
+  padding: var(--ab-gap-related);
+  overflow: auto;
+  border: 0;
+  border-radius: 1.375rem;
+  background: var(--docs-page);
+  color: var(--docs-ink);
+  box-shadow: var(--docs-lift);
+}
+.docs-panel input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.docs-panel input[type="radio"]:disabled {
+  cursor: default;
+}
+
+/* Rows of a menu. */
+.docs-options {
+  display: grid;
+  gap: 2px var(--ab-gap-related);
+  inline-size: 14rem;
+}
+.docs-options-two {
+  grid-template-columns: 1fr 1fr;
+  inline-size: 22rem;
+}
+.docs-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-block-size: 2.5rem;
+  padding-inline: calc(var(--ab-gap-tight) * 2);
+  border-radius: 0.875rem;
+  font-weight: 520;
+}
+.docs-option .docs-drop {
+  inline-size: 1.6875rem;
+  block-size: 1.125rem;
+}
+.docs-option :is(small, .icon) {
+  margin-inline-start: auto;
+}
+.docs-option small {
+  color: var(--docs-quiet);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+.docs-option .icon,
+.docs-look-name .icon {
+  opacity: 0;
+  font-size: 1.125rem;
+}
+.docs-option:has(:disabled) {
+  color: var(--docs-quiet);
+}
+.docs-option:has(:enabled):hover,
+.docs-option:has(:checked) {
+  background: var(--docs-field);
+}
+.docs-option:has(:checked) {
+  font-weight: 680;
+}
+.docs-option:has(:checked) .icon,
+.docs-look:has(.docs-look-name :checked) .docs-look-name .icon {
+  opacity: 1;
+}
+.docs-option:has(:focus-visible) {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: -2px;
+}
+
+/* The six styles, each as the same two pieces. */
+.docs-panel-styles {
+  padding: var(--ab-gap-group);
+}
+.docs-looks {
+  display: grid;
+  grid-template-columns: repeat(3, 12.25rem);
+  gap: var(--ab-gap-group);
+}
+.docs-look {
+  position: relative;
+}
+.docs-look-tile {
+  position: relative;
+  display: grid;
+  place-items: center;
+  block-size: 7.375rem;
+  overflow: hidden;
+  border-radius: 0.875rem;
+  background: var(--ab-color-base-200);
+}
+.docs-look-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.docs-look-photo[hidden] {
+  display: none;
+}
+.docs-look-pieces {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+}
+.docs-look-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 2.125rem;
+  padding-inline: var(--ab-gap-tight);
+  font-weight: 560;
+}
+/* The whole picture is the button. */
+.docs-look-name input {
+  z-index: 1;
+}
+.docs-look:hover .docs-look-tile {
+  outline: 2px solid var(--docs-line);
+  outline-offset: 3px;
+}
+.docs-look:has(.docs-look-name :checked) .docs-look-tile {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: 3px;
+}
+.docs-look:has(.docs-look-name :checked) .docs-look-name {
+  font-weight: 700;
+}
+.docs-look:has(:focus-visible) .docs-look-name span {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* Each menu hangs under its own button. A browser that can't do that shows it at the end of the bar. */
+@supports (position-area: block-end) {
+  [popovertarget="docs-code"] {
+    anchor-name: --docs-code;
+  }
+  [popovertarget="docs-styles"] {
+    anchor-name: --docs-styles;
+  }
+  [popovertarget="docs-themes"] {
+    anchor-name: --docs-themes;
+  }
+  .docs-panel {
+    inset: auto;
+    margin-block-start: var(--ab-gap-related);
+    position-area: block-end span-inline-start;
+  }
+  .docs-panel-code {
+    position-anchor: --docs-code;
+  }
+  .docs-panel-styles {
+    position-anchor: --docs-styles;
+  }
+  .docs-panel-themes {
+    position-anchor: --docs-themes;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .docs-pick {
+    padding-inline: var(--ab-gap-tight);
+  }
+  .docs-panel {
+    position-area: none;
+    inset: calc(var(--docs-bar) + var(--ab-gap-tight)) var(--ab-gap-related) auto;
+    inline-size: auto;
+    margin: 0;
+  }
+  .docs-looks {
+    grid-template-columns: 1fr 1fr;
+  }
+  .docs-look-tile {
+    block-size: 5.5rem;
+  }
+  .docs-options {
+    inline-size: auto;
+  }
+  .docs-option {
+    min-block-size: 2.75rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  /* Only one language can be chosen yet, so a phone keeps the room for the style and the theme. */
+  .docs-pick-code,
+  .docs-brand span {
+    display: none;
+  }
+}
+/* The narrowest phones: the longest name of a style is Neumorphism. */
+@media (max-width: 25.99rem) {
+  .docs-pick > .icon {
+    display: none;
+  }
+}
+@media (max-width: 22.49rem) {
+  .docs-style-now {
+    max-inline-size: 5rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .docs-panel {
+    transition:
+      opacity 0.16s ease,
+      translate 0.16s ease,
+      display 0.16s allow-discrete,
+      overlay 0.16s allow-discrete;
+    opacity: 0;
+    translate: 0 -0.375rem;
+  }
+  .docs-panel:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+  @starting-style {
+    .docs-panel:popover-open {
+      opacity: 0;
+      translate: 0 -0.375rem;
+    }
+  }
+}

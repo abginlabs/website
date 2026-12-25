@@ -1,0 +1,474 @@
+/* The page of the documentation: white by day, near black by night, and no color of its own. Color comes only from the
+   components. Everything here is a class of the frame, so nothing reaches into a sample. */
+@layer abgin.reset {
+  :where(.docs) :where(h1, h2, h3, p, ul, ol, dl, dd, pre, figure, fieldset) {
+    margin: 0;
+    padding: 0;
+  }
+  :where(.docs) :where(fieldset) {
+    border: 0;
+    min-inline-size: 0;
+  }
+  :where(.docs) :where(ul) {
+    list-style: none;
+  }
+}
+
+:root {
+  --docs-page: light-dark(oklch(100% 0 0), oklch(16% 0 0));
+  --docs-ink: light-dark(oklch(18% 0 0), oklch(96% 0 0));
+  --docs-word: light-dark(oklch(36% 0 0), oklch(82% 0 0));
+  --docs-quiet: light-dark(oklch(47% 0 0), oklch(70% 0 0));
+  --docs-line: light-dark(oklch(91% 0 0), oklch(28% 0 0));
+  --docs-field: light-dark(oklch(97% 0 0), oklch(20.5% 0 0));
+  --docs-lift:
+    0 0 0 1px light-dark(oklch(18% 0 0 / 0.06), oklch(30% 0 0)),
+    0 18px 50px light-dark(oklch(0% 0 0 / 0.16), oklch(0% 0 0 / 0.6));
+  --docs-font: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --docs-mono: "Martian Mono Variable", ui-monospace, monospace;
+  --docs-bar: 4rem;
+  --docs-corner: 0.625rem;
+  --docs-corner-large: 1.125rem;
+  /* The side of the page: a screen's width of air on a phone stays small. */
+  --docs-edge: var(--ab-gap-section);
+
+  /* The parts of Abgin the page itself uses, such as the search, are plain too. */
+  --ab-color-primary: var(--docs-ink);
+  --ab-color-primary-content: var(--docs-page);
+  --ab-color-base-100: var(--docs-page);
+  --ab-color-base-200: var(--docs-field);
+  --ab-color-base-300: var(--docs-line);
+  --ab-color-base-content: var(--docs-ink);
+  --ab-color-focus: var(--docs-ink);
+
+  /* The search is shared with the other pages of the site and knows its colors by these names. */
+  --site-ink: var(--docs-ink);
+  --site-muted: var(--docs-quiet);
+  --site-paper: var(--docs-page);
+  --site-rule: var(--docs-line);
+
+  background: var(--docs-page);
+  scroll-padding-block-start: calc(var(--docs-bar) + var(--ab-gap-section));
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.docs {
+  margin: 0;
+  background: var(--docs-page);
+  color: var(--docs-ink);
+  font-family: var(--docs-font);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+.docs-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.docs-skip {
+  position: fixed;
+  z-index: 20;
+  inset-block-start: var(--ab-gap-related);
+  inset-inline-start: var(--ab-gap-related);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: var(--docs-corner);
+  background: var(--docs-ink);
+  color: var(--docs-page);
+}
+.docs-skip:not(:focus) {
+  inset-block-start: -10rem;
+}
+:is(.docs-bar, .docs-side, .docs-contents, .docs-panel, .docs-code, .docs-rows, .docs-skip)
+  :is(a, button, summary, input, pre):focus-visible,
+.docs-skip:focus-visible,
+.docs-main .source-note a:focus-visible {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: 2px;
+}
+
+/* The bar. */
+.docs-bar {
+  position: sticky;
+  z-index: 10;
+  inset-block-start: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  block-size: var(--docs-bar);
+  padding-inline: var(--docs-edge);
+  border-block-end: 1px solid var(--docs-line);
+  background: var(--docs-page);
+}
+.docs-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  color: inherit;
+  font-size: 1.125rem;
+  font-stretch: 110%;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  --logo-size: 1.375rem;
+}
+.docs-links {
+  display: flex;
+  gap: var(--ab-gap-section);
+}
+.docs-links a {
+  color: var(--docs-quiet);
+  font-weight: 500;
+  text-decoration: none;
+}
+.docs-links a:is(:hover, [aria-current]) {
+  color: var(--docs-ink);
+}
+.docs-links a[aria-current] {
+  font-weight: 620;
+}
+.docs-find {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  box-sizing: border-box;
+  inline-size: 14.5rem;
+  block-size: 2.375rem;
+  margin-inline-start: auto;
+  padding-inline: calc(var(--ab-gap-tight) * 2);
+  border: 0;
+  border-radius: var(--docs-corner);
+  background: var(--docs-field);
+  color: var(--docs-quiet);
+  font: inherit;
+  cursor: pointer;
+}
+.docs-find:hover {
+  color: var(--docs-ink);
+}
+.docs-find kbd {
+  margin-inline-start: auto;
+  font-family: var(--docs-mono);
+  font-size: 0.6875rem;
+  font-stretch: 80%;
+}
+.docs-find[hidden] + .docs-tools {
+  margin-inline-start: auto;
+}
+.docs-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+}
+.docs-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-tight);
+  flex: none;
+  box-sizing: border-box;
+  min-inline-size: 2.375rem;
+  block-size: 2.375rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--docs-corner);
+  background: none;
+  color: var(--docs-ink);
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+.docs-tool[hidden],
+.docs-find[hidden] {
+  display: none;
+}
+.docs-tool:hover {
+  background: var(--docs-field);
+}
+.docs-tool > .icon {
+  font-size: 1.1875rem;
+}
+.docs-mode[aria-pressed="true"] .icon:first-child,
+.docs-mode:not([aria-pressed="true"]) .icon:last-child {
+  display: none;
+}
+/* Without scripts these can't do anything, so they aren't offered. */
+@media (scripting: none) {
+  .docs-mode,
+  .docs-pick,
+  .docs-copy {
+    display: none;
+  }
+}
+
+/* The page: the menu, what you read, and its contents. */
+.docs-page {
+  display: grid;
+  grid-template-columns: 15.5rem minmax(0, 1fr) 11rem;
+  padding-inline: var(--docs-edge);
+}
+.docs-main {
+  box-sizing: border-box;
+  inline-size: min(100%, 51.5rem);
+  min-inline-size: 0;
+  justify-self: center;
+  padding-block: var(--ab-gap-page) calc(var(--ab-gap-page) * 2);
+  padding-inline: var(--ab-gap-section);
+}
+.docs-main:focus {
+  outline: none;
+}
+
+/* The menu. On a wide screen a column, on a small one a drawer. */
+.docs-side {
+  position: sticky;
+  inset: var(--docs-bar) auto auto;
+  display: block;
+  box-sizing: border-box;
+  inline-size: auto;
+  max-block-size: calc(100dvb - var(--docs-bar));
+  margin: 0;
+  /* Room for the mark of the open page and for the focus ring, at the edge of the column. */
+  margin-inline-start: calc(var(--ab-gap-group) * -1);
+  padding-block: var(--ab-gap-section);
+  padding-inline: var(--ab-gap-group);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+  align-self: start;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.docs-side:is(:hover, :focus-within) {
+  scrollbar-color: var(--docs-line) transparent;
+}
+.docs-side-head,
+.docs-menu-button {
+  display: none;
+}
+.docs-side-part + .docs-side-part {
+  margin-block-start: var(--ab-gap-section);
+}
+.docs-side summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-block-size: 2.125rem;
+  border-radius: var(--docs-corner);
+  font-weight: 620;
+  list-style: none;
+  cursor: pointer;
+}
+.docs-side summary::-webkit-details-marker {
+  display: none;
+}
+.docs-side summary .icon {
+  color: var(--docs-quiet);
+  font-size: 0.875rem;
+  transition: rotate 0.2s ease;
+}
+.docs-side details[open] > summary .icon {
+  rotate: 90deg;
+}
+.docs-side details > ul {
+  padding-block-end: var(--ab-gap-group);
+}
+.docs-side li a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-block-size: 2rem;
+  border-radius: var(--docs-corner);
+  color: var(--docs-quiet);
+  text-decoration: none;
+}
+.docs-side li a:is(:hover, [aria-current]) {
+  color: var(--docs-ink);
+}
+.docs-side li a[aria-current] {
+  font-weight: 680;
+}
+.docs-side li a[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: calc(var(--ab-gap-group) * -0.875);
+  inline-size: 2px;
+  block-size: 1.125rem;
+  border-radius: 2px;
+  background: currentcolor;
+}
+.docs-side small {
+  color: var(--docs-quiet);
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
+
+/* What is on the page. */
+.docs-contents {
+  position: sticky;
+  inset-block-start: var(--docs-bar);
+  align-self: start;
+  box-sizing: border-box;
+  max-block-size: calc(100dvb - var(--docs-bar));
+  padding-block: var(--ab-gap-page) var(--ab-gap-section);
+  overflow: hidden auto;
+  scrollbar-width: none;
+}
+.docs-contents a {
+  display: block;
+  padding-block: calc(var(--ab-gap-tight) / 1.5);
+  border-radius: var(--docs-corner);
+  color: var(--docs-quiet);
+  font-size: 0.84375rem;
+  text-decoration: none;
+}
+.docs-contents a:is(:hover, [aria-current]) {
+  color: var(--docs-ink);
+}
+.docs-contents a[aria-current] {
+  font-weight: 660;
+}
+
+@media (max-width: 77.99rem) {
+  .docs-page {
+    grid-template-columns: 15.5rem minmax(0, 1fr);
+  }
+  .docs-contents {
+    display: none;
+  }
+}
+@media (max-width: 71.99rem) {
+  .docs-bar {
+    gap: var(--ab-gap-group);
+  }
+  .docs-links {
+    gap: var(--ab-gap-group);
+  }
+  .docs-find {
+    flex: none;
+    inline-size: 2.375rem;
+    justify-content: center;
+    padding: 0;
+    background: none;
+    color: var(--docs-ink);
+  }
+  .docs-find:hover {
+    background: var(--docs-field);
+  }
+  .docs-find .icon {
+    font-size: 1.1875rem;
+  }
+  .docs-find > kbd {
+    display: none;
+  }
+  .docs-find > span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+@media (max-width: 59.99rem) {
+  :root {
+    --docs-edge: var(--ab-gap-group);
+    --docs-bar: 3.5rem;
+  }
+  .docs-bar {
+    gap: var(--ab-gap-tight);
+  }
+  .docs-menu-button {
+    display: inline-flex;
+    margin-inline-start: calc(var(--ab-gap-related) * -1);
+  }
+  .docs-links,
+  .docs-github {
+    display: none;
+  }
+  .docs-page {
+    display: block;
+  }
+  .docs-main {
+    margin-inline: auto;
+    padding-block: var(--ab-gap-section) var(--ab-gap-page);
+    padding-inline: 0;
+  }
+  .docs-side {
+    position: fixed;
+    inset-block: 0;
+    inset-inline: 0 auto;
+    display: none;
+    inline-size: min(20rem, 100vi - var(--ab-gap-page));
+    max-block-size: none;
+    block-size: 100dvb;
+    margin: 0;
+    padding: var(--ab-gap-group) var(--ab-gap-section) var(--ab-gap-section);
+    background: var(--docs-page);
+    box-shadow: var(--docs-lift);
+  }
+  .docs-side:popover-open {
+    display: block;
+  }
+  .docs-side::backdrop {
+    background: oklch(0% 0 0 / 0.4);
+  }
+  .docs-side-head {
+    display: flex;
+    align-items: center;
+    gap: var(--ab-gap-group);
+    margin-block-end: var(--ab-gap-group);
+  }
+  .docs-side-head a {
+    color: inherit;
+    font-weight: 620;
+    text-decoration: none;
+  }
+  .docs-side-head button {
+    margin-inline: auto calc(var(--ab-gap-related) * -1);
+  }
+  .docs-side summary,
+  .docs-side li a {
+    min-block-size: 2.75rem;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (max-width: 59.99rem) {
+  .docs-side {
+    --docs-away: -100%;
+    transition:
+      translate 0.28s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.28s allow-discrete,
+      overlay 0.28s allow-discrete;
+    translate: var(--docs-away) 0;
+  }
+  .docs-side:dir(rtl) {
+    --docs-away: 100%;
+  }
+  .docs-side:popover-open {
+    translate: 0 0;
+  }
+  @starting-style {
+    .docs-side:popover-open {
+      translate: var(--docs-away) 0;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .docs-side summary .icon {
+    transition: none;
+  }
+}
+@media print {
+  .docs-bar,
+  .docs-side,
+  .docs-contents {
+    display: none;
+  }
+  .docs-page {
+    display: block;
+  }
+}

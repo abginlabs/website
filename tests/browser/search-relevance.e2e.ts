@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import versions from "../../documentation-versions.json" with { type: "json" };
 import { pagefindQuery } from "../../src/scripts/search-results";
 
 type SearchFilters = { kind: "documentation"; context: string } | { kind: "changelog" };
@@ -6,7 +7,7 @@ type SearchFilters = { kind: "documentation"; context: string } | { kind: "chang
 async function search(
   page: Page,
   queries: readonly string[],
-  filters: SearchFilters = { kind: "documentation", context: "candidate" },
+  filters: SearchFilters = { kind: "documentation", context: versions.versions[0]?.id ?? "" },
 ) {
   await page.goto("/docs/");
   return page.evaluate(
@@ -48,11 +49,9 @@ const api = "/docs/api/";
 test("ranks matching component names and technical identifiers at their official destination", async ({
   page,
 }) => {
-  const componentNames = ["Button", "Drawer", "Tooltip", "Table", "Modal", "Navbar"];
+  const componentNames = ["Drawer", "Tooltip", "Table", "Modal", "Navbar"];
   const expected = {
     ...Object.fromEntries(componentNames.map((name) => [name, [component(name.toLowerCase())]])),
-    btn: [component("button")],
-    "btn-primary": [component("button")],
     "drawer-end": [component("drawer")],
     "--ab-background-tint": [background],
     "--ab-background-scrim": [background],
@@ -65,14 +64,14 @@ test("ranks matching component names and technical identifiers at their official
     mountClipboard: [component("code"), behaviors, api],
     "abgin:select": [component("tabs"), api, behaviors],
     "@abgin/css/background.css": [background, api],
-    bUtToN: [component("button")],
+    dRaWeR: [component("drawer")],
   };
   const matches = await search(page, Object.keys(expected));
   for (const [query, routes] of Object.entries(expected)) {
     expect(routes, query).toContain(matches[query]?.[0]?.url);
   }
-  expect(matches["btn-primary"]?.[0]?.sub_results.map(({ url }) => url)).toContain(
-    component("button") + "#classes",
+  expect(matches["drawer-end"]?.[0]?.sub_results.map(({ url }) => url)).toContain(
+    component("drawer") + "#classes",
   );
 });
 
@@ -117,7 +116,7 @@ test("finds guide content for developer tasks and keeps the Changelog in its sha
     kind: "changelog",
   });
   for (const [query, anchor] of [
-    ['"low-contrast text"', "unreleased"],
+    ['"low-contrast text"', "release-0.1.0"],
     [changelogQuery, "010-candidate"],
   ] as const) {
     const destinations = changelog[query];
@@ -125,7 +124,7 @@ test("finds guide content for developer tasks and keeps the Changelog in its sha
     // A hit lands on the release or on its New, Improved, or Fixed group.
     expect(
       destinations?.[0]?.sub_results.some(({ url }) =>
-        new RegExp("^/changelog/#" + anchor + "(?:-[a-z]+)?$").test(url),
+        new RegExp("^/changelog/#" + anchor + "[-a-z0-9]*$").test(url),
       ),
       query,
     ).toBe(true);

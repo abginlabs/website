@@ -1,7 +1,6 @@
 import { configure, MEDIA, resolve } from "@abgin/core/config";
 import { createScope, type Scope } from "@abgin/core/lifecycle";
 import { appbar } from "@abgin/ui/appbar";
-import { sheet } from "@abgin/ui/sheet";
 import { tabbar } from "@abgin/ui/tabbar";
 import { registerOpticalScene } from "./optical-scenes";
 import { mountDocumentationSearch } from "./search-controller";
@@ -38,18 +37,8 @@ function radioChoice(group: HTMLElement): Choice {
   };
 }
 
-/** The bars: the app bar hands the large title over, the tab bar minimizes, sheets follow a pull. */
+/** The bars: the app bar shows its edge over content, and the tab bar minimizes. */
 function mountBars(scope: Scope) {
-  // A long trail of breadcrumbs scrolls sideways on phones; start at its end, where the current page is.
-  const crumbs = document.querySelector<HTMLElement>(
-    ".docs-breadcrumbs > ol, .docs-breadcrumbs > ul",
-  );
-  if (crumbs && crumbs.scrollWidth > crumbs.clientWidth) {
-    crumbs.scrollLeft =
-      getComputedStyle(crumbs).direction === "rtl" ? -crumbs.scrollWidth : crumbs.scrollWidth;
-  }
-  const heading = document.querySelector<HTMLElement>("main h1");
-  heading?.classList.add("appbar-large-title");
   const bar = document.querySelector<HTMLElement>("[data-site-appbar]");
   if (bar) {
     appbar.mount(bar);
@@ -60,75 +49,6 @@ function mountBars(scope: Scope) {
     tabbar.mount(dock);
     scope.onDispose(() => tabbar.unmount(dock));
   }
-  sheet.mount(document);
-  scope.onDispose(() => sheet.unmount(document));
-
-  // A link in the outline sheet closes it, so the page can scroll to the section.
-  const outlineSheet = document.querySelector<HTMLDialogElement>("#docs-outline-sheet");
-  if (outlineSheet) {
-    scope.listen(outlineSheet, "click", (event) => {
-      if ((event.target as Element | null)?.closest("a[href^='#']")) outlineSheet.close();
-    });
-  }
-  // A link in the sidebar panel closes it on phones.
-  const sidebar = document.getElementById("docs-sidebar");
-  if (sidebar?.hidePopover) {
-    scope.listen(sidebar, "click", (event) => {
-      if ((event.target as Element | null)?.closest("a[href]") && sidebar.matches(":popover-open"))
-        sidebar.hidePopover();
-    });
-  }
-}
-
-/** Marks the outline link of the section being read. */
-function mountOutlineSpy(scope: Scope) {
-  const links = [...document.querySelectorAll<HTMLAnchorElement>(".docs-outline-link[href^='#']")];
-  if (links.length === 0 || typeof IntersectionObserver !== "function") return;
-  const ids = [...new Set(links.map((link) => decodeURIComponent(link.hash.slice(1))))];
-  const targets = ids
-    .map((id) => document.getElementById(id))
-    .filter((target): target is HTMLElement => target !== null);
-  if (targets.length === 0) return;
-
-  const visible = new Set<HTMLElement>();
-  let current = "";
-  const mark = (id: string) => {
-    if (id === current) return;
-    current = id;
-    for (const link of links) {
-      if (decodeURIComponent(link.hash.slice(1)) === id)
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-  };
-  const update = () => {
-    const first = targets.find((target) => visible.has(target));
-    if (first) {
-      mark(first.id);
-      return;
-    }
-    // Between headings: the last one above the reading line.
-    const line = innerHeight * 0.3;
-    let above = "";
-    for (const target of targets) {
-      if (target.getBoundingClientRect().top < line) above = target.id;
-      else break;
-    }
-    mark(above);
-  };
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) visible.add(entry.target as HTMLElement);
-        else visible.delete(entry.target as HTMLElement);
-      }
-      update();
-    },
-    { rootMargin: "-80px 0px -60% 0px" },
-  );
-  for (const target of targets) observer.observe(target);
-  scope.onDispose(() => observer.disconnect());
-  update();
 }
 
 function mountPreferences(
@@ -258,5 +178,4 @@ if (scene && surface && appearanceGroup && themeGroup && status && trigger) {
 }
 
 mountBars(scope);
-mountOutlineSpy(scope);
 mountDocumentationSearch(scope);

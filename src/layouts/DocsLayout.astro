@@ -1,13 +1,26 @@
 ---
-import DocumentationNav from "../components/docs/DocumentationNav.astro";
-import DocumentationOutline from "../components/docs/DocumentationOutline.astro";
-import DocumentationVersion from "../components/docs/DocumentationVersion.astro";
-import Icon from "../components/site/Icon.astro";
-import Logo from "../components/site/Logo.astro";
-import SiteHeader from "../components/site/SiteHeader.astro";
+// The frame of the documentation: a plain white or dark page with a bar on top, the menu on one side, and the contents
+// on the other. Only the components on it wear a style and a theme.
+import layers from "@abgin/css/layers.css?raw";
+import "@abgin/css/standard.css";
+import "@abgin/css/components/icon.css";
+import "@abgin/css/background.css";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/martian-mono/wdth.css";
+import letters from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
+import codeLetters from "@fontsource-variable/martian-mono/files/martian-mono-latin-wdth-normal.woff2?url";
 import type { DocumentationVersionChoice } from "../../scripts/documentation-routes.mjs";
+import Contents from "../components/docs/frame/Contents.astro";
+import SideBar from "../components/docs/frame/SideBar.astro";
+import TopBar from "../components/docs/frame/TopBar.astro";
+import DocumentationSearchDialog from "../components/site/DocumentationSearchDialog.astro";
+import { lookFiles } from "../lib/docs/looks";
 import type { DocumentationModel } from "../lib/documentation";
-import SiteLayout from "./SiteLayout.astro";
+import { documentationVersions } from "../lib/documentation-context";
+import firstPaint from "../scripts/docs/first-paint.js?raw";
+import "../styles/docs/frame.css";
+import "../styles/docs/menus.css";
+import "../styles/docs/guide.css";
 
 interface Props {
   title: string;
@@ -15,96 +28,67 @@ interface Props {
   documentation: DocumentationModel;
   versions: readonly DocumentationVersionChoice[];
   toc?: readonly { text: string; slug: string }[];
-  pageClass?: string;
+  /** The page has components that wear the chosen style and theme, so the bar offers the menus. */
+  looks?: boolean;
+  /** Stylesheets for this page alone. */
+  sheets?: readonly string[];
 }
 
-const { title, description, documentation, versions, toc = [], pageClass } = Astro.props;
-const searchContextId = versions.find(({ selected }) => selected)?.id;
-const documentationPath = documentation.overview.route;
+const {
+  title,
+  description,
+  documentation,
+  versions,
+  toc = [],
+  looks = false,
+  sheets = [],
+} = Astro.props;
+const searchContext = documentationVersions.contexts.find(
+  ({ id }) => id === versions.find(({ selected }) => selected)?.id,
+);
+if (!searchContext) throw new Error("Missing the selected documentation version.");
+const pageTitle = title === "Abgin documentation" ? title : `${title} | Abgin`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
-<SiteLayout
-  {title}
-  {description}
-  {documentationPath}
-  {searchContextId}
-  pageClass={["reading-page", pageClass].filter(Boolean).join(" ")}
-  variant="docs"
->
-  <div class="shell shell-inset docs-shell" id="documentation-layout">
-    <nav
-      class="sidebar sidebar-floating shell-sidebar docs-sidebar"
-      id="docs-sidebar"
-      aria-label="Documentation sections"
-      data-material="vivid"
-      popover
-    >
-      <div class="sidebar-header docs-sidebar-header">
-        <a class="site-brand sidebar-brand" href="/">
-          <Logo />
-          <span class="site-brand-name">Abgin</span>
-        </a>
-        <button
-          class="btn btn-ghost btn-circle btn-sm docs-sidebar-close"
-          type="button"
-          popovertarget="docs-sidebar"
-          popovertargetaction="hide"
-          aria-label="Close documentation menu"
-        >
-          <Icon name="close" />
-        </button>
-      </div>
-      <DocumentationVersion {versions} />
-      <DocumentationNav items={documentation.navigation} />
-    </nav>
-    <div class="shell-main docs-column">
-      <SiteHeader {documentationPath} variant="docs" {title} outline={toc.length > 0} />
-      <main class="docs-paper" id="main-content" tabindex="-1">
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="oklch(100% 0 0)" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="oklch(16% 0 0)" media="(prefers-color-scheme: dark)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {[letters, codeLetters].map((href) => (
+      <link rel="preload" {href} as="font" type="font/woff2" crossorigin />
+    ))}
+    {/* A chosen style can arrive before the framework itself, so the order of the layers is said first. */}
+    <style is:inline set:html={layers}></style>
+    <script is:inline data-files={JSON.stringify(lookFiles)} set:html={firstPaint}></script>
+  </head>
+  <body class="docs">
+    {/* These add to the framework's own rules, so they come after them. */}
+    {sheets.map((href) => (
+      <link rel="stylesheet" {href} />
+    ))}
+    <a class="docs-skip" href="#main-content">
+      Skip to content
+    </a>
+    <TopBar componentsPath={documentation.overview.route + "components/"} {looks} />
+    <div class="docs-page">
+      <SideBar {documentation} {versions} />
+      <main class="docs-main" id="main-content" tabindex="-1">
         <slot />
       </main>
+      {toc.length > 0 && <Contents headings={toc} />}
     </div>
-    {toc.length > 0 && (
-      <aside
-        class="shell-aside sidebar sidebar-floating docs-aside"
-        aria-label="Document outline"
-        data-material="vivid"
-      >
-        <DocumentationOutline headings={toc} />
-        <a class="docs-back-to-top" href="#main-content">
-          <Icon name="arrow-up" />
-          Back to top
-        </a>
-      </aside>
-    )}
-  </div>
-  {toc.length > 0 && (
-    <dialog
-      class="sheet sheet-medium docs-outline-sheet"
-      id="docs-outline-sheet"
-      aria-labelledby="docs-outline-sheet-title"
-      closedby="any"
-    >
-      <span class="sheet-grabber" aria-hidden="true"></span>
-      <div class="sheet-header">
-        <div></div>
-        <p class="sheet-title" id="docs-outline-sheet-title">
-          On this page
-        </p>
-        <div>
-          <button
-            class="btn btn-soft btn-circle"
-            type="button"
-            command="close"
-            commandfor="docs-outline-sheet"
-            aria-label="Close"
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-      </div>
-      <div class="sheet-body">
-        <DocumentationOutline headings={toc} variant="list" />
-      </div>
-    </dialog>
-  )}
-</SiteLayout>
+    <DocumentationSearchDialog context={searchContext} />
+  </body>
+</html>
+
+<script>
+  import "../scripts/docs";
+</script>

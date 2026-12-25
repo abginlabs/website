@@ -1,0 +1,138 @@
+---
+// The page of one component: its name, one sentence, the samples with their code, and all classes. What few people need
+// waits in closed rows at the end.
+import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
+import DocsLayout from "../../layouts/DocsLayout.astro";
+import { classesIn, liveMarkup, slug, type ComponentGuide } from "../../lib/docs/sample";
+import type { DocumentationEntry } from "../../lib/documentation";
+import { documentationPage } from "../../lib/documentation-context";
+import { searchMetadata } from "../../lib/search-metadata";
+import Icon from "../site/Icon.astro";
+import CodeCard from "./CodeCard.astro";
+import Stage from "./Stage.astro";
+
+const componentSheets = import.meta.glob<string>("/node_modules/@abgin/css/dist/components/*.css", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+
+interface Props {
+  entry: DocumentationEntry & { sourcePath?: string };
+  guide: ComponentGuide;
+  versionId: string;
+}
+
+const { entry, guide, versionId } = Astro.props;
+const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
+const source = pinnedCoreUrl(context.lock, entry.sourcePath);
+const sheets = guide.sheets?.map((name) => {
+  const href = componentSheets[`/node_modules/@abgin/css/dist/components/${name}.css`];
+  if (!href) throw new Error(`Abgin has no stylesheet ${name}.`);
+  return href;
+});
+// The search leads from a class to the page that explains it.
+const names = [
+  ...classesIn(guide.samples[0]?.code ?? ""),
+  ...guide.classes.flatMap(([, classes]) => classes.split(" ")),
+];
+const toc = [...guide.samples.map(({ title }) => title), "All classes"].map((text) => ({
+  text,
+  slug: slug(text),
+}));
+---
+
+<DocsLayout
+  title={entry.title}
+  description={guide.lead}
+  {toc}
+  {documentation}
+  {versions}
+  {sheets}
+  looks
+>
+  <article
+    class="docs-guide"
+    data-document={entry.id}
+    data-guide
+    data-search-names={[...new Set(names)].join(" ")}
+    {...searchMetadata(entry.title, entry.category, context.id)}
+  >
+    <header data-pagefind-body>
+      <h1>{entry.title}</h1>
+      <p class="docs-lead">{guide.lead}</p>
+    </header>
+
+    {guide.samples.map((sample) => (
+      <section class="docs-sample" aria-labelledby={slug(sample.title)}>
+        <div data-pagefind-body>
+          {sample.formerly?.map((id) => (
+            <span {id} />
+          ))}
+          <h2 id={slug(sample.title)}>{sample.title}</h2>
+          {sample.note && <p>{sample.note}</p>}
+        </div>
+        <Stage html={liveMarkup(sample)} />
+        <CodeCard code={sample.code} label={"Code of " + sample.title} />
+      </section>
+    ))}
+
+    <section class="docs-sample" aria-labelledby="all-classes" data-pagefind-body>
+      <h2 id="all-classes">All classes</h2>
+      <dl class="docs-facts">
+        {guide.classes.map(([group, names]) => (
+          <div>
+            <dt>{group}</dt>
+            <dd>
+              {names.split(" ").map((name) => (
+                <code>{name}</code>
+              ))}
+            </dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <div class="docs-rows" data-pagefind-body>
+      {guide.rows.map(({ title, text, points, settings, code }) => (
+        <details id={slug(title)}>
+          <summary>
+            <h2 id={slug(title) + "-title"}>{title}</h2>
+            <Icon name="arrow-right" strokeWidth={2} />
+          </summary>
+          <div class="docs-row-body">
+            {text && <p>{text}</p>}
+            {code && <CodeCard {code} label={"Code of " + title} />}
+            {points && (
+              <ul>
+                {points.map((point) => (
+                  <li>{point}</li>
+                ))}
+              </ul>
+            )}
+            {settings && (
+              <dl class="docs-facts docs-facts-wide">
+                {settings.map(([name, meaning]) => (
+                  <div>
+                    <dt>
+                      <code>{name}</code>
+                    </dt>
+                    <dd>{meaning}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+          </div>
+        </details>
+      ))}
+    </div>
+
+    <p class="source-note">
+      <a href={source}>
+        {isRehearsalSourceReference(source)
+          ? "Rehearsal source reference"
+          : `Everything about ${entry.title}, on GitHub`}
+      </a>
+    </p>
+  </article>
+</DocsLayout>

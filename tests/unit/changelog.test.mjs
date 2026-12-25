@@ -54,26 +54,37 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
     gitObject: actual.find("CHANGELOG.md").gitObject,
     sha256: createHash("sha256").update(bytes).digest("hex"),
   });
-  // Every release adds a heading, so the headings of the framework say what has to be here.
+  // Every release adds a heading, so the headings of the framework say what has to be here. What comes next may stand
+  // above them.
   const written = Array.from(bytes.toString("utf8").matchAll(/^## (.+)$/gm), ([, text]) => ({
     text,
     version: /^\[(.+)\] - /.exec(text)?.[1],
     date: / - (\d{4}-\d\d-\d\d)$/.exec(text)?.[1],
+    next: /^\[?Unreleased\]?$/.test(text),
   }));
   expect(written.at(-1)).toMatchObject({ text: "0.1.0 candidate" });
   if (current.release)
-    expect(written[0]).toMatchObject({ version: current.label, date: current.release.date });
+    expect(written.find(({ next }) => !next)).toMatchObject({
+      version: current.label,
+      date: current.release.date,
+    });
   expect(changelog.outline).toEqual(
-    written.map(({ text, version }) => ({
+    written.map(({ text, version, next }) => ({
       text,
-      slug: version ? `release-${version}` : "010-candidate",
+      slug: next ? "unreleased" : version ? `release-${version}` : "010-candidate",
     })),
   );
   expect(
     changelog.releases.map(({ status, date, releaseUrl }) => ({ status, date, releaseUrl })),
   ).toEqual(
-    written.map(({ version, date }) => ({
-      status: !version ? "candidate" : version === current.label ? "released" : "unverified",
+    written.map(({ version, date, next }) => ({
+      status: next
+        ? "unreleased"
+        : !version
+          ? "candidate"
+          : version === current.label
+            ? "released"
+            : "unverified",
       date,
       releaseUrl: version === current.label ? current.release?.url : undefined,
     })),

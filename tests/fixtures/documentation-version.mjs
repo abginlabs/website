@@ -20,8 +20,10 @@ import {
 
 const websiteRoot = fileURLToPath(new URL("../../", import.meta.url));
 const json = (value) => Buffer.from(JSON.stringify(value, null, 2) + "\n");
-// A private candidate holds the first six packages. These came with the public releases.
-const publishedOnly = new Set(["@abgin/create", "@abgin/icons", "@abgin/styles"]);
+// A private candidate holds the first six packages. All others came with the public releases.
+const candidatePackages = new Set(
+  ["abgin", "core", "css", "glass", "tailwind", "ui"].map((name) => "@abgin/" + name),
+);
 const digest = (algorithm, bytes) => createHash(algorithm).update(bytes).digest("hex");
 const registryFile = "documentation-versions.json";
 const fixtureId = "fixture-archive";
@@ -122,7 +124,7 @@ function syntheticPackages(base, destination, lock, search) {
   lock.packageHashes = {};
   lock.packages = {};
   for (const [sourceName, path] of Object.entries(base.lock.packageTarballs)) {
-    if (!lock.registryPublication && publishedOnly.has(sourceName)) continue;
+    if (!lock.registryPublication && !candidatePackages.has(sourceName)) continue;
     const name = !lock.registryPublication && sourceName === "@abgin/abgin" ? "abgin" : sourceName;
     const initial = readFileSync(join(base.root, path));
     const { members, manifest } = verifyCandidate(base.lock, sourceName, initial);

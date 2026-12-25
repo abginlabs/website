@@ -128,7 +128,9 @@ test("the changelog body retains its original source headings, links, and bytes"
   expect(gitBlobId(Buffer.from(body))).toBe(
     lock.documentationSourceObjects["CHANGELOG.md"].gitObject,
   );
-  expect(body).toMatch(/^# Changelog\n\n## (?:Unreleased|\[\d+\.\d+\.\d+\] - \d{4}-\d{2}-\d{2})\n/);
+  expect(body).toMatch(
+    /^# Changelog\n\n## (?:\[?Unreleased\]?|\[\d+\.\d+\.\d+\] - \d{4}-\d{2}-\d{2})\n/,
+  );
   if (lock.releaseStatus === candidateStatus) {
     expect(body).toContain(`## ${lock.frameworkVersion} candidate\n`);
     expect(body).toContain("[draft release notes](docs/RELEASE_NOTES.md)");

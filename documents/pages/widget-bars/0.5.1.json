@@ -1,0 +1,143 @@
+{
+  "since": "0.5.1",
+  "title": "Bars widget",
+  "route": "/docs/widgets/bars/",
+  "source": "docs/widgets/bars.md",
+  "lead": "One number, and the days that made it.",
+  "tile": {
+    "also": "widget bar chart graph week orders",
+    "html": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/bars",
+    "chart",
+    "widgets/bars-hours",
+    "widgets/bars-mirror",
+    "widgets/bars-pairs",
+    "widgets/bars-stacked",
+    "widgets/bars-tracks"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-bars]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-bars\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-bars\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-bars\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 45)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 290)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.13 200)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 45)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 290)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.13 200)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Hours",
+      "note": "The day so far, and what comes.",
+      "code": "<article class=\"card widget widget-m [[widget-bars-hours]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Power today</h3>\n    <p class=\"widget-value\">14.2 <small>kWh</small></p>\n    <p class=\"widget-note widget-from-m\">Most at 13:00</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"0.4, 0.4, 0.3, 0.3, 0.3, 0.5, 0.9, 1.3, 1.2, 1.0, 0.9, 1.1, 1.4, 1.5, 1.3, 1.1, 1.3, 1.8, 2.1, 2.0, 1.5, 1.1, 0.7, 0.5\"\n      aria-label=\"Power for each hour of today\"\n      data-current=\"14:00\"\n      data-labels=\"0:00, 1:00, 2:00, 3:00, 4:00, 5:00, 6:00, 7:00, 8:00, 9:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00\"\n    ></div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-bars-hours\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Power today</h3>\n    <p class=\"widget-value\">14.2 <small>kWh</small></p>\n    <p class=\"widget-note widget-from-m\">Most at 13:00</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"0.4, 0.4, 0.3, 0.3, 0.3, 0.5, 0.9, 1.3, 1.2, 1.0, 0.9, 1.1, 1.4, 1.5, 1.3, 1.1, 1.3, 1.8, 2.1, 2.0, 1.5, 1.1, 0.7, 0.5\"\n      aria-label=\"Power for each hour of today\"\n      data-current=\"14:00\"\n      data-labels=\"0:00, 1:00, 2:00, 3:00, 4:00, 5:00, 6:00, 7:00, 8:00, 9:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00\"\n    ></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars-hours\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Power today</h3>\n    <p class=\"widget-value\">14.2 <small>kWh</small></p>\n    <p class=\"widget-note widget-from-m\">Most at 13:00</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"0.4, 0.4, 0.3, 0.3, 0.3, 0.5, 0.9, 1.3, 1.2, 1.0, 0.9, 1.1, 1.4, 1.5, 1.3, 1.1, 1.3, 1.8, 2.1, 2.0, 1.5, 1.1, 0.7, 0.5\"\n      aria-label=\"Power for each hour of today\"\n      data-current=\"14:00\"\n      data-labels=\"0:00, 1:00, 2:00, 3:00, 4:00, 5:00, 6:00, 7:00, 8:00, 9:00, 10:00, 11:00, 12:00, 13:00, 14:00, 15:00, 16:00, 17:00, 18:00, 19:00, 20:00, 21:00, 22:00, 23:00\"\n    ></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "In and out",
+      "note": "What came over what went.",
+      "code": "<article class=\"card widget widget-m [[widget-bars-mirror]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Cash flow</h3>\n    <p class=\"widget-value\">+$24.2K</p>\n    <p class=\"widget-note widget-from-m\">in eight months</p>\n    <ul class=\"chart-legend widget-from-l\">\n      <li>In</li>\n      <li>Out</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Money in and out for eight months. More came in than went out in every month\"\n      style=\"--ab-chart-min: -60; --ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 60; --ab-bars-out: 34\"><span>May</span></i>\n      <i style=\"--ab-chart-value: 72; --ab-bars-out: 40\"><span>Jun</span></i>\n      <i style=\"--ab-chart-value: 50; --ab-bars-out: 46\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 84; --ab-bars-out: 38\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 66; --ab-bars-out: 58\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 90; --ab-bars-out: 44\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 76; --ab-bars-out: 52\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 96; --ab-bars-out: 40\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-bars-mirror\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Cash flow</h3>\n    <p class=\"widget-value\">+$24.2K</p>\n    <p class=\"widget-note widget-from-m\">in eight months</p>\n    <ul class=\"chart-legend widget-from-l\">\n      <li>In</li>\n      <li>Out</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Money in and out for eight months. More came in than went out in every month\"\n      style=\"--ab-chart-min: -60; --ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 60; --ab-bars-out: 34\"><span>May</span></i>\n      <i style=\"--ab-chart-value: 72; --ab-bars-out: 40\"><span>Jun</span></i>\n      <i style=\"--ab-chart-value: 50; --ab-bars-out: 46\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 84; --ab-bars-out: 38\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 66; --ab-bars-out: 58\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 90; --ab-bars-out: 44\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 76; --ab-bars-out: 52\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 96; --ab-bars-out: 40\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars-mirror\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Cash flow</h3>\n    <p class=\"widget-value\">+$24.2K</p>\n    <p class=\"widget-note widget-from-m\">in eight months</p>\n    <ul class=\"chart-legend widget-from-l\">\n      <li>In</li>\n      <li>Out</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Money in and out for eight months. More came in than went out in every month\"\n      style=\"--ab-chart-min: -60; --ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 60; --ab-bars-out: 34\"><span>May</span></i>\n      <i style=\"--ab-chart-value: 72; --ab-bars-out: 40\"><span>Jun</span></i>\n      <i style=\"--ab-chart-value: 50; --ab-bars-out: 46\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 84; --ab-bars-out: 38\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 66; --ab-bars-out: 58\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 90; --ab-bars-out: 44\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 76; --ab-bars-out: 52\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 96; --ab-bars-out: 40\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Pairs",
+      "note": "Each month beside the same month a year before.",
+      "code": "<article class=\"card widget widget-m [[widget-bars-pairs]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48.2K</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>2026</li>\n      <li>2025</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Revenue of the last six months beside the year before. Every month but September was better\"\n      style=\"--ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 52; --ab-bars-before: 44\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 60; --ab-bars-before: 50\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 48; --ab-bars-before: 54\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 74; --ab-bars-before: 58\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 82; --ab-bars-before: 66\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 94; --ab-bars-before: 70\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-bars-pairs\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48.2K</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>2026</li>\n      <li>2025</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Revenue of the last six months beside the year before. Every month but September was better\"\n      style=\"--ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 52; --ab-bars-before: 44\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 60; --ab-bars-before: 50\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 48; --ab-bars-before: 54\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 74; --ab-bars-before: 58\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 82; --ab-bars-before: 66\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 94; --ab-bars-before: 70\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars-pairs\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48.2K</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>2026</li>\n      <li>2025</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Revenue of the last six months beside the year before. Every month but September was better\"\n      style=\"--ab-chart-max: 100\"\n    >\n      <i style=\"--ab-chart-value: 52; --ab-bars-before: 44\"><span>Jul</span></i>\n      <i style=\"--ab-chart-value: 60; --ab-bars-before: 50\"><span>Aug</span></i>\n      <i style=\"--ab-chart-value: 48; --ab-bars-before: 54\"><span>Sep</span></i>\n      <i style=\"--ab-chart-value: 74; --ab-bars-before: 58\"><span>Oct</span></i>\n      <i style=\"--ab-chart-value: 82; --ab-bars-before: 66\"><span>Nov</span></i>\n      <i style=\"--ab-chart-value: 94; --ab-bars-before: 70\"><span>Dec</span></i>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Stacked",
+      "note": "What each day is made of, on one bar.",
+      "code": "<article class=\"card widget widget-m [[widget-bars-stacked]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,848</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>Web</li>\n      <li>App</li>\n      <li>Shop</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Orders of the last seven days. About half came from the web, a third from the app and the rest from the shop\"\n      style=\"--ab-chart-max: 368\"\n    >\n      <i style=\"--ab-bars-one: 120; --ab-bars-two: 72; --ab-bars-three: 40\"><span>Mon</span></i>\n      <i style=\"--ab-bars-one: 152; --ab-bars-two: 80; --ab-bars-three: 56\"><span>Tue</span></i>\n      <i style=\"--ab-bars-one: 104; --ab-bars-two: 64; --ab-bars-three: 32\"><span>Wed</span></i>\n      <i style=\"--ab-bars-one: 184; --ab-bars-two: 112; --ab-bars-three: 72\"><span>Thu</span></i>\n      <i style=\"--ab-bars-one: 176; --ab-bars-two: 96; --ab-bars-three: 64\"><span>Fri</span></i>\n      <i style=\"--ab-bars-one: 80; --ab-bars-two: 56; --ab-bars-three: 24\"><span>Sat</span></i>\n      <i style=\"--ab-bars-one: 136; --ab-bars-two: 80; --ab-bars-three: 48\"><span>Sun</span></i>\n    </div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-bars-stacked\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,848</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>Web</li>\n      <li>App</li>\n      <li>Shop</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Orders of the last seven days. About half came from the web, a third from the app and the rest from the shop\"\n      style=\"--ab-chart-max: 368\"\n    >\n      <i style=\"--ab-bars-one: 120; --ab-bars-two: 72; --ab-bars-three: 40\"><span>Mon</span></i>\n      <i style=\"--ab-bars-one: 152; --ab-bars-two: 80; --ab-bars-three: 56\"><span>Tue</span></i>\n      <i style=\"--ab-bars-one: 104; --ab-bars-two: 64; --ab-bars-three: 32\"><span>Wed</span></i>\n      <i style=\"--ab-bars-one: 184; --ab-bars-two: 112; --ab-bars-three: 72\"><span>Thu</span></i>\n      <i style=\"--ab-bars-one: 176; --ab-bars-two: 96; --ab-bars-three: 64\"><span>Fri</span></i>\n      <i style=\"--ab-bars-one: 80; --ab-bars-two: 56; --ab-bars-three: 24\"><span>Sat</span></i>\n      <i style=\"--ab-bars-one: 136; --ab-bars-two: 80; --ab-bars-three: 48\"><span>Sun</span></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars-stacked\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,848</p>\n    <ul class=\"chart-legend widget-from-m\">\n      <li>Web</li>\n      <li>App</li>\n      <li>Shop</li>\n    </ul>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      role=\"img\"\n      aria-label=\"Orders of the last seven days. About half came from the web, a third from the app and the rest from the shop\"\n      style=\"--ab-chart-max: 368\"\n    >\n      <i style=\"--ab-bars-one: 120; --ab-bars-two: 72; --ab-bars-three: 40\"><span>Mon</span></i>\n      <i style=\"--ab-bars-one: 152; --ab-bars-two: 80; --ab-bars-three: 56\"><span>Tue</span></i>\n      <i style=\"--ab-bars-one: 104; --ab-bars-two: 64; --ab-bars-three: 32\"><span>Wed</span></i>\n      <i style=\"--ab-bars-one: 184; --ab-bars-two: 112; --ab-bars-three: 72\"><span>Thu</span></i>\n      <i style=\"--ab-bars-one: 176; --ab-bars-two: 96; --ab-bars-three: 64\"><span>Fri</span></i>\n      <i style=\"--ab-bars-one: 80; --ab-bars-two: 56; --ab-bars-three: 24\"><span>Sat</span></i>\n      <i style=\"--ab-bars-one: 136; --ab-bars-two: 80; --ab-bars-three: 48\"><span>Sun</span></i>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Tracks",
+      "note": "Every day against the most it can be.",
+      "code": "<article class=\"card widget widget-m [[widget-bars-tracks]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Active time</h3>\n    <p class=\"widget-value\">6h 20m</p>\n    <p class=\"widget-note widget-from-m\">Best day: Thursday</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"5.4, 7.2, 4.6, 10.2, 8.7, 3.3, 6.3\"\n      aria-label=\"Active hours this week\"\n      data-max=\"11\"\n      data-current=\"last\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\"\n    ></div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-bars-tracks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Active time</h3>\n    <p class=\"widget-value\">6h 20m</p>\n    <p class=\"widget-note widget-from-m\">Best day: Thursday</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"5.4, 7.2, 4.6, 10.2, 8.7, 3.3, 6.3\"\n      aria-label=\"Active hours this week\"\n      data-max=\"11\"\n      data-current=\"last\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\"\n    ></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars-tracks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Active time</h3>\n    <p class=\"widget-value\">6h 20m</p>\n    <p class=\"widget-note widget-from-m\">Best day: Thursday</p>\n    <div\n      class=\"widget-detail chart chart-bars chart-plain\"\n      data-values=\"5.4, 7.2, 4.6, 10.2, 8.7, 3.3, 6.3\"\n      aria-label=\"Active hours this week\"\n      data-max=\"11\"\n      data-current=\"last\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\"\n    ></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The bars",
+      "text": "Abgin’s chart draws them. Up to a dozen read well at a glance.",
+      "settings": [
+        [
+          "data-values",
+          "The numbers, with commas between them"
+        ],
+        [
+          "data-labels",
+          "Their names, in the same order"
+        ],
+        [
+          "data-current",
+          "The strong bar: its name, or last. Without it, all are the same"
+        ]
+      ]
+    },
+    {
+      "title": "Customize a design",
+      "settings": [
+        [
+          "--ab-chart-value",
+          "In and out, on each mark: In. Pairs, on each mark: Now"
+        ],
+        [
+          "--ab-bars-out",
+          "In and out, on each mark: Out"
+        ],
+        [
+          "--ab-bars-color",
+          "In and out: Color of in. Pairs: Color of now"
+        ],
+        [
+          "--ab-bars-out-color",
+          "In and out: Color of out"
+        ],
+        [
+          "--ab-bars-before",
+          "Pairs, on each mark: Before"
+        ],
+        [
+          "--ab-bars-before-color",
+          "Pairs: Color of before"
+        ],
+        [
+          "--ab-bars-one",
+          "Stacked, on each mark: First"
+        ],
+        [
+          "--ab-bars-two",
+          "Stacked, on each mark: Second"
+        ],
+        [
+          "--ab-bars-three",
+          "Stacked, on each mark: Third"
+        ],
+        [
+          "--ab-bars-one-color",
+          "Stacked: Color of the first"
+        ],
+        [
+          "--ab-bars-two-color",
+          "Stacked: Color of the second"
+        ],
+        [
+          "--ab-bars-three-color",
+          "Stacked: Color of the third"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

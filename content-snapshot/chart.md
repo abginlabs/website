@@ -8,8 +8,8 @@ category: "Components"
 group: "Data display and layout"
 order: 49
 sourcePath: "docs/components/chart.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 componentId: "chart"
 optional: true
@@ -241,8 +241,10 @@ With reduced motion the marks jump to their new numbers.
 | `--ab-chart-scale`, `--ab-chart-names` | `1` | `0` leaves out the scale at the side, or the names under the marks. Set it in a `@container` query for a small place |
 | `--ab-chart-columns` | `7` | The columns of a heat grid without names |
 | `--ab-chart-square` | `2.5rem` | The tallest a square of a heat grid gets; `1.5rem` with `chart-days`. In a wide place the squares get wider, not taller |
+| `--ab-chart-side` | room for a dot | What a line keeps free at its two ends and above and below. `0px` lets it run from edge to edge, for a picture with no dots |
 | `--ab-chart-duration`, `--ab-chart-ease` | `--ab-duration-slow`, `--ab-ease-emphasized` | How long marks take to new numbers, and their curve |
 | `--ab-chart-value`, `--ab-chart-min`, `--ab-chart-max` | set by the script | The number of a mark, and the ends of the scale |
+| `--ab-chart-from` | set by the script | On a part of a split bar: where it begins, from `0` to `1`. A shape of your own needs it, such as a ring |
 
 ## Style slots
 

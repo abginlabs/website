@@ -8,8 +8,8 @@ category: "Components"
 group: "Data display and layout"
 order: 57
 sourcePath: "docs/components/list.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 componentId: "list"
 optional: true
@@ -83,12 +83,13 @@ Put a [Toggle](toggle.md) in the trailing part of a `<label class="list-item">`.
 ## Pick one
 
 For a choice such as a theme, give each row a radio with `.list-check`. The chosen row shows a checkmark, as iOS does.
-Name the group with `role="radiogroup"` and `aria-labelledby`.
+Name the group with `role="radiogroup"` and `aria-labelledby` on the section around the list. On the `<ul>` itself the role
+would take the place of the list, and its rows would belong to nothing.
 
 ```html
-<section class="list-section">
+<section class="list-section" role="radiogroup" aria-labelledby="theme">
   <h2 id="theme" class="list-header">Theme</h2>
-  <ul class="list" role="radiogroup" aria-labelledby="theme">
+  <ul class="list">
     <li>
       <label class="list-item">
         <span class="list-content"><span class="list-title">Light</span></span>
@@ -215,8 +216,8 @@ such as Clay or Skeuo sets them to draw its own.
 
 - A row is one link, button, or label, so people reach it with one Tab and screen readers read it as one thing.
 - Hide the chevron from screen readers with `aria-hidden="true"`. The link already says where it goes.
-- Name a list of choices with `role="radiogroup"` and `aria-labelledby`, and a list of places with `aria-label` when
-  it has no header.
+- Name a list of choices with `role="radiogroup"` and `aria-labelledby` on the section around it, and a list of places
+  with `aria-label` when it has no header.
 - With increased contrast the card gets an outline and the separators get stronger.
 
 ## Direction

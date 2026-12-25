@@ -7,11 +7,66 @@ kind: "changelog"
 category: "Updates"
 order: 108
 sourcePath: "CHANGELOG.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 ---
 # Changelog
+
+## [0.5.1] - 2026-12-25
+
+Glass that is ready when it scrolls into view, more designs for the widgets, and small mistakes that came up while the
+documentation was written. Coming from 0.5.0 nothing is renamed or removed: update the versions and your pages work as
+before. If a theme of yours sets `muted` or `border-strong`, those colors now also show on pages that load Glass.
+
+### Added
+
+- `--ab-style-mark-ink`: how much of the ink of colored text an icon, a dot, a check and big colored text take, for
+  [people who write a style](docs/spec/DESIGN_TOKENS.md#colored-icons-and-big-text).
+
+- Widgets come in more designs: 38 new ones for the eleven widgets that show numbers and charts, such as a counter on
+  flaps, a donut, candles, a podium and a month of busy days. Each has a class and a small stylesheet of its own, so an
+  app loads only the ones it uses. The page of each [widget](docs/widgets/README.md) shows its designs.
+- In the widget generator you choose a design, and your words, numbers and colors go along.
+- `@abgin/widgets/about` describes every widget for tools: its name, a sample of its HTML, what it needs and what can be
+  set.
+- `--ab-chart-side`: `0px` lets a line of a [chart](docs/components/chart.md) run from edge to edge. The script also
+  writes `--ab-chart-from` on the parts of a split bar, for a shape of your own, such as a ring.
+
+### Changed
+
+- `chip-filter` has a margin of its own that takes back the room for its focus ring, so the first chip starts where the
+  text around it does. A row you moved by hand to correct this can go back.
+- The buttons of a group beside a field no longer shrink. The field takes the room that is left.
+
+### Fixed
+
+- Bent glass came late while a page scrolled, and joined buttons lost their glass. It is now ready one screen before you
+  reach it, keeps its drawing when you scroll back, and stays on its buttons. On the first load it fades in over the
+  plain look instead of jumping, and it is prepared while the photo loads.
+- A theme's own `muted` and `border-strong` did nothing on a page that also loads the Glass stylesheet. Now only Glass
+  works them out itself. The same for the quiet text of Skeuo, Clay and Jelly when `glass.css` loads after them.
+- A theme with a field look took the material of a style around its region: Skeuo's gray fields in a Clay region.
+- A theme made with `createTheme` kept the light scheme's share of the text color in dark mode, so its colored text,
+  toggles and tabs were mixed a little wrong there.
+- The quiet text and strong lines of a Standard region inside Neumorphism or Jelly were still mixed from the colors of that
+  style.
+- Colors you could hardly see. Icons and big text in `neutral` and `warning`, the line of `divider-neutral` and the edge
+  of `card-neutral` show on a light page. In dark Clay, Jelly and Skeuo, timeline icons, page dots, the stripes of toasts
+  and the check of a list keep their color. Colored list icons can be read in Skeuo. Icons, checks and big text reach
+  3:1 in every style, light and dark.
+- What comes later in `timeline` and `steps` has an edge that shows in every style, and `tile-outline` has its line in
+  Neumorphism.
+- In Clay, Jelly and Skeuo a `stat-plain` and a menu outside a panel no longer show the sheen of a panel, and
+  `data-shape` on a button or a field works.
+- Words that broke in two: a button beside a field in a `join`, and a short label beside its checkbox, radio or toggle
+  in a row.
+- Things too close to an edge or out of place: a form in a dropdown, a `kbd` in a menu, the magnifier of the command
+  palette in Clay and Jelly, and code entries of seven and eight characters, which were wider than a phone.
+- A card that is a link no longer underlines its words, and a color field no longer shows its code in capitals.
+- A data table that can't be sorted has no empty row and no line on top on a phone.
+- The guide of the list puts `role="radiogroup"` on the section around the list. On the `<ul>` it took away the list for
+  screen readers. `tooltip-open` is in the list of classes.
 
 ## [0.5.0] - 2026-12-25
 

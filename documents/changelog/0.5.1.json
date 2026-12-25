@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-25",
+  "lead": "Glass is ready when you scroll to it, and widgets have 38 new designs.",
+  "added": [],
+  "improved": [
+    {
+      "pages": [
+        "widget-number",
+        "widget-goal",
+        "widget-rings",
+        "widget-gauge",
+        "widget-levels"
+      ],
+      "text": "New designs, such as a counter on flaps, rising water and a needle."
+    },
+    {
+      "pages": [
+        "widget-trend",
+        "widget-bars",
+        "widget-breakdown"
+      ],
+      "text": "New designs, such as candles, stacked bars and a donut."
+    },
+    {
+      "pages": [
+        "widget-funnel",
+        "widget-heat-map",
+        "widget-ranking"
+      ],
+      "text": "New designs, such as a river, a month and a podium."
+    },
+    {
+      "pages": [
+        "chart"
+      ],
+      "text": "`--ab-chart-side: 0px` lets a line run from edge to edge."
+    }
+  ],
+  "fixed": [
+    {
+      "pages": [
+        "renderer"
+      ],
+      "text": "Glass is ready before you scroll to it, and stays on its buttons."
+    },
+    {
+      "pages": [
+        "renderer"
+      ],
+      "text": "After the page loads, bent glass fades in instead of jumping in."
+    },
+    {
+      "pages": [
+        "themes"
+      ],
+      "text": "A theme's own quiet text and lines also work on a page that loads Glass."
+    },
+    {
+      "pages": [
+        "themes"
+      ],
+      "text": "In dark mode, colored text of a theme of your own no longer keeps a light setting."
+    },
+    {
+      "pages": [
+        "styles"
+      ],
+      "text": "A Standard region inside Neumorphism or Jelly has its own quiet text and lines."
+    },
+    {
+      "pages": [
+        "themes"
+      ],
+      "text": "A theme's field look wears the material of its own region."
+    },
+    {
+      "pages": [
+        "icon",
+        "display-text"
+      ],
+      "text": "Neutral and warning are dark enough to see on a light page."
+    },
+    {
+      "pages": [
+        "divider",
+        "card"
+      ],
+      "text": "The neutral line shows on a light page."
+    },
+    {
+      "pages": [
+        "timeline",
+        "steps"
+      ],
+      "text": "What comes later has a dot you can see in every style."
+    },
+    {
+      "pages": [
+        "page-control",
+        "toast"
+      ],
+      "text": "Colors stay colorful in dark Clay, Jelly and Skeuo."
+    },
+    {
+      "pages": [
+        "list"
+      ],
+      "text": "Colored icons are easy to read in Skeuo, and the check in dark Jelly."
+    },
+    {
+      "pages": [
+        "stat",
+        "menu"
+      ],
+      "text": "Without a panel they are really plain in Clay, Jelly and Skeuo."
+    },
+    {
+      "pages": [
+        "tile"
+      ],
+      "text": "The outline look has its line in Neumorphism."
+    },
+    {
+      "pages": [
+        "join"
+      ],
+      "text": "A button beside a field keeps its words on one line."
+    },
+    {
+      "pages": [
+        "field"
+      ],
+      "text": "Short words stay beside their checkbox, radio or toggle in a row."
+    },
+    {
+      "pages": [
+        "chip"
+      ],
+      "text": "A row of filters starts where the text around it does."
+    },
+    {
+      "pages": [
+        "code-entry"
+      ],
+      "text": "Codes of seven and eight characters fit on a phone."
+    },
+    {
+      "pages": [
+        "dropdown"
+      ],
+      "text": "A form in the panel keeps clear of its edge."
+    },
+    {
+      "pages": [
+        "kbd"
+      ],
+      "text": "A shortcut in a menu stands at the end of its row."
+    },
+    {
+      "pages": [
+        "command"
+      ],
+      "text": "The magnifier stands in the middle of its field in Clay and Jelly."
+    },
+    {
+      "pages": [
+        "card"
+      ],
+      "text": "A card that is a link has no line under its words."
+    },
+    {
+      "pages": [
+        "data-table"
+      ],
+      "text": "On a phone there is no empty line on top when nothing can be sorted."
+    },
+    {
+      "pages": [
+        "color-field"
+      ],
+      "text": "Shows a color as you wrote it, not in capitals."
+    },
+    {
+      "pages": [
+        "button"
+      ],
+      "text": "`data-shape` works on buttons in Clay, Jelly and Skeuo."
+    }
+  ],
+  "renamed": []
+}

@@ -7,8 +7,8 @@ kind: "guide"
 category: "Glass and rendering"
 order: 103
 sourcePath: "packages/glass/README.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 ---
 # @abgin/glass
@@ -154,7 +154,9 @@ A surface uses an engine layer (path `layer`) only when all of these hold; other
 
 1. CSS draws its glass material (computed `backdrop-filter` is not `none`): standard regions, controls on a glass
    bar, reduced transparency, increased contrast, and forced colors therefore keep the CSS material (D-56).
-2. Quality above `lite`; no reduced transparency; the page is visible and the surface is in or near the viewport.
+2. Quality above `lite`; no reduced transparency; the page is visible and the surface is within one screen of the
+   viewport. Off the screen its layer is prepared and stays hidden (`ahead`) until the samples confirm the source, in the
+   frame in which its edge scrolls in (D-117).
 3. No CSS transition of the surface is running (values would be intermediate, D-61), and no animation that can
    move the surface or its source runs on the surface (keyframes), on an ancestor of it, on the media, or on an ancestor
    of the media (`geometry-animating`, D-73, D-81).
@@ -162,8 +164,8 @@ A surface uses an engine layer (path `layer`) only when all of these hold; other
 5. Surface and source cannot move relative to each other while scrolling (D-54): both scroll with the page, both are
    fixed, or both are in the same scroll container. Fixed or sticky surfaces over scrolling content, and surfaces and
    sources in different scroll containers, keep the CSS material (the Chromium scroll gate of D-54 is not
-   implemented). The decision is made when a surface is measured, never from scroll events, so layered surfaces need
-   no work while the page scrolls.
+   implemented). The decision is made when a surface is measured, never from the scroll position, so layered surfaces
+   need no work while the page scrolls.
 6. A backend is ready.
 
 Layers are canvases inserted as the surface's first child (D-51), hidden from assistive technology and from hit
@@ -443,7 +445,7 @@ after a second loss the CSS material stays.
   between a surface and its source is not seen.
 - B2 is a sampled heuristic: content smaller than the sample spacing, or with `pointer-events: none`, can be missed;
   any declared source overlapping the surface rules B2 out.
-- Each settled scroll re-measures the surfaces that do not use a layer.
+- Each settled scroll re-measures the surfaces that do not use a layer, and those of which only a part was on the screen.
 - During a CSS transition of a surface (for example a hover), the CSS material is shown.
 - `object-position` values with `min()`, `max()`, `clamp()`, or other functions keep the CSS material.
 - Geometry changes made through CSSOM rule edits or script-driven Web Animations need `refresh()`, and so does an element

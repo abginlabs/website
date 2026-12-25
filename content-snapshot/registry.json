@@ -1,7 +1,7 @@
 {
-  "revision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-  "sourceTree": "c8e04e7b6a9b87465ecd1a6440e7664206530d24",
-  "frameworkVersion": "0.5.0",
+  "revision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+  "sourceTree": "4133273fa6b40334b4eb4aafb3a6078399727d5f",
+  "frameworkVersion": "0.5.1",
   "releaseStatus": "stable",
   "documents": [
     {
@@ -14,8 +14,8 @@
       "category": "Getting started",
       "order": 0,
       "sourcePath": "docs/INSTALLATION.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -28,8 +28,8 @@
       "category": "Getting started",
       "order": 1,
       "sourcePath": "packages/create/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -42,8 +42,8 @@
       "category": "Styling and customization",
       "order": 2,
       "sourcePath": "docs/DESIGN_LANGUAGES.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -56,8 +56,8 @@
       "category": "Styling and customization",
       "order": 3,
       "sourcePath": "docs/STYLES.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -70,8 +70,8 @@
       "category": "Styling and customization",
       "order": 4,
       "sourcePath": "docs/THEMES.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -84,8 +84,8 @@
       "category": "Styling and customization",
       "order": 5,
       "sourcePath": "docs/GROUPING.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -98,8 +98,8 @@
       "category": "Styling and customization",
       "order": 6,
       "sourcePath": "docs/TYPE.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -112,8 +112,8 @@
       "category": "Styling and customization",
       "order": 7,
       "sourcePath": "docs/PROSE.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -126,8 +126,8 @@
       "category": "Styling and customization",
       "order": 8,
       "sourcePath": "packages/css/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -140,8 +140,8 @@
       "category": "Styling and customization",
       "order": 9,
       "sourcePath": "packages/icons/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -154,8 +154,8 @@
       "category": "Styling and customization",
       "order": 10,
       "sourcePath": "docs/WRITING_A_STYLE.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -168,8 +168,8 @@
       "category": "Components",
       "order": 11,
       "sourcePath": "docs/components/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -183,8 +183,8 @@
       "group": "Actions",
       "order": 12,
       "sourcePath": "docs/components/button.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "button",
       "optional": false
@@ -200,8 +200,8 @@
       "group": "Actions",
       "order": 13,
       "sourcePath": "docs/components/button-extra.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "button-extra",
       "optional": true
@@ -217,8 +217,8 @@
       "group": "Actions",
       "order": 14,
       "sourcePath": "docs/components/join.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "join",
       "optional": false
@@ -234,8 +234,8 @@
       "group": "Actions",
       "order": 15,
       "sourcePath": "docs/components/chip.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "chip",
       "optional": true
@@ -251,8 +251,8 @@
       "group": "Actions",
       "order": 16,
       "sourcePath": "docs/components/fab-openings.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "fab-openings",
       "optional": true
@@ -268,8 +268,8 @@
       "group": "Actions",
       "order": 17,
       "sourcePath": "docs/components/fab.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "fab",
       "optional": true
@@ -285,8 +285,8 @@
       "group": "Actions",
       "order": 18,
       "sourcePath": "docs/components/link.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "link",
       "optional": false
@@ -302,8 +302,8 @@
       "group": "Actions",
       "order": 19,
       "sourcePath": "docs/components/segmented.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "segmented",
       "optional": true
@@ -319,8 +319,8 @@
       "group": "Actions",
       "order": 20,
       "sourcePath": "docs/components/swap.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "swap",
       "optional": true
@@ -336,8 +336,8 @@
       "group": "Actions",
       "order": 21,
       "sourcePath": "docs/components/tile.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "tile",
       "optional": true
@@ -353,8 +353,8 @@
       "group": "Form controls",
       "order": 22,
       "sourcePath": "docs/components/calendar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "calendar",
       "optional": true
@@ -370,8 +370,8 @@
       "group": "Form controls",
       "order": 23,
       "sourcePath": "docs/components/checkbox.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "checkbox",
       "optional": false
@@ -387,8 +387,8 @@
       "group": "Form controls",
       "order": 24,
       "sourcePath": "docs/components/code-entry.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "code-entry",
       "optional": true
@@ -404,8 +404,8 @@
       "group": "Form controls",
       "order": 25,
       "sourcePath": "docs/components/color-field.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "color-field",
       "optional": true
@@ -421,8 +421,8 @@
       "group": "Form controls",
       "order": 26,
       "sourcePath": "docs/components/color-well.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "color-well",
       "optional": true
@@ -438,8 +438,8 @@
       "group": "Form controls",
       "order": 27,
       "sourcePath": "docs/components/combobox.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "combobox",
       "optional": true
@@ -455,8 +455,8 @@
       "group": "Form controls",
       "order": 28,
       "sourcePath": "docs/components/date-field.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "date-field",
       "optional": true
@@ -472,8 +472,8 @@
       "group": "Form controls",
       "order": 29,
       "sourcePath": "docs/components/field.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "field",
       "optional": false
@@ -489,8 +489,8 @@
       "group": "Form controls",
       "order": 30,
       "sourcePath": "docs/components/file-input.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "file-input",
       "optional": true
@@ -506,8 +506,8 @@
       "group": "Form controls",
       "order": 31,
       "sourcePath": "docs/components/input.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "input",
       "optional": false
@@ -523,8 +523,8 @@
       "group": "Form controls",
       "order": 32,
       "sourcePath": "docs/components/input-group.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "input-group",
       "optional": true
@@ -540,8 +540,8 @@
       "group": "Form controls",
       "order": 33,
       "sourcePath": "docs/components/knob.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "knob",
       "optional": true
@@ -557,8 +557,8 @@
       "group": "Form controls",
       "order": 34,
       "sourcePath": "docs/components/picker.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "picker",
       "optional": true
@@ -574,8 +574,8 @@
       "group": "Form controls",
       "order": 35,
       "sourcePath": "docs/components/radio.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "radio",
       "optional": false
@@ -591,8 +591,8 @@
       "group": "Form controls",
       "order": 36,
       "sourcePath": "docs/components/range.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "range",
       "optional": false
@@ -608,8 +608,8 @@
       "group": "Form controls",
       "order": 37,
       "sourcePath": "docs/components/rating.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "rating",
       "optional": true
@@ -625,8 +625,8 @@
       "group": "Form controls",
       "order": 38,
       "sourcePath": "docs/components/search.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "search",
       "optional": true
@@ -642,8 +642,8 @@
       "group": "Form controls",
       "order": 39,
       "sourcePath": "docs/components/select.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "select",
       "optional": false
@@ -659,8 +659,8 @@
       "group": "Form controls",
       "order": 40,
       "sourcePath": "docs/components/stepper.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "stepper",
       "optional": true
@@ -676,8 +676,8 @@
       "group": "Form controls",
       "order": 41,
       "sourcePath": "docs/components/textarea.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "textarea",
       "optional": false
@@ -693,8 +693,8 @@
       "group": "Form controls",
       "order": 42,
       "sourcePath": "docs/components/toggle.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "toggle",
       "optional": false
@@ -710,8 +710,8 @@
       "group": "Data display and layout",
       "order": 43,
       "sourcePath": "docs/components/accordion.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "accordion",
       "optional": false
@@ -727,8 +727,8 @@
       "group": "Data display and layout",
       "order": 44,
       "sourcePath": "docs/components/shell.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "shell",
       "optional": true
@@ -744,8 +744,8 @@
       "group": "Data display and layout",
       "order": 45,
       "sourcePath": "docs/components/avatar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "avatar",
       "optional": true
@@ -761,8 +761,8 @@
       "group": "Data display and layout",
       "order": 46,
       "sourcePath": "docs/components/badge.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "badge",
       "optional": false
@@ -778,8 +778,8 @@
       "group": "Data display and layout",
       "order": 47,
       "sourcePath": "docs/components/card.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "card",
       "optional": false
@@ -795,8 +795,8 @@
       "group": "Data display and layout",
       "order": 48,
       "sourcePath": "docs/components/carousel.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "carousel",
       "optional": true
@@ -812,8 +812,8 @@
       "group": "Data display and layout",
       "order": 49,
       "sourcePath": "docs/components/chart.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "chart",
       "optional": true
@@ -829,8 +829,8 @@
       "group": "Data display and layout",
       "order": 50,
       "sourcePath": "docs/components/chat.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "chat",
       "optional": true
@@ -846,8 +846,8 @@
       "group": "Data display and layout",
       "order": 51,
       "sourcePath": "docs/components/code.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "code",
       "optional": true
@@ -863,8 +863,8 @@
       "group": "Data display and layout",
       "order": 52,
       "sourcePath": "docs/components/countdown.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "countdown",
       "optional": true
@@ -880,8 +880,8 @@
       "group": "Data display and layout",
       "order": 53,
       "sourcePath": "docs/components/data-table.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "data-table",
       "optional": true
@@ -897,8 +897,8 @@
       "group": "Data display and layout",
       "order": 54,
       "sourcePath": "docs/components/display-text.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "display-text",
       "optional": true
@@ -914,8 +914,8 @@
       "group": "Data display and layout",
       "order": 55,
       "sourcePath": "docs/components/divider.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "divider",
       "optional": false
@@ -931,8 +931,8 @@
       "group": "Data display and layout",
       "order": 56,
       "sourcePath": "docs/components/footer.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "footer",
       "optional": true
@@ -948,8 +948,8 @@
       "group": "Data display and layout",
       "order": 57,
       "sourcePath": "docs/components/list.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "list",
       "optional": true
@@ -965,8 +965,8 @@
       "group": "Data display and layout",
       "order": 58,
       "sourcePath": "docs/components/hero.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "hero",
       "optional": true
@@ -982,8 +982,8 @@
       "group": "Data display and layout",
       "order": 59,
       "sourcePath": "docs/components/icon.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "icon",
       "optional": true
@@ -999,8 +999,8 @@
       "group": "Data display and layout",
       "order": 60,
       "sourcePath": "docs/components/cutout.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "cutout",
       "optional": true
@@ -1016,8 +1016,8 @@
       "group": "Data display and layout",
       "order": 61,
       "sourcePath": "docs/components/kbd.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "kbd",
       "optional": true
@@ -1033,8 +1033,8 @@
       "group": "Data display and layout",
       "order": 62,
       "sourcePath": "docs/components/stack.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "stack",
       "optional": true
@@ -1050,8 +1050,8 @@
       "group": "Data display and layout",
       "order": 63,
       "sourcePath": "docs/components/stat.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "stat",
       "optional": true
@@ -1067,8 +1067,8 @@
       "group": "Data display and layout",
       "order": 64,
       "sourcePath": "docs/components/swipe.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "swipe",
       "optional": true
@@ -1084,8 +1084,8 @@
       "group": "Data display and layout",
       "order": 65,
       "sourcePath": "docs/components/table.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "table",
       "optional": false
@@ -1101,8 +1101,8 @@
       "group": "Data display and layout",
       "order": 66,
       "sourcePath": "docs/components/timeline.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "timeline",
       "optional": true
@@ -1118,8 +1118,8 @@
       "group": "Data display and layout",
       "order": 67,
       "sourcePath": "docs/components/tree.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "tree",
       "optional": true
@@ -1135,8 +1135,8 @@
       "group": "Navigation",
       "order": 68,
       "sourcePath": "docs/components/appbar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "appbar",
       "optional": true
@@ -1152,8 +1152,8 @@
       "group": "Navigation",
       "order": 69,
       "sourcePath": "docs/components/breadcrumbs.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "breadcrumbs",
       "optional": false
@@ -1169,8 +1169,8 @@
       "group": "Navigation",
       "order": 70,
       "sourcePath": "docs/components/look-switch.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "look-switch",
       "optional": true
@@ -1186,8 +1186,8 @@
       "group": "Navigation",
       "order": 71,
       "sourcePath": "docs/components/navbar-mega.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "navbar-mega",
       "optional": true
@@ -1203,8 +1203,8 @@
       "group": "Navigation",
       "order": 72,
       "sourcePath": "docs/components/menu.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "menu",
       "optional": false
@@ -1220,8 +1220,8 @@
       "group": "Navigation",
       "order": 73,
       "sourcePath": "docs/components/navbar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "navbar",
       "optional": false
@@ -1237,8 +1237,8 @@
       "group": "Navigation",
       "order": 74,
       "sourcePath": "docs/components/page-control.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "page-control",
       "optional": true
@@ -1254,8 +1254,8 @@
       "group": "Navigation",
       "order": 75,
       "sourcePath": "docs/components/pagination.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "pagination",
       "optional": false
@@ -1271,8 +1271,8 @@
       "group": "Navigation",
       "order": 76,
       "sourcePath": "docs/components/screen.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "screen",
       "optional": true
@@ -1288,8 +1288,8 @@
       "group": "Navigation",
       "order": 77,
       "sourcePath": "docs/components/sidebar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "sidebar",
       "optional": true
@@ -1305,8 +1305,8 @@
       "group": "Navigation",
       "order": 78,
       "sourcePath": "docs/components/steps.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "steps",
       "optional": true
@@ -1322,8 +1322,8 @@
       "group": "Navigation",
       "order": 79,
       "sourcePath": "docs/components/tabbar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "tabbar",
       "optional": true
@@ -1339,8 +1339,8 @@
       "group": "Navigation",
       "order": 80,
       "sourcePath": "docs/components/tabs.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "tabs",
       "optional": false
@@ -1356,8 +1356,8 @@
       "group": "Navigation",
       "order": 81,
       "sourcePath": "docs/components/toolbar.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "toolbar",
       "optional": false
@@ -1373,8 +1373,8 @@
       "group": "Feedback",
       "order": 82,
       "sourcePath": "docs/components/alert.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "alert",
       "optional": false
@@ -1390,8 +1390,8 @@
       "group": "Feedback",
       "order": 83,
       "sourcePath": "docs/components/empty-state.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "empty-state",
       "optional": true
@@ -1407,8 +1407,8 @@
       "group": "Feedback",
       "order": 84,
       "sourcePath": "docs/components/indicator.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "indicator",
       "optional": true
@@ -1424,8 +1424,8 @@
       "group": "Feedback",
       "order": 85,
       "sourcePath": "docs/components/meter.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "meter",
       "optional": true
@@ -1441,8 +1441,8 @@
       "group": "Feedback",
       "order": 86,
       "sourcePath": "docs/components/progress.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "progress",
       "optional": false
@@ -1458,8 +1458,8 @@
       "group": "Feedback",
       "order": 87,
       "sourcePath": "docs/components/refresh.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "refresh",
       "optional": true
@@ -1475,8 +1475,8 @@
       "group": "Feedback",
       "order": 88,
       "sourcePath": "docs/components/skeleton.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "skeleton",
       "optional": true
@@ -1492,8 +1492,8 @@
       "group": "Feedback",
       "order": 89,
       "sourcePath": "docs/components/spinner.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "spinner",
       "optional": false
@@ -1509,8 +1509,8 @@
       "group": "Feedback",
       "order": 90,
       "sourcePath": "docs/components/spinner-kinds.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "spinner-kinds",
       "optional": true
@@ -1526,8 +1526,8 @@
       "group": "Feedback",
       "order": 91,
       "sourcePath": "docs/components/status.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "status",
       "optional": true
@@ -1543,8 +1543,8 @@
       "group": "Feedback",
       "order": 92,
       "sourcePath": "docs/components/status-motion.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "status-motion",
       "optional": true
@@ -1560,8 +1560,8 @@
       "group": "Feedback",
       "order": 93,
       "sourcePath": "docs/components/toast.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "toast",
       "optional": false
@@ -1577,8 +1577,8 @@
       "group": "Overlays",
       "order": 94,
       "sourcePath": "docs/components/command.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "command",
       "optional": true
@@ -1594,8 +1594,8 @@
       "group": "Overlays",
       "order": 95,
       "sourcePath": "docs/components/context-menu.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "context-menu",
       "optional": true
@@ -1611,8 +1611,8 @@
       "group": "Overlays",
       "order": 96,
       "sourcePath": "docs/components/drawer.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "drawer",
       "optional": false
@@ -1628,8 +1628,8 @@
       "group": "Overlays",
       "order": 97,
       "sourcePath": "docs/components/dropdown.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "dropdown",
       "optional": false
@@ -1645,8 +1645,8 @@
       "group": "Overlays",
       "order": 98,
       "sourcePath": "docs/components/modal.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "modal",
       "optional": false
@@ -1662,8 +1662,8 @@
       "group": "Overlays",
       "order": 99,
       "sourcePath": "docs/components/popover.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "popover",
       "optional": false
@@ -1679,8 +1679,8 @@
       "group": "Overlays",
       "order": 100,
       "sourcePath": "docs/components/sheet.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "sheet",
       "optional": true
@@ -1696,8 +1696,8 @@
       "group": "Overlays",
       "order": 101,
       "sourcePath": "docs/components/tooltip.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable",
       "componentId": "tooltip",
       "optional": false
@@ -1712,8 +1712,8 @@
       "category": "Glass and rendering",
       "order": 102,
       "sourcePath": "docs/BACKGROUND.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1726,8 +1726,8 @@
       "category": "Glass and rendering",
       "order": 103,
       "sourcePath": "packages/glass/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1740,8 +1740,8 @@
       "category": "Integrations",
       "order": 104,
       "sourcePath": "packages/abgin/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1754,8 +1754,8 @@
       "category": "Integrations",
       "order": 105,
       "sourcePath": "packages/tailwind/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1768,8 +1768,8 @@
       "category": "API reference",
       "order": 106,
       "sourcePath": "packages/core/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1782,8 +1782,8 @@
       "category": "API reference",
       "order": 107,
       "sourcePath": "packages/ui/README.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     },
     {
@@ -1796,8 +1796,8 @@
       "category": "Updates",
       "order": 108,
       "sourcePath": "CHANGELOG.md",
-      "sourceRevision": "e62ee81f59eb0713dc1db9c462a1bb31a2dee409",
-      "frameworkVersion": "0.5.0",
+      "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+      "frameworkVersion": "0.5.1",
       "releaseStatus": "stable"
     }
   ]

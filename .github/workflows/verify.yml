@@ -97,6 +97,8 @@ jobs:
         run: |
           npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.2
           test "$(npm --version)" = 12.2.2
+          # The scripts need the Website's own tools, and this computer starts empty.
+          npm ci --ignore-scripts --no-audit --no-fund
           node scripts/sync/registry-release.mjs hydrate
       - name: Verify the released Website and Pagefind
         shell: bash

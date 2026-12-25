@@ -14,7 +14,7 @@ export function mountContents(scope: Scope) {
     waiting = 0;
     // The last heading above the upper third of the screen. At the very end of the page it is the last one of all.
     const line = innerHeight / 3;
-    const atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    const atEnd = scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
     const current = atEnd
       ? parts.at(-1)
       : parts.findLast(({ heading }) => heading.getBoundingClientRect().top < line);

@@ -64,10 +64,7 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
   }));
   expect(written.at(-1)).toMatchObject({ text: "0.1.0 candidate" });
   if (current.release)
-    expect(written.find(({ next }) => !next)).toMatchObject({
-      version: current.label,
-      date: current.release.date,
-    });
+    expect(written.find(({ next }) => !next)).toMatchObject({ version: current.label });
   expect(changelog.outline).toEqual(
     written.map(({ text, version, next }) => ({
       text,
@@ -85,7 +82,8 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
           : version === current.label
             ? "released"
             : "unverified",
-      date,
+      // The version can come out on another day than it was written for.
+      date: version === current.label ? (current.release?.date ?? date) : date,
       releaseUrl: version === current.label ? current.release?.url : undefined,
     })),
   );

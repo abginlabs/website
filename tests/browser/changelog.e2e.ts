@@ -26,6 +26,15 @@ test("the newest version is open, and every other one opens from the contents by
   expect(heading?.y ?? 0).toBeGreaterThanOrEqual((bar?.height ?? 0) - 1);
 });
 
+test("the sentences about older versions stand below each other", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/changelog/");
+  const starts = await page
+    .locator(".docs-releases summary p")
+    .evaluateAll((lines) => lines.map((line) => Math.round(line.getBoundingClientRect().left)));
+  expect(new Set(starts).size).toBe(1);
+});
+
 test("what is new is shown as real components that lead to their pages", async ({ page }) => {
   await page.goto("/changelog/#release-0.4.0-new");
   const parts = page.locator('[id="release-0.4.0-new"] + ul > li');

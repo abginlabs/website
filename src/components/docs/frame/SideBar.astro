@@ -1,5 +1,6 @@
 ---
-// Every page, in closed groups. Only “Get started” is open, and the group of the page you read.
+// Every page, in closed groups. Only “Get started” is open, and the group of the page you read. The versions stand
+// above them as soon as there is more than one, the newest first.
 import { barLinks, sidebarFor } from "../../../lib/docs/map";
 import type { DocumentationVersionChoice } from "../../../../scripts/documentation-routes.mjs";
 import type { DocumentationModel } from "../../../lib/documentation";
@@ -33,16 +34,22 @@ const parts = ["guides", "components", "more"] as const;
   </div>
   {versions.length > 1 && (
     <div class="docs-side-part" role="navigation" aria-label="Documentation versions">
-      <ul>
-        {versions.map(({ href, label, status, selected, unavailableArticle }) => (
-          <li>
-            <a {href} aria-current={selected ? "true" : undefined}>
-              {label}
-              <small>{unavailableArticle ? `without ${unavailableArticle}` : status}</small>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <details>
+        <summary>
+          Version {versions.find(({ selected }) => selected)?.label}
+          <Icon name="arrow-right" strokeWidth={2} />
+        </summary>
+        <ul>
+          {versions.toReversed().map(({ href, label, selected, unavailableArticle }) => (
+            <li>
+              <a {href} aria-current={selected ? "true" : undefined}>
+                {label}
+                {unavailableArticle && <small>without {unavailableArticle}</small>}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
     </div>
   )}
   {parts.map((part) => (

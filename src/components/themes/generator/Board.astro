@@ -1,0 +1,227 @@
+---
+// What the monitor shows: real components, chosen so that every color, corner, line and shadow of a theme is somewhere
+// on it. `data-edit` says which color a piece shows, for picking a color by touching it.
+import { pictures } from "virtual:abgin/pictures";
+
+const news = [
+  ["info", "Check-in opens at 3 pm."],
+  ["success", "Your room is paid."],
+  ["warning", "Two rooms left this weekend."],
+  ["error", "The boat is booked on Sunday."],
+] as const;
+const packing = [
+  ["Walking shoes", "primary", true],
+  ["Swimsuit", "secondary", true],
+  ["Fishing rod", "primary", false],
+] as const;
+const buttons = [
+  ["Main", "btn-primary", "primary"],
+  ["Second", "btn-secondary", "secondary"],
+  ["Accent", "btn-accent", "accent"],
+  ["Neutral", "btn-neutral", "neutral"],
+  ["Outline", "btn-outline", "border"],
+  ["Ghost", "btn-ghost", "base-content"],
+] as const;
+---
+
+<div class="board">
+  <div class="board-column">
+    <article class="card" data-edit="base-100">
+      <img
+        class="card-media board-photo"
+        src={pictures["lake.jpg"]}
+        alt="A lake at night"
+        width="960"
+        height="480"
+      />
+      <div class="card-body">
+        <div class="board-row">
+          <h2 class="card-title" data-edit="base-content">
+            Lakeside cabin
+          </h2>
+          <span class="badge badge-soft badge-secondary" data-edit="secondary">
+            2 nights
+          </span>
+        </div>
+        <p class="board-quiet" data-edit="muted">
+          A quiet cabin with a rowing boat.
+        </p>
+        <button class="btn btn-primary btn-block" type="button" data-edit="primary">
+          Book for $240
+        </button>
+      </div>
+    </article>
+    <div class="board-stack">
+      {news.map(([kind, text]) => (
+        <p class:list={["alert alert-soft alert-sm", `alert-${kind}`]} data-edit={kind}>
+          {text}
+        </p>
+      ))}
+    </div>
+    <article class="card" data-edit="base-100">
+      <div class="card-body">
+        <h2 class="card-title" data-edit="base-content">
+          Packing
+        </h2>
+        {packing.map(([label, color, done]) => (
+          <label class="field-inline">
+            <input
+              class:list={["checkbox", `checkbox-${color}`]}
+              type="checkbox"
+              checked={done}
+              data-edit={color}
+            />
+            <span class="field-label">{label}</span>
+          </label>
+        ))}
+      </div>
+    </article>
+  </div>
+
+  <div class="board-column">
+    <article class="card" data-edit="base-100">
+      <div class="card-body">
+        <div class="board-row">
+          <h2 class="card-title" data-edit="base-content">
+            Orders
+          </h2>
+          <span class="badge badge-soft badge-success" data-edit="success">
+            Up 12%
+          </span>
+        </div>
+        <div
+          class="chart chart-bars chart-sm"
+          data-values="24, 31, 18, 42, 39, 15, 28"
+          data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"
+          aria-label="Orders this week"
+          data-edit="primary"
+        ></div>
+      </div>
+    </article>
+    <article class="card" data-edit="base-100">
+      <div class="card-body">
+        <h2 class="card-title" data-edit="base-content">
+          Buttons
+        </h2>
+        <div class="board-buttons">
+          {buttons.map(([label, look, color]) => (
+            <button class:list={["btn btn-sm", look]} type="button" data-edit={color}>
+              {label}
+            </button>
+          ))}
+        </div>
+        <fieldset class="segmented segmented-block" aria-label="Range" data-edit="base-300">
+          {["Day", "Week", "Year"].map((label, index) => (
+            <label class="segmented-item">
+              <input type="radio" name="board-range" checked={index === 0} />
+              {label}
+            </label>
+          ))}
+        </fieldset>
+        <input
+          class="range range-accent"
+          type="range"
+          value="62"
+          aria-label="Volume"
+          data-edit="accent"
+        />
+      </div>
+    </article>
+    <ol class="steps" aria-label="Checkout" data-edit="primary">
+      <li>Cart</li>
+      <li aria-current="step">Pay</li>
+      <li>Done</li>
+    </ol>
+  </div>
+
+  <div class="board-column">
+    <article class="card" data-edit="base-100">
+      <div class="card-body">
+        <div class="board-row">
+          <h2 class="card-title" data-edit="base-content">
+            Your details
+          </h2>
+          <code class="code-inline" data-edit="base-200">
+            CB-4821
+          </code>
+        </div>
+        <div class="field" data-edit="field">
+          <label class="field-label" for="board-name">
+            Full name
+          </label>
+          <input class="input" id="board-name" value="Mina Rahimi" autocomplete="off" />
+        </div>
+        <div class="field" data-edit="field">
+          <label class="field-label" for="board-room">
+            Room
+          </label>
+          <select class="select" id="board-room">
+            <option>Lake view</option>
+            <option>Garden view</option>
+          </select>
+        </div>
+        <label class="field-inline">
+          <input class="toggle" type="checkbox" checked data-edit="primary" />
+          <span class="field-label">Breakfast</span>
+        </label>
+        <label class="field-inline">
+          <input class="toggle toggle-accent" type="checkbox" checked data-edit="accent" />
+          <span class="field-label">Quiet floor</span>
+        </label>
+        <div class="board-buttons board-end">
+          <button class="btn btn-ghost" type="button" data-edit="base-content">
+            Cancel
+          </button>
+          <button class="btn btn-primary" type="button" data-edit="primary">
+            Save
+          </button>
+        </div>
+      </div>
+    </article>
+    <article
+      class="card widget widget-m widget-player"
+      data-surface="bar"
+      data-playing
+      data-edit="base-100"
+    >
+      <div class="widget-body">
+        <img class="widget-cover" src={pictures["tulips.jpg"]} alt="" />
+        <h2 class="widget-title" data-edit="base-content">
+          Golden Hour
+        </h2>
+        <p class="widget-note" data-edit="muted">
+          Nora Field
+        </p>
+        <div class="widget-time widget-from-m">
+          <progress class="progress" value="0.4" aria-label="Played" data-edit="primary"></progress>
+          <time>1:24</time>
+          <time>3:36</time>
+        </div>
+      </div>
+    </article>
+  </div>
+
+  <div class="board-column board-side">
+    <div class="calendar" data-edit="primary">
+      <input type="date" value="2027-03-16" aria-label="Check-in" />
+    </div>
+    <div class="card board-chat" data-edit="base-100">
+      <ol class="chat" aria-label="Messages with Sara">
+        <li class="chat-group">
+          <div class="chat-stack">
+            <p class="chat-bubble" data-edit="base-200">
+              Lunch at noon?
+            </p>
+          </div>
+        </li>
+        <li class="chat-group chat-mine">
+          <div class="chat-stack">
+            <p class="chat-bubble" data-edit="primary">
+              Yes, by the river.
+            </p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </div>
+</div>

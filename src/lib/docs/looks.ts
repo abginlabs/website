@@ -1,6 +1,6 @@
 import tokens from "@abgin/css/tokens.json";
 import catalog from "@abgin/css/themes.json";
-import { byName } from "./files";
+import { byName } from "./by-name";
 import { kinds } from "./kinds";
 
 /** The six styles, in the order of the menu. Standard is part of the page; the others are fetched when chosen. */

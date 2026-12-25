@@ -77,6 +77,19 @@ export default defineConfig({
   integrations: [
     ...(reading.framework ? [followPages(reading)] : []),
     {
+      name: "abgin-apps",
+      hooks: {
+        // They use what the newest Abgin has. The older versions are built again for their documentation only.
+        "astro:config:setup": ({ injectRoute }) => {
+          if (reading.older) return;
+          injectRoute({
+            pattern: "/themes/generator",
+            entrypoint: "./src/apps/theme-generator.astro",
+          });
+        },
+      },
+    },
+    {
       name: "abgin-canonical-examples",
       hooks: {
         "astro:build:done": async ({ dir }) => {

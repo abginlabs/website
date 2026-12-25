@@ -1,0 +1,81 @@
+---
+// The colors of the theme, four at a time.
+import { banks } from "../../../lib/themes/generator";
+import Icon from "../../site/Icon.astro";
+import Keys from "./Keys.astro";
+import Wheel from "./Wheel.astro";
+---
+
+<section class="desk-module module-color" aria-labelledby="color-title">
+  <div class="module-head">
+    <h2 class="desk-engraved" id="color-title">
+      Color
+    </h2>
+    <Keys
+      name="bank"
+      label="Colors"
+      size="xs"
+      chosen="brand"
+      keys={banks.map(({ name, label }) => ({ value: name, label }))}
+    />
+    <button
+      class="desk-lamp module-both"
+      type="button"
+      data-do="together"
+      aria-pressed="true"
+      title="Change a color in light and dark together"
+    >
+      Light + dark
+    </button>
+  </div>
+  <div class="module-wheels">
+    {banks[0]?.colors.map((color) => (
+      <Wheel {color} />
+    ))}
+  </div>
+</section>
+
+<div class="popover color-card" id="color-card" popover aria-labelledby="color-card-title">
+  <div class="color-card-head">
+    <span class="color-card-chip" aria-hidden="true"></span>
+    <div>
+      <h2 id="color-card-title"></h2>
+      <p id="color-card-about"></p>
+    </div>
+  </div>
+  <label class="field">
+    <span class="field-label">Color</span>
+    <input
+      class="input input-sm"
+      id="color-code"
+      autocomplete="off"
+      spellcheck="false"
+      dir="ltr"
+      aria-describedby="color-code-help"
+    />
+    <span class="field-help" id="color-code-help">
+      Paste any oklch(), hex or rgb() color.
+    </span>
+  </label>
+  <p class="color-card-note" id="color-note" role="status" hidden>
+    <span>Screens can’t show this color. They show the nearest one.</span>
+    <button class="btn btn-xs" type="button" data-do="fit">
+      Use that one
+    </button>
+  </p>
+  <div class="color-card-do">
+    <button class="btn btn-sm" type="button" data-do="pipette" hidden>
+      <Icon name="pipette" />
+      From the screen
+    </button>
+    <button class="btn btn-sm btn-copy" type="button" id="color-copy" data-copy-from="color-code">
+      <Icon name="copy" />
+      <span class="btn-say">
+        <span>Copy</span>
+        <span data-say="done" aria-hidden="true">
+          Copied
+        </span>
+      </span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,25 @@
+---
+// Abgin's own themes, to start from. Each one shows its main, second and accent color, and its page.
+import { rack } from "../../../lib/themes/rack";
+---
+
+<aside class="desk-plate desk-rack" aria-labelledby="rack-title">
+  <h2 class="desk-engraved" id="rack-title">
+    Start from
+  </h2>
+  <ul class="rack-list">
+    {rack.map(({ name, label, colors }) => (
+      <li>
+        <label class="rack-key">
+          <input type="radio" name="from" value={name} />
+          <span class="desk-chips" aria-hidden="true">
+            {colors.map((color) => (
+              <i style={`background: ${color}`} />
+            ))}
+          </span>
+          <span class="rack-name">{label}</span>
+        </label>
+      </li>
+    ))}
+  </ul>
+</aside>

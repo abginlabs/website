@@ -1,0 +1,64 @@
+/* How the components on the monitor stand together. What they look like comes from Abgin and the theme alone. */
+@layer abgin.reset {
+  :where(.board) :where(h2, p, ol) {
+    margin: 0;
+  }
+}
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) 19.25rem;
+  align-items: start;
+  gap: var(--ab-gap-section);
+}
+.board-column {
+  display: grid;
+  gap: var(--ab-gap-section);
+  min-inline-size: 0;
+}
+.board-photo {
+  aspect-ratio: 16 / 8;
+  object-fit: cover;
+}
+.board-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.board-row .badge {
+  flex: none;
+}
+.board-stack {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.board-quiet {
+  color: var(--ab-color-muted);
+}
+.board-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+}
+.board-end {
+  justify-content: flex-end;
+}
+.board-chat {
+  padding: var(--ab-gap-group);
+}
+@container (max-width: 66rem) {
+  .board {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .board-side {
+    grid-column: 1 / -1;
+    grid-template-columns: 19.25rem minmax(0, 1fr);
+    align-items: start;
+  }
+}
+@container (max-width: 44rem) {
+  .board,
+  .board-side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

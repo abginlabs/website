@@ -1,0 +1,38 @@
+---
+// A row of keys, one of them down: radio buttons in Abgin's segmented control.
+import type { IconName } from "../../../lib/icons";
+import Icon from "../../site/Icon.astro";
+
+interface Key {
+  readonly value: string;
+  readonly label: string;
+  /** Shown in place of the label, which a screen reader still says. */
+  readonly icon?: IconName;
+}
+interface Props {
+  name: string;
+  label: string;
+  keys: readonly Key[];
+  chosen?: string;
+  size?: "xs" | "sm";
+  class?: string;
+}
+
+const { name, label, keys, chosen, size = "sm", class: className } = Astro.props;
+---
+
+<fieldset class:list={["segmented", `segmented-${size}`, className]} aria-label={label}>
+  {keys.map((key) => (
+    <label class="segmented-item" title={key.icon && key.label}>
+      <input type="radio" {name} value={key.value} checked={key.value === chosen} />
+      {key.icon ? (
+        <>
+          <Icon name={key.icon} />
+          <span class="desk-hidden">{key.label}</span>
+        </>
+      ) : (
+        key.label
+      )}
+    </label>
+  ))}
+</fieldset>

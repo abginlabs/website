@@ -1,0 +1,105 @@
+---
+// Everything about a theme that isn't a color: six knobs, and the finer settings behind the other keys.
+import {
+  fieldLooks,
+  fineDials,
+  fontParts,
+  fonts,
+  glassDials,
+  shapeDials,
+  shapePages,
+  type Dial,
+} from "../../../lib/themes/generator";
+import Icon from "../../site/Icon.astro";
+import Keys from "./Keys.astro";
+
+const range = ({ min, max, step, name }: Dial) => ({
+  type: "range" as const,
+  min,
+  max,
+  step,
+  "data-dial": name,
+});
+const knobs = [
+  ["shape", shapeDials],
+  ["glass", glassDials],
+] as const;
+---
+
+<section class="desk-module module-shape" aria-label="Shape" data-page="shape">
+  <div class="module-head">
+    <Keys
+      name="shape-page"
+      label="Settings of the shape"
+      size="xs"
+      chosen="shape"
+      keys={shapePages.map(([value, label]) => ({ value, label }))}
+    />
+    <button
+      class="desk-lock"
+      type="button"
+      data-do="keep"
+      data-keep="shape"
+      aria-pressed="false"
+      aria-label="Keep the shape when you shuffle"
+    >
+      <Icon name="unlock" class="when-off" />
+      <Icon name="lock" class="when-on" />
+    </button>
+  </div>
+  {knobs.map(([page, dials]) => (
+    <div class="shape-knobs" data-shape={page} hidden={page !== "shape"}>
+      {dials.map((dial) => (
+        <div class="knob">
+          <input class="knob-input" {...range(dial)} aria-label={dial.label} />
+          <span class="knob-value" aria-hidden="true" />
+          <span class="knob-label" aria-hidden="true">
+            {dial.label}
+          </span>
+        </div>
+      ))}
+      {page === "glass" && (
+        <p class="shape-note" id="glass-note">
+          <span>These show in the Glass style.</span>
+          <button class="btn btn-xs" type="button" data-do="glass">
+            Show it
+          </button>
+        </p>
+      )}
+    </div>
+  ))}
+  <div class="shape-faders" data-shape="fine" hidden>
+    {fineDials.map((dial) => (
+      <label class="fader">
+        <span>{dial.label}</span>
+        <input class="range range-xs" {...range(dial)} />
+        <output class="desk-led" />
+      </label>
+    ))}
+  </div>
+  <fieldset class="shape-fields" data-shape="fields" aria-label="Look of the fields" hidden>
+    {fieldLooks.map(([look, label]) => (
+      <label class="field-key">
+        <input type="radio" name="field" value={look} />
+        <span class="field-stage" inert>
+          <span class="field-sample" data-sample>
+            <span class:list={["input input-sm", `field-${look}`]}>Aa</span>
+          </span>
+        </span>
+        <span>{label}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="shape-fonts" data-shape="type" hidden>
+    {fontParts.map(([part, label]) => (
+      <label class="font-row">
+        <span>{label}</span>
+        <select class="select select-sm" data-font={part}>
+          {fonts.map(([value, name]) => (
+            <option {value}>{name}</option>
+          ))}
+        </select>
+      </label>
+    ))}
+  </div>
+</section>

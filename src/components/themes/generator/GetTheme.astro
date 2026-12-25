@@ -1,0 +1,118 @@
+---
+// The window that hands the theme over: a cartridge with its label to fill in, and the code to copy or download.
+import Icon from "../../site/Icon.astro";
+import Keys from "./Keys.astro";
+
+const lines = [
+  ["label", "Name people see", undefined],
+  ["native", "In its own language", "auto"],
+  ["description", "A few words about it", "auto"],
+] as const;
+---
+
+<dialog class="modal" id="get-theme" aria-labelledby="get-title" closedby="any">
+  <div class="modal-box get">
+    <div class="get-cartridge">
+      <div class="cartridge">
+        <div class="cartridge-label">
+          <span class="desk-chips" aria-hidden="true">
+            {["primary", "secondary", "accent", "base-200"].map((key) => (
+              <i data-chip={key} />
+            ))}
+          </span>
+          <strong id="cartridge-name"></strong>
+          {lines.map(([key, label, dir]) => (
+            <label>
+              <span>{label}</span>
+              <input data-line={key} {dir} autocomplete="off" />
+            </label>
+          ))}
+        </div>
+      </div>
+      <Keys
+        name="modes"
+        label="Modes of the theme"
+        size="xs"
+        class="segmented-block"
+        chosen="both"
+        keys={[
+          { value: "both", label: "Light + dark" },
+          { value: "light", label: "Light" },
+          { value: "dark", label: "Dark" },
+        ]}
+      />
+    </div>
+    <div class="get-main">
+      <div class="get-head">
+        <h2 class="desk-engraved" id="get-title" tabindex="-1" autofocus>
+          Get the theme
+        </h2>
+        <Keys
+          name="much"
+          label="How much to write"
+          class="get-much"
+          size="xs"
+          chosen="simple"
+          keys={[
+            { value: "simple", label: "Only my changes" },
+            { value: "advanced", label: "Everything" },
+          ]}
+        />
+      </div>
+      <div class="get-head">
+        <Keys
+          name="as"
+          label="Get it as"
+          chosen="css"
+          keys={[
+            { value: "css", label: "CSS" },
+            { value: "json", label: "Theme file" },
+            { value: "js", label: "JavaScript" },
+          ]}
+        />
+        <Keys
+          name="format"
+          label="Write colors as"
+          size="xs"
+          chosen="oklch"
+          keys={[
+            { value: "oklch", label: "OKLCH" },
+            { value: "hex", label: "Hex" },
+            { value: "rgb", label: "RGB" },
+          ]}
+        />
+      </div>
+      <pre
+        class="desk-led get-code"
+        dir="ltr"
+        tabindex="0"
+        role="region"
+        aria-label="Code"
+      ><code id="theme-code" /></pre>
+      <p class="get-how" id="get-how"></p>
+      <div class="get-do">
+        <button class="btn btn-ghost" type="button" command="close" commandfor="get-theme">
+          Close
+        </button>
+        <button class="btn" type="button" data-do="download">
+          <Icon name="download" />
+          Download
+        </button>
+        <button
+          class="btn btn-primary btn-copy"
+          type="button"
+          data-copy-from="theme-code"
+          id="copy-theme"
+        >
+          <Icon name="copy" />
+          <span class="btn-say">
+            <span>Copy</span>
+            <span data-say="done" aria-hidden="true">
+              Copied
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>

@@ -1,0 +1,68 @@
+---
+// The theme generator: a desk of instruments around a monitor. The desk never changes; the theme being made and the
+// chosen style show only on the monitor.
+import ColorModule from "../components/themes/generator/ColorModule.astro";
+import ContrastModule from "../components/themes/generator/ContrastModule.astro";
+import GetTheme from "../components/themes/generator/GetTheme.astro";
+import Keys from "../components/themes/generator/Keys.astro";
+import Monitor from "../components/themes/generator/Monitor.astro";
+import Rack from "../components/themes/generator/Rack.astro";
+import ShapeModule from "../components/themes/generator/ShapeModule.astro";
+import TopBar from "../components/themes/generator/TopBar.astro";
+import DeskLayout from "../layouts/DeskLayout.astro";
+import { sheetFiles } from "../lib/docs/files";
+import { lookFiles, styles } from "../lib/docs/looks";
+import skeuo from "~abgin/styles/dist/skeuo/base.css?url";
+
+const known = new Set<string>(styles.map(([name]) => name));
+/**
+ * What Glass takes besides its main file: two parts of the preview, and Skeuo once more. Glass mixes quiet text for the
+ * whole page, and with Skeuo after it, as in Abgin's own order, the desk keeps its own.
+ */
+const extra: Readonly<Record<string, readonly string[]>> = {
+  glass: [...sheetFiles(["calendar", "segmented"]).glass, skeuo],
+};
+const files = Object.fromEntries(
+  Object.entries(lookFiles.styles)
+    .filter(([name]) => known.has(name) && name !== "skeuo")
+    .map(([name, file]) => [name, [file, ...(extra[name] ?? [])]]),
+);
+---
+
+<DeskLayout
+  title="Theme generator | Abgin"
+  description="Make a theme of your own for Abgin: its colors, corners, lines and fonts, with real components beside you as you work."
+>
+  <a class="desk-skip" href="#main-content">
+    Skip to the preview
+  </a>
+  <div class="desk" id="desk" data-tab="color" data-styles={JSON.stringify(files)}>
+    <TopBar />
+    <Rack />
+    <Monitor />
+    <section class="desk-plate desk-deck" aria-label="Controls">
+      <ColorModule />
+      <ShapeModule />
+      <ContrastModule />
+    </section>
+    <nav class="desk-tabs" aria-label="Controls">
+      <Keys
+        name="tab"
+        label="Show"
+        chosen="color"
+        class="segmented-block"
+        keys={[
+          { value: "rack", label: "Themes" },
+          { value: "color", label: "Color" },
+          { value: "shape", label: "Shape" },
+          { value: "reads", label: "Contrast" },
+        ]}
+      />
+    </nav>
+  </div>
+  <GetTheme />
+</DeskLayout>
+
+<script>
+  import "../scripts/themes/generator";
+</script>

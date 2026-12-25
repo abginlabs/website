@@ -1,0 +1,35 @@
+---
+// Whether words can be read: how far they stand out from what is behind them, and the line that none may fall under.
+import { pairs } from "../../../lib/themes/generator";
+import Icon from "../../site/Icon.astro";
+---
+
+<section class="desk-module module-reads" aria-labelledby="reads-title" data-state="good">
+  <div class="module-head">
+    <h2 class="desk-engraved" id="reads-title">
+      Contrast
+    </h2>
+    <p class="reads-say">
+      <Icon name="good" class="when-good" />
+      <Icon name="alert" class="when-bad" />
+      <span id="reads-say" role="status"></span>
+    </p>
+    <button class="btn btn-xs" type="button" data-do="settle" hidden>
+      Fix it
+    </button>
+  </div>
+  <ul class="desk-led reads">
+    {pairs.map(([words, behind, label], index) => (
+      <li class="read" title={label} data-words={words} data-behind={behind}>
+        <b />
+        <span class="read-bar" aria-hidden="true">
+          {index === 0 && <span class="read-line">4.5</span>}
+        </span>
+        <span class="read-chip" aria-hidden="true">
+          a
+        </span>
+        <span class="read-name">{label}</span>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,7 +1,8 @@
 import { version } from "@abgin/css/package.json";
 import { documentationPage, reading } from "../documentation-context";
 import { guideFor } from "./documents";
-import { byName, byPackage, inOrder } from "./files";
+import { byName } from "./by-name";
+import { byPackage, inOrder } from "./files";
 import { componentGroups } from "./map";
 import { addedPages } from "./releases";
 

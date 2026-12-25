@@ -1,0 +1,61 @@
+---
+// One color: a wheel for hue and strength, the scale around it for lightness, and the three numbers below. The wheel is
+// for a pointer. The numbers do all of the same for the keyboard and for screen readers.
+import type { Color } from "../../../lib/themes/generator";
+import Icon from "../../site/Icon.astro";
+
+interface Props {
+  color: Color;
+}
+const { color } = Astro.props;
+const numbers = [
+  ["l", "L", "lightness", 100],
+  ["c", "C", "strength", 0.4],
+  ["h", "H", "hue", 360],
+] as const;
+---
+
+<div class="wheel" role="group" aria-label={color.label} data-key={color.key}>
+  <div class="wheel-dial" aria-hidden="true">
+    <span class="wheel-scale"></span>
+    <span class="wheel-tab"></span>
+    <span class="wheel-rim">
+      <span class="wheel-disc">
+        <span class="wheel-puck"></span>
+      </span>
+    </span>
+  </div>
+  <div class="wheel-foot">
+    <button
+      class="wheel-name"
+      type="button"
+      popovertarget="color-card"
+      title="Type or paste a color"
+    >
+      {color.label}
+    </button>
+    <button class="desk-lamp" type="button" data-do="auto" aria-pressed="true">
+      Auto
+    </button>
+    <button class="desk-lock" type="button" data-do="keep" aria-pressed="false">
+      <Icon name="unlock" class="when-off" />
+      <Icon name="lock" class="when-on" />
+    </button>
+  </div>
+  <div class="desk-led wheel-read">
+    {numbers.map(([part, letter, word, most]) => (
+      <label>
+        <span aria-hidden="true">{letter}</span>
+        <input
+          role="spinbutton"
+          inputmode="decimal"
+          autocomplete="off"
+          data-part={part}
+          aria-label={`${color.label} ${word}`}
+          aria-valuemin="0"
+          aria-valuemax={most}
+        />
+      </label>
+    ))}
+  </div>
+</div>

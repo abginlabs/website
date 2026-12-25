@@ -1,0 +1,71 @@
+---
+// The monitor: the only part of the page that wears the theme being made, in the style chosen above it.
+import { styles } from "../../../lib/docs/looks";
+import Icon from "../../site/Icon.astro";
+import Board from "./Board.astro";
+import Keys from "./Keys.astro";
+---
+
+<main class="desk-monitor" id="main-content" tabindex="-1">
+  <h1 class="desk-hidden">Theme generator</h1>
+  <div class="monitor-bar">
+    <Keys
+      name="style"
+      label="Style of the preview"
+      class="monitor-styles"
+      keys={styles.map(([value, label]) => ({ value, label }))}
+    />
+    <div class="monitor-side">
+      <button
+        class="btn btn-circle btn-sm desk-wide"
+        type="button"
+        data-do="pick"
+        aria-pressed="false"
+        aria-label="Pick a color in the preview"
+        aria-keyshortcuts="P"
+      >
+        <Icon name="pick" />
+      </button>
+      <Keys
+        name="mode"
+        label="Preview in"
+        keys={[
+          { value: "light", label: "Light", icon: "sun-rays" },
+          { value: "dark", label: "Dark", icon: "moon" },
+        ]}
+      />
+      <Keys
+        name="width"
+        label="Width of the preview"
+        class="desk-wide"
+        chosen="wide"
+        keys={[
+          { value: "wide", label: "Computer", icon: "computer" },
+          { value: "phone", label: "Phone", icon: "phone" },
+        ]}
+      />
+      <button
+        class="btn btn-circle btn-sm"
+        type="button"
+        data-do="full"
+        aria-pressed="false"
+        aria-label="Only the preview"
+        aria-keyshortcuts="F"
+      >
+        <Icon name="expand" class="when-off" />
+        <Icon name="shrink" class="when-on" />
+      </button>
+    </div>
+  </div>
+  <div class="monitor-glass">
+    <div class="monitor-frame">
+      <div class="monitor-view" id="view" tabindex="0" role="region" aria-label="Preview">
+        <Board />
+      </div>
+    </div>
+    <p class="monitor-note" id="monitor-note" hidden></p>
+    <noscript>
+      <p class="monitor-note">The generator works in the browser, so it needs JavaScript.</p>
+    </noscript>
+  </div>
+</main>

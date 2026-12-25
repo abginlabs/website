@@ -72,6 +72,20 @@ import {
   BicycleIcon,
   SwimmingIcon,
   Plant01Icon,
+  Undo02Icon,
+  Redo02Icon,
+  ShuffleIcon,
+  FileImportIcon,
+  ArrowExpand01Icon,
+  ArrowShrink01Icon,
+  SquareLock02Icon,
+  SquareUnlock02Icon,
+  Alert02Icon,
+  CheckmarkCircle02Icon,
+  Download04Icon,
+  ColorPickerIcon,
+  MoreHorizontalIcon,
+  CursorMagicSelection02Icon,
 } from "@hugeicons/core-free-icons";
 
 type Shape = readonly (readonly [string, Readonly<Record<string, string | number>>])[];
@@ -148,6 +162,20 @@ const icons = {
   bike: BicycleIcon,
   swim: SwimmingIcon,
   plant: Plant01Icon,
+  undo: Undo02Icon,
+  redo: Redo02Icon,
+  shuffle: ShuffleIcon,
+  "open-file": FileImportIcon,
+  expand: ArrowExpand01Icon,
+  shrink: ArrowShrink01Icon,
+  lock: SquareLock02Icon,
+  unlock: SquareUnlock02Icon,
+  alert: Alert02Icon,
+  good: CheckmarkCircle02Icon,
+  download: Download04Icon,
+  pipette: ColorPickerIcon,
+  more: MoreHorizontalIcon,
+  pick: CursorMagicSelection02Icon,
 } as const satisfies Record<string, unknown>;
 
 export type IconName = keyof typeof icons;

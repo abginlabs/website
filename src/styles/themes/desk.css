@@ -1,0 +1,415 @@
+/* The desk: studio hardware, always Skeuo in Skeuo's own theme. Plates sit on a chassis, dark glass shows what you read,
+   keys and dials are what you turn. Nothing here depends on the theme being made. */
+@layer abgin.reset {
+  :where(.desk, dialog, .color-card) :where(h1, h2, p, ul, ol, pre, fieldset) {
+    margin: 0;
+    padding: 0;
+  }
+  :where(.desk, dialog, .color-card) :where(fieldset) {
+    border: 0;
+    min-inline-size: 0;
+  }
+  :where(.desk) :where(ul, ol) {
+    list-style: none;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--sk-chassis-bottom);
+}
+
+.desk,
+.get,
+.color-card {
+  --desk-lamp: oklch(86% 0.13 200);
+  --desk-warn: oklch(76% 0.16 35);
+  --desk-font: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --desk-mono: "Martian Mono Variable", ui-monospace, monospace;
+}
+/* Not on the desk as a whole: the monitor on it keeps the letters of the theme. */
+.desk-top,
+.desk-rack,
+.desk-deck,
+.desk-tabs,
+.monitor-bar,
+.get,
+.color-card {
+  --ab-font-sans: var(--desk-font);
+  --ab-font-field: var(--desk-font);
+  --ab-font-mono: var(--desk-mono);
+  font-family: var(--desk-font);
+}
+
+.desk {
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / 15rem minmax(0, 1fr);
+  grid-template-areas: "top top" "rack monitor" "deck deck";
+  gap: var(--ab-gap-related);
+  box-sizing: border-box;
+  block-size: 100dvh;
+  padding: var(--ab-gap-related);
+  background: var(--sk-grain), linear-gradient(var(--sk-chassis-top), var(--sk-chassis-bottom));
+}
+.desk[data-full] {
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  grid-template-areas: "top" "monitor";
+}
+.desk[data-full] :is(.desk-rack, .desk-deck, .desk-tabs) {
+  display: none;
+}
+
+.desk-hidden {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.desk-skip {
+  position: fixed;
+  z-index: 2;
+  inset-block-start: var(--ab-gap-related);
+  inset-inline-start: var(--ab-gap-related);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: var(--ab-radius-control);
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+.desk-skip:not(:focus) {
+  opacity: 0;
+  pointer-events: none;
+}
+.desk-narrow {
+  display: none;
+}
+
+/* What the desk is made of */
+.desk-plate {
+  border-radius: 0.875rem;
+  background: var(--sk-plate-image);
+  box-shadow: var(--sk-plate-sm);
+}
+.desk-led {
+  border-radius: 0.5rem;
+  background: linear-gradient(170deg, oklch(100% 0 0 / 0.07), transparent 45%), var(--sk-screen);
+  box-shadow: var(--sk-sink-sm);
+  color: var(--desk-lamp);
+  font-family: var(--desk-mono);
+  font-stretch: 87%;
+}
+.desk-engraved {
+  color: var(--sk-ink);
+  font: var(--ab-weight-bold) var(--ab-text-xs) / 1 var(--desk-font);
+  font-stretch: 112%;
+  letter-spacing: 0.08em;
+  text-shadow: var(--sk-engrave);
+  text-transform: uppercase;
+}
+.desk-chips {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  min-block-size: 0.75rem;
+  overflow: hidden;
+  border-radius: 0.375rem;
+  box-shadow:
+    0 0 0 1px var(--sk-edge),
+    0 2px 3px -1px var(--sk-drop);
+}
+
+/* A small switch with a lamp in front of its word: lit is on. */
+.desk-lamp,
+.desk-lock,
+.wheel-name {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sk-soft-ink);
+  font: var(--ab-weight-medium) var(--ab-text-xs) / 1 var(--desk-font);
+  cursor: pointer;
+}
+.desk-lamp {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+  white-space: nowrap;
+}
+.desk-lamp::before {
+  content: "";
+  inline-size: 0.4375rem;
+  block-size: 0.4375rem;
+  border-radius: 50%;
+  background: var(--sk-groove);
+  box-shadow: var(--sk-sink-sm);
+}
+.desk-lamp[aria-pressed="true"] {
+  color: var(--sk-ink);
+}
+.desk-lamp[aria-pressed="true"]::before {
+  background: var(--ab-color-primary);
+  box-shadow: 0 0 5px var(--ab-color-primary);
+}
+.desk-lock {
+  display: grid;
+  font-size: 1rem;
+}
+.desk-lock[aria-pressed="true"] {
+  color: var(--ab-color-primary);
+}
+/* A finger needs more room than these words and marks take. */
+:is(.desk-lamp, .desk-lock, .wheel-name) {
+  position: relative;
+}
+:is(.desk-lamp, .desk-lock, .wheel-name)::after {
+  content: "";
+  position: absolute;
+  inset: -0.375rem -0.1875rem;
+}
+[aria-pressed="false"] > .when-on,
+[aria-pressed="true"] > .when-off {
+  display: none;
+}
+
+:is(.desk-lamp, .desk-lock, .wheel-name, .desk-home, .monitor-view):focus-visible {
+  border-radius: 0.25rem;
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: 3px;
+}
+.desk-led :is(input, output):focus-visible,
+.desk-led:has(> input:focus-visible),
+.get-code:focus-visible {
+  outline: 0;
+  box-shadow:
+    var(--sk-sink-sm),
+    0 0 0 2px var(--desk-lamp);
+}
+
+/* The top: the name on a screen, what you do to the whole theme, and the one main action */
+.desk-top {
+  grid-area: top;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-section);
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+}
+.desk-home {
+  --logo-size: 1.625rem;
+  display: flex;
+  color: var(--sk-ink);
+}
+.desk-name {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  block-size: 2.5rem;
+  padding-inline: var(--ab-gap-group);
+  font-size: 0.6875rem;
+}
+.desk-name input {
+  inline-size: 11rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 600 var(--ab-text-sm) / 1 var(--desk-mono);
+  font-stretch: 87%;
+}
+.desk-name input:focus-visible {
+  box-shadow: none;
+}
+.desk-name span {
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.desk-name[data-wrong] {
+  color: var(--desk-warn);
+}
+.desk-name[data-wrong] span {
+  opacity: 1;
+}
+.desk-tools,
+.desk-out {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+.desk-out {
+  gap: var(--ab-gap-group);
+  margin-inline-start: auto;
+}
+
+/* The rack: Abgin's themes as color chips */
+.desk-rack {
+  grid-area: rack;
+  display: flex;
+  flex-direction: column;
+  gap: var(--ab-gap-group);
+  min-block-size: 0;
+  padding: var(--ab-gap-group);
+}
+.rack-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--ab-gap-related);
+  min-block-size: 0;
+  /* The ring around the chosen chip needs the edge of the list. */
+  margin: -0.25rem;
+  padding: 0.25rem;
+  overflow: auto;
+  scrollbar-width: none;
+}
+.rack-list li {
+  display: grid;
+}
+.rack-key {
+  position: relative;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: var(--ab-gap-tight);
+  min-block-size: 0;
+  cursor: pointer;
+}
+.rack-key input {
+  position: absolute;
+  opacity: 0;
+}
+.rack-name {
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+  line-height: 1.2;
+}
+.rack-key:hover .rack-name {
+  color: var(--sk-ink);
+}
+.rack-key:has(:checked) .desk-chips {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.rack-key:has(:focus-visible) .desk-chips {
+  outline: 3px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.rack-key:has(:checked) .rack-name {
+  color: var(--sk-ink);
+  font-weight: var(--ab-weight-bold);
+}
+
+/* The deck: color, shape and contrast, each a module of its own */
+.desk-deck {
+  grid-area: deck;
+  display: grid;
+  grid-template-columns: auto auto minmax(0, 1fr);
+  padding-block: var(--ab-gap-group);
+}
+.desk-module {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+  padding-inline: var(--ab-gap-section);
+}
+.desk-module ~ .desk-module {
+  box-shadow:
+    -1px 0 0 var(--sk-edge),
+    inset 1px 0 0 var(--sk-hi);
+}
+.module-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  min-block-size: 1.75rem;
+}
+.module-head > :last-child {
+  margin-inline-start: auto;
+}
+/* Rows of short words, five or six in one plate. */
+.module-head .segmented {
+  --ab-segmented-padding: 0.4375rem;
+  font-stretch: 87%;
+  letter-spacing: 0.03em;
+}
+.desk-tabs {
+  display: none;
+}
+
+@media (max-width: 90.99rem) {
+  .desk-module {
+    padding-inline: var(--ab-gap-group);
+  }
+}
+
+/* A phone: the monitor above, and one module of the desk at a time below it */
+@media (max-width: 47.99rem) {
+  .desk {
+    grid-template: auto minmax(0, 1fr) auto auto / minmax(0, 1fr);
+    grid-template-areas: "top" "monitor" "deck" "tabs";
+    padding-block-end: max(var(--ab-gap-related), env(safe-area-inset-bottom));
+  }
+  /* The tabs at the foot of the screen say it already. */
+  #rack-title,
+  #color-title,
+  #reads-title {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .desk-wide {
+    display: none;
+  }
+  .desk-narrow {
+    display: inline-flex;
+  }
+  .desk-top {
+    gap: var(--ab-gap-related);
+  }
+  .desk-name {
+    flex: 1;
+    min-inline-size: 0;
+  }
+  .desk-name span:not([data-wrong] *) {
+    display: none;
+  }
+  .desk-name input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    /* An iPhone zooms the page in for smaller letters. */
+    font-size: 1rem;
+  }
+  .desk-rack,
+  .desk-deck {
+    grid-area: deck;
+    box-sizing: border-box;
+    block-size: 18.75rem;
+  }
+  .rack-list {
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--ab-gap-group) var(--ab-gap-related);
+  }
+  .desk-chips {
+    min-block-size: 1.75rem;
+  }
+  .desk-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .desk-module ~ .desk-module {
+    box-shadow: none;
+  }
+  .module-head > .segmented {
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .desk:not([data-tab="rack"]) .desk-rack,
+  .desk[data-tab="rack"] .desk-deck,
+  .desk:not([data-tab="color"]) .module-color,
+  .desk:not([data-tab="shape"]) .module-shape,
+  .desk:not([data-tab="reads"]) .module-reads {
+    display: none;
+  }
+  .desk-tabs {
+    grid-area: tabs;
+    display: grid;
+  }
+}

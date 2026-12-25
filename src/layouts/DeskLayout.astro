@@ -1,0 +1,42 @@
+---
+// The shell of a page that works like an application: one screen, no bar and no footer of the website around it. The desk
+// is always Skeuo with Skeuo's own theme, light or dark as the rest of the website. Only the preview on it changes.
+import "../styles/themes/framework.css";
+import "@fontsource-variable/mona-sans/wdth.css";
+import "@fontsource-variable/martian-mono/wdth.css";
+import letters from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
+import codeLetters from "@fontsource-variable/martian-mono/files/martian-mono-latin-wdth-normal.woff2?url";
+import firstPaint from "../scripts/themes/first-paint.js?raw";
+import "../styles/themes/desk.css";
+import "../styles/themes/generator.css";
+import "../styles/themes/board.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-style="skeuo" data-theme="simin">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="oklch(97% 0.003 265)" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="oklch(24% 0.01 275)" media="(prefers-color-scheme: dark)" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {[letters, codeLetters].map((href) => (
+      <link rel="preload" {href} as="font" type="font/woff2" crossorigin />
+    ))}
+    <script is:inline set:html={firstPaint}></script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

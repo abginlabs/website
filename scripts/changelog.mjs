@@ -20,6 +20,14 @@ function slug(title) {
     .replace(/\s+/g, "-");
 }
 
+/**
+ * The words about a version are written some days before it comes out, or on the other side of midnight. Then the day
+ * of the release counts. Days that are far apart are about something else, or a slip of the pen.
+ */
+function sameRelease(written, released) {
+  return Math.abs(Date.parse(written) - Date.parse(released)) <= 31 * 24 * 60 * 60 * 1000;
+}
+
 function verifyDate(date) {
   const parsed = new Date(`${date}T00:00:00Z`);
   if (
@@ -62,7 +70,7 @@ function classifySection(title, contexts) {
     (candidate && (release || (context && !candidateContext))) ||
     (!candidate && candidateContext) ||
     (authoredStatus === "prerelease" && release && !release.prerelease) ||
-    (date && release?.date && date !== release.date)
+    (date && release?.date && !sameRelease(date, release.date))
   ) {
     throw new Error(
       `Changelog release status or date conflicts with the approved context for ${version}.`,
@@ -80,7 +88,7 @@ function classifySection(title, contexts) {
           ? "prerelease"
           : "released"
         : "unverified",
-    date: date ?? release?.date,
+    date: release?.date ?? date,
     authoredDate: date,
     documentation: context && { href: context.docsNamespace, label: context.label ?? version },
     releaseUrl: release?.url,

@@ -210,6 +210,13 @@ test("requires verified release identity and keeps guide references pinned for u
   expect(verified.html).toContain('datetime="2027-01-19"');
 });
 
+test("lets a version come out on another day than the one it was written for", async () => {
+  for (const day of ["2027-01-15", "2027-01-20"]) {
+    const { releases } = await parse(`## 0.2.0 - ${day}\n\n- A fix.`, [archived]);
+    expect(releases[0]).toMatchObject({ version: "0.2.0", date: "2027-01-19" });
+  }
+});
+
 test("namespaces category anchors by release so repeated category names remain unique", async () => {
   const result = await parse(
     "## Unreleased\n\n### Fixed\n\n- A fix.\n\n## 0.2.0\n\n### Fixed\n\n- An earlier fix.",
@@ -231,7 +238,7 @@ describe("rejects malformed or contradictory Changelog content", () => {
     ["## [0.2.0-01]", /Invalid or ambiguous Changelog release heading/],
     ["## Unreleased - 2027-01-19", /Ambiguous Unreleased heading/],
     ["## 0.2.0 candidate", /conflicts with the approved context/],
-    ["## 0.2.0 - 2027-01-18", /conflicts with the approved context/],
+    ["## 0.2.0 - 2026-12-01", /conflicts with the approved context/],
     ["## 0.1.0", /conflicts with the approved context/],
     ["## Unreleased\n\n### Fixed!\n\n### Fixed", /Duplicate or empty Changelog anchor/],
     ["## Unreleased\n\n[Jump](#absent)", /Missing Changelog anchor/],

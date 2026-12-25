@@ -30,9 +30,12 @@ const here = openChangelog(join(process.cwd(), "documents"), reading.version) as
 const local = reading.framework ? (openChangelog(reading.documents) as Release[]) : [];
 const written = local.length ? local : here;
 
-/** The newest version first. It has its place here even when nobody wrote about it. */
+/** The newest version first, with the day it really came out. It has its place here even when nobody wrote about it. */
 export function releases(date?: string): Release[] {
-  if (local.length || written[0]?.version === reading.version) return written;
+  if (local.length) return written;
+  const [newest, ...older] = written;
+  if (newest?.version === reading.version)
+    return [{ ...newest, date: date ?? newest.date }, ...older];
   return [
     { version: reading.version, date, added: [], improved: [], fixed: [], renamed: [] },
     ...written,

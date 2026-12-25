@@ -1,7 +1,7 @@
 import { version } from "@abgin/css/package.json";
 import { documentationPage, reading } from "../documentation-context";
 import { guideFor } from "./documents";
-import { byName } from "./files";
+import { byName, byPackage, inOrder } from "./files";
 import { componentGroups } from "./map";
 
 const componentFiles = import.meta.glob<string>("~abgin/css/dist/components/*.css", {
@@ -14,6 +14,13 @@ const glassFiles = import.meta.glob<string>("~abgin/styles/dist/glass/*.css", {
   query: "?raw",
   import: "default",
 });
+const packageFiles = byPackage(
+  import.meta.glob<string>("~abgin/{move,widgets}/dist/**/*.css", {
+    eager: true,
+    query: "?raw",
+    import: "default",
+  }),
+);
 
 const { context, documentation } = documentationPage(reading.id, "/docs/");
 
@@ -24,11 +31,13 @@ export function tileStyles() {
       places.flatMap(({ id }) => guideFor(id)?.sheets ?? []),
     ),
   );
-  const join = (files: Record<string, string>) => {
+  const join = (files: Record<string, string>, others = new Map<string, string>()) => {
     const sheets = byName(files);
-    return [...names].flatMap((name) => sheets.get(name) ?? []).join("\n");
+    return inOrder([...names], packageFiles)
+      .flatMap((name) => sheets.get(name) ?? others.get(name) ?? [])
+      .join("\n");
   };
-  return { components: join(componentFiles), "components-glass": join(glassFiles) };
+  return { components: join(componentFiles, packageFiles), "components-glass": join(glassFiles) };
 }
 
 /** Where they are. The version makes a browser fetch them again after an update. */

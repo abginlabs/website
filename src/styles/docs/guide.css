@@ -83,6 +83,9 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ab-gap-group);
 }
+.docs-pieces-wide > .btn:not(.btn-block) {
+  justify-self: start;
+}
 .docs-pieces-columns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
@@ -92,6 +95,23 @@
 /* A label above and a label inside make fields of two heights. They end on one line. */
 .docs-pieces-columns:has(> .field):has(> .input-group) {
   align-items: end;
+}
+/* Widgets are as wide as on a dashboard: a large one and a wide one take the room of two small ones. */
+.docs-pieces:has(> .widget) {
+  align-items: start;
+  gap: var(--ab-gap-group);
+}
+.docs-pieces > .widget-s,
+.docs-tile-in > .widget.widget-s {
+  inline-size: 10.25rem;
+}
+.docs-pieces > :is(.widget-m, .widget-l) {
+  inline-size: min(100%, 22rem);
+}
+/* The area of Move has no look of its own. This shows where it ends. */
+.docs-pieces > .move-area {
+  border: 1px dashed color-mix(in oklab, currentcolor 30%, transparent);
+  border-radius: var(--ab-radius-container);
 }
 .docs-pieces > code {
   margin-inline-end: var(--ab-gap-related);

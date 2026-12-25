@@ -33,7 +33,8 @@ const groups = componentGroups(documentation.map).map(({ title, places }) => ({
 }));
 const all = groups.flatMap(({ tiles }) => tiles);
 // The page about the kinds of input is in the list, but it is no component.
-const count = all.filter(({ id }) => id !== "input-kinds").length;
+// Two of them are about a whole group.
+const count = all.filter(({ id }) => id !== "input-kinds" && id !== "widgets").length;
 const lead = `${count} of them, each in six styles. Choose a style above, and they all put it on.`;
 ---
 

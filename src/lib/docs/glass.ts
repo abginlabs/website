@@ -16,9 +16,14 @@ const calm = / class="(?:field|card|list|alert|empty-state|data-table|timeline|t
 /** A sample that is about standing on a photo brings one along. */
 const own = / data-backdrop-source/;
 
+/** A card can ask for glass, like a widget does, and the bar of a window is made of it. */
+const asked = / data-surface="bar"|"move-window-bar"/;
+
 /** Whether a sample needs something behind it to be seen through its glass. */
 export function hasGlass(html: string) {
-  if (calm.test(html) || own.test(html)) return false;
+  if (own.test(html)) return false;
+  if (asked.test(html)) return true;
+  if (calm.test(html)) return false;
   return [...html.matchAll(/ class="([^"]*)"/g)].some(([, names = ""]) =>
     names.split(/\s+/).some((name) => glass.has(name)),
   );

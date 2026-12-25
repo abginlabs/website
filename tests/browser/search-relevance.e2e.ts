@@ -116,11 +116,11 @@ test(
     expect(matches[unmatchedIdentifier]).toHaveLength(0);
     expect(matches[changelogQuery]?.every(({ url }) => url.startsWith("/docs/"))).toBe(true);
 
-    const changelog = await search(page, ['"search and replace"', changelogQuery], {
+    const changelog = await search(page, ['"twenty themes"', changelogQuery], {
       kind: "changelog",
     });
     for (const [query, anchor] of [
-      ['"search and replace"', "release-0.4.0"],
+      ['"twenty themes"', "release-0.4.0"],
       [changelogQuery, "release-0.4.1"],
     ] as const) {
       const destinations = changelog[query];

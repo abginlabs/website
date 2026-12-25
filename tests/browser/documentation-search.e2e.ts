@@ -65,7 +65,7 @@ test("keeps Changelog results separate and renders highlights without inserting 
   await expect(results.first()).toHaveAttribute("href", /^\/docs\/components\/button\//);
   await expect(results.locator("mark").first()).toBeVisible();
   await dialog.locator('[data-search-scope][value="changelog"]').check();
-  await input.fill('"search and replace"');
+  await input.fill('"twenty themes"');
   // The release, or a part of it.
   await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#release-0\.4\.0/);
   await expect(dialog.locator('[data-search-results] a:not([href^="/changelog/"])')).toHaveCount(0);

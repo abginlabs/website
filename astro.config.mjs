@@ -87,6 +87,7 @@ export default defineConfig({
             entrypoint: "./src/apps/theme-generator.astro",
           });
           injectRoute({ pattern: "/themes", entrypoint: "./src/apps/themes.astro" });
+          injectRoute({ pattern: "/styles", entrypoint: "./src/apps/styles.astro" });
           injectRoute({ pattern: "/widgets", entrypoint: "./src/apps/widgets.astro" });
           injectRoute({
             pattern: "/widgets/generator",

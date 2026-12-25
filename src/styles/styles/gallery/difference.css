@@ -1,0 +1,29 @@
+.difference {
+  display: grid;
+  grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--ab-gap-page);
+  padding: var(--home-room) var(--home-edge);
+}
+.difference h2 {
+  font-family: inherit;
+  font-size: clamp(2.1rem, 5vw, 5rem);
+  font-stretch: 110%;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  text-wrap: balance;
+}
+.difference h2 span {
+  display: block;
+}
+.difference a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+@media (max-width: 63.99rem) {
+  .difference {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap-section);
+  }
+}

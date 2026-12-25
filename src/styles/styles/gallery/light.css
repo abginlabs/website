@@ -1,0 +1,20 @@
+/* The colors of the page. Orange is the only one that belongs to it. */
+.home {
+  --tone-page: oklch(96.4% 0.003 260);
+  --tone-ink: oklch(20% 0.012 262);
+  --tone-metal: oklch(68% 0.2 45);
+  background: var(--tone-page);
+  color: var(--tone-ink);
+}
+.home[data-room="off"] .top:not([data-past]) {
+  --tone-page: oklch(20% 0.02 268);
+  --tone-ink: oklch(97% 0.004 260);
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

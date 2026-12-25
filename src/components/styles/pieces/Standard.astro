@@ -1,0 +1,52 @@
+---
+// An invoice desk: the table people look at all day.
+const invoices = [
+  { who: "Harbor Coffee", due: "Today", sum: "1,240.00", state: "Late", tone: "error" },
+  { who: "Lindqvist & Sons", due: "Today", sum: "860.00", state: "Late", tone: "error" },
+  { who: "Studio Marlow", due: "Mon 3", sum: "2,415.50", state: "Sent", tone: "info" },
+  { who: "Tall Tree Books", due: "Thu 6", sum: "320.00", state: "Sent", tone: "info" },
+  { who: "Orla Byrne", due: "Paid", sum: "1,980.00", state: "Paid", tone: "success" },
+];
+---
+
+<div class="card piece piece-desk">
+  <div class="card-body">
+    <div class="piece-row">
+      <h3 class="card-title">Invoices</h3>
+      <button type="button" class="btn btn-primary">
+        Send 2 reminders
+      </button>
+    </div>
+    <table>
+      <caption class="visually-hidden">Open invoices</caption>
+      <thead>
+        <tr>
+          <th scope="col">Client</th>
+          <th scope="col">Due</th>
+          <th scope="col">State</th>
+          <th scope="col">Amount</th>
+        </tr>
+      </thead>
+      <tbody>
+        {invoices.map(({ who, due, sum, state, tone }) => (
+          <tr>
+            <th scope="row">{who}</th>
+            <td>{due}</td>
+            <td>
+              <span class={`badge badge-${tone}`}>{state}</span>
+            </td>
+            <td>{sum}</td>
+          </tr>
+        ))}
+      </tbody>
+      <tfoot>
+        <tr>
+          <th scope="row" colspan="3">
+            Still open
+          </th>
+          <td>4,835.50</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>

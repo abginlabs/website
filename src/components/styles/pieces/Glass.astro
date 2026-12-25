@@ -1,0 +1,41 @@
+---
+// A music player that lets the picture through.
+import Range from "../../home/parts/Range.astro";
+import Icon from "../../site/Icon.astro";
+---
+
+<div class="card piece piece-player" data-surface="overlay" data-material="clear">
+  <div class="card-body">
+    <div>
+      <h3 class="card-title">Slow Water</h3>
+      <p>The Night Ferry</p>
+    </div>
+    <div class="piece-track">
+      <Range label="Place in the song" value={38} />
+      <p class="piece-row">
+        <span>1:32</span>
+        <span>4:03</span>
+      </p>
+    </div>
+    <div class="piece-keys">
+      <button type="button" class="btn btn-circle" aria-label="Previous song">
+        <Icon name="previous" />
+      </button>
+      <button
+        type="button"
+        class="btn btn-primary btn-circle btn-lg"
+        aria-label="Pause"
+        aria-pressed="false"
+        data-pause
+      >
+        <span class="swap" aria-hidden="true">
+          <Icon name="pause" />
+          <Icon name="play" />
+        </span>
+      </button>
+      <button type="button" class="btn btn-circle" aria-label="Next song">
+        <Icon name="next" />
+      </button>
+    </div>
+  </div>
+</div>

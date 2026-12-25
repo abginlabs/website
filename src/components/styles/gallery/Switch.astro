@@ -1,0 +1,75 @@
+---
+// The first screen: one switch as large as the window. It can be flipped, which puts out the light in the room, and it
+// can be made of something else.
+import { materials } from "../../../lib/styles/gallery";
+import { photo } from "../../../lib/styles/photos";
+
+const first = "glass";
+const pictures = Object.fromEntries(
+  materials.flatMap(({ id }) =>
+    (["wide", "tall"] as const).flatMap((shape) =>
+      ([1, 0] as const).map((on) => [
+        `${id}-${shape}-${on ? "on" : "off"}`,
+        photo(`${id}-${shape}-${on ? "on" : "off"}`),
+      ]),
+    ),
+  ),
+);
+---
+
+<section
+  class="switch"
+  aria-labelledby="switch-title"
+  data-switch
+  data-made={first}
+  data-pictures={JSON.stringify(pictures)}
+>
+  <div class="switch-room">
+    <div class="switch-scene">
+      <picture data-picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset={photo(`${first}-tall-on`)} />
+        <img
+          src={photo(`${first}-wide-on`)}
+          alt=""
+          width="1750"
+          height="1000"
+          fetchpriority="high"
+        />
+      </picture>
+      <button
+        type="button"
+        class="switch-hand"
+        role="switch"
+        aria-checked="true"
+        aria-label="The light in the room"
+      ></button>
+    </div>
+  </div>
+  <div class="switch-words">
+    <h1 class="home-title" id="switch-title">
+      One switch, made six times
+    </h1>
+    <p class="home-lead">
+      A style is what your page is made of. Press the switch, then make it of something else.
+    </p>
+  </div>
+  <fieldset class="switch-made">
+    <legend class="visually-hidden">Make the switch of</legend>
+    {materials.map(({ id, name }) => (
+      <label>
+        <input type="radio" name="made" value={id} checked={id === first} />
+        <span>{name}</span>
+      </label>
+    ))}
+  </fieldset>
+  <div class="switch-belief" aria-live="polite">
+    {materials.map(({ id, name, belief }) => (
+      <p data-for={id} hidden={id !== first}>
+        <strong>{belief}</strong>
+        <a href={`#${id}`} aria-label={`Read about ${name}`}>
+          Read about {name}
+        </a>
+      </p>
+    ))}
+  </div>
+</section>

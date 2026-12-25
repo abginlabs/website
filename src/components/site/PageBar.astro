@@ -1,15 +1,15 @@
 ---
-// The bar of a page that shows a whole collection: the way to its documentation, to its generator, and down the page.
+// The bar of a page that shows a whole collection: the way to its documentation, to its generator if there is one, and down the page.
 import Logo from "./Logo.astro";
 
 interface Props {
-  /** What the page shows: "widgets" or "themes". */
-  things: "widgets" | "themes";
+  /** What the page shows. */
+  things: "widgets" | "themes" | "styles";
   docs: string;
 }
 
 const { things, docs } = Astro.props;
-const kind = things === "widgets" ? "Widget" : "Theme";
+const kind = { widgets: "Widget", themes: "Theme", styles: "Style" }[things];
 ---
 
 <header class="top" data-top>
@@ -21,9 +21,11 @@ const kind = things === "widgets" ? "Widget" : "Theme";
     <a class="top-link" href={docs} aria-label={`Docs of the ${things}`}>
       Docs
     </a>
-    <a class="top-link" href={`/${things}/generator/`}>
-      <span class="top-more">{kind}</span> generator
-    </a>
+    {things !== "styles" && (
+      <a class="top-link" href={`/${things}/generator/`}>
+        <span class="top-more">{kind}</span> generator
+      </a>
+    )}
     <a class="top-action" href={`#${things}`}>
       See the {things}
     </a>

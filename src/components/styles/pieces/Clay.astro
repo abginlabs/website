@@ -1,0 +1,31 @@
+---
+// One question for a child. The answers are big, and a wrong one is no drama.
+const balls = 7;
+const answers = [6, 7, 8];
+---
+
+<div class="card piece piece-lesson" data-lesson>
+  <div class="card-body">
+    <meter class="meter" min="0" max="5" value="3" aria-label="Questions done">
+      3 of 5
+    </meter>
+    <h3 class="card-title" id="lesson-ask">
+      How many balls?
+    </h3>
+    <p class="piece-balls" role="img" aria-label="Some balls to count">
+      {Array.from({ length: balls }, () => (
+        <i />
+      ))}
+    </p>
+    <div class="piece-answers" role="group" aria-labelledby="lesson-ask">
+      {answers.map((answer) => (
+        <button type="button" class="btn btn-lg" data-right={answer === balls}>
+          {answer}
+        </button>
+      ))}
+    </div>
+    <p class="piece-said" role="status">
+      Take your time.
+    </p>
+  </div>
+</div>

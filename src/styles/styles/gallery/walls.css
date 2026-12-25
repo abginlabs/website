@@ -1,0 +1,28 @@
+/* The wall and the floor in the photograph of each style, so that its part of the page goes on in the same light,
+   and what is above the photograph on a high screen. */
+.home {
+  --wall-standard: oklch(94.5% 0.003 229);
+  --floor-standard: oklch(95.6% 0.003 286);
+  --wall-glass: oklch(91.8% 0.012 240);
+  --floor-glass: oklch(93.1% 0.012 248);
+  --wall-neumorphism: oklch(95.1% 0.005 258);
+  --floor-neumorphism: oklch(96.3% 0.003 229);
+  --wall-clay: oklch(92.3% 0.028 71);
+  --floor-clay: oklch(93% 0.028 67);
+  --wall-jelly: oklch(92.5% 0.025 62);
+  --floor-jelly: oklch(93.3% 0.024 63);
+  --wall-skeuo: oklch(90.2% 0.007 248);
+  --floor-skeuo: oklch(92.9% 0.004 237);
+  --sky-standard-on: oklch(93.6% 0.005 258);
+  --sky-standard-off: oklch(31.1% 0.034 268);
+  --sky-glass-on: oklch(91.3% 0.012 248);
+  --sky-glass-off: oklch(28.1% 0.046 261);
+  --sky-neumorphism-on: oklch(92.3% 0.005 248);
+  --sky-neumorphism-off: oklch(31.4% 0.036 267);
+  --sky-clay-on: oklch(92.2% 0.025 71);
+  --sky-clay-off: oklch(30.5% 0.015 308);
+  --sky-jelly-on: oklch(92.1% 0.021 61);
+  --sky-jelly-off: oklch(29.2% 0.023 308);
+  --sky-skeuo-on: oklch(90.4% 0.006 240);
+  --sky-skeuo-off: oklch(27.7% 0.036 264);
+}

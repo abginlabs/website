@@ -1,0 +1,144 @@
+/* The six styles. The photograph and the piece of an app stand across from each other, the words fill the other two. */
+.chapter {
+  /* The one color of the page, for the words and buttons of every piece. */
+  --make: oklch(70% 0.19 47);
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  scroll-margin-block-start: 4.5rem;
+  background: var(--wall);
+}
+.chapter:nth-child(even) {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+.chapter:nth-child(even) > :is(.chapter-photo, .chapter-uses) {
+  order: 1;
+}
+.chapter:nth-child(even) > .chapter-work {
+  order: 1;
+}
+.chapter:nth-child(even) > .chapter-uses {
+  order: 2;
+}
+.chapter-photo {
+  inline-size: 100%;
+  block-size: 100%;
+  max-block-size: 62rem;
+  object-fit: cover;
+}
+.chapter-words {
+  display: grid;
+  align-content: center;
+  gap: var(--ab-gap-section);
+  padding: var(--ab-gap-page) var(--home-edge);
+}
+.chapter h2 {
+  font-family: inherit;
+  font-size: clamp(3rem, 7.2vw, 8rem);
+  font-stretch: 114%;
+  font-weight: 630;
+  letter-spacing: -0.055em;
+  line-height: 0.92;
+}
+.chapter-belief {
+  font-size: clamp(1.5rem, 2.5vw, 2.5rem);
+  font-stretch: 108%;
+  font-weight: 560;
+  letter-spacing: -0.028em;
+  line-height: 1.1;
+}
+.chapter-story {
+  max-inline-size: 34em;
+  font-size: clamp(1.06rem, 1.3vw, 1.25rem);
+  text-wrap: pretty;
+}
+.chapter-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ab-gap-section);
+  margin-block-start: var(--ab-gap-section);
+}
+.chapter-facts dt,
+.chapter-uses strong {
+  font-weight: 680;
+}
+.chapter-uses {
+  display: grid;
+  align-content: center;
+  gap: var(--ab-gap-section);
+  padding: var(--ab-gap-page) var(--home-edge);
+  background: var(--floor);
+}
+.chapter-uses h3 {
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 680;
+}
+.chapter-uses ul {
+  display: grid;
+  gap: var(--ab-gap-group);
+  font-size: clamp(1.3rem, 1.75vw, 1.75rem);
+  font-stretch: 106%;
+  font-weight: 540;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  text-wrap: balance;
+}
+.chapter-uses p {
+  max-inline-size: 26em;
+}
+
+.chapter-work {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  min-block-size: 44rem;
+  padding: var(--ab-gap-page) var(--home-edge);
+}
+.work-moment {
+  max-inline-size: 20em;
+  font-size: 1.0625rem;
+  font-weight: 560;
+}
+.work-wears {
+  display: grid;
+  place-items: center;
+  background: none;
+}
+
+@media (max-width: 63.99rem) {
+  .chapter-facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap-group);
+  }
+}
+@media (max-width: 47.99rem) {
+  .chapter,
+  .chapter:nth-child(even) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .chapter-photo {
+    aspect-ratio: 1;
+  }
+  .chapter-words {
+    padding-block: var(--ab-gap-section) var(--ab-gap-page);
+  }
+  /* The photograph, the words, the app, and then where it fits. */
+  .chapter:nth-child(n) > .chapter-photo {
+    order: 0;
+  }
+  .chapter:nth-child(n) > .chapter-work {
+    order: 1;
+  }
+  .chapter:nth-child(n) > .chapter-uses {
+    order: 2;
+  }
+  .chapter-work {
+    min-block-size: 0;
+    padding-inline: var(--ab-gap-group);
+  }
+  .work-moment {
+    padding-inline: calc(var(--home-edge) - var(--ab-gap-group));
+  }
+}

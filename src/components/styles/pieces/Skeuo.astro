@@ -1,0 +1,32 @@
+---
+// One channel of a recorder.
+import Knob from "../../home/parts/Knob.astro";
+import Range from "../../home/parts/Range.astro";
+import Toggle from "../../home/parts/Toggle.astro";
+---
+
+<div class="card piece piece-tape">
+  <div class="card-body">
+    <div class="piece-row">
+      <h3 class="card-title">Voice, take 4</h3>
+      <span class="badge badge-primary">Ready</span>
+    </div>
+    <div class="piece-knobs">
+      <Knob label="Gain" value={58} />
+      <Knob label="Low" value={42} />
+      <Knob label="High" value={66} />
+    </div>
+    <div class="piece-track">
+      <meter class="meter" value="0.72" aria-label="Level">
+        72%
+      </meter>
+      <Range label="Volume" value={74} />
+    </div>
+    <div class="piece-row">
+      <Toggle label="Power for the mic" checked />
+      <button type="button" class="btn btn-primary" aria-pressed="false" data-record>
+        Record
+      </button>
+    </div>
+  </div>
+</div>

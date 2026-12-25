@@ -1,0 +1,81 @@
+---
+// One style: a close look at its material, what it believes, a piece of an app that is made of it, and where it fits.
+import type { Material } from "../../../lib/styles/gallery";
+import { photo } from "../../../lib/styles/photos";
+import Piece from "./Piece.astro";
+
+interface Props {
+  material: Material;
+}
+
+const {
+  id,
+  name,
+  belief,
+  story,
+  light,
+  depth,
+  touch,
+  uses,
+  leave,
+  photo: alt,
+  work,
+} = Astro.props.material;
+const facts = [
+  ["Light", light],
+  ["Depth", depth],
+  ["Touch", touch],
+];
+---
+
+<article
+  class="chapter"
+  {id}
+  aria-labelledby={`${id}-name`}
+  style={`--wall:var(--wall-${id});--floor:var(--floor-${id})`}
+>
+  <img
+    class="chapter-photo"
+    src={photo(`${id}-near`)}
+    {alt}
+    width="800"
+    height="1000"
+    loading="lazy"
+    decoding="async"
+  />
+  <div class="chapter-words">
+    <h2 id={`${id}-name`}>{name}</h2>
+    <p class="chapter-belief">{belief}</p>
+    <p class="chapter-story">{story}</p>
+    <dl class="chapter-facts">
+      {facts.map(([title, text]) => (
+        <div>
+          <dt>{title}</dt>
+          <dd>{text}</dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+  <div class="chapter-uses">
+    <h3>At its best in</h3>
+    <ul>
+      {uses.map((use) => (
+        <li>{use}</li>
+      ))}
+    </ul>
+    <p>
+      <strong>Choose another when</strong> {leave}
+    </p>
+  </div>
+  <div class={`chapter-work work-${id}`}>
+    <p class="work-moment">{work}</p>
+    <div
+      class="work-wears"
+      data-style={id}
+      data-theme={id === "skeuo" ? "dark" : "light"}
+      data-density="roomy"
+    >
+      <Piece {id} />
+    </div>
+  </div>
+</article>

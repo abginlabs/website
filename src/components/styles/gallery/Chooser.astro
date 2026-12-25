@@ -1,0 +1,45 @@
+---
+// "I'm making ...": one sentence that ends with the style we would start with.
+import { nameOf, plans } from "../../../lib/styles/gallery";
+import { photo } from "../../../lib/styles/photos";
+
+const [first] = plans;
+if (!first) throw new Error("The chooser needs at least one plan.");
+---
+
+<section class="chooser" aria-labelledby="chooser-title" data-chooser>
+  <h2 class="visually-hidden" id="chooser-title">
+    Which style fits what you make?
+  </h2>
+  <p class="chooser-ask">
+    <label for="chooser-plan">I’m making</label>
+    <span class="chooser-plan">
+      <select id="chooser-plan">
+        {plans.map(({ making }, index) => (
+          <option value={index}>{making}</option>
+        ))}
+      </select>
+    </span>
+  </p>
+  <div class="chooser-answers" aria-live="polite">
+    {plans.map(({ style, why }, index) => (
+      <div class="chooser-answer" data-answer hidden={index !== 0}>
+        <img
+          src={photo(`${style}-near`)}
+          alt=""
+          width="800"
+          height="1000"
+          loading="lazy"
+          decoding="async"
+        />
+        <div>
+          <p class="chooser-style">Then start with {nameOf(style)}.</p>
+          <p class="home-lead">{why}</p>
+          <a class="home-link" href={`#${style}`}>
+            Back to {nameOf(style)}
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

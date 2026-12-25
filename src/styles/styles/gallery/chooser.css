@@ -1,0 +1,86 @@
+/* One sentence with a gap in it, as large as a headline. */
+.chooser {
+  display: grid;
+  gap: var(--ab-gap-page);
+  padding: var(--home-room) var(--home-edge);
+}
+.chooser-ask,
+.chooser-style {
+  font-size: clamp(2rem, 5.2vw, 5.4rem);
+  font-stretch: 110%;
+  font-weight: 600;
+  letter-spacing: -0.042em;
+  line-height: 1.04;
+}
+.chooser-ask {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: 0.24em;
+}
+.chooser-plan {
+  position: relative;
+  max-inline-size: 100%;
+}
+.chooser-plan::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 0.52em;
+  inset-inline-end: 0.12em;
+  inline-size: 0.24em;
+  block-size: 0.24em;
+  border: solid currentcolor;
+  border-width: 0 0.07em 0.07em 0;
+  rotate: 45deg;
+  pointer-events: none;
+}
+.chooser-plan select {
+  appearance: none;
+  field-sizing: content;
+  max-inline-size: 100%;
+  padding: 0 0.6em 0.04em 0;
+  border: 0;
+  border-block-end: 0.06em solid var(--tone-metal);
+  border-radius: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+.chooser-plan select:focus-visible {
+  outline: 3px solid var(--tone-ink);
+  outline-offset: 0.1em;
+}
+.chooser-plan option {
+  font-size: 1rem;
+  letter-spacing: 0;
+}
+.chooser-answer:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: end;
+  gap: var(--ab-gap-page);
+}
+.chooser-answer img {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 2rem;
+}
+.chooser-answer > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-group);
+}
+@media (max-width: 47.99rem) {
+  .chooser-answer:not([hidden]) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap-section);
+  }
+  .chooser-answer img {
+    max-inline-size: 12rem;
+  }
+}

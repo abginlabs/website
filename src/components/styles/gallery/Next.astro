@@ -1,0 +1,42 @@
+---
+// The seventh switch stands under a cloth, and something in there is already awake.
+import { photo } from "../../../lib/styles/photos";
+import { links } from "../../../lib/home/content";
+
+interface Props {
+  docs: string;
+}
+
+const { docs } = Astro.props;
+---
+
+<section class="next" aria-labelledby="next-title">
+  <picture>
+    <source media="(max-aspect-ratio: 1/1)" srcset={photo("next-tall")} />
+    <img
+      src={photo("next-wide")}
+      alt=""
+      width="1750"
+      height="1000"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+  <div class="next-words">
+    <h2 class="home-title" id="next-title">
+      More coming
+    </h2>
+    <p class="home-lead">
+      The seventh switch is still under its cloth. When it is ready, it will fit everything you have
+      already built.
+    </p>
+    <p class="next-ways">
+      <a class="home-action" href={links.changelog}>
+        See what’s new
+      </a>
+      <a class="home-link" href={`${docs}styling/write-a-style/`}>
+        Can’t wait? Write your own
+      </a>
+    </p>
+  </div>
+</section>

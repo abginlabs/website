@@ -1,0 +1,23 @@
+---
+// A piece of an app for each style, at the work that suits it. Sample data, but every control is a real one.
+import type { StyleId } from "../../../lib/home/content";
+import Clay from "../pieces/Clay.astro";
+import Glass from "../pieces/Glass.astro";
+import Jelly from "../pieces/Jelly.astro";
+import Neumorphism from "../pieces/Neumorphism.astro";
+import Skeuo from "../pieces/Skeuo.astro";
+import Standard from "../pieces/Standard.astro";
+
+interface Props {
+  id: StyleId;
+}
+
+const { id } = Astro.props;
+---
+
+{id === "standard" && <Standard />}
+{id === "glass" && <Glass />}
+{id === "neumorphism" && <Neumorphism />}
+{id === "clay" && <Clay />}
+{id === "jelly" && <Jelly />}
+{id === "skeuo" && <Skeuo />}

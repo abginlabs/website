@@ -1,0 +1,10 @@
+/* The styles page in one file, so that its parts keep this order in the finished build. */
+@import "../../home/page-bar.css";
+@import "./walls.css";
+@import "./light.css";
+@import "./switch.css";
+@import "./difference.css";
+@import "./chapters.css";
+@import "./pieces.css";
+@import "./chooser.css";
+@import "./next.css";

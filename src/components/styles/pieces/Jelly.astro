@@ -1,0 +1,27 @@
+---
+// A glass of juice, put together by hand.
+import Range from "../../home/parts/Range.astro";
+import Segmented from "../../home/parts/Segmented.astro";
+import Stepper from "../../home/parts/Stepper.astro";
+---
+
+<div class="card piece piece-juice">
+  <div class="card-body">
+    <h3 class="card-title">Your juice</h3>
+    <Segmented name="juice" legend="Fruit" items={["Orange", "Peach", "Mango"]} />
+    <div class="piece-track">
+      <p class="piece-row">
+        <span>Mild</span>
+        <span>Sweet</span>
+      </p>
+      <Range label="Sweetness" value={64} />
+    </div>
+    <div class="piece-row">
+      <span>Glasses</span>
+      <Stepper label="Glasses" value={2} />
+    </div>
+    <button type="button" class="btn btn-primary btn-lg btn-block">
+      Add to bag
+    </button>
+  </div>
+</div>

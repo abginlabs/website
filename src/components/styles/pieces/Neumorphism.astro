@@ -1,0 +1,15 @@
+---
+// The heating of one room: one big knob and very little else.
+import Knob from "../../home/parts/Knob.astro";
+import Segmented from "../../home/parts/Segmented.astro";
+import Toggle from "../../home/parts/Toggle.astro";
+---
+
+<div class="card piece piece-heat">
+  <div class="card-body">
+    <h3 class="card-title">Bedroom</h3>
+    <Knob label="Degrees" value={21} min={12} max={28} class="piece-dial" />
+    <Segmented name="heat-mode" legend="Mode" items={["Sleep", "Home", "Away"]} chosen={1} />
+    <Toggle label="Warm the floor first" checked />
+  </div>
+</div>

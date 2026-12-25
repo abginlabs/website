@@ -1,0 +1,159 @@
+/* The pieces of apps. All six wear the orange of the switches: a light one, so its words are dark. */
+.work-wears {
+  --ab-color-primary: var(--make);
+  --ab-color-primary-content: oklch(21% 0.045 45);
+  /* Orange words get this much of the dark of the other words, so that they can be read. */
+  --ab-private-ink-primary: 45%;
+  --ab-font-sans: var(--home-font);
+  color: var(--ab-color-base-content);
+}
+.piece {
+  inline-size: 100%;
+  max-inline-size: 28rem;
+}
+.piece > .card-body {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.piece-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.piece-track {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.piece-track > * {
+  inline-size: 100%;
+}
+.piece-track .piece-row {
+  font-size: 0.9375rem;
+}
+
+.piece-desk {
+  max-inline-size: 44rem;
+}
+.piece-desk table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+.piece-desk :is(th, td) {
+  padding-block: var(--ab-gap-related);
+  border-block-end: 1px solid var(--ab-color-border);
+  text-align: start;
+  font-weight: 460;
+}
+.piece-desk :is(th, td):last-child:not(:first-child) {
+  text-align: end;
+}
+.piece-desk thead th {
+  color: var(--ab-color-muted);
+  font-size: 0.875rem;
+}
+.piece-desk tbody th {
+  font-weight: 620;
+}
+.piece-desk tfoot :is(th, td) {
+  border: 0;
+  padding-block-end: 0;
+  font-weight: 680;
+}
+
+@media (max-width: 47.99rem) {
+  .piece-desk :is(td, th):nth-child(2):not(tfoot *) {
+    display: none;
+  }
+}
+
+.work-glass {
+  background: url("../../../assets/styles/sea.webp") 60% 100% / cover;
+}
+.chapter .work-glass > .work-moment {
+  color: oklch(99% 0 0);
+}
+.piece-player {
+  max-inline-size: 27rem;
+  text-align: center;
+}
+.piece-keys {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-group);
+}
+
+/* The card is pressed out of the wall it stands on, so both are the same sheet. */
+.work-neumorphism {
+  background: oklch(93.2% 0.0112 255);
+}
+.piece-heat > .card-body {
+  justify-items: center;
+}
+.piece-heat {
+  max-inline-size: 26rem;
+}
+.piece-dial {
+  --ab-knob-size: 15rem;
+  justify-self: center;
+}
+
+.piece-lesson {
+  max-inline-size: 29rem;
+  text-align: center;
+}
+.piece-lesson .meter {
+  inline-size: 100%;
+}
+.piece-lesson .card-title {
+  font-size: 1.75rem;
+}
+.piece-balls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  max-inline-size: 15.5rem;
+  margin-inline: auto;
+}
+.piece-balls i {
+  inline-size: 3.25rem;
+  aspect-ratio: 1;
+  border-radius: 99px;
+  background: radial-gradient(circle at 34% 28%, oklch(80% 0.15 58), oklch(68% 0.19 45) 62%);
+  box-shadow:
+    inset -5px -7px 12px oklch(48% 0.16 40 / 0.45),
+    0 6px 10px oklch(40% 0.1 45 / 0.22);
+}
+.piece-balls i:nth-child(3n + 2) {
+  background: radial-gradient(circle at 34% 28%, oklch(99% 0.01 85), oklch(92% 0.03 80) 62%);
+  box-shadow:
+    inset -5px -7px 12px oklch(65% 0.06 70 / 0.4),
+    0 6px 10px oklch(40% 0.1 45 / 0.18);
+}
+.piece-answers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ab-gap-related);
+}
+.piece-answers .btn {
+  font-size: 1.5rem;
+}
+
+/* The studio is dark, and the lamps are on. */
+.work-skeuo {
+  background: radial-gradient(90% 80% at 24% 0%, oklch(36% 0.02 265), oklch(20% 0.018 268));
+}
+.chapter .work-skeuo > .work-moment {
+  color: oklch(96% 0.004 260);
+}
+.piece-tape {
+  max-inline-size: 31rem;
+}
+.piece-knobs {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+}

@@ -1,0 +1,37 @@
+---
+// The styles page: one switch in six materials, what each style believes and is good at, and the next one under a cloth.
+import HomeLayout from "../layouts/HomeLayout.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import PageBar from "../components/site/PageBar.astro";
+import Chapter from "../components/styles/gallery/Chapter.astro";
+import Chooser from "../components/styles/gallery/Chooser.astro";
+import Difference from "../components/styles/gallery/Difference.astro";
+import Next from "../components/styles/gallery/Next.astro";
+import Switch from "../components/styles/gallery/Switch.astro";
+import { documentationVersions } from "../lib/documentation-context";
+import { materials } from "../lib/styles/gallery";
+import "../styles/styles/gallery/page.css";
+
+const { docsNamespace: docs } = documentationVersions.default;
+---
+
+<HomeLayout
+  title="Styles | Abgin"
+  description="Six styles, six ideas of what a page is made of. What each one believes, where it is at its best, and when to choose another."
+>
+  <PageBar slot="header" things="styles" docs={`${docs}styling/styles/`} />
+  <Switch />
+  <Difference />
+  <div id="styles">
+    {materials.map((material) => (
+      <Chapter {material} />
+    ))}
+  </div>
+  <Chooser />
+  <Next {docs} />
+  <HomeFooter {docs} home={false} slot="footer" />
+</HomeLayout>
+
+<script>
+  import "../scripts/styles/gallery";
+</script>

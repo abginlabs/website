@@ -1,4 +1,4 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 import registry from "../../content-snapshot/registry.json";
 import {
   getApiReference,
@@ -62,9 +62,11 @@ test("authored Classes tables catch unshipped and omitted classes without scanni
   expect(() => validateGuideClasses(markdown, "sample", ["sample"])).toThrow(
     "absent from the candidate",
   );
-  expect(() =>
-    validateGuideClasses(markdown, "sample", ["sample", "sample-sm", "sample-xl"]),
-  ).toThrow("omits shipped classes");
+  // One too few is told, and the release still reaches the site.
+  const told = vi.spyOn(console, "warn").mockImplementation(() => {});
+  validateGuideClasses(markdown, "sample", ["sample", "sample-sm", "sample-xl"]);
+  expect(told).toHaveBeenCalledWith(expect.stringContaining("omits shipped classes: sample-xl"));
+  told.mockRestore();
 });
 
 test("API references use exact installed declarations and public events", () => {

@@ -46,8 +46,9 @@ export function validateGuideClasses(markdown, componentId, shippedClasses) {
     );
   }
   const undocumented = shippedClasses.filter((name) => !documented.includes(name));
+  // A table with a class too few is a gap to fill in Abgin. It must not keep a released version from this site.
   if (undocumented.length) {
-    throw new Error(
+    console.warn(
       "The " + componentId + " Classes table omits shipped classes: " + undocumented.join(", "),
     );
   }

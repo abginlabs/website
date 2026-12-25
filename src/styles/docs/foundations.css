@@ -1,0 +1,93 @@
+/* What the pages about colors, space, shape and motion show: pieces that are not components. */
+.docs-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr));
+  gap: var(--ab-gap-related);
+}
+.docs-swatch {
+  display: grid;
+  align-content: end;
+  min-block-size: 6.5rem;
+  padding: var(--ab-gap-group);
+  border-radius: var(--ab-radius-container);
+  font-weight: var(--ab-weight-medium);
+}
+.docs-swatch small {
+  color: var(--ab-color-muted);
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-regular);
+}
+.docs-shape {
+  border: 1px solid var(--ab-color-border-strong);
+}
+/* A shadow needs room to be seen. */
+.docs-depths {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 7rem), 1fr));
+  gap: var(--ab-gap-section);
+  padding: var(--ab-gap-group);
+}
+
+/* Three blocks with the gap between them. */
+.docs-gaps {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+}
+.docs-gaps > div {
+  display: flex;
+}
+.docs-gaps i {
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border-radius: var(--ab-radius-indicator);
+  background: var(--ab-color-primary);
+}
+
+/* A ball that runs to the other end. */
+.docs-tracks {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  align-items: center;
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+}
+.docs-track {
+  --docs-ball: 2rem;
+  container-type: inline-size;
+  block-size: var(--docs-ball);
+  border-radius: var(--ab-radius-pill);
+  background: var(--ab-color-region);
+}
+.docs-track > i {
+  display: block;
+  inline-size: var(--docs-ball);
+  block-size: var(--docs-ball);
+  border-radius: var(--ab-radius-pill);
+  background: var(--ab-color-primary);
+}
+.docs-tracks[data-there] i {
+  translate: calc((100cqi - var(--docs-ball)) * var(--ab-direction-sign));
+}
+.docs-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+}
+/* Room for the rows that come, so the page below stays where it is. */
+.docs-guests {
+  align-self: start;
+}
+.docs-pieces:has(> .docs-guests) {
+  align-content: start;
+  min-block-size: 24rem;
+}
+
+/* A part of a page with something behind it. */
+.docs-scenery {
+  display: grid;
+  align-content: center;
+  min-block-size: 13rem;
+  padding: var(--ab-gap-section);
+  border-radius: var(--ab-radius-container);
+  overflow: clip;
+}

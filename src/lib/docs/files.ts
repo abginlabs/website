@@ -11,8 +11,19 @@ const glassFiles = import.meta.glob<string>("/node_modules/@abgin/styles/dist/gl
   import: "default",
 });
 
+/** The stylesheets for text and for what is behind it stand beside those of the components. */
+const wholeFiles = import.meta.glob<string>(
+  "/node_modules/@abgin/css/dist/{type,prose,background}.css",
+  {
+    eager: true,
+    query: "?url",
+    import: "default",
+  },
+);
+
+const wholeFile = (name: string) => wholeFiles[`/node_modules/@abgin/css/dist/${name}.css`];
 const componentFile = (name: string) =>
-  componentFiles[`/node_modules/@abgin/css/dist/components/${name}.css`];
+  wholeFile(name) ?? componentFiles[`/node_modules/@abgin/css/dist/components/${name}.css`];
 const glassFile = (name: string) =>
   glassFiles[`/node_modules/@abgin/styles/dist/glass/${name}.css`];
 
@@ -22,7 +33,9 @@ const hasGlassFile = (name: string) =>
 /** Where the browser finds the stylesheets of a page, and those they need besides in the Glass style. */
 export function sheetFiles(names: readonly string[]) {
   return {
-    all: names.map((name) => {
+    // Every page of the documentation has the one for backgrounds already: the photo behind Glass needs it.
+    all: names.flatMap((name) => {
+      if (name === "background") return [];
       const href = componentFile(name);
       if (!href) throw new Error(`Abgin has no stylesheet ${name}.`);
       return href;
@@ -34,10 +47,10 @@ export function sheetFiles(names: readonly string[]) {
 /** What somebody loads to use a component, when Abgin's main stylesheet isn't enough. */
 export function filesOf(id: string, names: readonly string[]) {
   const component = components.components.find(({ name }) => name === id);
-  const own = names.filter((name) => name === id || name.startsWith(id + "-"));
+  const own = names.filter((name) => name === id || name.startsWith(id + "-") || wholeFile(name));
   const others = names.filter((name) => !own.includes(name));
   const styles = (names: readonly string[]) =>
-    names.map((name) => `@import "@abgin/css/components/${name}.css";`);
+    names.map((name) => `@import "@abgin/css/${wholeFile(name) ? "" : "components/"}${name}.css";`);
   const glass = names.filter(hasGlassFile);
   const css = [
     ['@import "@abgin/css";', ...styles(own)],
@@ -50,9 +63,10 @@ export function filesOf(id: string, names: readonly string[]) {
       : [],
   ].filter((part) => part.length > 0);
   const script = component?.module?.startsWith("@abgin/ui/") ? component.javascript : "none";
-  const needs = [names.includes(id) && "a stylesheet", script === "required" && "a script"].filter(
-    Boolean,
-  );
+  const needs = [
+    names.some((name) => name === id || wholeFile(name)) && "a stylesheet",
+    script === "required" && "a script",
+  ].filter(Boolean);
 
   return {
     css: names.length > 0 ? css.map((part) => part.join("\n")).join("\n\n") : undefined,

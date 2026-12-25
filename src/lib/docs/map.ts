@@ -35,7 +35,10 @@ export const sections: readonly Section[] = [
     places: [
       ["text", "Typography"],
       ["prose", "Article text"],
+      "colors",
       ["grouping", "Spacing"],
+      "shape",
+      "motion",
       ["icons", "Icons"],
       ["background", "Backgrounds"],
       ["renderer", "Glass engine"],

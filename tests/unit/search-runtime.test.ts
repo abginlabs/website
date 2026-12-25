@@ -157,6 +157,21 @@ describe("search result validation", () => {
         heading: "All classes",
         excerpt,
       });
+    const settings = readSearchRoutes({
+      routes: {
+        [button]: {
+          kind: "documentation",
+          context: current.context,
+          anchors: ["all-settings"],
+          title: "Colors",
+          names: ["--ab-color-muted"],
+        },
+      },
+    });
+    expect(ownResult("--ab-color-muted", settings, current)).toMatchObject({
+      href: button + "#all-settings",
+      heading: "All settings",
+    });
     expect(ownResult("butt", own, current)).toBeUndefined();
     expect(ownResult("button", own, older)).toBeUndefined();
     expect(ownResult("button", own, releases)).toBeUndefined();

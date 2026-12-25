@@ -1,5 +1,5 @@
 ---
-// Names, and what each one does.
+// Names, and what each one does. The search reads the space between them, or the two would be one word.
 interface Props {
   settings: readonly (readonly [name: string, meaning: string])[];
 }
@@ -12,7 +12,7 @@ const { settings } = Astro.props;
     <div>
       <dt>
         <code>{name}</code>
-      </dt>
+      </dt>{" "}
       <dd>{meaning}</dd>
     </div>
   ))}

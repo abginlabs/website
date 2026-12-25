@@ -55,6 +55,7 @@ test("ranks matching component names and technical identifiers at their official
     "drawer-end": [component("drawer")],
     "--ab-background-tint": [background],
     "--ab-background-scrim": [background],
+    "--ab-modal-size": [component("modal")],
     "@abgin/ui/modal": [component("modal"), api, behaviors],
     "@abgin/ui/drawer": [component("drawer"), api, behaviors],
     "@abgin/glass/loader": [renderer, api],
@@ -71,7 +72,7 @@ test("ranks matching component names and technical identifiers at their official
     expect(routes, query).toContain(matches[query]?.[0]?.url);
   }
   expect(matches["drawer-end"]?.[0]?.sub_results.map(({ url }) => url)).toContain(
-    component("drawer") + "#classes",
+    component("drawer") + "#all-classes",
   );
 });
 
@@ -85,8 +86,8 @@ test("finds guide content for developer tasks and keeps the Changelog in its sha
     "keyboard navigation": [behaviors, component("menu"), component("drawer"), component("tabs")],
     "reduced transparency": [configuration, background, renderer],
     "optical rendering": [renderer, background],
-    "background fallback": [background, renderer],
-    '"paints its fallback color first"': [background],
+    "background photo": [background, renderer],
+    '"keeps the words easy to read"': [background],
   };
   const unmatched = "florpzmurk24719";
   const unmatchedIdentifier = "btn-nonexistent-24719";

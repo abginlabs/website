@@ -118,6 +118,12 @@ export function resolveSearchDestination(value: string, routes: SearchRoutes, sc
   }
 }
 
+/** The lists that explain a class or a setting. A page has one of the two. */
+const lists = [
+  ["All classes", "all-classes"],
+  ["All settings", "all-settings"],
+] as const;
+
 /** The page that a component or a class belongs to. Many pages use a button, but one is about it, so it comes first. */
 export function ownResult(
   query: string,
@@ -125,10 +131,15 @@ export function ownResult(
   scope: SearchScope,
 ): SearchResult | undefined {
   const name = query.replace(/^"([^"]+)"$/, "$1").toLowerCase();
-  for (const [route, { title, category = "", about = "", names }] of Object.entries(routes)) {
-    const heading = names?.includes(name.replace(/^\./, "")) ? "All classes" : undefined;
+  for (const [route, { title, category = "", about = "", names, anchors }] of Object.entries(
+    routes,
+  )) {
+    const list = names?.includes(name.replace(/^\./, ""))
+      ? lists.find(([, anchor]) => anchors.includes(anchor))
+      : undefined;
+    const [heading, anchor] = list ?? [];
     if (!title || (!heading && title.toLowerCase() !== name)) continue;
-    const place = resolveSearchDestination(route + (heading ? "#all-classes" : ""), routes, scope);
+    const place = resolveSearchDestination(route + (anchor ? `#${anchor}` : ""), routes, scope);
     if (place) return { ...place, title, category, excerpt: about, ...(heading && { heading }) };
   }
   return undefined;

@@ -36,5 +36,29 @@
     "category": "Components",
     "guide": "input-kinds",
     "source": "docs/components/field.md"
+  },
+  {
+    "route": "/docs/styling/colors/",
+    "title": "Colors",
+    "description": "Eight colors with a job each, the colors of the page, and the text that reads on all of them.",
+    "category": "Styling and customization",
+    "guide": "colors",
+    "source": "docs/spec/DESIGN_TOKENS.md"
+  },
+  {
+    "route": "/docs/styling/shape/",
+    "title": "Shape and depth",
+    "description": "Round or square corners, four steps of depth, and the lines between things, all from one setting each.",
+    "category": "Styling and customization",
+    "guide": "shape",
+    "source": "docs/spec/DESIGN_TOKENS.md"
+  },
+  {
+    "route": "/docs/styling/motion/",
+    "title": "Motion",
+    "description": "Three springs and a few times for everything that moves, and a way to move a whole group as one.",
+    "category": "Styling and customization",
+    "guide": "motion",
+    "source": "docs/spec/DESIGN_TOKENS.md"
   }
 ]

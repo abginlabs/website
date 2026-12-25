@@ -9,7 +9,7 @@
     border: 0;
     min-inline-size: 0;
   }
-  :where(.docs) :where(ul) {
+  :where(.docs ul:not(docs-stage *)) {
     list-style: none;
   }
 }

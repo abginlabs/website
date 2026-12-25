@@ -29,7 +29,9 @@ const { context, documentation, versions } = documentationPage(versionId, Astro.
 const source = pinnedCoreUrl(context.lock, entry.sourcePath);
 const { name = entry.title, classes = [], settings = [] } = guide;
 const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
-const files = !settings.length ? filesOf(entry.id, guide.sheets ?? []) : undefined;
+// A page where every sample is glass is about the engine, which loads its own files.
+const engine = guide.samples.every(({ photo }) => photo);
+const files = engine ? undefined : filesOf(entry.id, guide.sheets ?? []);
 // The search leads from a class or a setting to the page that explains it.
 const names = classes.length
   ? [
@@ -53,7 +55,7 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
   {versions}
   {sheets}
   {glassSheets}
-  looks={guide.samples.every(({ photo }) => photo) ? "themes" : "all"}
+  looks={engine ? "themes" : "all"}
 >
   <article
     class="docs-guide"
@@ -121,10 +123,12 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
         <dl class="docs-facts" hidden={!classes.length}>
           {classes.map(([group, names]) => (
             <div>
-              <dt>{group}</dt>
+              <dt>{group}</dt>{" "}
               <dd>
                 {names.split(" ").map((one) => (
-                  <code>{one}</code>
+                  <>
+                    <code>{one}</code>{" "}
+                  </>
                 ))}
               </dd>
             </div>

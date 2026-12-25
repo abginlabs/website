@@ -17,7 +17,7 @@ const pages = [
 const sample = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const screen = (page: Page, name: string) => sample(page, name).frameLocator("iframe");
 const open = (page: Page, id: string) =>
-  page.goto(`/docs/components/${id}/`, { waitUntil: "networkidle" });
+  page.goto(pages.find((one) => one.id === id)?.route ?? "", { waitUntil: "networkidle" });
 
 for (const { id, route } of pages) {
   test(`the page of ${id} fits a phone, has no errors, and everybody can use it`, async ({
@@ -500,6 +500,26 @@ test("the samples of the overlays work", async ({ page }) => {
   await sample(page, "Basic").getByRole("button", { name: "Save" }).focus();
   await expect(page.getByRole("tooltip", { name: "Saves the document" })).toBeVisible();
   await expect((await seen(page, "Colors")).getByRole("tooltip")).toHaveCount(8);
+});
+
+test("the samples of the foundations work", async ({ page }) => {
+  await open(page, "motion");
+  const ball = sample(page, "Basic").locator(".docs-track i").first();
+  const start = (await ball.boundingBox())?.x ?? 0;
+  await sample(page, "Basic").getByRole("button", { name: "Move" }).click();
+  await expect.poll(async () => (await ball.boundingBox())?.x).toBeGreaterThan(start + 100);
+
+  const guests = sample(page, "Come and go together").getByRole("listitem");
+  await expect(guests).toHaveCount(3);
+  await page.getByRole("button", { name: "Add three" }).click();
+  await expect(guests).toHaveCount(6);
+  await page.getByRole("button", { name: "Clear" }).click();
+  await expect(guests).toHaveCount(0);
+
+  const letters = sample(page, "Change places").locator("#letters");
+  await expect(letters).toHaveText("ABGIN");
+  await page.getByRole("button", { name: "Mix" }).click();
+  await expect(letters).toHaveText("BINGA");
 });
 
 test("a countdown never counts to a day that has passed", async ({ page }) => {

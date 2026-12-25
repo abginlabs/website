@@ -125,35 +125,53 @@ describe("the files a page names", () => {
   });
 });
 
-describe.each(
-  Object.entries(guides).flatMap(([file, guide]) =>
-    guide.classes ? [[file.slice("../../src/samples/".length, -".ts".length), guide] as const] : [],
-  ),
-)("the page of %s", (id, { classes = [], samples, rows, sheets = [] }) => {
-  const parts = [id, ...Object.keys(partOf).filter((small) => partOf[small] === id)];
-  const own = new Set(
-    parts.flatMap((part) => [...(shipped[part]?.classes ?? []), ...(inScripts[part] ?? [])]),
-  );
-  const code = samples.map(({ code, live = "" }) => code + live).join("\n");
+/** Pages about something that isn't a component, and its stylesheet. */
+const wholeFiles: Record<string, string> = {
+  text: "type",
+  prose: "prose",
+  background: "background",
+};
+const wholeFile = (name: string) => read(`@abgin/css/${name}.css`);
+const classesOfFile = (name: string) => [
+  ...new Set(wholeFile(name).match(new RegExp(`(?<=\\.)${name}(?:-[a-z0-9-]+)?`, "g"))),
+];
 
-  it("lists every class of the component once", () => {
-    const listed = classes.flatMap(([, names]) => names.split(" "));
-    const base = [...classesIn(samples[0]?.code ?? "")];
-    expect(listed).toEqual([...new Set(listed)]);
-    expect([...own].filter((name) => !listed.includes(name) && !base.includes(name))).toEqual([]);
-    expect(listed.filter((name) => !own.has(name))).toEqual([]);
-  });
+const pages = Object.entries(guides).map(
+  ([file, guide]) => [file.slice("../../src/samples/".length, -".ts".length), guide] as const,
+);
+const onlyGlass = ({ samples }: ComponentGuide) => samples.every(({ photo }) => photo);
+
+/** The stylesheets that a page doesn't have by itself. The small ones are in the one that every page has. */
+const extra = Object.entries(shipped).filter(([, { classes }]) =>
+  classes.every((name) => !standard.includes(`.${name}`)),
+);
+
+const partsOf = (id: string) => [
+  id,
+  ...Object.keys(partOf).filter((small) => partOf[small] === id),
+];
+
+describe.each(pages.filter(([, guide]) => !onlyGlass(guide)))("the page of %s", (id, guide) => {
+  const { samples, rows, sheets = [], settings: all = [] } = guide;
+  const code = samples.map(({ code }) => code).join("\n");
+  const live = samples.map(({ live = "" }) => live).join("\n");
 
   it("uses only classes that Abgin ships", () => {
-    expect([...classesIn(code)].filter((name) => !everyClass.has(name))).toEqual([]);
+    const whole = new Set(
+      sheets.filter((name) => Object.values(wholeFiles).includes(name)).flatMap(classesOfFile),
+    );
+    const known = (name: string) => everyClass.has(name) || whole.has(name);
+    // A class of the reader's own is one that the same code gives a style, or looks for by script.
+    const own = (name: string) => new RegExp(`\\.${name}\\b`).test(code);
+    expect([...classesIn(code)].filter((name) => !known(name) && !own(name))).toEqual([]);
+    // What only the page has, such as a square in a color, says so in its name.
+    expect(
+      [...classesIn(live)].filter((name) => !known(name) && !name.startsWith("docs-")),
+    ).toEqual([]);
   });
 
   it("loads the stylesheet of everything it shows", () => {
-    // The small ones are in the stylesheet that every page has.
-    const extra = Object.entries(shipped).filter(([, { classes }]) =>
-      classes.every((name) => !standard.includes(`.${name}`)),
-    );
-    const used = [...classesIn(code)];
+    const used = [...classesIn(code + live)];
     const needed = extra
       .filter(([, { classes }]) => used.some((name) => classes.includes(name)))
       .map(([component]) => component);
@@ -162,12 +180,14 @@ describe.each(
 
   it("names only settings that Abgin has", () => {
     // Some times are read by a script, not by a stylesheet.
-    const styles = parts.map((part) => stylesheet(part)).join("\n");
-    const settings = rows.flatMap(({ settings = [] }) => settings.map(([name]) => name));
+    const styles = partsOf(id)
+      .map((part) => (part in shipped ? stylesheet(part) : standard + wholeFile("background")))
+      .join("\n");
+    const settings = [...all, ...rows.flatMap(({ settings = [] }) => settings)].map(
+      ([name]) => name,
+    );
     const known = (name: string) =>
-      name.startsWith("data-")
-        ? scripts.has(name.slice("data-".length))
-        : styles.includes(name) || scripts.has(name.slice("--".length));
+      styles.includes(name) || scripts.has(name.replace(/^(?:data-|--)/, ""));
     expect(
       settings.filter(
         (name) => (name.startsWith("--") || name.startsWith("data-")) && !known(name),
@@ -189,6 +209,23 @@ describe.each(
       ...new Set([...html.matchAll(/type="radio" name="([^"]+)"/g)].map(([, name]) => name)),
     ]);
     expect(groups).toEqual([...new Set(groups)]);
+  });
+});
+
+describe.each(pages.filter(([, { classes }]) => classes))("all classes of %s", (id, guide) => {
+  it("are listed once", () => {
+    const own = new Set(
+      partsOf(id).flatMap((part) => [
+        ...(shipped[part]?.classes ?? []),
+        ...(inScripts[part] ?? []),
+        ...(wholeFiles[part] ? classesOfFile(wholeFiles[part]) : []),
+      ]),
+    );
+    const listed = (guide.classes ?? []).flatMap(([, names]) => names.split(" "));
+    const base = [...classesIn(guide.samples[0]?.code ?? "")];
+    expect(listed).toEqual([...new Set(listed)]);
+    expect([...own].filter((name) => !listed.includes(name) && !base.includes(name))).toEqual([]);
+    expect(listed.filter((name) => !own.has(name))).toEqual([]);
   });
 });
 

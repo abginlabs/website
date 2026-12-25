@@ -29,7 +29,9 @@ function moveCurrent(link: Element) {
 export function keepHere(scope: Scope) {
   const inSample = (event: Event) => (event.target as Element).closest("docs-stage");
   scope.listen(document, "submit", (event) => {
-    if (inSample(event)) event.preventDefault();
+    // The form of a dialog leads nowhere. It only closes the dialog.
+    if (inSample(event) && !(event.target as Element).matches('[method="dialog"]'))
+      event.preventDefault();
   });
   scope.listen(document, "click", (event) => {
     const link = inSample(event) && (event.target as Element).closest('a[href="#"]');

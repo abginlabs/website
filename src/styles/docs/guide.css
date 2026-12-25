@@ -237,7 +237,10 @@
 }
 .docs-device-wide iframe {
   inline-size: 100%;
-  block-size: 15rem;
+  block-size: var(--docs-device-low, 15rem);
+}
+.docs-device-tall {
+  --docs-device-low: var(--docs-device-height);
 }
 @container (inline-size >= 40rem) {
   .docs-device-wide iframe {

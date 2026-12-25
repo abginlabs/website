@@ -14,11 +14,11 @@ interface Props {
 }
 
 const { id, html, screen, sheets = [], glassSheets = [] } = Astro.props;
-const { title, width, height, plain, room } = screen;
+const { title, width, height, plain, room, tall } = screen;
 ---
 
 <div
-  class:list={["docs-device", width && "docs-device-wide"]}
+  class:list={["docs-device", width && "docs-device-wide", tall && "docs-device-tall"]}
   data-document={id}
   data-opens={screen.opens}
   data-room={room}

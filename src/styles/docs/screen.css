@@ -3,6 +3,7 @@ html,
 body {
   block-size: 100%;
   margin: 0;
+  scrollbar-gutter: auto;
 }
 .docs-screen {
   display: block;
@@ -32,6 +33,24 @@ body {
   gap: var(--ab-gap-group);
   padding: var(--ab-gap-group);
 }
-.docs-screen-room [data-sample] > :not(.btn) {
+.docs-screen-room [data-sample] > :is(.refresh, .list) {
   inline-size: 100%;
+}
+/* A popover opens under the middle of its button, so it needs room on both sides. */
+.docs-screen-room [data-sample]:has(> .popover) {
+  justify-items: center;
+}
+.docs-screen-room-middle [data-sample] {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--ab-gap-page);
+  padding: var(--ab-gap-page) var(--ab-gap-section);
+}
+/* What opens at the side of its button needs the whole width of a phone. */
+@media (width < 40rem) {
+  .docs-screen-room-middle [data-sample]:has([data-placement^="inline"]) {
+    display: grid;
+    justify-items: center;
+  }
 }

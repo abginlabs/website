@@ -18,7 +18,10 @@ import {
 import { guide as engine } from "../../src/samples/renderer";
 
 const shipped = classes.components as Record<string, { classes: string[] }>;
+/** This one is known to the script of the tooltip only, so the list of Abgin's classes leaves it out. */
+const inScripts: Record<string, string[]> = { tooltip: ["tooltip-open"] };
 const everyClass = new Set([
+  ...Object.values(inScripts).flat(),
   ...Object.values(shipped).flatMap((component) => component.classes),
   ...(classes.utilities as string[]),
   // The stylesheet for pictures behind things is a file of its own, and the list of classes leaves it out.
@@ -128,7 +131,9 @@ describe.each(
   ),
 )("the page of %s", (id, { classes = [], samples, rows, sheets = [] }) => {
   const parts = [id, ...Object.keys(partOf).filter((small) => partOf[small] === id)];
-  const own = new Set(parts.flatMap((part) => shipped[part]?.classes ?? []));
+  const own = new Set(
+    parts.flatMap((part) => [...(shipped[part]?.classes ?? []), ...(inScripts[part] ?? [])]),
+  );
   const code = samples.map(({ code, live = "" }) => code + live).join("\n");
 
   it("lists every class of the component once", () => {
@@ -156,11 +161,13 @@ describe.each(
   });
 
   it("names only settings that Abgin has", () => {
-    // One of them is read by the script of the button, not by a stylesheet.
-    const styles = parts.map((part) => stylesheet(part)).join("\n") + "--ab-btn-hold-time";
+    // Some times are read by a script, not by a stylesheet.
+    const styles = parts.map((part) => stylesheet(part)).join("\n");
     const settings = rows.flatMap(({ settings = [] }) => settings.map(([name]) => name));
     const known = (name: string) =>
-      name.startsWith("data-") ? scripts.has(name.slice("data-".length)) : styles.includes(name);
+      name.startsWith("data-")
+        ? scripts.has(name.slice("data-".length))
+        : styles.includes(name) || scripts.has(name.slice("--".length));
     expect(
       settings.filter(
         (name) => (name.startsWith("--") || name.startsWith("data-")) && !known(name),

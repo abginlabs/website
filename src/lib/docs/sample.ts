@@ -41,14 +41,16 @@ export interface Screen {
   title: string;
   /** What to open, press or pull once, when the sample is first seen. */
   opens?: string;
-  /** Space around the component, which would touch the edges of the screen otherwise. */
-  room?: boolean;
+  /** Space around the component, which would touch the edges of the screen otherwise. In the middle there is the most. */
+  room?: boolean | "middle";
   /** How tall it is, in rem. */
   height?: number;
   /** No photo in the Glass style, for a page with text on it. */
   plain?: boolean;
   /** How wide it is, in rem, for the screen of a computer. It is drawn smaller to fit the page, and is a phone on a phone. */
   width?: number;
+  /** On a phone such a screen is low. This keeps its height. */
+  tall?: boolean;
 }
 
 export interface Knob {

@@ -413,24 +413,26 @@ test("the samples of the navigation work", async ({ page }) => {
   );
 });
 
+/** The screen of a sample, once people see it and what it shows has opened by itself. */
+async function seen(page: Page, name: string) {
+  await sample(page, name).locator("iframe").scrollIntoViewIfNeeded();
+  return screen(page, name);
+}
+
 test("the samples of the feedback work", async ({ page }) => {
   await open(page, "toast");
-  const seen = async (name: string) => {
-    await sample(page, name).locator("iframe").scrollIntoViewIfNeeded();
-    return screen(page, name);
-  };
-  const deleted = await seen("With an undo button");
+  const deleted = await seen(page, "With an undo button");
   await expect(deleted.getByText("Message deleted")).toBeVisible();
   await deleted.getByRole("button", { name: "Undo" }).click();
   await expect(deleted.getByText("Message deleted")).toBeHidden();
   await deleted.getByRole("button", { name: "Delete the message" }).click();
   await expect(deleted.getByText("Message deleted")).toBeVisible();
 
-  const both = await seen("Success and error");
+  const both = await seen(page, "Success and error");
   await expect(both.locator(".toast-success")).toBeVisible();
   await expect(both.locator(".toast-error")).toContainText("The photo is too big");
 
-  const corner = await seen("In another corner");
+  const corner = await seen(page, "In another corner");
   await expect(corner.locator(".toast")).toBeInViewport({ ratio: 0.9 });
   await expect(corner.locator(".toast-region")).toHaveAttribute(
     "data-placement",
@@ -438,11 +440,66 @@ test("the samples of the feedback work", async ({ page }) => {
   );
 
   await open(page, "refresh");
-  const mails = await seen("With a refresh button");
+  const mails = await seen(page, "With a refresh button");
   await mails.getByRole("button", { name: "Check for mail" }).click();
   await expect(mails.locator(".refresh")).toHaveAttribute("aria-busy", "true");
   await expect(mails.getByText("Tara Jalali")).toBeVisible();
   await expect(mails.locator(".refresh")).toHaveAttribute("aria-busy", "false");
+});
+
+test("the samples of the overlays work", async ({ page }) => {
+  await open(page, "modal");
+  const rules = await seen(page, "Basic");
+  await expect(rules.getByRole("dialog", { name: "House rules" })).toBeVisible();
+  // It opened by itself, so the keyboard is still where it was.
+  await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe("BODY");
+  await rules.getByRole("button", { name: "Got it" }).click();
+  await expect(rules.getByRole("dialog")).toBeHidden();
+  await rules.getByRole("button", { name: "House rules" }).click();
+  await expect(rules.getByRole("button", { name: "Got it" })).toBeFocused();
+  await sample(page, "Sizes").getByRole("button", { name: "Small", exact: true }).click();
+  await expect(page.getByRole("dialog", { name: "Small" })).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("dialog")).toBeHidden();
+
+  await open(page, "drawer");
+  const filters = await seen(page, "With filters");
+  await filters.getByRole("checkbox", { name: "With a balcony" }).check();
+  await filters.getByRole("button", { name: "Done" }).click();
+  await expect(filters.getByRole("group", { name: "Filters" })).toBeHidden();
+
+  await open(page, "dropdown");
+  const share = await seen(page, "A menu in a menu");
+  await share.getByRole("menuitem", { name: "Mina" }).click();
+  await expect(share.getByRole("menu")).toHaveCount(0);
+  await sample(page, "From each side").getByRole("button", { name: "After" }).click();
+  await expect(page.getByRole("menu", { name: "After" })).toBeVisible();
+
+  await open(page, "popover");
+  const rename = await seen(page, "With a form");
+  await expect(rename.getByRole("dialog", { name: "Rename" })).toBeVisible();
+
+  await open(page, "sheet");
+  const places = await seen(page, "Half and full height");
+  await places.getByRole("button", { name: "Full height" }).click();
+  await expect(places.locator(".sheet")).toHaveClass(/sheet-expanded/);
+
+  await open(page, "command");
+  const pages = await seen(page, "Basic");
+  await pages.getByRole("combobox").fill("inv");
+  await expect(pages.getByRole("option")).toHaveCount(1);
+  await expect((await seen(page, "Nothing found")).getByText("Try the name")).toBeVisible();
+
+  await open(page, "context-menu");
+  await sample(page, "Right-click a file").getByText("Hotel").first().click({ button: "right" });
+  await page.getByRole("menuitem", { name: "Share" }).click();
+  await expect(page.getByRole("menu")).toHaveCount(0);
+  await expect((await seen(page, "Basic")).getByRole("menuitem", { name: "Copy" })).toBeVisible();
+
+  await open(page, "tooltip");
+  await sample(page, "Basic").getByRole("button", { name: "Save" }).focus();
+  await expect(page.getByRole("tooltip", { name: "Saves the document" })).toBeVisible();
+  await expect((await seen(page, "Colors")).getByRole("tooltip")).toHaveCount(8);
 });
 
 test("a countdown never counts to a day that has passed", async ({ page }) => {

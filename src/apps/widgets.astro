@@ -18,7 +18,7 @@ const { docsNamespace: docs } = documentationVersions.default;
   title="Widgets | Abgin"
   description="Clocks, charts, lists and more: small widgets in plain HTML and CSS, in six styles. Copy one, or make it yours in the generator."
 >
-  <Top slot="header" />
+  <Top slot="header" {docs} />
   <Dial />
   <div data-files={JSON.stringify(lookFiles.styles)} data-gallery>
     <Sizes />

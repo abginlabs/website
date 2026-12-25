@@ -67,6 +67,10 @@ test("the bar leads to the generator and down to the widgets", async ({ page }) 
     "href",
     "/widgets/generator/",
   );
+  await expect(bar.getByRole("link", { name: "Docs of the widgets" })).toHaveAttribute(
+    "href",
+    "/docs/widgets/",
+  );
   await bar.getByRole("link", { name: "See the widgets" }).click();
   await expect(page.locator("#sizes-title")).toBeInViewport();
 });

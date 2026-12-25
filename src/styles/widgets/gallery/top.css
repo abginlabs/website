@@ -40,11 +40,16 @@
   align-items: center;
   gap: var(--ab-gap-section);
 }
+.top-link {
+  gap: 0.28em;
+  white-space: nowrap;
+}
 .top-link:hover {
   text-decoration: underline;
   text-underline-offset: 0.3em;
 }
 .top .top-action {
+  white-space: nowrap;
   padding-inline: var(--ab-gap-section);
   border-radius: 99px;
   background: var(--tone-ink);
@@ -57,9 +62,13 @@
 @media (max-width: 47.99rem) {
   .top {
     padding-inline: 1rem;
-    font-size: 15px;
+    font-size: 14px;
   }
-  .top-brand > span {
+  .top-link {
+    text-transform: capitalize;
+  }
+  .top-brand > span,
+  .top-more {
     position: absolute;
     inline-size: 1px;
     overflow: hidden;

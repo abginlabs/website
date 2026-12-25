@@ -8,10 +8,10 @@ interface Props {
   html: string;
   photo?: string;
   wide?: boolean;
-  fields?: boolean;
+  columns?: boolean;
 }
 
-const { html, photo, wide, fields } = Astro.props;
+const { html, photo, wide, columns } = Astro.props;
 const bare = !photo && !hasGlass(html);
 const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
   eager: true,
@@ -50,7 +50,7 @@ const own = (mode: "light" | "dark") => {
       class:list={[
         "docs-pieces",
         wide && "docs-pieces-wide",
-        fields && "docs-pieces-fields",
+        columns && "docs-pieces-columns",
         !photo && !bare && "background-content",
       ]}
       set:html={html}

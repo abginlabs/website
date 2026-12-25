@@ -10,15 +10,20 @@ interface Props {
 }
 
 const { html, screen, sheets = [] } = Astro.props;
+const { title, width, height, plain } = screen;
 ---
 
-<div class="docs-device" data-opens={screen.opens} data-sheets={sheets.join(" ")}>
-  <iframe
-    src="/screen/"
-    title={screen.title}
-    loading="lazy"
-    style={screen.height && `block-size: ${screen.height}rem`}
-  ></iframe>
+<div
+  class:list={["docs-device", width && "docs-device-wide"]}
+  data-opens={screen.opens}
+  data-plain={plain}
+  data-sheets={sheets.join(" ")}
+  style={{
+    "--docs-device-height": height && `${height}rem`,
+    "--docs-device-width": width && `${width}rem`,
+  }}
+>
+  <iframe src="/screen/" title={title} loading="lazy"></iframe>
   <template data-around set:html={aroundMarkup(screen)} />
   <template data-sample set:html={html} />
 </div>

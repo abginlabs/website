@@ -43,7 +43,8 @@ if (stage && device) {
     window.abginDocs.match(page.dataset["theme"] ?? "auto", outside.abginDocs.look);
   scope.listen(page, "docs:look", () => void follow());
 
-  const { sheets = "", opens } = device.dataset;
+  const { sheets = "", opens, plain } = device.dataset;
+  if (plain) stage.querySelector("[data-stage-photo]")?.remove();
   await Promise.all([follow(), ...sheets.split(" ").filter(Boolean).map(stylesheet)]);
   fill("around");
   fill("sample");

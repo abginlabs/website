@@ -4,7 +4,7 @@ body {
   block-size: 100%;
   margin: 0;
 }
-.screen {
+.docs-screen {
   display: block;
   block-size: 100%;
   background: var(--ab-color-base-100);
@@ -13,16 +13,16 @@ body {
   line-height: var(--ab-leading-normal);
 }
 /* These styles light a surface, so their screen has one. */
-.screen:not([data-style="standard"], [data-style="glass"]) {
+.docs-screen:not([data-style="standard"], [data-style="glass"]) {
   background: var(--ab-color-base-200);
 }
-.screen[hidden] {
+.docs-screen[hidden] {
   display: none;
 }
-.screen-scene {
+.docs-screen-scene {
   block-size: 100%;
   background: none;
 }
-.screen-around {
+.docs-screen-around:not(:empty) {
   padding: var(--ab-gap-group);
 }

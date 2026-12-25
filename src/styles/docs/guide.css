@@ -14,13 +14,13 @@
 .docs-sample {
   margin-block-start: var(--ab-gap-page);
 }
-.docs-sample h2 {
+.docs-sample > [data-pagefind-body] > h2 {
   font-size: 1.25rem;
   font-weight: 640;
   letter-spacing: -0.012em;
   line-height: 1.3;
 }
-.docs-sample h2 + p {
+.docs-sample > [data-pagefind-body] > h2 + p {
   color: var(--docs-quiet);
 }
 
@@ -60,7 +60,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ab-gap-group);
 }
-.docs-pieces-fields {
+.docs-pieces-columns {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: var(--ab-gap-group);
@@ -178,10 +178,29 @@
 .docs-device iframe {
   display: block;
   inline-size: min(100%, 23rem);
-  block-size: 24rem;
+  block-size: var(--docs-device-height, 24rem);
   border: 1px solid var(--docs-line);
   border-radius: var(--docs-corner-large);
   background: var(--docs-field);
+}
+
+/* The screen of a computer, drawn as small as the page needs. */
+.docs-device-wide {
+  container-type: inline-size;
+}
+.docs-device-wide iframe {
+  inline-size: 100%;
+  block-size: 15rem;
+}
+@container (inline-size >= 40rem) {
+  .docs-device-wide iframe {
+    --docs-device-scale: tan(atan2(100cqi, var(--docs-device-width)));
+    inline-size: var(--docs-device-width);
+    block-size: var(--docs-device-height);
+    margin-block-end: calc(var(--docs-device-height) * (var(--docs-device-scale) - 1));
+    transform: scale(var(--docs-device-scale));
+    transform-origin: 0 0;
+  }
 }
 
 /* Sliders under a sample. */

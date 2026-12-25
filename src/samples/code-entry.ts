@@ -14,7 +14,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) => `<div class="code-entry [[code-entry-${color}]]">

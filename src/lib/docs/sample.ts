@@ -17,8 +17,8 @@ export interface Sample {
   live?: string;
   /** The component takes the whole width, like a table or a paragraph, instead of standing in a row with others. */
   wide?: boolean;
-  /** Form fields, each as wide as in a form: two beside each other where there is room. */
-  fields?: boolean;
+  /** Two beside each other where there is room, such as form fields and cards. */
+  columns?: boolean;
   /** A small app around the sample, for a component that belongs to a whole screen, such as a button in its corner. */
   screen?: Screen;
   /** A pair of photos in `src/assets/docs`, `-light` and `-dark`, for a sample that is always glass. */
@@ -38,6 +38,10 @@ export interface Screen {
   opens?: string;
   /** How tall it is, in rem. */
   height?: number;
+  /** No photo in the Glass style, for a page with text on it. */
+  plain?: boolean;
+  /** How wide it is, in rem, for the screen of a computer. It is drawn smaller to fit the page, and is a phone on a phone. */
+  width?: number;
 }
 
 export interface Knob {

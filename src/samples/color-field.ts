@@ -24,7 +24,7 @@ export const guide: ComponentGuide = {
     {
       title: "Basic",
       note: "Paste a code in oklch, hex or rgb. The field writes every color in oklch.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="brand">Brand color</label>
   <div class="[[color-field]]">
@@ -36,12 +36,12 @@ export const guide: ComponentGuide = {
     {
       title: "Colors",
       note: "The color of the line around it, for a field that needs one.",
-      fields: true,
+      columns: true,
       code: each(colors, (color) => field(` [[color-field-${color}]]`, label(color), code[color])),
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(sizes, (size) =>
         field(` [[color-field-${size}]]`, sizeNames[size], "oklch(62% 0.2 255)"),
       ),
@@ -49,7 +49,7 @@ export const guide: ComponentGuide = {
     {
       title: "With ready colors",
       note: "The script keeps the row and the field together.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="tag">Tag</label>
   <div class="color-field">
@@ -67,7 +67,7 @@ export const guide: ComponentGuide = {
     {
       title: "With an error",
       note: "A code that is no color becomes an error when people leave the field.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="wrong">Highlight</label>
   <div class="color-field">
@@ -79,7 +79,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Disabled",
-      fields: true,
+      columns: true,
       code: `<div class="color-field">
   <input class="color-field-swatch" type="color" aria-label="Pick a color" [[disabled]] />
   <input class="color-field-code" value="oklch(62% 0.2 255)" aria-label="Color" [[disabled]] />

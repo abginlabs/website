@@ -6,7 +6,7 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<div class="input [[input-group]]">
   <span class="[[input-addon]]">https://</span>
   <input placeholder="example.com" aria-label="Website" />
@@ -16,7 +16,7 @@ export const guide: ComponentGuide = {
       title: "Icon and unit",
       formerly: ["icons-and-units"],
       note: "What stands before the input is at the start, what stands after it is at the end.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   [[{{mail}}]]
   <input type="email" placeholder="you@example.com" aria-label="Email" />
@@ -39,7 +39,7 @@ export const guide: ComponentGuide = {
       title: "Show the password",
       formerly: ["buttons"],
       note: "The button is empty: it draws its own picture. The password hides again before the form is sent.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   <input type="password" value="blue-tulip" autocomplete="current-password" aria-label="Password" />
   <button type="button" class="[[input-reveal]]" aria-label="Show password"></button>
@@ -49,7 +49,7 @@ export const guide: ComponentGuide = {
       title: "How strong it is",
       formerly: ["what-a-password-needs"],
       note: "Each rule is a pattern of yours. Check the password again on your server.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="new">New password</label>
   <div class="input input-group">
@@ -65,7 +65,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Copy and clear",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   <input value="ab_7f3k-92md" readonly aria-label="Your key" />
   <button type="button" class="[[input-copy]]" aria-label="Copy"></button>
@@ -78,7 +78,7 @@ export const guide: ComponentGuide = {
     {
       title: "Counter",
       note: "Near the end it turns to the color of a warning, and at the end to the color of an error.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   <input [[maxlength="20"]] value="Spring in Shiraz" aria-label="Title" />
   <span class="[[input-count]]"></span>
@@ -88,7 +88,7 @@ export const guide: ComponentGuide = {
       title: "Floating label",
       formerly: ["the-label-inside"],
       note: "Keep the placeholder with one space: it tells the style that the field is empty.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   <label class="[[input-float]]"><span>Full name</span><input autocomplete="name" [[placeholder=" "]] /></label>
 </div>
@@ -100,7 +100,7 @@ export const guide: ComponentGuide = {
       title: "Card and phone numbers as you type",
       formerly: ["typing-with-a-format"],
       note: "People see 4242 4242, and the form gets 42424242.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group">
   <input class="[[input-format]]" [[data-format="card"]] inputmode="numeric" value="4242424242424242" aria-label="Card number" />
   <span class="[[input-brand]]"></span>

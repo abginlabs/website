@@ -38,6 +38,9 @@ function builtRoute(dist, file) {
   return name.endsWith("/index.html") ? "/" + name.slice(0, -"index.html".length) : "/" + name;
 }
 
+const isSample = ({ properties }) =>
+  ["docs-stage", "docs-device"].some((name) => properties?.className?.includes(name));
+
 function readPage(bytes, route, file, document) {
   const ids = new Set();
   const duplicates = new Set();
@@ -60,9 +63,13 @@ function readPage(bytes, route, file, document) {
     if (el.tagName === "title") title = textIn(el).trim();
     if (el.tagName === "meta" && name === "description") description = content ?? "";
     if (el.tagName === "main") mainCount++;
-    if (["docs-stage", "docs-device"].some((name) => el.properties.className?.includes(name)))
-      sampleCount++;
-    if (/^h[1-6]$/.test(el.tagName) && ancestors.some(({ tagName }) => tagName === "main")) {
+    if (isSample(el)) sampleCount++;
+    // The title of a card in a sample is no heading of the page.
+    if (
+      /^h[1-6]$/.test(el.tagName) &&
+      ancestors.some(({ tagName }) => tagName === "main") &&
+      !ancestors.some(isSample)
+    ) {
       headings.push({ depth: Number(el.tagName[1]), id: id ?? null, text: textIn(el).trim() });
     }
     if (el.tagName === "article" && typeof dataDocument === "string") entries.push(dataDocument);

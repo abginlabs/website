@@ -6,7 +6,7 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="due">Due date</label>
   <div class="[[date-field]]">
@@ -18,7 +18,7 @@ export const guide: ComponentGuide = {
       title: "From and to",
       formerly: ["a-range"],
       note: "Two dates in one field share a calendar with two months.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="from">Stay</label>
   <div class="date-field">
@@ -30,7 +30,7 @@ export const guide: ComponentGuide = {
     {
       title: "A time",
       note: "The list goes in steps of 15 minutes: a step counts seconds.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="meeting">Meeting</label>
   <div class="date-field">
@@ -40,7 +40,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Quick choices",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="remind">Remind me</label>
   <div class="date-field" [[data-presets="today tomorrow next-week"]]>
@@ -59,7 +59,7 @@ export const guide: ComponentGuide = {
       title: "Days nobody can pick",
       formerly: ["days-you-cannot-pick"],
       note: "The weekend is the one of the reader's country: Saturday and Sunday in most, Friday in Iran.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="delivery">Delivery</label>
   <div class="date-field" [[data-disabled-days="weekend"]] [[data-disabled-dates="2027-03-25 2027-03-26"]]>
@@ -71,7 +71,7 @@ export const guide: ComponentGuide = {
       title: "Persian calendar",
       formerly: ["languages-and-calendars"],
       note: "The field speaks the language around it. The form still gets an ordinary date, such as 2027-03-21.",
-      fields: true,
+      columns: true,
       code: `<div class="field" [[lang="fa" dir="rtl"]]>
   <label class="field-label" for="safar">تاریخ سفر</label>
   <div class="date-field" data-choose-date="انتخاب تاریخ" data-today="امروز" data-clear="پاک کردن">

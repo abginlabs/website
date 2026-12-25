@@ -7,7 +7,7 @@ export const guide: ComponentGuide = {
     {
       title: "Basic",
       note: "People may still write something that is not in the list.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="city">City</label>
   <div class="[[combobox]]">
@@ -24,7 +24,7 @@ export const guide: ComponentGuide = {
     {
       title: "Suggestions with a detail",
       note: "Typing finds the address and the name.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="to">To</label>
   <div class="combobox">
@@ -40,7 +40,7 @@ export const guide: ComponentGuide = {
     {
       title: "A select you can search",
       note: "Your select stays in the form. The script puts a field with a search in its place.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="country">Country</label>
   <div class="combobox">
@@ -58,7 +58,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Choose many",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="team">Team</label>
   <div class="combobox">
@@ -75,7 +75,7 @@ export const guide: ComponentGuide = {
     {
       title: "Tags",
       note: "Enter or a comma makes a tag of what is written.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="topics">Topics</label>
   <div class="combobox">
@@ -90,7 +90,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "In groups",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="trip">Where to?</label>
   <div class="combobox">
@@ -112,7 +112,7 @@ export const guide: ComponentGuide = {
       title: "From a server",
       formerly: ["options-from-your-application"],
       note: "The combobox asks for options a moment after the last key. Your app answers.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="person">Person</label>
   <div class="combobox" id="ask" [[data-options="server"]]>

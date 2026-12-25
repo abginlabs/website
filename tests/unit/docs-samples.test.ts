@@ -19,6 +19,10 @@ const shipped = classes.components as Record<string, { classes: string[] }>;
 const everyClass = new Set([
   ...Object.values(shipped).flatMap((component) => component.classes),
   ...(classes.utilities as string[]),
+  // The stylesheet for pictures behind things is a file of its own, and the list of classes leaves it out.
+  "background",
+  "background-content",
+  "background-media",
 ]);
 
 const guides = import.meta.glob<ComponentGuide>(

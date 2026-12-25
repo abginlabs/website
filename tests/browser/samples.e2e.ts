@@ -176,3 +176,44 @@ test("the samples of the choices work", async ({ page }) => {
   await page.locator("#light").fill("35");
   await expect(page.locator("#shown")).toHaveText("35");
 });
+
+test("the samples of the layout work", async ({ page }) => {
+  await open(page, "accordion");
+  const questions = sample(page, "Only one open at a time").locator("docs-stage");
+  await questions.getByText("Can I send it back?").click();
+  await expect(questions.getByText("Yes, for thirty days.")).toBeVisible();
+  await expect(questions.getByText("Two days after you order.")).toBeHidden();
+
+  await open(page, "carousel");
+  const photos = sample(page, "Basic").getByRole("region", { name: "Photos" });
+  await photos.getByRole("list").focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(photos.getByRole("img", { name: "A green wave" })).toBeInViewport({ ratio: 0.9 });
+  const dots = sample(page, "With dots");
+  await dots.getByRole("link", { name: "Photo 3 of 4" }).click();
+  await expect(dots.getByRole("link", { name: "Photo 3 of 4" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+  expect(page.url()).not.toContain("#");
+
+  await open(page, "shell");
+  const rail = screen(page, "Sidebar as a small rail");
+  await sample(page, "Sidebar as a small rail").locator("iframe").scrollIntoViewIfNeeded();
+  await rail.getByRole("button", { name: "Collapse sidebar" }).click();
+  await expect(rail.getByText("Calendar")).toBeVisible();
+  await expect(
+    screen(page, "With a header").getByRole("button", { name: "Menu", includeHidden: true }),
+  ).toBeHidden();
+  await sample(page, "On a phone").locator("iframe").scrollIntoViewIfNeeded();
+  const phone = screen(page, "On a phone");
+  await expect(phone.getByRole("navigation", { name: "Main" })).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await open(page, "screen");
+  const mail = screen(page, "Basic");
+  await mail.getByRole("link", { name: "Lunch on Friday" }).click();
+  await expect(mail.getByText("Are we still on for noon?")).toBeVisible();
+  await mail.getByRole("link", { name: "Inbox" }).click();
+  await expect(mail.getByRole("heading", { name: "Inbox" })).toBeVisible();
+});

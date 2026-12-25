@@ -6,12 +6,12 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<input class="[[input]]" placeholder="Your name" aria-label="Your name" />`,
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) =>
@@ -20,7 +20,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) =>
@@ -30,7 +30,7 @@ export const guide: ComponentGuide = {
     {
       title: "Email, number and password",
       note: "The type brings the right keyboard on a phone.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="email">Email</label>
   <input class="input" id="email" [[type="email"]] autocomplete="email" placeholder="you@example.com" />
@@ -46,7 +46,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "With an error",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="mail">Email</label>
   <input class="input" id="mail" type="email" value="leila@" [[aria-invalid="true"]] aria-describedby="mail-error" />
@@ -56,7 +56,7 @@ export const guide: ComponentGuide = {
     {
       title: "Disabled and read-only",
       note: "Text that is read-only can still be selected and copied.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="plan">Plan</label>
   <input class="input" id="plan" value="Free" [[disabled]] />

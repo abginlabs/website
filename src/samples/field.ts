@@ -19,7 +19,7 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<div class="[[field]]">
   <label class="[[field-label]]" for="name">Name</label>
   <input class="input" id="name" autocomplete="name" />
@@ -28,7 +28,7 @@ export const guide: ComponentGuide = {
     {
       title: "Sizes",
       note: "The label and the control follow the size of the field.",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) => `<div class="field [[field-${size}]]">
@@ -39,7 +39,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Label and hint",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="email">Email</label>
   <input class="input" id="email" type="email" aria-describedby="email-hint" />
@@ -50,7 +50,7 @@ export const guide: ComponentGuide = {
       title: "The eight looks",
       formerly: ["looks"],
       note: "A look on a form reaches every field in it. Use one look for a whole form.",
-      fields: true,
+      columns: true,
       code: each(
         lookNames,
         (look) => `<div class="field [[field-${look}]]">
@@ -63,7 +63,7 @@ export const guide: ComponentGuide = {
       title: "An error that shows by itself",
       formerly: ["validation", "errors-that-show-by-themselves"],
       note: "Write half an address and leave the field.",
-      fields: true,
+      columns: true,
       code: `<div class="field [[field-validate]]" [[data-required="Write your email."]] [[data-type="That isn't an email address yet."]]>
   <label class="field-label" for="mail">Email</label>
   <input class="input" id="mail" type="email" required />
@@ -73,7 +73,7 @@ export const guide: ComponentGuide = {
     {
       title: "Required or optional",
       note: "The star comes by itself. Mark the required fields or the optional ones, whichever are fewer.",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="phone">Phone</label>
   <input class="input" id="phone" type="tel" [[required]] />
@@ -86,7 +86,7 @@ export const guide: ComponentGuide = {
     {
       title: "Label beside the field",
       note: "For a checkbox, a radio button or a switch. A fieldset gives a group its name.",
-      fields: true,
+      columns: true,
       code: `<fieldset class="field">
   <legend class="field-label">Pay</legend>
   <label class="[[field-inline]]">

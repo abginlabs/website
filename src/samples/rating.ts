@@ -18,7 +18,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) =>

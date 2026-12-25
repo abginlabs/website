@@ -6,7 +6,7 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<select class="[[select]]" aria-label="City">
   <option>Isfahan</option>
   <option>Shiraz</option>
@@ -15,7 +15,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) => `<select class="select [[select-${color}]]" aria-label="${label(color)}">
@@ -25,7 +25,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) => `<select class="select [[select-${size}]]" aria-label="${sizeNames[size]}">
@@ -35,7 +35,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "In groups",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="place">Where to?</label>
   <select class="select" id="place">
@@ -53,7 +53,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Disabled",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="region">Region</label>
   <select class="select" id="region" [[disabled]]>

@@ -16,12 +16,12 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<input class="[[file-input]]" type="file" aria-label="Your photo" />`,
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) =>
@@ -30,7 +30,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) =>

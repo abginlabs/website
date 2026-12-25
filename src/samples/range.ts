@@ -6,12 +6,12 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<input class="[[range]]" type="range" value="60" aria-label="Volume" />`,
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) =>
@@ -20,7 +20,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) =>
@@ -30,7 +30,7 @@ export const guide: ComponentGuide = {
     {
       title: "From and to",
       note: "The script fills the part between the handles and writes the values over them.",
-      fields: true,
+      columns: true,
       code: `<div class="[[range-pair]]" role="group" aria-label="Price" [[data-label="{value} €"]]>
   <input class="range" type="range" min="0" max="500" step="10" value="80" aria-label="Lowest price" />
   <input class="range" type="range" min="0" max="500" step="10" value="320" aria-label="Highest price" />
@@ -38,7 +38,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "With its value",
-      fields: true,
+      columns: true,
       code: `<div class="field">
   <label class="field-label" for="light">Light: <output for="light" id="shown">60</output> %</label>
   <input class="range" id="light" type="range" value="60" />

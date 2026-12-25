@@ -14,7 +14,7 @@ export const guide: ComponentGuide = {
     {
       title: "Colors",
       note: "Two of the eight. The others are in the list of classes.",
-      fields: true,
+      columns: true,
       code: `<div class="calendar [[calendar-secondary]]">
   <input type="date" value="2027-03-16" aria-label="Rehearsal" />
 </div>

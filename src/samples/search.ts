@@ -9,7 +9,7 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<form class="[[search]]" role="search">
   {{search.search-icon}}
   <input class="[[search-input]]" type="search" placeholder="Search" aria-label="Search" />
@@ -18,7 +18,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (

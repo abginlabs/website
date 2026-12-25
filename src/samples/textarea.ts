@@ -7,12 +7,12 @@ export const guide: ComponentGuide = {
   samples: [
     {
       title: "Basic",
-      fields: true,
+      columns: true,
       code: `<textarea class="[[textarea]]" rows="3" placeholder="Your message" aria-label="Message"></textarea>`,
     },
     {
       title: "Colors",
-      fields: true,
+      columns: true,
       code: each(
         colors,
         (color) =>
@@ -21,7 +21,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Sizes",
-      fields: true,
+      columns: true,
       code: each(
         sizes,
         (size) =>
@@ -31,7 +31,7 @@ export const guide: ComponentGuide = {
     {
       title: "Grows with the text",
       note: "It starts with two lines and stops at ten. Then it scrolls.",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group [[input-group-grow]]">
   <textarea aria-label="Note">The tulips are open since Friday.
 Bring the camera and come early,
@@ -40,7 +40,7 @@ the light is best before ten.</textarea>
     },
     {
       title: "With a counter",
-      fields: true,
+      columns: true,
       code: `<div class="input input-group input-group-grow">
   <textarea [[maxlength="120"]] aria-label="Review">A quiet garden with good tea.</textarea>
   <div class="[[input-bar]]"><span class="[[input-count]]"></span></div>

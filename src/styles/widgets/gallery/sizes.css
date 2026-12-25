@@ -1,0 +1,105 @@
+/* What a widget is: the words, the three sizes around them, and the finishes */
+.sizes {
+  display: grid;
+  gap: var(--ab-gap-page);
+  padding-block: calc(var(--home-room) + 1rem) var(--ab-gap-page);
+}
+.sizes-stage {
+  display: grid;
+  grid-template: 1fr auto / 10.5rem 22.25rem minmax(0, 1fr) minmax(0, 26rem);
+  grid-template-areas: "words words words large" "small medium . large";
+  gap: var(--ab-gap-page) var(--ab-gap-section);
+}
+.sizes-words {
+  grid-area: words;
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-section);
+}
+.sizes-words .home-subtitle {
+  max-inline-size: 10em;
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+}
+.sizes-words .home-lead {
+  max-inline-size: 31em;
+}
+.sizes-row {
+  display: contents;
+}
+.sizes-row,
+.trays {
+  background: none;
+  color: inherit;
+  font-family: var(--home-font);
+}
+.sizes-row > li {
+  display: grid;
+  align-content: end;
+  gap: var(--ab-gap-group);
+}
+.sizes-row > li[data-size="s"] {
+  grid-area: small;
+}
+.sizes-row > li[data-size="m"] {
+  grid-area: medium;
+}
+.sizes-row > li[data-size="l"] {
+  grid-area: large;
+}
+.sizes-row > li > p {
+  display: grid;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.sizes-row > li > p > span {
+  color: var(--tone-quiet);
+}
+.finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+}
+.finish-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+}
+.finish-keys button {
+  min-block-size: 44px;
+  padding-inline: var(--ab-gap-group);
+  border: 1px solid transparent;
+  border-radius: 99px;
+  background: none;
+  color: var(--tone-quiet);
+  font: 560 1rem / 1 var(--home-font);
+  cursor: pointer;
+}
+.finish-keys button:hover {
+  color: var(--tone-ink);
+}
+.finish-keys button[aria-pressed="true"] {
+  border-color: var(--tone-metal);
+  background: color-mix(in oklab, var(--tone-metal) 16%, transparent);
+  color: var(--tone-ink);
+}
+@media (max-width: 72rem) {
+  .sizes-stage {
+    grid-template: auto auto auto / 10.5rem minmax(0, 22.25rem);
+    grid-template-areas: "words words" "small medium" "large large";
+    gap: var(--ab-gap-section);
+  }
+  .sizes-row > li[data-size="l"] {
+    max-inline-size: 26rem;
+  }
+}
+@media (max-width: 47.99rem) {
+  .sizes-stage {
+    grid-template: none / minmax(0, 1fr);
+    grid-template-areas: "words" "small" "medium" "large";
+  }
+  .sizes-row > li[data-size="s"] {
+    max-inline-size: 10.5rem;
+  }
+}

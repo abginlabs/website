@@ -5,9 +5,12 @@ import Logo from "../site/Logo.astro";
 
 interface Props {
   docs: string;
+  /** Not the home page itself, so its sections are a page away. */
+  home?: boolean;
 }
 
-const { docs } = Astro.props;
+const { docs, home = true } = Astro.props;
+const at = home ? "" : "/";
 const columns = [
   {
     title: "Learn",
@@ -21,9 +24,9 @@ const columns = [
   {
     title: "Look",
     items: [
-      { label: "The six styles", href: "#styles" },
-      { label: "Occasions", href: "#occasions" },
-      { label: "Made with Abgin", href: "#showcase" },
+      { label: "The six styles", href: `${at}#styles` },
+      { label: "Occasions", href: `${at}#occasions` },
+      { label: "Made with Abgin", href: `${at}#showcase` },
     ],
   },
   {

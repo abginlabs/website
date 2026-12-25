@@ -1,0 +1,27 @@
+/* The parts of Abgin this page needs beside those every page of this kind has. The full stylesheet of another style
+   comes when somebody chooses it. */
+@import "@abgin/css/components/calendar.css";
+@import "@abgin/css/components/chart.css";
+@import "@abgin/css/components/checkbox.css";
+@import "@abgin/css/components/countdown.css";
+@import "@abgin/css/components/indicator.css";
+@import "@abgin/css/components/input.css";
+@import "@abgin/css/components/menu.css";
+@import "@abgin/css/components/progress.css";
+@import "@abgin/css/components/skeleton.css";
+@import "@abgin/css/components/status.css";
+@import "@abgin/css/components/steps.css";
+@import "@abgin/css/components/tile.css";
+@import "@abgin/css/components/timeline.css";
+@import "@abgin/widgets/about/all.css";
+@import "@abgin/widgets/materials/clay.css";
+@import "@abgin/widgets/materials/glass.css";
+@import "@abgin/widgets/materials/jelly.css";
+@import "@abgin/widgets/materials/neumorphism.css";
+@import "@abgin/widgets/materials/skeuo.css";
+
+/* Mona Sans has wide digits of another shape for tables. In a widget they look like a typewriter;
+   only the counter, with its flaps, wants that. */
+.home .widget:not(.widget-number-counter) * {
+  font-variant-numeric: normal;
+}

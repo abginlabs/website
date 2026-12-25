@@ -1,0 +1,157 @@
+/* The trays. A widget rests in the metal of the hour and shows its own color when somebody points at it. */
+.trays {
+  container-type: inline-size;
+}
+.tray {
+  display: grid;
+  gap: calc(var(--ab-gap-section) * 1.5);
+  padding-block: calc(var(--home-room) * 0.75);
+  scroll-margin-block-start: 5.5rem;
+}
+.tray-words {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 24rem);
+  align-items: end;
+  gap: var(--ab-gap-section);
+}
+.tray-words .home-subtitle {
+  font-size: clamp(2.6rem, 6vw, 5.6rem);
+}
+.tray > ul {
+  --places: 6;
+  --gap: var(--ab-gap-group);
+  --name: 2.75rem;
+  display: grid;
+  grid-template-columns: repeat(var(--places), minmax(0, 1fr));
+  /* A place is a square with a name below it. */
+  grid-auto-rows: calc(
+    (100cqi - 2 * var(--home-edge) - (var(--places) - 1) * var(--gap)) / var(--places) + var(--name)
+  );
+  grid-auto-flow: dense;
+  gap: var(--gap);
+}
+.tray > ul > li {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) var(--name);
+  min-inline-size: 0;
+  /* What is far from the window isn't drawn. The glow of a finish may leave the place. */
+  content-visibility: auto;
+  overflow-clip-margin: 4rem;
+}
+.tray > ul > li[data-size="m"] {
+  grid-column: span 2;
+}
+.tray > ul > li[data-size="l"] {
+  grid-area: span 2 / span 2;
+}
+.tray > ul > li[data-size="wide"] {
+  grid-area: span 2 / span 4;
+}
+/* The color of every second tray stands on the other side. */
+@media (min-width: 68rem) {
+  .tray:nth-of-type(even) li[data-stone] {
+    grid-column: -3 / -1;
+    grid-row: 1 / span 2;
+  }
+}
+.tray-live > .widget {
+  inline-size: 100%;
+  block-size: 100%;
+  aspect-ratio: auto;
+  min-block-size: 0;
+}
+.tray-live {
+  filter: var(--tone-rest);
+  transition: filter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tray > ul > li:is(:hover, :focus-within, [data-lit], [data-stone]) .tray-live {
+  filter: grayscale(0) sepia(0) hue-rotate(0deg) brightness(1);
+  transition-duration: 0.25s;
+}
+.tray-name {
+  display: flex;
+  align-items: center;
+  font-size: 0.9375rem;
+}
+.tray-name > a:first-child {
+  flex: 1;
+  overflow: hidden;
+  color: var(--tone-quiet);
+  font-weight: 530;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.tray > ul > li:is(:hover, :focus-within, [data-stone]) .tray-name > a:first-child {
+  color: var(--tone-ink);
+}
+.tray-name > a:first-child:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.tray-name > :is(button, .tray-make) {
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--tone-ink);
+  cursor: pointer;
+}
+@media (hover: hover) {
+  .tray > ul > li:not(:hover, :focus-within) .tray-name > :is(button, .tray-make) {
+    opacity: 0;
+  }
+}
+.tray-name > :is(button, .tray-make):is(:hover, :focus-visible) {
+  background: color-mix(in oklab, var(--tone-metal) 24%, transparent);
+}
+.tray-name .icon {
+  inline-size: 1.125rem;
+  block-size: 1.125rem;
+}
+.tray-name button:not([data-copied]) .when-copied,
+.tray-name [data-copied] .when-copy {
+  display: none;
+}
+.tray-said {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+@media (max-width: 67.99rem) {
+  .tray > ul {
+    --places: 4;
+  }
+  .tray-words {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap-group);
+  }
+}
+@media (max-width: 47.99rem) {
+  /* A tray is pulled sideways, or the page would be twenty screens long. */
+  .tray > ul {
+    --places: 2.16;
+    --place: calc(
+      (100cqi - 2 * var(--home-edge) - (var(--places) - 1) * var(--gap)) / var(--places)
+    );
+    grid-template: repeat(2, calc(var(--place) + var(--name))) / none;
+    grid-auto-columns: var(--place);
+    grid-auto-flow: column dense;
+    margin-inline: calc(var(--home-edge) * -1);
+    padding-inline: var(--home-edge);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-padding-inline: var(--home-edge);
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+  }
+  .tray > ul > li {
+    scroll-snap-align: start;
+  }
+}

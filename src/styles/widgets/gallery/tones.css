@@ -1,0 +1,81 @@
+/* The page is made of one metal at a time, and the hour chooses it: rose at dawn, silver by day, champagne before
+   sunset, smoke in the evening, ink at night. Only this file knows the colors. */
+.home {
+  /* Silver. It is also what the page has before the script knows the time. */
+  --tone-high: oklch(95.5% 0.006 300);
+  --tone-low: oklch(80% 0.02 300);
+  --tone-page: oklch(96.5% 0.005 300);
+  --tone-ink: oklch(21% 0.015 300);
+  --tone-quiet: oklch(43% 0.02 300);
+  --tone-metal: oklch(62% 0.075 75);
+  --tone-metal-high: oklch(80% 0.075 82);
+  --tone-metal-low: oklch(46% 0.07 65);
+  --tone-line: oklch(21% 0.015 300 / 0.42);
+  --tone-well: oklch(100% 0 0 / 0.42);
+  --tone-rest: grayscale(1) sepia(0.16) hue-rotate(215deg);
+  color-scheme: light;
+}
+.home[data-hour="dawn"] {
+  --tone-high: oklch(91% 0.035 45);
+  --tone-low: oklch(74% 0.068 38);
+  --tone-page: oklch(95.5% 0.014 45);
+  --tone-ink: oklch(25% 0.035 30);
+  --tone-quiet: oklch(42% 0.045 32);
+  --tone-metal: oklch(55% 0.085 45);
+  --tone-metal-high: oklch(82% 0.07 55);
+  --tone-metal-low: oklch(40% 0.07 38);
+  --tone-line: oklch(25% 0.035 30 / 0.42);
+  --tone-rest: grayscale(1) sepia(0.3) hue-rotate(-18deg);
+}
+.home[data-hour="gold"] {
+  --tone-high: oklch(92% 0.045 85);
+  --tone-low: oklch(75% 0.075 74);
+  --tone-page: oklch(96% 0.016 85);
+  --tone-ink: oklch(25% 0.03 65);
+  --tone-quiet: oklch(42% 0.045 68);
+  --tone-metal: oklch(54% 0.085 68);
+  --tone-metal-high: oklch(83% 0.09 84);
+  --tone-metal-low: oklch(39% 0.07 60);
+  --tone-line: oklch(25% 0.03 65 / 0.42);
+  --tone-rest: grayscale(1) sepia(0.3);
+}
+.home:is([data-hour="dusk"], [data-hour="night"]) {
+  --tone-metal: oklch(78.5% 0.1 82);
+  --tone-metal-high: oklch(92% 0.07 88);
+  --tone-metal-low: oklch(58% 0.09 72);
+  --tone-ink: oklch(97% 0.006 300);
+  --tone-line: oklch(88% 0.04 85 / 0.4);
+  --tone-well: oklch(100% 0 0 / 0.07);
+  color-scheme: dark;
+}
+.home[data-hour="dusk"] {
+  --tone-high: oklch(47% 0.06 325);
+  --tone-low: oklch(25% 0.05 312);
+  --tone-page: oklch(24% 0.035 314);
+  --tone-quiet: oklch(82% 0.03 320);
+  --tone-rest: grayscale(1) sepia(0.2) hue-rotate(255deg) brightness(0.86);
+}
+.home[data-hour="night"] {
+  --tone-high: oklch(33% 0.035 285);
+  --tone-low: oklch(15% 0.022 290);
+  --tone-page: oklch(18.5% 0.02 292);
+  --tone-quiet: oklch(79% 0.025 300);
+  --tone-rest: grayscale(1) sepia(0.18) hue-rotate(205deg) brightness(0.84);
+}
+/* Only this page loads this file, so the plain names are enough. A `:has()` out here would style the whole page again
+   each time a chart draws itself. */
+.home {
+  background: var(--tone-page);
+  color: var(--tone-ink);
+}
+.home .home-lead {
+  color: var(--tone-quiet);
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

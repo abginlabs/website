@@ -1,0 +1,51 @@
+---
+// What a widget is: one of them in its three sizes, and the six finishes that everything below can have.
+import { styles } from "../../../lib/docs/looks";
+import { shownHtml, type WidgetSize } from "../../../lib/widgets/gallery";
+
+const sizes: readonly { size: WidgetSize; name: string; text: string }[] = [
+  { size: "s", name: "Small", text: "The one number" },
+  { size: "m", name: "Medium", text: "The number and what comes next" },
+  { size: "l", name: "Large", text: "The whole story" },
+];
+---
+
+<section class="home-section sizes" id="widgets" aria-labelledby="sizes-title">
+  <div class="sizes-stage">
+    <div class="sizes-words">
+      <h2 class="home-subtitle" id="sizes-title">
+        A widget is one answer, at a glance
+      </h2>
+      <p class="home-lead">
+        It shows a single thing: the sales of today, the next meeting, the time in Tokyo. The larger
+        the place you give it, the more it tells. It is plain HTML and CSS, so it goes into any
+        page.
+      </p>
+    </div>
+    <ul class="sizes-row" data-style="standard" data-theme="light" data-wall>
+      {sizes.map(({ size, name, text }) => (
+        <li data-size={size}>
+          <div class="sizes-live" set:html={shownHtml("weather", { size })} />
+          <p>
+            <b>{name}</b>
+            <span>{text}</span>
+          </p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="finish">
+    <p id="finish-title">Six finishes. Choose one, and every widget on this page wears it.</p>
+    <div class="finish-keys" role="group" aria-labelledby="finish-title">
+      {styles.map(([name, label]) => (
+        <button
+          type="button"
+          data-wear={name}
+          aria-pressed={name === "standard" ? "true" : "false"}
+        >
+          {label}
+        </button>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,22 @@
+---
+// The last place in the tray is empty: it waits for the widget of the visitor.
+import { widgetNames } from "../../../lib/widgets/gallery";
+---
+
+<section class="home-section home-night last" aria-labelledby="last-title">
+  <a class="last-place" href="/widgets/generator/" tabindex="-1" aria-hidden="true">
+    <span>{widgetNames.length + 1}</span>
+  </a>
+  <div class="last-words">
+    <h2 class="home-subtitle" id="last-title">
+      The next one is yours
+    </h2>
+    <p class="home-lead">
+      Start from any of the {widgetNames.length} above. Change its color, its finish, its shape and
+      every word in it, then take the HTML with you.
+    </p>
+    <a class="home-action" href="/widgets/generator/">
+      Open the widget generator
+    </a>
+  </div>
+</section>

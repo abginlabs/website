@@ -1,0 +1,89 @@
+---
+// The first screen is the dial of a watch. Its frame follows the shape of the window, its color follows the hour, and
+// its hands and the widgets on it follow the clock of the visitor.
+import { shownHtml, type WidgetSize } from "../../../lib/widgets/gallery";
+import type { WidgetName } from "@abgin/widgets/about";
+
+/** The day the agenda has here, so that every hour has something. */
+const events = [
+  ["Morning run", "06:30 to 07:15"],
+  ["Design review", "10:00 to 11:00"],
+  ["Lunch with Sara", "12:30 to 13:30"],
+  ["Call with Berlin", "16:00 to 16:45"],
+  ["Dinner", "20:00 to 21:30"],
+  ["Read a little", "22:00 to 23:00"],
+] as const;
+const rows = events.map(([name, time]) => `<li><b>${name}</b><time>${time}</time></li>`).join("");
+
+const html = (name: WidgetName, size: WidgetSize) => {
+  // Here they stand right below the title of the page.
+  const text = shownHtml(name, { size, colorful: false }).replaceAll(/(<\/?)h3\b/g, "$1h2");
+  if (name === "agenda") return text.replace(/(<ol[^>]*>)[\s\S]*(<\/ol>)/, `$1${rows}$2`);
+  if (name === "goal") return text.replaceAll("Monthly goal", "Today");
+  if (name === "countdown")
+    return text
+      .replace("New year sale", "New year")
+      .replace("Time left until the sale", "Time left until the new year")
+      .replace(/<p class="widget-note">[^<]*/, '<p class="widget-note">Midnight, where you are');
+  return text;
+};
+const sides: readonly (readonly [WidgetName, WidgetSize][])[] = [
+  [
+    ["world-clocks", "m"],
+    ["month", "s"],
+    ["goal", "s"],
+  ],
+  [
+    ["agenda", "m"],
+    ["countdown", "m"],
+  ],
+];
+const hands = [
+  { name: "hour", to: 112, wide: 11, back: 20 },
+  { name: "minute", to: 182, wide: 8, back: 26 },
+] as const;
+---
+
+<section class="dial" id="dial" aria-labelledby="dial-title" data-dial>
+  <div class="dial-face" aria-hidden="true">
+    <span class="dial-sheen" data-dial-sheen></span>
+    <canvas data-dial-brush></canvas>
+    <svg data-dial-frame></svg>
+  </div>
+  <div class="dial-words">
+    <h1 class="home-title" id="dial-title">
+      Widgets that keep your time
+    </h1>
+    <p class="home-lead">
+      Set by the clock of your own device, in whatever city you open this page.
+    </p>
+  </div>
+  <div class="dial-hands" aria-hidden="true" data-dial-hands>
+    {["shade", "metal"].map((kind) => (
+      <div class={`dial-${kind}`}>
+        {hands.map(({ name, to, wide, back }) => (
+          <svg viewBox="-200 -200 400 400" data-hand={name}>
+            <path class="hand-light" d={`M0 ${-to}L${-wide} 0L0 ${back}Z`} />
+            <path class="hand-dark" d={`M0 ${-to}L${wide} 0L0 ${back}Z`} />
+          </svg>
+        ))}
+        <svg viewBox="-200 -200 400 400" data-hand="second">
+          <path class="hand-thin" d="M-0.9 46L-0.5 -196H0.5L0.9 46Z" />
+          <circle class="hand-thin" cy="46" r="6.5" />
+          <circle class="hand-thin" r="6" />
+        </svg>
+      </div>
+    ))}
+  </div>
+  <p class="dial-now">
+    <time data-dial-time></time>
+    <span data-dial-zone></span>
+  </p>
+  {sides.map((side, i) => (
+    <div class={`dial-side dial-side-${i + 1}`} data-dial-side>
+      {side.map(([name, size]) => (
+        <div data-widget={name} data-size={size} set:html={html(name, size)} />
+      ))}
+    </div>
+  ))}
+</section>

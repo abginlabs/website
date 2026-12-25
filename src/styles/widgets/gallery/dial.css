@@ -1,0 +1,213 @@
+/* The first screen. --x and --y are the middle of the hands; the script writes them. */
+.dial {
+  --frame-side: 24px;
+  --frame-top: 72px;
+  --x: 50%;
+  --y: 56%;
+  --hands: clamp(15rem, min(44svh, 28vw), 27rem);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) auto / minmax(0, 1fr) var(--hands) minmax(0, 1fr);
+  grid-template-areas: "words words words" "one hands two" "one now two";
+  align-items: center;
+  column-gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  min-block-size: max(100svh, 42rem);
+  padding: calc(var(--frame-top) + 5rem) calc(var(--frame-side) + 5rem)
+    calc(var(--frame-side) + 5.25rem);
+  color: var(--tone-ink);
+}
+.dial-face,
+.dial-face > :is(canvas, svg) {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.dial-face {
+  z-index: -1;
+  overflow: hidden;
+  background: radial-gradient(
+    circle farthest-corner at var(--x) var(--y),
+    var(--tone-high),
+    color-mix(in oklab, var(--tone-high) 45%, var(--tone-low)) 45%,
+    var(--tone-low)
+  );
+}
+/* The light on brushed metal lies in fans around the middle. It is drawn small and made large, which costs less. */
+.dial-sheen {
+  --hour: 0deg;
+  --tilt: 0deg;
+  position: absolute;
+  inset: calc(var(--y) - 200px) auto auto calc(var(--x) - 200px);
+  inline-size: 400px;
+  block-size: 400px;
+  border-radius: 50%;
+  background: conic-gradient(
+    oklch(100% 0 0 / 0.75),
+    oklch(100% 0 0 / 0) 28deg 62deg,
+    oklch(0% 0 0 / 0.3) 92deg,
+    oklch(0% 0 0 / 0) 128deg 142deg,
+    oklch(100% 0 0 / 0.6) 176deg,
+    oklch(100% 0 0 / 0) 214deg 236deg,
+    oklch(0% 0 0 / 0.34) 268deg,
+    oklch(0% 0 0 / 0) 306deg 328deg,
+    oklch(100% 0 0 / 0.75)
+  );
+  mix-blend-mode: soft-light;
+  transform: rotate(calc(var(--hour) + var(--tilt))) scale(6);
+  transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.dial-face .rail {
+  fill: none;
+  stroke: var(--tone-line);
+  stroke-width: 1;
+}
+.batons {
+  filter: drop-shadow(0 2px 2px oklch(0% 0 0 / 0.35));
+}
+:is(.baton-light, .hand-light) {
+  fill: var(--tone-metal-high);
+}
+:is(.baton-dark, .hand-dark) {
+  fill: var(--tone-metal-low);
+}
+.hand-thin {
+  fill: var(--tone-metal);
+}
+
+.dial-words {
+  grid-area: words;
+  display: grid;
+  gap: var(--ab-gap-group);
+  justify-items: center;
+  text-align: center;
+}
+.dial-words .home-title {
+  font-size: clamp(2.4rem, min(5.2vw, 8.4svh), 5.4rem);
+  line-height: 1;
+}
+
+.dial-hands {
+  grid-area: hands;
+  position: relative;
+  inline-size: var(--hands);
+  aspect-ratio: 1;
+}
+.dial-hands > div,
+.dial-hands svg {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  overflow: visible;
+}
+.dial-shade {
+  translate: 3px 7px;
+  opacity: 0.32;
+}
+.dial-shade svg {
+  filter: blur(3px);
+}
+.dial-shade path,
+.dial-shade circle {
+  fill: oklch(0% 0 0);
+}
+.dial-now {
+  grid-area: now;
+  display: grid;
+  gap: var(--ab-gap-tight);
+  justify-items: center;
+  line-height: 1.2;
+}
+.dial-now time {
+  font-size: 1.75rem;
+  font-stretch: 112%;
+  font-weight: 560;
+  letter-spacing: -0.02em;
+}
+.dial-now span {
+  color: var(--tone-quiet);
+  font-size: 1rem;
+}
+
+/* The widgets are the small dials beside the large one: the same metal, a little sunken. */
+.dial-side {
+  --ab-color-base-100: var(--tone-well);
+  --ab-color-base-content: var(--tone-ink);
+  --ab-color-muted: var(--tone-quiet);
+  --ab-color-primary: var(--tone-metal);
+  --ab-color-border: var(--tone-line);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ab-gap-group);
+  inline-size: 100%;
+  max-inline-size: 23.5rem;
+}
+.dial-side-1 {
+  grid-area: one;
+}
+.dial-side-2 {
+  grid-area: two;
+  justify-self: end;
+}
+.dial-side > [data-size="m"] {
+  grid-column: span 2;
+}
+.dial-side .widget {
+  border: 0;
+  background: var(--tone-well);
+  box-shadow:
+    inset 0 1px 3px oklch(0% 0 0 / 0.22),
+    0 1px 0 oklch(100% 0 0 / 0.3);
+  color: var(--tone-ink);
+}
+
+/* Day and night, told in the metal of the dial. */
+.dial-side .widget-world-clocks .widget-rows {
+  filter: var(--tone-rest);
+}
+
+@media (max-width: 72rem) {
+  .dial {
+    --hands: clamp(15rem, 40svh, 24rem);
+    grid-template: auto auto auto auto / minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "words words" "hands hands" "now now" "one two";
+    row-gap: var(--ab-gap-section);
+    align-items: start;
+  }
+  .dial-hands {
+    justify-self: center;
+  }
+  .dial-side-1 {
+    justify-self: end;
+  }
+  .dial-side-2 {
+    justify-self: start;
+  }
+}
+@media (max-width: 47.99rem) {
+  .dial {
+    --frame-side: 10px;
+    --hands: min(64vw, 38svh);
+    grid-template: auto auto auto auto auto / minmax(0, 1fr);
+    grid-template-areas: "words" "hands" "now" "one" "two";
+    padding: calc(var(--frame-top) + 3.25rem) calc(var(--frame-side) + 2.75rem)
+      calc(var(--frame-side) + 3.25rem);
+  }
+  .dial-side {
+    justify-self: center;
+  }
+  /* Two in a row are too small for a whole month. */
+  .dial-side > [data-widget="goal"] {
+    display: none;
+  }
+  .dial-side > [data-widget="month"] {
+    grid-column: span 2;
+  }
+  .dial-side > [data-widget="month"] > .widget {
+    aspect-ratio: 2.12;
+  }
+}

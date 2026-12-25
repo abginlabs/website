@@ -1,0 +1,47 @@
+/* The empty place at the end, on the ink that the footer goes on with */
+.last {
+  display: grid;
+  grid-template-columns: 22rem minmax(0, 40rem);
+  justify-content: center;
+  align-items: center;
+  gap: var(--ab-gap-page);
+  margin-block-start: var(--ab-gap-page);
+  padding-block: calc(var(--home-room) * 1.2);
+  background: var(--home-deep);
+}
+.last-place {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  border: 1.5px dashed var(--home-champagne);
+  border-radius: 2.5rem;
+  color: var(--home-champagne);
+  font-size: 6rem;
+  font-stretch: 112%;
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  text-decoration: none;
+  transition: background-color 0.3s;
+}
+.last-place:hover {
+  background: oklch(78.5% 0.1 82 / 0.1);
+}
+.last-words {
+  display: grid;
+  gap: var(--ab-gap-section);
+  justify-items: start;
+}
+.home .last .home-lead {
+  color: var(--home-crystal);
+}
+@media (max-width: 60rem) {
+  .last {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
+  }
+  .last-place {
+    inline-size: 10.5rem;
+    border-radius: 1.75rem;
+    font-size: 3.5rem;
+  }
+}

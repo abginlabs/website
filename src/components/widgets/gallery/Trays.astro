@@ -1,0 +1,123 @@
+---
+// Every widget, laid out like jewelry: a tray for each group, one colored stone in it, and the others in quiet metal
+// until somebody points at them. A widget that joins the framework joins its tray by itself.
+import type { WidgetName } from "@abgin/widgets/about";
+import {
+  aboutOf,
+  groups,
+  kindOf,
+  shownHtml,
+  sizeFor,
+  type WidgetSize,
+} from "../../../lib/widgets/gallery";
+import Icon from "../../site/Icon.astro";
+
+interface Props {
+  docs: string;
+}
+const { docs } = Astro.props;
+
+/** The words of a group, and the widget that wears its color from the start. */
+const words: Readonly<Record<string, readonly [title: string, text: string, stone: string]>> = {
+  Numbers: [
+    "Numbers",
+    "How much, how far, how full. Read in the time it takes to look up.",
+    "rings",
+  ],
+  Charts: [
+    "Charts",
+    "Where it came from and where it is going, without a page of its own.",
+    "trend",
+  ],
+  Work: ["Work", "What is next, who did it, and what needs you now.", "checklist"],
+  Time: [
+    "Time",
+    "Clocks, days and the seconds until something begins. They all run.",
+    "digital-clock",
+  ],
+  Weather: ["Weather", "The sky outside, and the sun on its way across it.", "weather"],
+  Pictures: ["Pictures", "A photo, a song, a story, a note to yourself.", "memo"],
+  "Buttons and people": ["Buttons and people", "One press away, and who is here now.", "people"],
+};
+/** Six places wide. A small one takes one place, a medium two, a large two by two, and a wide one four by two. */
+type Place = WidgetSize | "wide";
+const AREA: Readonly<Record<Place, number>> = { s: 1, m: 2, l: 4, wide: 8 };
+const wishes: Readonly<Partial<Record<string, Place>>> = {
+  "sun-moon": "wide",
+  "analog-clock": "m",
+  photo: "l",
+  "quick-actions": "l",
+  switches: "l",
+};
+const trays = groups.map(({ title, id, names }) => {
+  const [name = title, text = "", wanted] = words[title] ?? [];
+  const stone = names.find((widget) => widget === wanted) ?? names[0]!;
+  const others = names
+    .filter((other) => other !== stone)
+    .map((other) => ({ name: other, size: wishes[other] ?? sizeFor(other) }) as Item);
+  // The last row should be full, so some small ones become medium.
+  const small = others.filter(({ size }) => size === "s").reverse();
+  const open = () => others.reduce((sum, { size }) => sum + AREA[size], AREA.l) % 6;
+  while (open() > 0 && small.length > 0) small.shift()!.size = "m";
+  // Small ones go in pairs, so that no place stays empty between them.
+  const items: Item[] = [{ name: stone, size: "l" }];
+  let waiting: Item | undefined;
+  for (const item of others) {
+    if (item.size !== "s") items.push(item);
+    else if (waiting) {
+      items.push(waiting, item);
+      waiting = undefined;
+    } else waiting = item;
+  }
+  if (waiting) items.push(waiting);
+  return { id, name, text, stone, items };
+});
+interface Item {
+  name: WidgetName;
+  size: Place;
+}
+---
+
+<div class="trays" data-style="standard" data-theme="light" data-wall data-trays>
+  {trays.map(({ id, name, text, stone, items }) => (
+    <section class="home-section tray" id={id} aria-labelledby={`tray-${id}`}>
+      <div class="tray-words">
+        <h2 class="home-subtitle" id={`tray-${id}`}>
+          {name}
+        </h2>
+        <p class="home-lead">{text}</p>
+      </div>
+      <ul>
+        {items.map(({ name: widget, size }) => {
+          const { title, text: about } = aboutOf(widget);
+          return (
+            <li data-widget={widget} data-size={size} data-stone={widget === stone || undefined}>
+              <div
+                class="tray-live"
+                set:html={shownHtml(widget, { size: size === "wide" ? "l" : size })}
+              />
+              <div class="tray-name">
+                <a href={`${docs}widgets/${kindOf(widget)}/`} title={about}>
+                  {title}
+                </a>
+                <button type="button" aria-label={`Copy ${title}`} title="Copy" data-copy={widget}>
+                  <Icon name="copy" class="when-copy" />
+                  <Icon name="good" class="when-copied" />
+                </button>
+                <a
+                  class="tray-make"
+                  href={`/widgets/generator/?widget=${widget}`}
+                  aria-label={`Make ${title} yours`}
+                  title="Make it yours"
+                >
+                  <Icon name="brush" />
+                </a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+  <p class="tray-said" role="status" data-said></p>
+</div>

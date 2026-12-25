@@ -1,0 +1,33 @@
+---
+// The six styles as small pictures of themselves. They stand in the menu of the top bar, and on the page about styles.
+import { styles } from "../../lib/docs/looks";
+import Icon from "../site/Icon.astro";
+---
+
+<fieldset class="docs-looks">
+  <legend class="docs-hidden">Style of the components</legend>
+  {styles.map(([name, label]) => (
+    <div class="docs-look">
+      <docs-stage
+        class="docs-look-tile"
+        data-as={name}
+        data-quality="lite"
+        inert
+        aria-hidden="true"
+      >
+        {name === "glass" && (
+          <img class="docs-look-photo" data-stage-photo="small" alt="" loading="lazy" hidden />
+        )}
+        <span class="docs-look-pieces">
+          <input type="checkbox" class="toggle toggle-primary" tabindex="-1" checked />
+          <span class="btn btn-primary btn-sm">Send</span>
+        </span>
+      </docs-stage>
+      <label class="docs-look-name">
+        <input type="radio" name="docs-style" value={name} checked={name === "standard"} />
+        <span>{label}</span>
+        <Icon name="check" strokeWidth={2.4} />
+      </label>
+    </div>
+  ))}
+</fieldset>

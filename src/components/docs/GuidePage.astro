@@ -17,9 +17,12 @@ import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
 import SourceNote from "./SourceNote.astro";
 import Stage from "./Stage.astro";
+import StylePicks from "./StylePicks.astro";
+import TemplatePicture from "./TemplatePicture.astro";
+import ThemePicks from "./ThemePicks.astro";
 
 interface Props {
-  entry: Pick<DocumentationEntry, "id" | "title" | "category"> & { sourcePath?: string };
+  entry: Pick<DocumentationEntry, "id" | "title" | "category" | "sourcePath">;
   guide: ComponentGuide;
   versionId: string;
 }
@@ -30,6 +33,8 @@ const { name = entry.title, classes = [], settings = [] } = guide;
 const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
 // A page where every sample is glass is about the engine, which loads its own files.
 const engine = guide.samples.every(({ photo }) => photo);
+const pictures = guide.samples.some(({ picture }) => picture);
+const shows = guide.samples.some(({ codeOnly }) => !codeOnly);
 const files = engine ? undefined : filesOf(entry.id, guide.sheets ?? []);
 // The search leads from a class or a setting to the page that explains it.
 const names = classes.length
@@ -54,7 +59,7 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
   {versions}
   {sheets}
   {glassSheets}
-  looks={engine ? "themes" : "all"}
+  looks={engine ? "themes" : pictures ? "styles" : shows ? "all" : undefined}
 >
   <article
     class="docs-guide"
@@ -89,7 +94,13 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
             </p>
           )}
         </div>
-        {sample.screen ? (
+        {sample.picks ? (
+          <form class="docs-picks">
+            {sample.picks === "styles" ? <StylePicks /> : <ThemePicks />}
+          </form>
+        ) : sample.picture ? (
+          <TemplatePicture name={sample.picture[0]} about={sample.picture[1]} />
+        ) : sample.codeOnly ? null : sample.screen ? (
           <Screen
             id={entry.id}
             html={liveMarkup(sample)}
@@ -108,10 +119,12 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
           />
         )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}
-        <CodeCard
-          code={guide.kinds ? withKindPlaces(sample.code) : sample.code}
-          label={"Code of " + sample.title}
-        />
+        {[sample.code, ...(sample.next ?? [])].filter(Boolean).map((code, index) => (
+          <CodeCard
+            code={guide.kinds ? withKindPlaces(code) : code}
+            label={"Code of " + sample.title + (index ? `, part ${index + 1}` : "")}
+          />
+        ))}
       </section>
     ))}
 

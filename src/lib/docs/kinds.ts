@@ -15,6 +15,9 @@ export type Kind = (typeof kinds)[number][0];
 /** Stands in the code where the class of the chosen kind goes. No keyboard writes it, so it is never part of a sample. */
 export const kindPlace = "\ue000";
 
+/** And this one where the name of the chosen style goes, such as in a command. */
+export const stylePlace = "\ue001";
+
 const controls =
   /^(?:input|textarea|select|search|stepper|code-entry|color-field|file-input|file-input-zone)$/;
 const tag = /<(\/?)([a-z][a-z0-9]*)((?:"[^"]*"|[^">])*)>/g;

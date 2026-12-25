@@ -23,6 +23,7 @@ import "../styles/docs/menus.css";
 import "../styles/docs/guide.css";
 import "../styles/docs/foundations.css";
 import "../styles/docs/tiles.css";
+import "../styles/docs/pages.css";
 
 interface Props {
   title: string;
@@ -30,8 +31,9 @@ interface Props {
   documentation: DocumentationModel;
   versions: readonly DocumentationVersionChoice[];
   toc?: readonly { text: string; slug: string }[];
-  /** The page has components that wear the chosen style and theme, or glass in the chosen theme, so the bar offers the menus. */
-  looks?: "all" | "themes";
+  /** What on the page wears the chosen look, so the bar offers the menus: everything, glass in the chosen theme, or
+      pictures in the chosen style. */
+  looks?: "all" | "styles" | "themes";
   /** Stylesheets for this page alone. */
   sheets?: readonly string[];
   /** Stylesheets this page needs besides when somebody chooses Glass. */
@@ -95,7 +97,7 @@ const canonical = Astro.site ? new URL(movedTo ?? Astro.url.pathname, Astro.site
     <a class="docs-skip" href="#main-content">
       Skip to content
     </a>
-    <TopBar componentsPath={documentation.overview.route + "components/"} {looks} />
+    <TopBar {documentation} {looks} />
     <div class="docs-page">
       <SideBar {documentation} {versions} />
       <main class="docs-main" id="main-content" tabindex="-1">

@@ -60,5 +60,29 @@
     "category": "Styling and customization",
     "guide": "motion",
     "source": "docs/spec/DESIGN_TOKENS.md"
+  },
+  {
+    "route": "/docs/right-to-left/",
+    "title": "Right-to-left",
+    "description": "Turn a page, or one part of it, for Persian, Arabic, Hebrew and every other language that reads from the right.",
+    "category": "Getting started",
+    "guide": "right-to-left",
+    "source": "docs/spec/ACCESSIBILITY.md"
+  },
+  {
+    "route": "/docs/accessibility/",
+    "title": "Accessibility",
+    "description": "What works from the start for the keyboard, for screen readers and for people's own settings, and what is left to you.",
+    "category": "Getting started",
+    "guide": "accessibility",
+    "source": "docs/spec/ACCESSIBILITY.md"
+  },
+  {
+    "route": "/docs/contribute/",
+    "title": "Contribute",
+    "description": "Report a problem, change the framework or these pages, or share a theme of your own.",
+    "category": "Getting started",
+    "guide": "contribute",
+    "source": "CONTRIBUTING.md"
   }
 ]

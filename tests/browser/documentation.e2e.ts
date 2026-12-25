@@ -31,9 +31,8 @@ test("the list of components leads to every guide, and the menu opens the group 
   const links = await article
     .locator('a[href^="/docs/components/"]')
     .evaluateAll((anchors) => anchors.map((anchor) => anchor.getAttribute("href")));
-  expect([...links, ...Object.keys(partOf).map((id) => `/docs/components/${id}/`)].sort()).toEqual(
-    [...guides.map(({ route }) => route), "/docs/components/input-kinds/"].sort(),
-  );
+  const own = guides.filter(({ id }) => !(id in partOf)).map(({ route }) => route);
+  expect(links.toSorted()).toEqual([...own, "/docs/components/input-kinds/"].sort());
 
   // Other words for a component find it too, and one result is a press of Enter away.
   const field = article.getByRole("searchbox", { name: "Find a component" });

@@ -1,0 +1,82 @@
+/* The pages of Get started and the page of templates: more code than components, and the choices of the top bar. */
+
+/* Only code: the card stands closer to its words than a component would. */
+.docs-sample > [data-pagefind-body] + .docs-code {
+  margin-block-start: var(--ab-gap-group);
+}
+.docs-code + .docs-code {
+  margin-block-start: var(--ab-gap-related);
+}
+
+/* The six styles and the twenty themes, as in the menus of the top bar. */
+.docs-picks {
+  padding-block: var(--ab-gap-section);
+}
+.docs-picks input[type="radio"] {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.docs-picks .docs-looks {
+  grid-template-columns: repeat(auto-fill, minmax(max(10.5rem, 30%), 1fr));
+  gap: var(--ab-gap-section) var(--ab-gap-group);
+}
+.docs-picks .docs-options {
+  grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr));
+  inline-size: auto;
+}
+
+/* The pictures of the templates. */
+.docs-template {
+  padding-block: var(--ab-gap-section);
+}
+.docs-template img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--docs-corner-large);
+  box-shadow: 0 0 0 1px var(--docs-line);
+}
+.docs-template-phone img {
+  max-inline-size: 18rem;
+  margin-inline: auto;
+  border-radius: 2.25rem;
+}
+
+/* The pieces that wear the theme of the sliders. They bring their own ground, in the colors of that theme. */
+.docs .docs-stage[data-style]:has(.docs-made) {
+  margin-block: var(--ab-gap-section);
+  overflow: visible;
+  background: none;
+}
+.docs .docs-stage[data-style]:has(.docs-made) .docs-pieces {
+  padding: 0;
+}
+.docs-made {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-section);
+  border-radius: var(--docs-corner-large);
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+.docs-made:is([data-style="neumorphism"], [data-style="skeuo"]) {
+  background: var(--ab-color-base-200);
+}
+.docs-made .input {
+  inline-size: 9rem;
+}
+.docs-made .progress {
+  flex: 1 1 8rem;
+}
+.docs-made-pair {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}

@@ -4,7 +4,7 @@ import {
   getDocumentationVersionChoices,
   mapDocumentationRoute,
 } from "../../scripts/documentation-routes.mjs";
-import { partOf, sidebarFor } from "../../src/lib/docs/map";
+import { barLinks, partOf, sidebarFor } from "../../src/lib/docs/map";
 import { buildDocumentationModel, type DocumentationEntry } from "../../src/lib/documentation";
 
 const documentationEntries = registry.documents as DocumentationEntry[];
@@ -20,9 +20,11 @@ describe("documentation sidebar", () => {
       links.map(({ route }) => route),
     );
     expect(new Set(routes).size).toBe(routes.length);
-    // The list of all components is in the top bar, and so is the changelog.
+    // The top bar has the list of all components, the templates and the changelog.
+    const bar = barLinks(documentation).map(([, route]) => route);
+    expect(bar).toEqual(["/docs/components/", "/docs/start/", "/changelog/"]);
     const expected = documentationEntries
-      .filter(({ id, kind }) => kind !== "changelog" && kind !== "catalog" && !partOf[id])
+      .filter(({ id, route }) => !bar.includes(route) && !partOf[id])
       .map(({ route }) => route);
     // The website has a few pages of its own.
     const own = Object.values(documentation.pages);

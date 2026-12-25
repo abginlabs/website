@@ -1,0 +1,25 @@
+---
+// A picture of a template in the chosen style, light or dark as the page is.
+import { templatePictures } from "../../lib/docs/templates";
+
+interface Props {
+  name: string;
+  /** What is on it, for people who can't see it. */
+  about: string;
+}
+
+const { name, about } = Astro.props;
+const phone = name === "app";
+---
+
+<div class:list={["docs-template", phone && "docs-template-phone"]}>
+  <img
+    data-template={name}
+    src={templatePictures[`${name}-standard-light`]}
+    alt={about}
+    width={phone ? 585 : 1040}
+    height={phone ? 1170 : 650}
+    loading="lazy"
+    decoding="async"
+  />
+</div>

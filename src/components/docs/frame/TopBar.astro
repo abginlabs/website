@@ -3,17 +3,17 @@ import Icon from "../../site/Icon.astro";
 import Logo from "../../site/Logo.astro";
 import LookMenus from "./LookMenus.astro";
 
+import { barLinks } from "../../../lib/docs/map";
+import type { DocumentationModel } from "../../../lib/documentation";
+
 interface Props {
-  componentsPath: string;
-  looks?: "all" | "themes";
+  documentation: DocumentationModel;
+  looks?: "all" | "styles" | "themes";
 }
 
-const { componentsPath, looks } = Astro.props;
+const { documentation, looks } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, "/");
-const links = [
-  [componentsPath, "Components"],
-  ["/changelog/", "Changelog"],
-] as const;
+const themesPath = documentation.entries.find(({ id }) => id === "themes")?.route;
 const repository = "https://github.com/abginlabs/abgin";
 const current = (href: string) =>
   path === href ? "page" : path.startsWith(href) ? "location" : undefined;
@@ -33,7 +33,7 @@ const current = (href: string) =>
     <span>Abgin</span>
   </a>
   <nav class="docs-links" aria-label="Main">
-    {links.map(([href, title]) => (
+    {barLinks(documentation).map(([title, href]) => (
       <a {href} aria-current={current(href)}>
         {title}
       </a>
@@ -58,7 +58,7 @@ const current = (href: string) =>
     </kbd>
   </button>
   <div class="docs-tools">
-    {looks && <LookMenus styled={looks === "all"} />}
+    {looks && <LookMenus styled={looks !== "themes"} themed={looks !== "styles"} {themesPath} />}
     <button class="docs-tool docs-mode" type="button" aria-label="Dark mode" data-docs-mode>
       <Icon name="moon" />
       <Icon name="sun-rays" />

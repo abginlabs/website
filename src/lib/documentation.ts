@@ -11,6 +11,8 @@ export interface DocumentationEntry {
   group?: string;
   order: number;
   componentId?: string;
+  /** The document in the repository of the framework. */
+  sourcePath?: string;
 }
 
 export interface DocumentationLink {

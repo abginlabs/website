@@ -1,5 +1,5 @@
 ---
-import { copiedCode, copiedCodeWithKinds, shownCode } from "../../lib/docs/sample";
+import { copiedCode, copiedCodeWithPlaces, shownCode } from "../../lib/docs/sample";
 import Icon from "../site/Icon.astro";
 
 interface Props {
@@ -19,7 +19,7 @@ const { code, label } = Astro.props;
     type="button"
     aria-label="Copy the code"
     data-docs-copy={copiedCode(code)}
-    data-docs-copy-kinds={copiedCodeWithKinds(code)}
+    data-docs-copy-places={copiedCodeWithPlaces(code)}
   >
     <Icon name="copy" />
     <Icon name="check" strokeWidth={2.4} />

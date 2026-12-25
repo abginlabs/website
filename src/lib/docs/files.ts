@@ -69,7 +69,11 @@ export function filesOf(id: string, names: readonly string[]) {
   ].filter(Boolean);
 
   return {
-    css: names.length > 0 ? css.map((part) => part.join("\n")).join("\n\n") : undefined,
+    // A page about something else, such as the direction of text, has nothing of its own to load.
+    css:
+      names.length > 0 && (component || own.length > 0)
+        ? css.map((part) => part.join("\n")).join("\n\n")
+        : undefined,
     script,
     /** One sentence for the top of the page, when the component doesn't work without these files. */
     lead: needs.length > 0 ? `It needs ${needs.join(" and ")} of its own.` : undefined,

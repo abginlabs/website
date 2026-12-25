@@ -3,6 +3,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
+import { mountTemplates } from "./templates";
 
 const demos = import.meta.glob<{ start(page: HTMLElement, scope: Scope): void }>(
   "../../samples/*.demo.ts",
@@ -52,6 +53,7 @@ export async function mountGuide(page: HTMLElement, scope: Scope) {
   keepHere(scope);
   mountPhotos(scope);
   mountKnobs(scope);
+  mountTemplates(page.querySelectorAll<HTMLImageElement>("[data-template]"), scope);
   autoInit(scope);
   mountClipboard(document, scope);
   scope.listen(window, "hashchange", openTarget);

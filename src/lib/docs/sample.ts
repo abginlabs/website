@@ -1,5 +1,5 @@
 import { iconShapes, isIconName } from "../icons";
-import { kindPlace } from "./kinds";
+import { kindPlace, stylePlace } from "./kinds";
 
 /**
  * One example on a component page. It is written once, in `code`, and that text becomes the real component, the code
@@ -14,6 +14,14 @@ export interface Sample {
   /** One sentence, only when the example can't explain itself. */
   note?: string;
   code: string;
+  /** More pieces of code, such as the stylesheet after the command. Each one can be copied by itself. */
+  next?: readonly string[];
+  /** There is nothing to see but the code, such as a command. */
+  codeOnly?: boolean;
+  /** The choice of the top bar, in the middle of the page. */
+  picks?: "styles" | "themes";
+  /** A picture of a template, by the name of the template, and what is on it. */
+  picture?: readonly [name: string, about: string];
   /** Markup for the page alone, when the code needs an app around it, such as a request that takes time. */
   live?: string;
   /** The component takes the whole width, like a table or a paragraph, instead of standing in a row with others. */
@@ -162,14 +170,18 @@ export function aroundMarkup({ around = "" }: Screen) {
   return ours(withIcons(around));
 }
 
+const firstStyle = "standard";
+
 /** The code people copy: complete, with every icon drawn. */
 export function copiedCode(code: string) {
-  return withIcons(withoutMarks(code)).replaceAll(kindPlace, "");
+  return withIcons(withoutMarks(code)).replaceAll(kindPlace, "").replaceAll(stylePlace, firstStyle);
 }
 
-/** The same, still with the places where the class of the chosen kind goes. */
-export function copiedCodeWithKinds(code: string) {
-  return code.includes(kindPlace) ? withIcons(withoutMarks(code)) : undefined;
+/** The same, still with the places where the choices of the top bar go. */
+export function copiedCodeWithPlaces(code: string) {
+  return code.includes(kindPlace) || code.includes(stylePlace)
+    ? withIcons(withoutMarks(code))
+    : undefined;
 }
 
 /** Words from right to left, which would move the code around them to the other side. */
@@ -188,6 +200,7 @@ export function shownCode(code: string) {
     )
     .replace(mark, "<b>$1</b>")
     .replaceAll(kindPlace, "<b data-docs-kind></b>")
+    .replaceAll(stylePlace, `<b data-docs-style>${firstStyle}</b>`)
     .replace(rightToLeft, "<bdi>$&</bdi>");
 }
 

@@ -22,7 +22,7 @@ test("the home page leads to the documentation, the installation and the changel
     .getByRole("link", { name: "Installation", exact: true })
     .click();
   await expect(page).toHaveURL(/\/docs\/installation\/$/);
-  await expect(page.getByRole("main")).toContainText("npm install @abgin/abgin");
+  await expect(page.getByRole("main")).toContainText("npm install @abgin/css");
 
   await page
     .getByRole("navigation", { name: "Main", exact: true })

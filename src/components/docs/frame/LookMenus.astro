@@ -1,16 +1,22 @@
 ---
 // The three menus of the top bar: the language of the code, the style, and the theme. They change only the components on
 // the page, never the page.
-import { ownTheme, styles, themes } from "../../../lib/docs/looks";
+import { styles } from "../../../lib/docs/looks";
 import Icon from "../../site/Icon.astro";
+import StylePicks from "../StylePicks.astro";
+import ThemePicks from "../ThemePicks.astro";
 import Drop from "./Drop.astro";
 
 interface Props {
   /** The components change with the style. On a page about one style there is nothing to choose. */
   styled: boolean;
+  /** They change with the theme. A picture of a template can't. */
+  themed: boolean;
+  /** Where people learn to make a theme. */
+  themesPath?: string | undefined;
 }
 
-const { styled } = Astro.props;
+const { styled, themed, themesPath } = Astro.props;
 const languages = [
   ["html", "HTML", true],
   ["react", "React", false],
@@ -35,12 +41,14 @@ const languages = [
     <Icon name="arrow-down" strokeWidth={2} />
   </button>
 )}
-<button class="docs-tool docs-pick" type="button" popovertarget="docs-themes" aria-label="Theme">
-  <docs-stage class="docs-drop-now" data-as="standard">
-    <Drop />
-  </docs-stage>
-  <Icon name="arrow-down" strokeWidth={2} />
-</button>
+{themed && (
+  <button class="docs-tool docs-pick" type="button" popovertarget="docs-themes" aria-label="Theme">
+    <docs-stage class="docs-drop-now" data-as="standard">
+      <Drop />
+    </docs-stage>
+    <Icon name="arrow-down" strokeWidth={2} />
+  </button>
+)}
 
 <div class="docs-panel docs-panel-code" id="docs-code" popover>
   <fieldset class="docs-options">
@@ -57,46 +65,17 @@ const languages = [
 
 {styled && (
   <div class="docs-panel docs-panel-styles" id="docs-styles" popover>
-    <fieldset class="docs-looks">
-      <legend class="docs-hidden">Style of the components</legend>
-      {styles.map(([name, label]) => (
-        <div class="docs-look">
-          <docs-stage
-            class="docs-look-tile"
-            data-as={name}
-            data-quality="lite"
-            inert
-            aria-hidden="true"
-          >
-            {name === "glass" && (
-              <img class="docs-look-photo" data-stage-photo="small" alt="" loading="lazy" hidden />
-            )}
-            <span class="docs-look-pieces">
-              <input type="checkbox" class="toggle toggle-primary" tabindex="-1" checked />
-              <span class="btn btn-primary btn-sm">Send</span>
-            </span>
-          </docs-stage>
-          <label class="docs-look-name">
-            <input type="radio" name="docs-style" value={name} checked={name === "standard"} />
-            <span>{label}</span>
-            <Icon name="check" strokeWidth={2.4} />
-          </label>
-        </div>
-      ))}
-    </fieldset>
+    <StylePicks />
   </div>
 )}
 
-<div class="docs-panel docs-panel-themes" id="docs-themes" popover>
-  <fieldset class="docs-options docs-options-two">
-    <legend class="docs-hidden">Theme of the components</legend>
-    {themes.map(({ name, label, drop }) => (
-      <label class="docs-option">
-        <input type="radio" name="docs-theme" value={name} checked={name === ownTheme} />
-        <Drop colors={drop} />
-        <span>{label}</span>
-        <Icon name="check" strokeWidth={2.4} />
-      </label>
-    ))}
-  </fieldset>
-</div>
+{themed && (
+  <div class="docs-panel docs-panel-themes" id="docs-themes" popover>
+    <ThemePicks />
+    {themesPath && (
+      <a class="docs-panel-more" href={themesPath}>
+        Make your own
+      </a>
+    )}
+  </div>
+)}

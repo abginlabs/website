@@ -260,6 +260,10 @@
   gap: var(--ab-gap-group) var(--ab-gap-section);
   margin-block: var(--ab-gap-section);
 }
+/* Four stand two by two, not three and one. */
+.docs-knobs:has(> :nth-child(4):last-child) {
+  grid-template-columns: repeat(auto-fit, minmax(max(13rem, 40%), 1fr));
+}
 .docs-knobs > div {
   display: grid;
   grid-template-columns: 1fr auto;

@@ -25,9 +25,11 @@ export const sections: readonly Section[] = [
     places: [
       [overview, "Introduction"],
       ["installation", "Installation"],
-      ["start", "Start a new app"],
       ["styles", "Styles and themes"],
       ["themes", "Customize"],
+      "right-to-left",
+      "accessibility",
+      "contribute",
     ],
   },
   {
@@ -175,7 +177,6 @@ export const sections: readonly Section[] = [
     part: "more",
     places: [
       ["write-a-style", "Write a style"],
-      ["switching", "Design languages"],
       ["tailwind", "Tailwind"],
     ],
   },
@@ -194,6 +195,21 @@ export const sections: readonly Section[] = [
 
 /** Small pages that belong to a bigger one. They have no line of their own; the bigger one tells what they told. */
 export const partOf: Readonly<Record<string, string>> = parts;
+
+/** Pages that people reach from the top bar on every page, so the sidebar leaves them out. */
+export const inBar: readonly (readonly [title: string, id: string])[] = [
+  ["Components", "components"],
+  ["Templates", "start"],
+];
+
+/** The links of the top bar. A version without one of the pages leaves its link out. */
+export const barLinks = ({ entries }: DocumentationModel) => [
+  ...inBar.flatMap(([title, id]) => {
+    const route = entries.find((entry) => entry.id === id)?.route;
+    return route ? [[title, route] as const] : [];
+  }),
+  ["Changelog", "/changelog/"] as const,
+];
 
 /** The groups of components, for the page that shows them all. */
 export const componentGroups = sections

@@ -1,0 +1,18 @@
+---
+// The twenty themes as three colors each, in the menu of the top bar and on the page about themes.
+import { ownTheme, themes } from "../../lib/docs/looks";
+import Icon from "../site/Icon.astro";
+import Drop from "./frame/Drop.astro";
+---
+
+<fieldset class="docs-options docs-options-two">
+  <legend class="docs-hidden">Theme of the components</legend>
+  {themes.map(({ name, label, drop }) => (
+    <label class="docs-option">
+      <input type="radio" name="docs-theme" value={name} checked={name === ownTheme} />
+      <Drop colors={drop} />
+      <span>{label}</span>
+      <Icon name="check" strokeWidth={2.4} />
+    </label>
+  ))}
+</fieldset>

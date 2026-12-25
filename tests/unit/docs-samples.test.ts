@@ -147,6 +147,9 @@ const extra = Object.entries(shipped).filter(([, { classes }]) =>
   classes.every((name) => !standard.includes(`.${name}`)),
 );
 
+/** What `npm create @abgin` understands. */
+const optionsOfCreate = new Set(["--template", "--style", "--color", "--force"]);
+
 const partsOf = (id: string) => [
   id,
   ...Object.keys(partOf).filter((small) => partOf[small] === id),
@@ -188,7 +191,10 @@ describe.each(pages.filter(([, guide]) => !onlyGlass(guide)))("the page of %s", 
       ([name]) => name,
     );
     const known = (name: string) =>
-      styles.includes(name) || scripts.has(name.replace(/^(?:data-|--)/, ""));
+      styles.includes(name) ||
+      (id === "styles" && read("@abgin/styles/glass.css").includes(name)) ||
+      (id === "start" && optionsOfCreate.has(name)) ||
+      scripts.has(name.replace(/^(?:data-|--)/, ""));
     expect(
       settings.filter(
         (name) => (name.startsWith("--") || name.startsWith("data-")) && !known(name),

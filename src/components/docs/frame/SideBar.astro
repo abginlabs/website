@@ -1,6 +1,6 @@
 ---
 // Every page, in closed groups. Only “Get started” is open, and the group of the page you read.
-import { sidebarFor } from "../../../lib/docs/map";
+import { barLinks, sidebarFor } from "../../../lib/docs/map";
 import type { DocumentationVersionChoice } from "../../../../scripts/documentation-routes.mjs";
 import type { DocumentationModel } from "../../../lib/documentation";
 import Icon from "../../site/Icon.astro";
@@ -18,8 +18,9 @@ const parts = ["guides", "components", "more"] as const;
 
 <nav class="docs-side" id="docs-menu" aria-label="Documentation" popover>
   <div class="docs-side-head">
-    <a href={documentation.overview.route + "components/"}>Components</a>
-    <a href="/changelog/">Changelog</a>
+    {barLinks(documentation).map(([title, href]) => (
+      <a {href}>{title}</a>
+    ))}
     <button
       class="docs-tool"
       type="button"

@@ -1,5 +1,5 @@
 import type { Scope } from "@abgin/core/lifecycle";
-import { kindPlace, kinds } from "../../lib/docs/kinds";
+import { kindPlace, kinds, stylePlace } from "../../lib/docs/kinds";
 import { preferenceKey, savePreferences, storedPreferences } from "../site-appearance";
 
 interface Look {
@@ -75,17 +75,21 @@ function mountMenu(scope: Scope, name: keyof Look) {
   show();
 }
 
-/** The code of a text field gets the class of the chosen kind too. */
-function mountKinds(scope: Scope) {
-  const places = document.querySelectorAll("[data-docs-kind]");
-  const copies = document.querySelectorAll<HTMLElement>("[data-docs-copy-kinds]");
-  if (!places.length) return;
+/** The code follows the choices: the class of the kind of a text field, and the name of the style in a command. */
+function mountPlaces(scope: Scope) {
+  const kindPlaces = document.querySelectorAll("[data-docs-kind]");
+  const stylePlaces = document.querySelectorAll("b[data-docs-style]");
+  const copies = document.querySelectorAll<HTMLElement>("[data-docs-copy-places]");
+  if (!copies.length) return;
   const show = () => {
-    const { kind } = window.abginDocs.look;
+    const { kind, style } = window.abginDocs.look;
     const name = kind === kinds[0][0] ? "" : ` field-${kind}`;
-    for (const place of places) place.textContent = name;
+    for (const place of kindPlaces) place.textContent = name;
+    for (const place of stylePlaces) place.textContent = style;
     for (const { dataset } of copies)
-      dataset["docsCopy"] = dataset["docsCopyKinds"]?.replaceAll(kindPlace, name);
+      dataset["docsCopy"] = dataset["docsCopyPlaces"]
+        ?.replaceAll(kindPlace, name)
+        .replaceAll(stylePlace, style);
   };
   onLook(scope, show);
   show();
@@ -96,13 +100,15 @@ export function mountLooks(scope: Scope) {
   mountMenu(scope, "style");
   mountMenu(scope, "theme");
   mountMenu(scope, "kind");
-  mountKinds(scope);
+  mountPlaces(scope);
 
   const opener = document.querySelector<HTMLElement>('[popovertarget="docs-styles"]');
   if (opener) {
     for (const hint of ["pointerenter", "focus", "click"])
       scope.listen(opener, hint, () => void window.abginDocs.prepare());
   }
+  // The six styles stand on the page itself.
+  if (document.querySelector(".docs-picks .docs-looks")) void window.abginDocs.prepare();
 
   scope.listen(window, "pageshow", (event) => {
     if ((event as PageTransitionEvent).persisted) void window.abginDocs.restore();

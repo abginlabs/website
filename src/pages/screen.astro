@@ -1,0 +1,38 @@
+---
+// The small screen some samples stand on. It has nothing of its own: the page that shows it in a frame gives it the
+// component, the style and the theme.
+import layers from "@abgin/css/layers.css?raw";
+import "@abgin/css/standard.css";
+import "@abgin/css/components/icon.css";
+import "@abgin/css/background.css";
+import { lookFiles } from "../lib/docs/looks";
+import firstPaint from "../scripts/docs/first-paint.js?raw";
+import "../styles/docs/screen.css";
+---
+
+<!doctype html>
+<html lang="en" dir="ltr" data-theme="auto" data-style="standard">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>A screen for the samples of Abgin</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <style is:inline set:html={layers}></style>
+    <script is:inline data-files={JSON.stringify(lookFiles)} set:html={firstPaint}></script>
+  </head>
+  <body>
+    <docs-stage class="screen" data-quality="balanced" hidden>
+      <div class="screen-scene background background-cover">
+        <img class="background-media" data-stage-photo="small" data-backdrop-source alt="" hidden />
+        <div class="background-content">
+          <main class="screen-around" data-around></main>
+          <div data-sample></div>
+        </div>
+      </div>
+    </docs-stage>
+  </body>
+</html>
+
+<script>
+  import "../scripts/docs/screen";
+</script>

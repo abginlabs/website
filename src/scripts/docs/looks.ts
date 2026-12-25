@@ -13,6 +13,7 @@ declare global {
       readonly look: Look;
       choose(change: Partial<Look>): Promise<void>;
       setMode(mode: "auto" | "light" | "dark"): void;
+      match(mode: string, look: Look): Promise<void>;
       restore(): Promise<void>;
       prepare(): Promise<unknown>;
     };
@@ -34,6 +35,14 @@ export function onLook(scope: Scope, tell: () => void) {
   scope.listen(night, "change", tell);
 }
 
+export type Mode = "auto" | "light" | "dark";
+
+/** Turns the whole page light or dark, or lets it follow the device, and remembers it. */
+export function chooseMode(theme: Mode) {
+  savePreferences({ appearance: storedPreferences()?.appearance ?? "glass", theme });
+  window.abginDocs.setMode(theme);
+}
+
 function mountMode(scope: Scope) {
   const button = document.querySelector<HTMLButtonElement>("[data-docs-mode]");
   if (!button) return;
@@ -41,9 +50,7 @@ function mountMode(scope: Scope) {
   scope.listen(button, "click", () => {
     const next = isDark() ? "light" : "dark";
     // Back at what the device says, the page follows the device again.
-    const theme = (next === "dark") === night.matches ? "auto" : next;
-    savePreferences({ appearance: storedPreferences()?.appearance ?? "glass", theme });
-    window.abginDocs.setMode(theme);
+    chooseMode((next === "dark") === night.matches ? "auto" : next);
   });
   onLook(scope, show);
   show();

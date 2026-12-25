@@ -1,0 +1,24 @@
+---
+// A sample that needs a whole screen, such as a button in its corner: a small screen of its own, at the size of a
+// phone. `src/pages/screen.astro` is what it shows, and takes the component from here.
+import { aroundMarkup, type Screen } from "../../lib/docs/sample";
+
+interface Props {
+  html: string;
+  screen: Screen;
+  sheets?: readonly string[];
+}
+
+const { html, screen, sheets = [] } = Astro.props;
+---
+
+<div class="docs-device" data-opens={screen.opens} data-sheets={sheets.join(" ")}>
+  <iframe
+    src="/screen/"
+    title={screen.title}
+    loading="lazy"
+    style={screen.height && `block-size: ${screen.height}rem`}
+  ></iframe>
+  <template data-around set:html={aroundMarkup(screen)} />
+  <template data-sample set:html={html} />
+</div>

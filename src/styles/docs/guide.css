@@ -51,17 +51,30 @@
   min-block-size: 0;
   padding: var(--ab-gap-section) 0;
 }
+.docs-pieces-wide {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--ab-gap-group);
+}
 .docs-pieces > code {
   margin-inline-end: var(--ab-gap-related);
   font-family: var(--ab-font-mono);
   font-size: 0.9375rem;
 }
 /* These styles press and light a surface, or look through one, so their samples get one. */
-.docs-stage:is([data-style="glass"], [data-style="neumorphism"], [data-style="skeuo"]) {
+.docs-stage:is(
+  [data-style="glass"]:not([data-bare]),
+  [data-style="neumorphism"],
+  [data-style="skeuo"]
+) {
   position: relative;
   margin-block: var(--ab-gap-group);
 }
-.docs-stage:is([data-style="glass"], [data-style="neumorphism"], [data-style="skeuo"])
+.docs-stage:is(
+    [data-style="glass"]:not([data-bare]),
+    [data-style="neumorphism"],
+    [data-style="skeuo"]
+  )
   .docs-pieces {
   padding: calc(var(--ab-gap-section) * 1.5) var(--ab-gap-section);
 }
@@ -75,13 +88,13 @@
 }
 /* The glass engine draws only on a photo with straight corners. A frame in the color of the page rounds them.
    The frame reaches past the photo, so no thin line of it is left on screens with uneven pixels. */
-.docs-stage[data-style="glass"] {
+.docs-stage[data-style="glass"]:not([data-bare]) {
   background: none;
 }
-.docs-stage[data-style="glass"] .docs-scene {
+.docs-stage[data-style="glass"]:not([data-bare]) .docs-scene {
   overflow: clip;
 }
-.docs-stage[data-style="glass"]::after {
+.docs-stage[data-style="glass"]:not([data-bare])::after {
   content: "";
   position: absolute;
   z-index: 2;
@@ -131,6 +144,19 @@
 .docs-stage[data-photo] [data-glass-group] {
   display: flex;
   gap: calc(var(--ab-gap-section) * 1.5);
+}
+
+/* A sample on a screen of its own, as big as a phone. */
+.docs-device {
+  margin-block: var(--ab-gap-group);
+}
+.docs-device iframe {
+  display: block;
+  inline-size: min(100%, 23rem);
+  block-size: 24rem;
+  border: 1px solid var(--docs-line);
+  border-radius: var(--docs-corner-large);
+  background: var(--docs-field);
 }
 
 /* Sliders under a sample. */

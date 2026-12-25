@@ -4,7 +4,9 @@ import { mountClipboard } from "@abgin/ui/clipboard";
 import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
 
-const demos = import.meta.glob<{ start(page: HTMLElement): void }>("../../samples/*.demo.ts");
+const demos = import.meta.glob<{ start(page: HTMLElement, scope: Scope): void }>(
+  "../../samples/*.demo.ts",
+);
 
 /** A row that is closed hides its text from a link that points into it, so the row opens. */
 function openTarget() {
@@ -13,8 +15,20 @@ function openTarget() {
   if (row) row.open = true;
 }
 
+/** Links and forms of a sample belong to the reader's app. Here they stay on the page. */
+export function keepHere(scope: Scope) {
+  const inSample = (event: Event) => (event.target as Element).closest("docs-stage");
+  scope.listen(document, "submit", (event) => {
+    if (inSample(event)) event.preventDefault();
+  });
+  scope.listen(document, "click", (event) => {
+    if (inSample(event) && (event.target as Element).closest('a[href="#"]')) event.preventDefault();
+  });
+}
+
 /** Brings the samples of a component page to life. */
 export async function mountGuide(page: HTMLElement, scope: Scope) {
+  keepHere(scope);
   mountPhotos(scope);
   mountKnobs(scope);
   autoInit(scope);
@@ -22,5 +36,5 @@ export async function mountGuide(page: HTMLElement, scope: Scope) {
   scope.listen(window, "hashchange", openTarget);
   openTarget();
   const demo = await demos[`../../samples/${page.dataset["document"]}.demo.ts`]?.();
-  if (!scope.disposed) demo?.start(page);
+  if (!scope.disposed) demo?.start(page, scope);
 }

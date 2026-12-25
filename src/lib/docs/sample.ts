@@ -5,7 +5,8 @@ import { iconShapes, isIconName } from "../icons";
  * people read, and the code they copy.
  *
  * - `[[btn-soft]]` marks the part that makes the difference. It is shown in bold.
- * - `{{plus}}` is an icon. People read `<svg>…</svg>` and copy the whole drawing.
+ * - `{{plus}}` is an icon. People read `<svg>…</svg>` and copy the whole drawing. `{{plus.icon}}` gives it a class, for
+ *   the places that don't size an icon by themselves, or that turn it round from right to left.
  */
 export interface Sample {
   title: string;
@@ -14,12 +15,27 @@ export interface Sample {
   code: string;
   /** Markup for the page alone, when the code needs an app around it, such as a request that takes time. */
   live?: string;
+  /** The component takes the whole width, like a table or a paragraph, instead of standing in a row with others. */
+  wide?: boolean;
+  /** A small app around the sample, for a component that belongs to a whole screen, such as a button in its corner. */
+  screen?: Screen;
   /** A pair of photos in `src/assets/docs`, `-light` and `-dark`, for a sample that is always glass. */
   photo?: string;
   /** Numbers to play with. Each one is a custom property in the `style` of the sample, and its code follows along. */
   knobs?: readonly Knob[];
   /** Headings of the older page that other articles still link to. They lead here now. */
   formerly?: readonly string[];
+}
+
+export interface Screen {
+  /** What else is on the screen. It is not part of the code. */
+  around?: string;
+  /** What the screen is, for people who can't see it. */
+  title: string;
+  /** Something to open once, when the sample is first seen. */
+  opens?: string;
+  /** How tall it is, in rem. */
+  height?: number;
 }
 
 export interface Knob {
@@ -56,25 +72,47 @@ export interface ComponentGuide {
   rows: readonly GuideRow[];
 }
 
-const mark = /\[\[([\s\S]*?)\]\]/g;
-const icon = /\{\{([a-z-]+)(\.mirror-rtl)?\}\}/g;
+const pictures = import.meta.glob<string>("../../assets/docs/pictures/*.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
 
-function drawIcon(name: string, mirrored: string | undefined, extra = "") {
+const mark = /\[\[([\s\S]*?)\]\]/g;
+const icon = /\{\{([a-z-]+)(?:\.([a-z -]+))?\}\}/g;
+
+const classOf = (names: string | undefined) => (names ? ` class="${names}"` : "");
+
+function drawIcon(name: string, names: string | undefined) {
   if (!isIconName(name)) throw new Error(`Unknown icon ${name} in a sample.`);
-  const cls = mirrored ? ' class="mirror-rtl"' : "";
-  return `<svg${cls} viewBox="0 0 24 24" fill="none" aria-hidden="true"${extra}>${iconShapes(name)}</svg>`;
+  return `<svg${classOf(names)} viewBox="0 0 24 24" fill="none" aria-hidden="true">${iconShapes(name)}</svg>`;
 }
 
 const withoutMarks = (code: string) => code.replace(mark, "$1");
 const withIcons = (code: string) =>
-  code.replace(icon, (_, name: string, mirrored?: string) => drawIcon(name, mirrored));
+  code.replace(icon, (_, name: string, names?: string) => drawIcon(name, names));
 
 const escape = (text: string) =>
   text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
+/** The pages and pictures of the reader's own app: here the links lead nowhere, and the pictures are ours. */
+const ours = (html: string) =>
+  html
+    .replace(/ href="\/[^"]*"/g, ' href="#"')
+    .replace(/ src="\/([a-z-]+\.jpg)"/g, (_, name: string) => {
+      const url = pictures[`../../assets/docs/pictures/${name}`];
+      if (!url) throw new Error(`There is no picture ${name}.`);
+      return ` src="${url}"`;
+    });
+
 /** The real component. Scripts in the code are for the reader's own app and don't run here. */
 export function liveMarkup({ code, live }: Sample) {
-  return withIcons(withoutMarks(live ?? code)).replace(/<script[\s\S]*?<\/script>/g, "");
+  return ours(withIcons(withoutMarks(live ?? code)).replace(/<script[\s\S]*?<\/script>/g, ""));
+}
+
+/** What stands around the component on a screen of its own. */
+export function aroundMarkup({ around = "" }: Screen) {
+  return ours(withIcons(around));
 }
 
 /** The code people copy: complete, with every icon drawn. */
@@ -84,8 +122,9 @@ export function copiedCode(code: string) {
 
 /** The code people read: quiet, with only the part that matters in bold and the visible words a little darker. */
 export function shownCode(code: string) {
-  const short = code.replace(icon, (_, _name: string, mirrored?: string) =>
-    mirrored ? '<svg class="mirror-rtl">…</svg>' : "<svg>…</svg>",
+  const short = code.replace(
+    icon,
+    (_, _name: string, names?: string) => `<svg${classOf(names)}>…</svg>`,
   );
   return escape(short)
     .replace(

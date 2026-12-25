@@ -60,7 +60,7 @@ function readPage(bytes, route, file, document) {
     if (el.tagName === "title") title = textIn(el).trim();
     if (el.tagName === "meta" && name === "description") description = content ?? "";
     if (el.tagName === "main") mainCount++;
-    if (el.tagName === "docs-stage" && el.properties.className?.includes("docs-stage"))
+    if (["docs-stage", "docs-device"].some((name) => el.properties.className?.includes(name)))
       sampleCount++;
     if (/^h[1-6]$/.test(el.tagName) && ancestors.some(({ tagName }) => tagName === "main")) {
       headings.push({ depth: Number(el.tagName[1]), id: id ?? null, text: textIn(el).trim() });

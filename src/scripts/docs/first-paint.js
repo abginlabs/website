@@ -94,6 +94,11 @@
       root.dataset.theme = mode;
       dressAll();
     },
+    /** Takes over the look of another page, such as the one that shows this page in a frame. */
+    match(mode, other) {
+      root.dataset.theme = mode;
+      return wear({ ...other });
+    },
     /** Reads the saved choices again, after another tab changed them. */
     restore() {
       const { theme } = read(pageKey);

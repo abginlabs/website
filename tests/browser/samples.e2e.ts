@@ -1,0 +1,106 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test, type Page } from "@playwright/test";
+import { readdirSync } from "node:fs";
+import registry from "../../content-snapshot/registry.json" with { type: "json" };
+
+const written = new Set(
+  readdirSync("src/samples")
+    .filter((name) => name.endsWith(".ts") && !name.endsWith(".demo.ts"))
+    .map((name) => name.slice(0, -".ts".length)),
+);
+const pages = registry.documents.filter(({ id }) => written.has(id));
+const sample = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
+const screen = (page: Page, name: string) => sample(page, name).frameLocator("iframe");
+const open = (page: Page, id: string) =>
+  page.goto(`/docs/components/${id}/`, { waitUntil: "networkidle" });
+
+for (const { id, route } of pages) {
+  test(`the page of ${id} fits a phone, has no errors, and everybody can use it`, async ({
+    page,
+  }) => {
+    const problems: string[] = [];
+    page.on("pageerror", (error) => problems.push(error.message));
+    page.on("response", (response) => {
+      if (response.status() >= 400 && !response.url().endsWith("/favicon.ico"))
+        problems.push(response.url());
+    });
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto(route, { waitUntil: "networkidle" });
+    expect(
+      await page.locator("html").evaluate((root) => root.scrollWidth - root.clientWidth),
+    ).toBeLessThanOrEqual(0);
+    const { violations } = await new AxeBuilder({ page } as never)
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(
+      violations.map(({ id, nodes }) => [id, nodes.map(({ html }) => html.slice(0, 160))]),
+    ).toEqual([]);
+    expect(problems).toEqual([]);
+  });
+}
+
+test("links and forms of a sample stay on the page", async ({ page }) => {
+  await open(page, "link");
+  const address = page.url();
+  await sample(page, "Basic").getByRole("link").click();
+  expect(page.url()).toBe(address);
+  await open(page, "join");
+  await sample(page, "Search field with a button").getByRole("searchbox").fill("Shiraz");
+  await page.keyboard.press("Enter");
+  expect(page.url()).toContain("/docs/components/join/");
+  expect(page.url()).not.toContain("?");
+});
+
+test("a sample can have a screen of its own, which wears the same style and theme", async ({
+  page,
+}) => {
+  await open(page, "fab");
+  const actions = sample(page, "Several actions");
+  await actions.locator("iframe").scrollIntoViewIfNeeded();
+  const small = screen(page, "Several actions");
+  // It opens once by itself, so people see what it is about.
+  await expect(small.getByRole("button", { name: "Photo" })).toBeVisible();
+  await small.getByRole("button", { name: "Photo" }).click();
+  await expect(small.getByRole("button", { name: "Photo" })).toBeHidden();
+
+  await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "standard");
+  await page.evaluate(() => window.abginDocs.choose({ style: "clay", theme: "golab" }));
+  await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "clay");
+  await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab");
+  await page.getByRole("button", { name: "Dark" }).click();
+  await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab-dark");
+});
+
+test("Glass puts a photo only behind what is made of glass", async ({ page }) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "glass", theme: "abgineh" })),
+  );
+  await open(page, "segmented");
+  await expect(page.locator(".docs-stage [data-stage-photo]").first()).toBeVisible();
+  await open(page, "chip");
+  await expect(page.locator(".docs-stage [data-stage-photo]")).toHaveCount(0);
+});
+
+test("the samples of the actions work", async ({ page }) => {
+  await open(page, "join");
+  const view = sample(page, "Choose one");
+  await view.getByRole("button", { name: "Week" }).click();
+  await expect(view.getByRole("button", { name: "Week" })).toHaveAttribute("aria-pressed", "true");
+  await expect(view.getByRole("button", { name: "Day" })).toHaveAttribute("aria-pressed", "false");
+
+  await open(page, "chip");
+  const guests = sample(page, "Remove a value");
+  await guests.getByRole("button", { name: "Remove Navid" }).click();
+  await expect(guests.getByRole("button")).toHaveCount(3);
+  await expect(guests.getByRole("button", { name: "Remove Leila" })).toBeFocused();
+
+  await open(page, "swap");
+  const root = page.locator("html");
+  await sample(page, "Light and dark").getByRole("checkbox").check();
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  const three = sample(page, "Light, dark or the device’s own").getByRole("button").first();
+  await expect(three).toHaveAccessibleName("Theme: Dark");
+  await three.click();
+  await expect(three).toHaveAccessibleName("Theme: System");
+  await expect(root).toHaveAttribute("data-theme", "auto");
+});

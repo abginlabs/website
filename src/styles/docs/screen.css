@@ -1,0 +1,28 @@
+/* A small screen with one sample on it. */
+html,
+body {
+  block-size: 100%;
+  margin: 0;
+}
+.screen {
+  display: block;
+  block-size: 100%;
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-theme-font-text, var(--ab-font-sans));
+  line-height: var(--ab-leading-normal);
+}
+/* These styles light a surface, so their screen has one. */
+.screen:not([data-style="standard"], [data-style="glass"]) {
+  background: var(--ab-color-base-200);
+}
+.screen[hidden] {
+  display: none;
+}
+.screen-scene {
+  block-size: 100%;
+  background: none;
+}
+.screen-around {
+  padding: var(--ab-gap-group);
+}

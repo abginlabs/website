@@ -10,6 +10,7 @@ import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
 import Knobs from "./Knobs.astro";
+import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
 import Stage from "./Stage.astro";
 
@@ -78,7 +79,11 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
           <h2 id={slug(sample.title)}>{sample.title}</h2>
           {sample.note && <p>{sample.note}</p>}
         </div>
-        <Stage html={liveMarkup(sample)} photo={sample.photo} />
+        {sample.screen ? (
+          <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} />
+        ) : (
+          <Stage html={liveMarkup(sample)} photo={sample.photo} wide={sample.wide} />
+        )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}
         <CodeCard code={sample.code} label={"Code of " + sample.title} />
       </section>

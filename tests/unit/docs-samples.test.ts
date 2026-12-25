@@ -3,8 +3,15 @@ import { OPTICAL_PARAMETERS } from "@abgin/glass";
 import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { describe, expect, it } from "vitest";
-import { classesIn, copiedCode, liveMarkup, shownCode } from "../../src/lib/docs/sample";
-import { guide as button } from "../../src/samples/button";
+import { partOf } from "../../src/lib/docs/map";
+import {
+  classesIn,
+  copiedCode,
+  liveMarkup,
+  shownCode,
+  slug,
+  type ComponentGuide,
+} from "../../src/lib/docs/sample";
 import { guide as engine } from "../../src/samples/renderer";
 
 const shipped = classes.components as Record<string, { classes: string[] }>;
@@ -12,6 +19,13 @@ const everyClass = new Set([
   ...Object.values(shipped).flatMap((component) => component.classes),
   ...(classes.utilities as string[]),
 ]);
+
+const guides = import.meta.glob<ComponentGuide>(
+  ["../../src/samples/*.ts", "!../../src/samples/index.ts", "!../../src/samples/*.demo.ts"],
+  { eager: true, import: "guide" },
+);
+const stylesheet = (name: string) =>
+  readFileSync(createRequire(import.meta.url).resolve(`@abgin/css/components/${name}.css`), "utf8");
 
 describe("samples", () => {
   const sample = {
@@ -33,19 +47,45 @@ describe("samples", () => {
   });
 });
 
-describe("the Button page", () => {
-  const listed = (button.classes ?? []).flatMap(([, names]) => names.split(" "));
+describe.each(
+  Object.entries(guides).flatMap(([file, guide]) =>
+    guide.classes ? [[file.slice("../../src/samples/".length, -".ts".length), guide] as const] : [],
+  ),
+)("the page of %s", (id, { classes = [], samples, rows }) => {
+  const parts = [id, ...Object.keys(partOf).filter((small) => partOf[small] === id)];
+  const own = new Set(parts.flatMap((part) => shipped[part]?.classes ?? []));
+  const code = samples.map(({ code, live = "" }) => code + live).join("\n");
 
-  it("lists every class of the button once", () => {
-    const names = [...shipped.button.classes, ...shipped["button-extra"].classes];
-    expect(listed.toSorted()).toEqual(
-      [...new Set(names)].filter((name) => name !== "btn").toSorted(),
-    );
+  it("lists every class of the component once", () => {
+    const listed = classes.flatMap(([, names]) => names.split(" "));
+    const base = [...classesIn(samples[0]?.code ?? "")];
+    expect(listed).toEqual([...new Set(listed)]);
+    expect([...own].filter((name) => !listed.includes(name) && !base.includes(name))).toEqual([]);
+    expect(listed.filter((name) => !own.has(name))).toEqual([]);
   });
 
   it("uses only classes that Abgin ships", () => {
-    const used = button.samples.flatMap(({ code }) => [...classesIn(code)]);
-    expect(used.filter((name) => !everyClass.has(name))).toEqual([]);
+    expect([...classesIn(code)].filter((name) => !everyClass.has(name))).toEqual([]);
+  });
+
+  it("names only settings that Abgin has", () => {
+    // One of them is read by the script of the button, not by a stylesheet.
+    const styles = parts.map((part) => stylesheet(part)).join("\n") + "--ab-btn-hold-time";
+    const settings = rows.flatMap(({ settings = [] }) => settings.map(([name]) => name));
+    expect(settings.filter((name) => !styles.includes(name))).toEqual([]);
+  });
+
+  it("has headings, ids and radio groups that don't get in each other's way", () => {
+    const titles = [...samples, ...rows].map(({ title }) => slug(title));
+    expect(titles).toEqual([...new Set(titles)]);
+    // A sample on a screen of its own is a page of its own.
+    const page = samples.filter(({ screen }) => !screen).map((sample) => liveMarkup(sample));
+    const ids = page.flatMap((html) => [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
+    expect(ids).toEqual([...new Set(ids)]);
+    const groups = page.flatMap((html) => [
+      ...new Set([...html.matchAll(/type="radio" name="([^"]+)"/g)].map(([, name]) => name)),
+    ]);
+    expect(groups).toEqual([...new Set(groups)]);
   });
 });
 

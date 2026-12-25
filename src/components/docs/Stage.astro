@@ -1,16 +1,17 @@
 ---
 // Where a sample stands. It wears the style and theme of the top bar, and only it does: the page around it stays as it
-// is. The photo is there for Glass, and is fetched only then; what has no glass of its own needs none. A sample with photos of its own is always glass, in a
-// plain box, where the pieces can stretch and move.
+// is. The photo is there for Glass, and is fetched only then; what has no glass of its own needs none. A sample with
+// photos of its own is always glass, in a plain box, where the pieces can stretch and move.
 import { hasGlass } from "../../lib/docs/glass";
 
 interface Props {
   html: string;
   photo?: string;
   wide?: boolean;
+  fields?: boolean;
 }
 
-const { html, photo, wide } = Astro.props;
+const { html, photo, wide, fields } = Astro.props;
 const bare = !photo && !hasGlass(html);
 const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
   eager: true,
@@ -49,6 +50,7 @@ const own = (mode: "light" | "dark") => {
       class:list={[
         "docs-pieces",
         wide && "docs-pieces-wide",
+        fields && "docs-pieces-fields",
         !photo && !bare && "background-content",
       ]}
       set:html={html}

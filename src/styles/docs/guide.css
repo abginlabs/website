@@ -56,6 +56,12 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--ab-gap-group);
 }
+.docs-pieces-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  gap: var(--ab-gap-group);
+  align-items: start;
+}
 .docs-pieces > code {
   margin-inline-end: var(--ab-gap-related);
   font-family: var(--ab-font-mono);
@@ -83,8 +89,23 @@
   border-radius: var(--docs-corner-large);
   background: var(--ab-color-base-200);
 }
+/* Clay and Jelly do without it in the light. In the dark this page is darker than what they press into a surface. */
+:root[data-theme="dark"] {
+  --docs-dark: 1;
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="auto"] {
+    --docs-dark: 1;
+  }
+}
 .docs-stage:is([data-style="clay"], [data-style="jelly"]) {
-  background: none;
+  margin-block: calc(var(--docs-dark, 0) * var(--ab-gap-group));
+  border-radius: var(--docs-corner-large);
+  background: light-dark(transparent, var(--ab-color-base-100));
+}
+.docs-stage:is([data-style="clay"], [data-style="jelly"]) .docs-pieces {
+  padding: calc(var(--ab-gap-section) * (1 + var(--docs-dark, 0) / 2))
+    calc(var(--docs-dark, 0) * var(--ab-gap-section));
 }
 /* The glass engine draws only on a photo with straight corners. A frame in the color of the page rounds them.
    The frame reaches past the photo, so no thin line of it is left on screens with uneven pixels. */

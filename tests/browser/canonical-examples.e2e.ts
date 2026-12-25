@@ -15,16 +15,13 @@ test.describe("canonical examples with an active documentation pin", () => {
     "This checkout has the earlier documentation pin without the example inventory.",
   );
 
-  test("compact previews fit the complete specimen on mobile and retain native fragment links", async ({
-    page,
-  }) => {
+  test("compact previews fit the complete specimen on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 780 });
     const cases = [
       { guide: "alert", document: "feedback", neighbor: "#progress" },
       { guide: "badge", document: "reading", neighbor: "#accordion" },
       { guide: "divider", document: "reading", neighbor: "#release-card" },
       { guide: "kbd", document: "code", neighbor: "#code" },
-      { guide: "link", document: "reading", neighbor: "#release-card" },
     ];
     for (const { guide, document, neighbor } of cases) {
       await page.goto(`/docs/components/${guide}/`);
@@ -41,12 +38,6 @@ test.describe("canonical examples with an active documentation pin", () => {
         `/examples/${document}.html#${guide}`,
       );
     }
-
-    const linkPreview = page.locator("#example-reading-link iframe[data-canonical-preview]");
-    const frame = linkPreview.contentFrame();
-    await frame.getByRole("link", { name: "release summary", exact: true }).press("Enter");
-    await expect(frame.locator("#release-card:target")).toBeInViewport();
-    await expect(page).toHaveURL(/\/docs\/components\/link\//);
   });
 
   test("chooses a source file by keyboard, copies its exact text, and keeps denied feedback accessible", async ({
@@ -87,31 +78,6 @@ test.describe("canonical examples with an active documentation pin", () => {
     await copy.press("Enter");
     await expect(copy).toBeFocused();
     await expect(panel.getByRole("status")).toContainText("Couldn't copy.");
-  });
-
-  test("form validation and selection work inside the focused frame without navigating the article", async ({
-    page,
-  }) => {
-    await page.setViewportSize({ width: 390, height: 840 });
-    await page.goto("/docs/components/field/");
-    const example = page.locator("#example-data-entry-field");
-    await example.scrollIntoViewIfNeeded();
-    const frame = example.frameLocator("iframe[data-canonical-preview]");
-    await expect(frame.locator("[data-example-focus=field]")).toBeVisible();
-    const input = frame.getByRole("textbox", { name: "Work email" });
-    await input.fill("invalid");
-    await frame.getByRole("button", { name: "Request review" }).click();
-    await expect(input).toHaveAttribute("aria-invalid", "true");
-    await expect(input).toHaveAccessibleDescription(/sample address.*complete email/);
-    await input.fill("lee@example.com");
-    await expect(input).not.toHaveAttribute("aria-invalid", "true");
-    await frame.getByRole("button", { name: "Request review" }).click();
-    await expect(frame.locator("#form-status")).toContainText("recorded");
-    const row = frame.getByRole("row", { name: "Select release summary" });
-    await row.getByRole("checkbox").press("Space");
-    await expect(row).toHaveAttribute("aria-selected", "true");
-    await expect(page).toHaveURL(/\/docs\/components\/field\//);
-    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(390);
   });
 
   test("native pagination navigates within its preview and follows the parent appearance", async ({

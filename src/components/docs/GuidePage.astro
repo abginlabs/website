@@ -82,7 +82,12 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
         {sample.screen ? (
           <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} />
         ) : (
-          <Stage html={liveMarkup(sample)} photo={sample.photo} wide={sample.wide} />
+          <Stage
+            html={liveMarkup(sample)}
+            photo={sample.photo}
+            wide={sample.wide}
+            fields={sample.fields}
+          />
         )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}
         <CodeCard code={sample.code} label={"Code of " + sample.title} />

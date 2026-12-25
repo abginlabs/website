@@ -1,4 +1,5 @@
 import { unified } from "@astrojs/markdown-remark";
+import ui from "@abgin/ui/package.json" with { type: "json" };
 import { defineConfig } from "astro/config";
 import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -59,7 +60,11 @@ export default defineConfig({
   server: { host: "127.0.0.1" },
   devToolbar: { enabled: false },
   // The example previews are built in `.review`. Windows refuses to move a folder that is being watched.
-  vite: { server: { watch: { ignored: ["**/.review/**"] } } },
+  vite: {
+    server: { watch: { ignored: ["**/.review/**"] } },
+    // Prepared in one go, so a behavior that a sample loads later is the same one that mounts by itself.
+    optimizeDeps: { include: Object.keys(ui.exports).map((path) => "@abgin/ui" + path.slice(1)) },
+  },
   integrations: [
     {
       name: "abgin-canonical-examples",

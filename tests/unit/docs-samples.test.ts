@@ -1,7 +1,8 @@
 import classes from "@abgin/css/classes.json";
 import { OPTICAL_PARAMETERS } from "@abgin/glass";
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { partOf } from "../../src/lib/docs/map";
 import {
@@ -26,6 +27,15 @@ const guides = import.meta.glob<ComponentGuide>(
 );
 const stylesheet = (name: string) =>
   readFileSync(createRequire(import.meta.url).resolve(`@abgin/css/components/${name}.css`), "utf8");
+
+/** Every word in the scripts of Abgin, which read `data-choose-date` as `chooseDate`. */
+const folder = dirname(createRequire(import.meta.url).resolve("@abgin/ui/auto"));
+const scripts = new Set(
+  readdirSync(folder)
+    .filter((name) => name.endsWith(".js"))
+    .flatMap((name) => readFileSync(join(folder, name), "utf8").match(/[a-zA-Z][a-zA-Z-]*/g) ?? [])
+    .flatMap((word) => [word, word.replace(/[A-Z]/g, (letter) => "-" + letter.toLowerCase())]),
+);
 
 describe("samples", () => {
   const sample = {
@@ -72,11 +82,20 @@ describe.each(
     // One of them is read by the script of the button, not by a stylesheet.
     const styles = parts.map((part) => stylesheet(part)).join("\n") + "--ab-btn-hold-time";
     const settings = rows.flatMap(({ settings = [] }) => settings.map(([name]) => name));
-    expect(settings.filter((name) => !styles.includes(name))).toEqual([]);
+    const known = (name: string) =>
+      name.startsWith("data-") ? scripts.has(name.slice("data-".length)) : styles.includes(name);
+    expect(
+      settings.filter(
+        (name) => (name.startsWith("--") || name.startsWith("data-")) && !known(name),
+      ),
+    ).toEqual([]);
   });
 
   it("has headings, ids and radio groups that don't get in each other's way", () => {
-    const titles = [...samples, ...rows].map(({ title }) => slug(title));
+    const titles = [
+      ...[...samples, ...rows].map(({ title }) => slug(title)),
+      ...samples.flatMap(({ formerly = [] }) => formerly),
+    ];
     expect(titles).toEqual([...new Set(titles)]);
     // A sample on a screen of its own is a page of its own.
     const page = samples.filter(({ screen }) => !screen).map((sample) => liveMarkup(sample));

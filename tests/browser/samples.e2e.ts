@@ -104,3 +104,42 @@ test("the samples of the actions work", async ({ page }) => {
   await expect(three).toHaveAccessibleName("Theme: System");
   await expect(root).toHaveAttribute("data-theme", "auto");
 });
+
+test("the samples of the text fields work", async ({ page }) => {
+  await open(page, "code-entry");
+  const code = sample(page, "Wrong code");
+  await expect(code.getByRole("status")).toBeVisible();
+  await code.getByRole("textbox").fill("4829");
+  await expect(code.getByRole("status")).toBeHidden();
+  await code.getByRole("textbox").fill("482914");
+  await expect(code.getByRole("status")).toBeVisible();
+
+  await open(page, "date-field");
+  const from = page.locator("#due");
+  await page.getByRole("button", { name: "Choose a date, Due date" }).click();
+  await page.getByRole("gridcell", { name: /18/ }).first().click();
+  await expect(from).toHaveValue("03/18/2027");
+  await expect(page.locator("#safar")).toHaveValue("۱۴۰۶/۰۱/۰۱");
+
+  await open(page, "field");
+  const mail = sample(page, "An error that shows by itself");
+  await mail.getByRole("textbox").fill("leila");
+  await mail.getByRole("textbox").blur();
+  await expect(mail.getByText("That isn't an email address yet.").first()).toBeVisible();
+
+  await open(page, "file-input");
+  const photos = sample(page, "Pictures with a preview");
+  await photos.scrollIntoViewIfNeeded();
+  await photos.getByRole("button", { name: "Remove lupines.jpg" }).click();
+  await expect(photos.getByRole("listitem")).toHaveCount(2);
+  const sending = sample(page, "Upload progress");
+  await expect(sending.getByRole("progressbar").first()).toBeVisible();
+  await expect(sending.getByRole("progressbar")).toHaveCount(0, { timeout: 15_000 });
+
+  await open(page, "search");
+  const cities = sample(page, "Search as you type");
+  await cities.getByRole("searchbox").fill("shi");
+  await expect(cities.getByRole("listitem")).toHaveText(["Shiraz"]);
+  await cities.getByRole("button", { name: "Clear search" }).click();
+  await expect(cities.getByRole("listitem")).toHaveCount(5);
+});

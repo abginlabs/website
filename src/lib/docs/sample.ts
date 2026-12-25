@@ -17,6 +17,8 @@ export interface Sample {
   live?: string;
   /** The component takes the whole width, like a table or a paragraph, instead of standing in a row with others. */
   wide?: boolean;
+  /** Form fields, each as wide as in a form: two beside each other where there is room. */
+  fields?: boolean;
   /** A small app around the sample, for a component that belongs to a whole screen, such as a button in its corner. */
   screen?: Screen;
   /** A pair of photos in `src/assets/docs`, `-light` and `-dark`, for a sample that is always glass. */
@@ -120,6 +122,9 @@ export function copiedCode(code: string) {
   return withIcons(withoutMarks(code));
 }
 
+/** Words from right to left, which would move the code around them to the other side. */
+const rightToLeft = /[\u0600-\u06ff\u200c]+(?: [\u0600-\u06ff\u200c]+)*/g;
+
 /** The code people read: quiet, with only the part that matters in bold and the visible words a little darker. */
 export function shownCode(code: string) {
   const short = code.replace(
@@ -131,7 +136,8 @@ export function shownCode(code: string) {
       /(&gt;)((?:(?!&[lg]t;|\[\[|\]\]).)*[A-Za-z](?:(?!&[lg]t;|\[\[|\]\]).)*)(&lt;)/g,
       "$1<i>$2</i>$3",
     )
-    .replace(mark, "<b>$1</b>");
+    .replace(mark, "<b>$1</b>")
+    .replace(rightToLeft, "<bdi>$&</bdi>");
 }
 
 /** The id of a heading, and so the address of the sample. */

@@ -44,7 +44,7 @@ export const sections: readonly Section[] = [
   {
     title: "Actions",
     part: "components",
-    places: ["button", "join", "chip", "fab", "link", "segmented", "swap", "tile"],
+    places: ["button", "join", "chip", ["fab", "FAB"], "link", "segmented", "swap", "tile"],
   },
   {
     title: "Text fields",

@@ -1,22 +1,8 @@
 import type { ComponentGuide, Screen } from "../lib/docs/sample";
 
-const notes = [
-  ["Shopping", "Bread, saffron, lemons"],
-  ["Trip to Shiraz", "The train leaves at 8:40"],
-  ["Books to read", "Three new ones"],
-  ["Garden", "Water the lemon tree"],
-]
-  .map(
-    ([title, text]) =>
-      `<li class="list-item"><span class="list-content"><span class="list-title">${title}</span><span class="list-subtitle">${text}</span></span></li>`,
-  )
-  .join("");
-
-const screen: Screen = {
-  title: "A list of notes with a floating button",
-  around: `<ul class="list">${notes}</ul>`,
-};
-const opened: Screen = { ...screen, opens: "#create" };
+const screen: Screen = { title: "A small screen with a floating button", height: 11 };
+/** The same screen with the actions open, as tall as they need. */
+const opened = (height: number): Screen => ({ ...screen, opens: "#create", height });
 
 const opener = (extra: string) =>
   `<button class="btn btn-primary btn-circle btn-xl fab${extra}" popovertarget="create" aria-label="Create">
@@ -40,7 +26,7 @@ const words = `  <button class="btn btn-ghost fab-action" popovertarget="create"
 
 export const guide: ComponentGuide = {
   lead: "The main action of a screen, always in reach. Best on phones.",
-  sheets: ["list", "fab", "fab-openings"],
+  sheets: ["fab", "fab-openings"],
   samples: [
     {
       title: "Basic",
@@ -56,7 +42,7 @@ export const guide: ComponentGuide = {
       title: "Several actions",
       formerly: ["a-speed-dial"],
       note: "The browser opens and closes it. There is no script.",
-      screen: opened,
+      screen: opened(18),
       code: `<button class="btn btn-primary btn-circle btn-xl fab" [[popovertarget="create"]] aria-label="Create">
   <span class="[[fab-icon]]">{{plus.icon}}</span>
 </button>
@@ -69,22 +55,22 @@ export const guide: ComponentGuide = {
     {
       title: "On a quarter circle",
       note: "Point at an action, or move to it with the keyboard, to see its name.",
-      screen: opened,
+      screen: opened(15),
       code: opener(" [[fab-quarter]]") + "\n" + dial(circle),
     },
     {
       title: "On a half circle",
-      screen: opened,
+      screen: opened(15),
       code: opener(" [[fab-half]]") + "\n" + dial(circle),
     },
     {
       title: "In a row",
-      screen: opened,
+      screen: opened(11),
       code: opener(" [[fab-row]]") + "\n" + dial(circle),
     },
     {
       title: "Grow into a panel",
-      screen: opened,
+      screen: opened(15),
       code: opener(" [[fab-morph]]") + "\n" + dial(words),
     },
     {

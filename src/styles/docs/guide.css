@@ -73,10 +73,13 @@
 .docs-stage:is([data-style="clay"], [data-style="jelly"]) {
   background: none;
 }
-/* The glass engine draws only on a photo with straight corners. A frame in the color of the page rounds them. */
+/* The glass engine draws only on a photo with straight corners. A frame in the color of the page rounds them.
+   The frame reaches past the photo, so no thin line of it is left on screens with uneven pixels. */
 .docs-stage[data-style="glass"] {
-  overflow: clip;
   background: none;
+}
+.docs-stage[data-style="glass"] .docs-scene {
+  overflow: clip;
 }
 .docs-stage[data-style="glass"]::after {
   content: "";
@@ -84,7 +87,7 @@
   z-index: 2;
   inset: 0;
   border-radius: var(--docs-corner-large);
-  box-shadow: 0 0 0 1.25rem var(--docs-page);
+  box-shadow: 0 0 0 0.625rem var(--docs-page);
   pointer-events: none;
 }
 

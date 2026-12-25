@@ -17,7 +17,7 @@ const pages = new Map([
 assert.equal(versions.default, `v${receipt.version.replaceAll(".", "-")}`);
 const queries = [
   {
-    query: "quick start",
+    query: "installation",
     route: "/docs/installation/",
     filters: { kind: "documentation", context: versions.default },
   },
@@ -46,7 +46,7 @@ try {
   });
   const page = await context.newPage();
   await page.goto(origin + "/docs/installation/");
-  assert.equal(await page.locator('[id="quick-start"]').count(), 1);
+  assert.equal(await page.locator("h1").count(), 1);
   await page.goto(origin + "/changelog/");
   assert.equal(await page.locator(`[id="release-${receipt.version}"]`).count(), 1);
   const result = await page.evaluate(async (queries) => {

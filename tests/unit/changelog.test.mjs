@@ -54,40 +54,30 @@ test("renders the authoritative Changelog with its normal lists, text, pinned li
     gitObject: actual.find("CHANGELOG.md").gitObject,
     sha256: createHash("sha256").update(bytes).digest("hex"),
   });
-  expect(changelog.outline).toEqual([
-    ...(current.release
-      ? [
-          {
-            text: `[${current.label}] - ${current.release.date}`,
-            slug: `release-${current.label}`,
-          },
-          { text: "[0.3.0] - 2026-12-21", slug: "release-0.3.0" },
-          { text: "[0.2.0] - 2026-12-20", slug: "release-0.2.0" },
-          { text: "[0.1.2] - 2026-12-03", slug: "release-0.1.2" },
-          { text: "[0.1.0] - 2026-12-03", slug: "release-0.1.0" },
-        ]
-      : []),
-    { text: "0.1.0 candidate", slug: "010-candidate" },
-  ]);
+  // Every release adds a heading, so the headings of the framework say what has to be here.
+  const written = Array.from(bytes.toString("utf8").matchAll(/^## (.+)$/gm), ([, text]) => ({
+    text,
+    version: /^\[(.+)\] - /.exec(text)?.[1],
+    date: / - (\d{4}-\d\d-\d\d)$/.exec(text)?.[1],
+  }));
+  expect(written.at(-1)).toMatchObject({ text: "0.1.0 candidate" });
+  if (current.release)
+    expect(written[0]).toMatchObject({ version: current.label, date: current.release.date });
+  expect(changelog.outline).toEqual(
+    written.map(({ text, version }) => ({
+      text,
+      slug: version ? `release-${version}` : "010-candidate",
+    })),
+  );
   expect(
     changelog.releases.map(({ status, date, releaseUrl }) => ({ status, date, releaseUrl })),
-  ).toEqual([
-    ...(current.release
-      ? [
-          {
-            status: "released",
-            date: current.release.date,
-            releaseUrl: current.release.url,
-          },
-          ...["2026-12-21", "2026-12-20", "2026-12-03", "2026-12-03"].map((date) => ({
-            status: "unverified",
-            date,
-            releaseUrl: undefined,
-          })),
-        ]
-      : []),
-    { status: "candidate", date: undefined, releaseUrl: undefined },
-  ]);
+  ).toEqual(
+    written.map(({ version, date }) => ({
+      status: !version ? "candidate" : version === current.label ? "released" : "unverified",
+      date,
+      releaseUrl: version === current.label ? current.release?.url : undefined,
+    })),
+  );
   const markdown = await createMarkdownProcessor({ smartypants: false, syntaxHighlight: false });
   const original = await markdown.render(bytes.toString("utf8"));
   const entries = (html) =>

@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import {
@@ -95,7 +95,9 @@ function prepare(receiptPath, directory) {
   const receiptBytes = readFileSync(receiptPath);
   assert(receiptBytes.equals(readFileSync("registry-publication.json")));
   const index = json("dist/pagefind/integrity.json");
-  git(["add", "-A", "--", ...changedRoots]);
+  // Git refuses a folder that doesn't exist, such as the older versions before there are any.
+  const known = (path) => existsSync(path) || gitText(["ls-files", "--", path]) !== "";
+  git(["add", "-A", "--", ...changedRoots.filter(known)]);
   assertStagedUpdate();
   const patch = git([
     "diff",

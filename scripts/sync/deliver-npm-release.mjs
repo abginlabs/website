@@ -18,7 +18,7 @@ import {
   githubHeaders,
   readGitHubJson,
 } from "./github-rest.mjs";
-import { readPublicationEvent } from "./verify-npm-publication.mjs";
+import { readPublication } from "./verify-npm-publication.mjs";
 
 const websiteApi = `${githubApi}/repos/${websiteRepository}`;
 const remote = `https://github.com/${websiteRepository}.git`;
@@ -173,11 +173,13 @@ async function deliver(directory) {
       process.env.GITHUB_REPOSITORY === websiteRepository &&
       process.env.GITHUB_REPOSITORY_ID === String(websiteRepositoryId) &&
       process.env.GITHUB_REF === "refs/heads/main" &&
-      process.env.GITHUB_EVENT_NAME === "repository_dispatch",
+      ["repository_dispatch", "schedule", "workflow_dispatch"].includes(
+        process.env.GITHUB_EVENT_NAME,
+      ),
     "Release PR delivery is restricted to the official Website workflow",
   );
   const metadata = validate(json(join(directory, "proposal.json")));
-  const { receipt, receiptJson } = readPublicationEvent(json(process.env.GITHUB_EVENT_PATH));
+  const { receipt, receiptJson } = await readPublication(json(process.env.GITHUB_EVENT_PATH));
   assert.deepEqual(
     [
       metadata.coreCommit,

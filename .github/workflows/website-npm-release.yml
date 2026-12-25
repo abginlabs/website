@@ -1,8 +1,17 @@
 name: Update Website to a release of Abgin
 
 on:
+  # The framework says that a release is on npm.
   repository_dispatch:
     types: [abgin-npm-release]
+  # In case that message was lost. A day without a new release takes a few seconds.
+  schedule:
+    - cron: "40 5 * * *"
+  # By hand, for example after a run that failed. Without a version it takes the newest release.
+  workflow_dispatch:
+    inputs:
+      version:
+        description: A released version, such as 0.5.0
 
 permissions:
   contents: read
@@ -13,7 +22,7 @@ concurrency:
 
 jobs:
   prepare:
-    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main' && github.event.sender.login == 'abgin-dispatcher[bot]'
+    if: github.repository == 'abginlabs/website' && github.repository_id == '1480514377' && github.ref == 'refs/heads/main' && (github.event_name != 'repository_dispatch' || github.event.sender.login == 'abgin-dispatcher[bot]')
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     env:
@@ -30,11 +39,16 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
-      - name: Verify the Core publication and exact release revision
+      - name: Find the release and check that it is genuine
+        id: publication
+        env:
+          ABGIN_READ_TOKEN: ${{ github.token }}
+        run: node scripts/sync/verify-npm-publication.mjs "$GITHUB_EVENT_PATH" "$RUNNER_TEMP/registry-publication.json"
+      - name: Get the framework as it was released
+        if: steps.publication.outputs.new == 'true'
         shell: bash
         run: |
           receipt="$RUNNER_TEMP/registry-publication.json"
-          node scripts/sync/verify-npm-publication.mjs "$GITHUB_EVENT_PATH" "$receipt"
           revision="$(node -p 'require(process.argv[1]).commit' "$receipt")"
           git init --quiet "$RUNNER_TEMP/core"
           git -C "$RUNNER_TEMP/core" remote add origin https://github.com/abginlabs/abgin.git
@@ -42,6 +56,7 @@ jobs:
           git -C "$RUNNER_TEMP/core" checkout --detach FETCH_HEAD
       - name: Take the packages, and the pages that are new or changed
         id: project
+        if: steps.publication.outputs.new == 'true'
         shell: bash
         run: |
           npm install --global --ignore-scripts --no-audit --no-fund npm@12.2.2
@@ -94,5 +109,6 @@ jobs:
       - name: Open the release PR and merge it
         env:
           ABGIN_WEBSITE_BOT_PRIVATE_KEY: ${{ secrets.ABGIN_WEBSITE_BOT_PRIVATE_KEY }}
+          ABGIN_READ_TOKEN: ${{ github.token }}
         shell: bash
         run: node scripts/sync/deliver-npm-release.mjs deliver "$RUNNER_TEMP/website-proposal"

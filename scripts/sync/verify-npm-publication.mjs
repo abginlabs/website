@@ -3,12 +3,16 @@ import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { newerStable } from "../documents.mjs";
 import { coreRepository, coreRepositoryId, releasedPackages } from "../repository-identity.mjs";
-import { boundedRequest, discardResponse, githubApi, readGitHubJson } from "./github-rest.mjs";
+import { findPublication } from "./find-publication.mjs";
+import {
+  coreApi,
+  npmRegistry,
+  readPublic,
+  releaseWorkflowId as workflowId,
+} from "./public-sources.mjs";
 
-const coreApi = `${githubApi}/repos/${coreRepository}`;
-const npmRegistry = "https://registry.npmjs.org";
-const workflowId = 439709868;
 const workflowPath = ".github/workflows/npm-release.yml";
 const oid = /^[a-f0-9]{40}$/;
 const integer = (value) => Number.isSafeInteger(value) && value > 0;
@@ -32,6 +36,12 @@ export function readPublicationEvent(event) {
   assert(schemaVersion === 1 && integer(runId) && integer(runAttempt));
   assert(typeof receiptJson === "string" && Buffer.byteLength(receiptJson) <= 16_384);
   assert.equal(sha256(receiptJson), digest, "The receipt digest differs from the dispatch");
+  const receipt = readReceipt(receiptJson);
+  assert.deepEqual([receipt.run.id, receipt.run.attempt], [runId, runAttempt]);
+  return { receipt, receiptJson };
+}
+
+function readReceipt(receiptJson) {
   const receipt = JSON.parse(receiptJson);
   const { version, tag, commit, tree, releaseId, publishedAt, run } = receipt;
   assert(
@@ -44,7 +54,8 @@ export function readPublicationEvent(event) {
   assert(oid.test(commit) && oid.test(tree) && integer(releaseId));
   assert(typeof publishedAt === "string" && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(publishedAt));
   assert.equal(new Date(publishedAt).toISOString(), publishedAt.replace(/Z$/, ".000Z"));
-  assert.deepEqual(run, { id: runId, attempt: runAttempt, workflowId, conclusion: "success" });
+  assert(integer(run?.id) && integer(run.attempt));
+  assert.deepEqual(run, { id: run.id, attempt: run.attempt, workflowId, conclusion: "success" });
   releasedPackages(receipt.packages.map(({ name }) => name));
   for (const item of receipt.packages) {
     assert.equal(item.version, version);
@@ -53,36 +64,28 @@ export function readPublicationEvent(event) {
     const name = item.name.slice("@abgin/".length);
     assert.equal(item.tarball, `${npmRegistry}/${item.name}/-/${name}-${version}.tgz`);
   }
-  return { receipt, receiptJson };
+  return receipt;
 }
 
-async function getJson(fetcher, url) {
-  const response = await boundedRequest(fetcher, url, {
-    headers: {
-      Accept: url.startsWith(githubApi) ? "application/vnd.github+json" : "application/json",
-      "X-GitHub-Api-Version": "2026-03-10",
-      "Cache-Control": "no-cache",
-    },
-  });
-  if (response?.status !== 200) {
-    await discardResponse(response);
-    throw new Error(
-      `Could not independently verify ${url} (HTTP ${response?.status ?? "unavailable"}).`,
-    );
-  }
-  return readGitHubJson(response);
+/**
+ * The release that a run of the workflow is about: the one in the message of the framework, or the newest one when the
+ * run began by itself or by hand. Nothing, when that release isn't on npm yet.
+ */
+export async function readPublication(event, fetcher = fetch) {
+  if (event.client_payload) return readPublicationEvent(event);
+  const receiptJson = await findPublication(event.inputs?.version, fetcher);
+  return receiptJson && { receipt: readReceipt(receiptJson), receiptJson };
 }
 
-export async function verifyPublicationEvent(event, fetcher = fetch) {
-  const { receipt, receiptJson } = readPublicationEvent(event);
+export async function verifyPublication({ receipt, receiptJson }, fetcher = fetch) {
   const { run, releaseId, tag, commit, tree, version } = receipt;
   const attempt = `${coreApi}/actions/runs/${run.id}/attempts/${run.attempt}`;
   const [observed, jobs, release, ref, gitCommit] = await Promise.all([
-    getJson(fetcher, attempt),
-    getJson(fetcher, attempt + "/jobs?per_page=100"),
-    getJson(fetcher, `${coreApi}/releases/${releaseId}`),
-    getJson(fetcher, `${coreApi}/git/ref/tags/${tag}`),
-    getJson(fetcher, `${coreApi}/git/commits/${commit}`),
+    readPublic(attempt, fetcher),
+    readPublic(attempt + "/jobs?per_page=100", fetcher),
+    readPublic(`${coreApi}/releases/${releaseId}`, fetcher),
+    readPublic(`${coreApi}/git/ref/tags/${tag}`, fetcher),
+    readPublic(`${coreApi}/git/commits/${commit}`, fetcher),
   ]);
   assert(
     observed.id === run.id &&
@@ -120,7 +123,7 @@ export async function verifyPublicationEvent(event, fetcher = fetch) {
     ref.ref === `refs/tags/${tag}` && ref.object?.type === "tag" && oid.test(ref.object.sha),
     "A signed annotated release tag is required",
   );
-  const signedTag = await getJson(fetcher, `${coreApi}/git/tags/${ref.object.sha}`);
+  const signedTag = await readPublic(`${coreApi}/git/tags/${ref.object.sha}`, fetcher);
   assert(
     signedTag.sha === ref.object.sha &&
       signedTag.tag === tag &&
@@ -137,9 +140,9 @@ export async function verifyPublicationEvent(event, fetcher = fetch) {
   );
   await Promise.all(
     receipt.packages.map(async (item) => {
-      const observed = await getJson(
-        fetcher,
+      const observed = await readPublic(
         `${npmRegistry}/${item.name.replace("/", "%2f")}/${version}`,
+        fetcher,
       );
       assert.deepEqual(
         [observed.name, observed.version, observed.dist?.integrity, observed.dist?.tarball],
@@ -154,7 +157,19 @@ export async function verifyPublicationEvent(event, fetcher = fetch) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const [eventPath, receiptPath, ...extra] = process.argv.slice(2);
   assert(eventPath && receiptPath && !extra.length, "Pass <GitHub event file> <new receipt file>.");
-  const event = JSON.parse(readFileSync(eventPath, "utf8"));
-  const { receiptJson } = await verifyPublicationEvent(event);
-  writeFileSync(receiptPath, receiptJson, { flag: "wx" });
+  const publication = await readPublication(JSON.parse(readFileSync(eventPath, "utf8")));
+  const { frameworkVersion } = JSON.parse(readFileSync("framework.lock.json", "utf8"));
+  const version = publication?.receipt.version;
+  const isNew = Boolean(version) && newerStable(version, frameworkVersion);
+  if (isNew) {
+    const { receiptJson } = await verifyPublication(publication);
+    writeFileSync(receiptPath, receiptJson, { flag: "wx" });
+  }
+  console.log(
+    isNew
+      ? `Abgin ${version} is new.`
+      : `Nothing new: this website has Abgin ${frameworkVersion}, and the newest on npm is ${version ?? "not out yet"}.`,
+  );
+  if (process.env.GITHUB_OUTPUT)
+    writeFileSync(process.env.GITHUB_OUTPUT, `new=${isNew}\n`, { flag: "a" });
 }

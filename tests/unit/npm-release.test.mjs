@@ -12,8 +12,9 @@ import {
 import { newerStable } from "../../scripts/documents.mjs";
 import { correctsVersion } from "../../scripts/sync/registry-release.mjs";
 import {
+  readPublication,
   readPublicationEvent,
-  verifyPublicationEvent,
+  verifyPublication,
 } from "../../scripts/sync/verify-npm-publication.mjs";
 
 const core = { id: 1480513076, full_name: "abginlabs/abgin", private: false };
@@ -142,13 +143,16 @@ function fetchReads(read) {
 }
 
 test("the signed release and successful exact publish job bind every npm package", async () => {
-  const authenticated = await verifyPublicationEvent(dispatch(), fetchReads(observations()));
+  const authenticated = await verifyPublication(
+    readPublicationEvent(dispatch()),
+    fetchReads(observations()),
+  );
   expect(authenticated.receipt).toEqual(receipt());
 });
 
 test("the published receipt reaches artifact verification without copying tag API fields", async () => {
-  const { receipt: publication, receiptJson } = await verifyPublicationEvent(
-    dispatch(),
+  const { receipt: publication, receiptJson } = await verifyPublication(
+    readPublicationEvent(dispatch()),
     fetchReads(observations()),
   );
   const sourceRepository = `https://github.com/${core.full_name}.git`;
@@ -224,22 +228,22 @@ test("a release may bring new packages", () => {
 test("failing publication, lightweight tag and different registry bytes stop preparation", async () => {
   const failed = observations();
   failed.get(attempt + "/jobs?per_page=100").jobs[0].conclusion = "failure";
-  await expect(verifyPublicationEvent(dispatch(), fetchReads(failed))).rejects.toThrow(
-    /has not succeeded/,
-  );
+  await expect(
+    verifyPublication(readPublicationEvent(dispatch()), fetchReads(failed)),
+  ).rejects.toThrow(/has not succeeded/);
 
   const lightweight = observations();
   lightweight.get(`${coreApi}/git/ref/tags/${tag}`).object.type = "commit";
-  await expect(verifyPublicationEvent(dispatch(), fetchReads(lightweight))).rejects.toThrow(
-    /annotated/,
-  );
+  await expect(
+    verifyPublication(readPublicationEvent(dispatch()), fetchReads(lightweight)),
+  ).rejects.toThrow(/annotated/);
 
   const different = observations();
   different.get(`https://registry.npmjs.org/@abgin%2fcore/${version}`).dist.integrity =
     "unexpected";
-  await expect(verifyPublicationEvent(dispatch(), fetchReads(different))).rejects.toThrow(
-    /registry metadata differs/,
-  );
+  await expect(
+    verifyPublication(readPublicationEvent(dispatch()), fetchReads(different)),
+  ).rejects.toThrow(/registry metadata differs/);
 });
 
 test("a correction takes the place of its version, and a new version keeps the older one", () => {
@@ -311,4 +315,35 @@ test("a release pull request is merged when GitHub allows it", async () => {
     /did not merge/,
   );
   await expect(merge([], 2).done).rejects.toThrow(/by hand/);
+});
+
+test("a release is found without its message, and then checked like one", async () => {
+  const read = observations();
+  const names = receipt().packages.map(({ name }) => name);
+  const runs = `${coreApi}/actions/workflows/439709868/runs?event=release&branch=${tag}&per_page=10`;
+  read.set(`${coreApi}/releases/latest`, read.get(`${coreApi}/releases/99`));
+  // The second attempt sent the message again after publishing had worked in the first.
+  read.set(runs, { workflow_runs: [{ id: runId, run_attempt: runAttempt + 1 }] });
+  read.set(`${coreApi}/actions/runs/${runId}/attempts/${runAttempt + 1}/jobs?per_page=100`, {
+    jobs: [{ name: "notify-website", conclusion: "failure" }],
+  });
+  for (const name of names)
+    read.set(`https://registry.npmjs.org/-/package/${name.replace("/", "%2f")}/dist-tags`, {
+      latest: version,
+    });
+  const list = names.map((name) => `  { directory: "x", name: "${name}" },`).join("\n");
+  const fetcher = async (url) =>
+    url ===
+    `https://raw.githubusercontent.com/${core.full_name}/${commit}/tools/release-packages.ts`
+      ? new Response(list)
+      : fetchReads(read)(url);
+
+  const found = await readPublication({}, fetcher);
+  expect(found.receipt).toEqual(receipt());
+  expect((await verifyPublication(found, fetcher)).receipt).toEqual(receipt());
+
+  read.get(attempt + "/jobs?per_page=100").jobs[0].conclusion = "failure";
+  read.set(`${coreApi}/actions/runs/${runId}/attempts/1/jobs?per_page=100`, { jobs: [] });
+  read.set(`${coreApi}/actions/runs/${runId}/attempts/2/jobs?per_page=100`, { jobs: [] });
+  expect(await readPublication({}, fetcher)).toBeUndefined();
 });

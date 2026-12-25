@@ -125,3 +125,17 @@ test("one switch turns the whole wall, and the button turns it back", async ({ p
   await looks.getByRole("button", { name: "Turn them all on" }).click();
   await expect(night).toHaveCount(0);
 });
+
+test("below the names of the themes, two buttons lead to their page and to the generator", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const window = page.locator("#themes");
+  await expect(window.getByRole("link", { name: "Open the theme generator" })).toHaveAttribute(
+    "href",
+    "/themes/generator/",
+  );
+  await window.getByRole("link", { name: "Meet the twenty themes" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Twenty ways to be remembered");
+});

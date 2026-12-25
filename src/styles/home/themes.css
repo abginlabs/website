@@ -217,6 +217,32 @@
   outline: 3px solid white;
   outline-offset: 2px;
 }
+.window-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-related);
+  max-width: 560px;
+}
+.window-ways p {
+  flex-basis: 100%;
+  text-wrap: balance;
+  margin-block-end: var(--ab-gap-related);
+}
+.home-themes .home-action {
+  border: 1.5px solid var(--home-clear);
+  background: var(--home-clear);
+  color: var(--home-ink);
+}
+.home-themes .home-action:hover {
+  background: var(--home-crystal);
+}
+.home-themes .window-make {
+  background: transparent;
+  color: var(--home-clear);
+}
+.home-themes .window-make:hover {
+  background: oklch(100% 0 0 / 0.14);
+}
 @media (max-width: 900px) {
   .home-themes {
     --floor: 170px;

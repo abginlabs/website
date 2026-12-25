@@ -1315,6 +1315,10 @@
           "default": "./dist/index.js"
         },
         "./*.css": "./dist/*.css",
+        "./about": {
+          "types": "./dist/about/index.d.ts",
+          "default": "./dist/about/index.js"
+        },
         "./analog-clock": {
           "types": "./dist/analog-clock.d.ts",
           "default": "./dist/analog-clock.js"
@@ -1343,6 +1347,13 @@
           "WidgetBeat",
           "WidgetTools",
           "start"
+        ],
+        "./about": [
+          "ABOUTS",
+          "About",
+          "Follow",
+          "Setting",
+          "WidgetName"
         ],
         "./analog-clock": [
           "AnalogClock",
@@ -2659,6 +2670,7 @@
       "tooltip-lg",
       "tooltip-md",
       "tooltip-neutral",
+      "tooltip-open",
       "tooltip-primary",
       "tooltip-secondary",
       "tooltip-sm",
@@ -2994,6 +3006,7 @@
     "--ab-chart-names",
     "--ab-chart-radius",
     "--ab-chart-scale",
+    "--ab-chart-side",
     "--ab-chart-square",
     "--ab-chart-thickness",
     "--ab-chart-track",
@@ -4027,6 +4040,7 @@
     "--ab-style-corner-max",
     "--ab-style-corner-room",
     "--ab-style-glow",
+    "--ab-style-mark-ink",
     "--ab-style-radius-floor",
     "--ab-style-type-body-leading-scale",
     "--ab-style-type-body-weight-shift",

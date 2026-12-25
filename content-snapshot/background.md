@@ -7,8 +7,8 @@ kind: "guide"
 category: "Glass and rendering"
 order: 102
 sourcePath: "docs/BACKGROUND.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 ---
 # Background

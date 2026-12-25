@@ -1,0 +1,100 @@
+{
+  "since": "0.5.1",
+  "title": "Goal widget",
+  "route": "/docs/widgets/goal/",
+  "source": "docs/widgets/goal.md",
+  "lead": "How far a value is to its target, on a ring.",
+  "tile": {
+    "also": "widget target progress ring percent",
+    "html": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/goal",
+    "meter",
+    "widgets/goal-climb",
+    "chart",
+    "widgets/goal-water",
+    "widgets/goal-way",
+    "widgets/goal-week"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-goal]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-goal\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-goal\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-goal\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(62% 0.17 150)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.2 300)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.15 220)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(62% 0.17 150)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.2 300)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.15 220)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Climb",
+      "note": "A goal in ten steps, each higher than the one before.",
+      "code": "<article class=\"card widget widget-m [[widget-goal-climb]]\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">72%</p>\n    <p class=\"widget-note widget-from-m\">$28k to go</p>\n    <div class=\"widget-detail chart\" role=\"img\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-goal-climb\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">72%</p>\n    <p class=\"widget-note widget-from-m\">$28k to go</p>\n    <div class=\"widget-detail chart\" role=\"img\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal-climb\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">72%</p>\n    <p class=\"widget-note widget-from-m\">$28k to go</p>\n    <div class=\"widget-detail chart\" role=\"img\" aria-hidden=\"true\"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Water",
+      "note": "A goal that fills the widget from its foot.",
+      "code": "<article class=\"card widget widget-m [[widget-goal-water]]\" data-surface=\"bar\" style=\"--ab-goal-share: 0.62\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">62%</p>\n    <p class=\"widget-note\">$62k of $100k</p>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-goal-water\" data-surface=\"bar\" style=\"--ab-goal-share: 0.62\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">62%</p>\n    <p class=\"widget-note\">$62k of $100k</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal-water\" data-surface=\"bar\" style=\"--ab-goal-share: 0.62\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <p class=\"widget-value\">62%</p>\n    <p class=\"widget-note\">$62k of $100k</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Way",
+      "note": "A goal with five stops, ticked when you have passed them.",
+      "code": "<article class=\"card widget widget-m [[widget-goal-way]]\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">New customers</h3>\n    <p class=\"widget-value\">72 <small>of 100</small></p>\n    <ol class=\"widget-way\" aria-label=\"Stops\">\n      <li>0</li>\n      <li>25</li>\n      <li>50</li>\n      <li>75</li>\n      <li>100</li>\n    </ol>\n    <p class=\"widget-note\">28 to go, 8 days left</p>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-goal-way\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">New customers</h3>\n    <p class=\"widget-value\">72 <small>of 100</small></p>\n    <ol class=\"widget-way\" aria-label=\"Stops\">\n      <li>0</li>\n      <li>25</li>\n      <li>50</li>\n      <li>75</li>\n      <li>100</li>\n    </ol>\n    <p class=\"widget-note\">28 to go, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal-way\" data-surface=\"bar\" style=\"--ab-goal-share: 0.72\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">New customers</h3>\n    <p class=\"widget-value\">72 <small>of 100</small></p>\n    <ol class=\"widget-way\" aria-label=\"Stops\">\n      <li>0</li>\n      <li>25</li>\n      <li>50</li>\n      <li>75</li>\n      <li>100</li>\n    </ol>\n    <p class=\"widget-note\">28 to go, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Week",
+      "note": "A habit: which days of the week are done.",
+      "code": "<article class=\"card widget widget-m [[widget-goal-week]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Daily report</h3>\n    <p class=\"widget-value\">5 days <small>in a row</small></p>\n    <ol class=\"widget-week\">\n      <li data-done><span>Mon<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Tue<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Wed<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Thu<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Fri<span class=\"visually-hidden\">, done</span></span></li>\n      <li aria-current=\"date\"><span>Sat</span></li>\n      <li><span>Sun</span></li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>This month</span><b>19 of 24 days</b></li>\n      <li><span>Longest</span><b>23 days in a row</b></li>\n      <li><span>Next report</span><b>Today, 18:00</b></li>\n    </ul>\n  </div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-goal-week\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Daily report</h3>\n    <p class=\"widget-value\">5 days <small>in a row</small></p>\n    <ol class=\"widget-week\">\n      <li data-done><span>Mon<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Tue<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Wed<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Thu<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Fri<span class=\"visually-hidden\">, done</span></span></li>\n      <li aria-current=\"date\"><span>Sat</span></li>\n      <li><span>Sun</span></li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>This month</span><b>19 of 24 days</b></li>\n      <li><span>Longest</span><b>23 days in a row</b></li>\n      <li><span>Next report</span><b>Today, 18:00</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal-week\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Daily report</h3>\n    <p class=\"widget-value\">5 days <small>in a row</small></p>\n    <ol class=\"widget-week\">\n      <li data-done><span>Mon<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Tue<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Wed<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Thu<span class=\"visually-hidden\">, done</span></span></li>\n      <li data-done><span>Fri<span class=\"visually-hidden\">, done</span></span></li>\n      <li aria-current=\"date\"><span>Sat</span></li>\n      <li><span>Sun</span></li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>This month</span><b>19 of 24 days</b></li>\n      <li><span>Longest</span><b>23 days in a row</b></li>\n      <li><span>Next report</span><b>Today, 18:00</b></li>\n    </ul>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-goal-ring",
+          "How big the ring is. Without it, the ring fills the widget"
+        ]
+      ]
+    },
+    {
+      "title": "Customize a design",
+      "settings": [
+        [
+          "--ab-goal-share",
+          "Climb: How far. Water: How far. Way: How far"
+        ],
+        [
+          "--ab-goal-color",
+          "Climb: Color of the steps. Water: Color of the water. Way: Color of the way. Week: Color of the days"
+        ],
+        [
+          "--ab-goal-ink",
+          "Way: Color of the ticks. Week: Color of the ticks"
+        ],
+        [
+          "data-done",
+          "Week: Done"
+        ],
+        [
+          "aria-current",
+          "Week: It is today"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

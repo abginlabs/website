@@ -8,8 +8,8 @@ category: "Components"
 group: "Form controls"
 order: 30
 sourcePath: "docs/components/file-input.md"
-sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
-frameworkVersion: "0.5.0"
+sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
+frameworkVersion: "0.5.1"
 releaseStatus: "stable"
 componentId: "file-input"
 optional: true

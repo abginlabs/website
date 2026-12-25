@@ -1,0 +1,1020 @@
+{
+  "pages": {
+    "accessibility": {
+      "since": "0.4.0",
+      "hash": "cbe4b7c4d723aec5"
+    },
+    "accordion": {
+      "since": "0.4.0",
+      "hash": "fbc1bbe6d33562e3"
+    },
+    "alert": {
+      "since": "0.4.0",
+      "hash": "3f7ca75a1c6359be"
+    },
+    "appbar": {
+      "since": "0.4.0",
+      "hash": "b5f2e92d0c0bb976"
+    },
+    "avatar": {
+      "since": "0.4.0",
+      "hash": "0d279d03ba04c149"
+    },
+    "background": {
+      "since": "0.4.0",
+      "hash": "45951dddd1f99e4f"
+    },
+    "badge": {
+      "since": "0.4.0",
+      "hash": "10ec13bac1080050"
+    },
+    "benchmarks": {
+      "since": "0.4.0",
+      "hash": "00b2497078febe4f"
+    },
+    "breadcrumbs": {
+      "since": "0.4.0",
+      "hash": "589cfa4c635d419d"
+    },
+    "button": {
+      "since": "0.4.0",
+      "hash": "721da98093a7609e"
+    },
+    "calendar": {
+      "since": "0.4.0",
+      "hash": "e9a22a7c79a00a56"
+    },
+    "card": {
+      "since": "0.4.0",
+      "hash": "f09cab8db1f2f950"
+    },
+    "carousel": {
+      "since": "0.4.0",
+      "hash": "20a198d200c99ec5"
+    },
+    "chart": {
+      "since": "0.5.1",
+      "hash": "2e715740b382c9cf"
+    },
+    "chat": {
+      "since": "0.4.0",
+      "hash": "819ccdb2619cc4f0"
+    },
+    "checkbox": {
+      "since": "0.4.0",
+      "hash": "f7ed2620ac908606"
+    },
+    "chip": {
+      "since": "0.4.0",
+      "hash": "bf22bd5e6b6c582e"
+    },
+    "code": {
+      "since": "0.4.0",
+      "hash": "1edab49d465dbc13"
+    },
+    "code-entry": {
+      "since": "0.4.0",
+      "hash": "06f501bcb0a3cc0c"
+    },
+    "color-field": {
+      "since": "0.4.0",
+      "hash": "96890bb606bed521"
+    },
+    "color-well": {
+      "since": "0.4.0",
+      "hash": "84a1e4c09f7a20b6"
+    },
+    "colors": {
+      "since": "0.4.0",
+      "hash": "b8811ce6c4635308"
+    },
+    "combobox": {
+      "since": "0.4.0",
+      "hash": "ec002e12872251a2"
+    },
+    "command": {
+      "since": "0.4.0",
+      "hash": "5a2bcaacba36eae8"
+    },
+    "context-menu": {
+      "since": "0.4.0",
+      "hash": "7f4720bea312ddf4"
+    },
+    "contribute": {
+      "since": "0.4.0",
+      "hash": "97a6d2d37d510bf9"
+    },
+    "countdown": {
+      "since": "0.4.0",
+      "hash": "2721085d159dc96a"
+    },
+    "cutout": {
+      "since": "0.4.0",
+      "hash": "31011eea92c14c0d"
+    },
+    "data-table": {
+      "since": "0.4.0",
+      "hash": "af924902f9ea197d"
+    },
+    "date-field": {
+      "since": "0.4.0",
+      "hash": "14cc002115e22633"
+    },
+    "display-text": {
+      "since": "0.4.0",
+      "hash": "13e121277978a206"
+    },
+    "divider": {
+      "since": "0.4.0",
+      "hash": "15fefe47d92b7c2b"
+    },
+    "drawer": {
+      "since": "0.4.0",
+      "hash": "ef4d42762c2e710c"
+    },
+    "dropdown": {
+      "since": "0.4.0",
+      "hash": "bb1a7331b536cb10"
+    },
+    "empty-state": {
+      "since": "0.4.0",
+      "hash": "190d5399b249f2a2"
+    },
+    "fab": {
+      "since": "0.4.0",
+      "hash": "c13b33dffe78d4c6"
+    },
+    "field": {
+      "since": "0.4.0",
+      "hash": "54b48957087bb051"
+    },
+    "file-input": {
+      "since": "0.4.0",
+      "hash": "ccfb827dcd05d0e5"
+    },
+    "footer": {
+      "since": "0.4.0",
+      "hash": "5f51ee70018eafca"
+    },
+    "grouping": {
+      "since": "0.4.0",
+      "hash": "0e7fb66af0a2feea"
+    },
+    "hero": {
+      "since": "0.4.0",
+      "hash": "ae666e0f974bebd6"
+    },
+    "how-its-built": {
+      "since": "0.4.0",
+      "hash": "6a90a0b5b8ba7bfe"
+    },
+    "icon": {
+      "since": "0.4.0",
+      "hash": "bd7700cdd338f3ce"
+    },
+    "icons": {
+      "since": "0.4.0",
+      "hash": "1854e34da2636015"
+    },
+    "indicator": {
+      "since": "0.4.0",
+      "hash": "f412fa80b82f8130"
+    },
+    "input": {
+      "since": "0.4.0",
+      "hash": "eb8cfdbbe27aad14"
+    },
+    "input-group": {
+      "since": "0.4.0",
+      "hash": "a622b88b0996e46f"
+    },
+    "input-kinds": {
+      "since": "0.4.0",
+      "hash": "c3b381bacf7f177c"
+    },
+    "installation": {
+      "since": "0.4.0",
+      "hash": "7d5b63e23a6e9552"
+    },
+    "join": {
+      "since": "0.4.0",
+      "hash": "a3da9e3b835bad34"
+    },
+    "kbd": {
+      "since": "0.4.0",
+      "hash": "ace238b5b88c3625"
+    },
+    "knob": {
+      "since": "0.4.0",
+      "hash": "9cc2caa5eeafe47a"
+    },
+    "link": {
+      "since": "0.4.0",
+      "hash": "53af5c9c523bd3dd"
+    },
+    "list": {
+      "since": "0.4.0",
+      "hash": "032a494dc867a2bc"
+    },
+    "look-switch": {
+      "since": "0.4.0",
+      "hash": "c66a653057654762"
+    },
+    "menu": {
+      "since": "0.4.0",
+      "hash": "eaea433ab1f4e5ee"
+    },
+    "meter": {
+      "since": "0.4.0",
+      "hash": "342ed6368b0e01c3"
+    },
+    "modal": {
+      "since": "0.4.0",
+      "hash": "6362972fed38f9f1"
+    },
+    "motion": {
+      "since": "0.4.0",
+      "hash": "9b7f66065d4a5b66"
+    },
+    "move": {
+      "since": "0.5.1",
+      "hash": "b49bedd108cadc0e"
+    },
+    "move-areas": {
+      "since": "0.5.0",
+      "hash": "2a12f5344e22ff63"
+    },
+    "move-drop": {
+      "since": "0.5.0",
+      "hash": "13714bcbcce7334b"
+    },
+    "move-menu": {
+      "since": "0.5.0",
+      "hash": "79c9adc7eacea8c4"
+    },
+    "move-resize": {
+      "since": "0.5.0",
+      "hash": "9f7bd390c63bfc13"
+    },
+    "move-save": {
+      "since": "0.5.0",
+      "hash": "ce6ff5972e061b21"
+    },
+    "move-windows": {
+      "since": "0.5.0",
+      "hash": "979d6245797fef0c"
+    },
+    "navbar": {
+      "since": "0.4.0",
+      "hash": "67bc8923cb753d8a"
+    },
+    "navbar-mega": {
+      "since": "0.4.0",
+      "hash": "1584b393e30ae557"
+    },
+    "page-control": {
+      "since": "0.4.0",
+      "hash": "81d61efd02718165"
+    },
+    "pagination": {
+      "since": "0.4.0",
+      "hash": "4acf02ab2f18580b"
+    },
+    "picker": {
+      "since": "0.4.0",
+      "hash": "46b18d0825d99bf2"
+    },
+    "popover": {
+      "since": "0.4.0",
+      "hash": "b8df90034ef7fa8e"
+    },
+    "progress": {
+      "since": "0.4.0",
+      "hash": "9637f8f7526f63c1"
+    },
+    "prose": {
+      "since": "0.4.0",
+      "hash": "7a13fca4be33cf6b"
+    },
+    "radio": {
+      "since": "0.4.0",
+      "hash": "5abc28f16d560ca4"
+    },
+    "range": {
+      "since": "0.4.0",
+      "hash": "662b69844d51a666"
+    },
+    "rating": {
+      "since": "0.4.0",
+      "hash": "02730e543f0cf461"
+    },
+    "refresh": {
+      "since": "0.4.0",
+      "hash": "7862007846cbccf1"
+    },
+    "renderer": {
+      "since": "0.4.0",
+      "hash": "329b6cb5982229f5"
+    },
+    "right-to-left": {
+      "since": "0.4.0",
+      "hash": "0456dd6d8ecd90c5"
+    },
+    "screen": {
+      "since": "0.4.0",
+      "hash": "5aa796449a76a9d8"
+    },
+    "search": {
+      "since": "0.4.0",
+      "hash": "38bcfeff50f7a1b2"
+    },
+    "segmented": {
+      "since": "0.4.0",
+      "hash": "29f9119914c5c7ea"
+    },
+    "select": {
+      "since": "0.4.0",
+      "hash": "e4c394ae7a6aa583"
+    },
+    "shape": {
+      "since": "0.4.0",
+      "hash": "b4ffbdca89e8c454"
+    },
+    "sheet": {
+      "since": "0.4.0",
+      "hash": "3c2a6d3c83b2829c"
+    },
+    "shell": {
+      "since": "0.4.0",
+      "hash": "3a3f7aef514e24b2"
+    },
+    "sidebar": {
+      "since": "0.4.0",
+      "hash": "15e27df3e06d3a5f"
+    },
+    "skeleton": {
+      "since": "0.4.0",
+      "hash": "2fb32bdde6bec87e"
+    },
+    "spinner": {
+      "since": "0.4.0",
+      "hash": "a803ee46207601ba"
+    },
+    "stack": {
+      "since": "0.4.0",
+      "hash": "83bf9cbe9b0793dd"
+    },
+    "start": {
+      "since": "0.4.0",
+      "hash": "9828db072e7395a0"
+    },
+    "stat": {
+      "since": "0.4.0",
+      "hash": "13202832d03dca41"
+    },
+    "status": {
+      "since": "0.4.0",
+      "hash": "d6ffef9c807c4aee"
+    },
+    "stepper": {
+      "since": "0.4.0",
+      "hash": "a078fae6050eeace"
+    },
+    "steps": {
+      "since": "0.4.0",
+      "hash": "de1dbf2f35504ffc"
+    },
+    "styles": {
+      "since": "0.4.0",
+      "hash": "2862fa26d4b845ef"
+    },
+    "swap": {
+      "since": "0.4.0",
+      "hash": "fdefe407d217e5dd"
+    },
+    "swipe": {
+      "since": "0.4.0",
+      "hash": "926a03349811ea41"
+    },
+    "tabbar": {
+      "since": "0.4.0",
+      "hash": "bbd6505d2a4ac2af"
+    },
+    "table": {
+      "since": "0.4.0",
+      "hash": "1ee6e14d72a48abd"
+    },
+    "tabs": {
+      "since": "0.4.0",
+      "hash": "ec4bf215a89c610b"
+    },
+    "tailwind": {
+      "since": "0.4.0",
+      "hash": "9627fa32e8eb5750"
+    },
+    "testing": {
+      "since": "0.4.0",
+      "hash": "dc063715c68c012d"
+    },
+    "text": {
+      "since": "0.4.0",
+      "hash": "bddfe68b0a13800e"
+    },
+    "textarea": {
+      "since": "0.4.0",
+      "hash": "95eea8001fb5eae6"
+    },
+    "themes": {
+      "since": "0.4.0",
+      "hash": "91597e24b5a2059c"
+    },
+    "tile": {
+      "since": "0.4.0",
+      "hash": "63b2e30d4bba95d2"
+    },
+    "timeline": {
+      "since": "0.4.0",
+      "hash": "8370e0dc533cd0de"
+    },
+    "toast": {
+      "since": "0.4.0",
+      "hash": "01ff16afc45a4eb0"
+    },
+    "toggle": {
+      "since": "0.4.0",
+      "hash": "c74302143160d093"
+    },
+    "toolbar": {
+      "since": "0.4.0",
+      "hash": "16f46cb6599c7e18"
+    },
+    "tooltip": {
+      "since": "0.4.0",
+      "hash": "793f079ffb0a2baf"
+    },
+    "tree": {
+      "since": "0.4.0",
+      "hash": "f9d05528d6565a9b"
+    },
+    "use-with-ai": {
+      "since": "0.4.0",
+      "hash": "979880076acf0e50"
+    },
+    "widget-activity": {
+      "since": "0.5.0",
+      "hash": "ac836eb2afbf1dec"
+    },
+    "widget-agenda": {
+      "since": "0.5.0",
+      "hash": "2393564b0ca92bed"
+    },
+    "widget-alert": {
+      "since": "0.5.0",
+      "hash": "81be7ab43d46fbe9"
+    },
+    "widget-analog-clock": {
+      "since": "0.5.0",
+      "hash": "8667f9371d7ecd19"
+    },
+    "widget-bars": {
+      "since": "0.5.1",
+      "hash": "bed6f35b41da8484"
+    },
+    "widget-breakdown": {
+      "since": "0.5.1",
+      "hash": "684959cfeadfdf7b"
+    },
+    "widget-checklist": {
+      "since": "0.5.0",
+      "hash": "016859e038bd5694"
+    },
+    "widget-countdown": {
+      "since": "0.5.0",
+      "hash": "903a25ff1953dd5a"
+    },
+    "widget-digital-clock": {
+      "since": "0.5.0",
+      "hash": "7fda6d202317dba8"
+    },
+    "widget-funnel": {
+      "since": "0.5.1",
+      "hash": "b20bb89528baf990"
+    },
+    "widget-gauge": {
+      "since": "0.5.1",
+      "hash": "dc9e777cb623ae84"
+    },
+    "widget-goal": {
+      "since": "0.5.1",
+      "hash": "9c1bc60964d63c7e"
+    },
+    "widget-heat-map": {
+      "since": "0.5.1",
+      "hash": "a66f57e4fc558659"
+    },
+    "widget-inbox": {
+      "since": "0.5.0",
+      "hash": "5896ea4e1c99e07a"
+    },
+    "widget-levels": {
+      "since": "0.5.1",
+      "hash": "7a23bbc5a8bc26d5"
+    },
+    "widget-list": {
+      "since": "0.5.0",
+      "hash": "7dd50392ee2e0388"
+    },
+    "widget-memo": {
+      "since": "0.5.0",
+      "hash": "d685a2a1950dd6f0"
+    },
+    "widget-month": {
+      "since": "0.5.0",
+      "hash": "1b04426d03a180a0"
+    },
+    "widget-number": {
+      "since": "0.5.1",
+      "hash": "b9c48c6b3fd02709"
+    },
+    "widget-people": {
+      "since": "0.5.0",
+      "hash": "385c0bd4bdfe61d4"
+    },
+    "widget-photo": {
+      "since": "0.5.0",
+      "hash": "ea18c2c9350bc8a2"
+    },
+    "widget-player": {
+      "since": "0.5.0",
+      "hash": "8a02436b815cbfb9"
+    },
+    "widget-quick-actions": {
+      "since": "0.5.0",
+      "hash": "fbc6cc6f904578fa"
+    },
+    "widget-ranking": {
+      "since": "0.5.1",
+      "hash": "a7f7d839e659b176"
+    },
+    "widget-rings": {
+      "since": "0.5.1",
+      "hash": "597850621b26f08d"
+    },
+    "widget-service-status": {
+      "since": "0.5.0",
+      "hash": "f756b82d003912ee"
+    },
+    "widget-story": {
+      "since": "0.5.0",
+      "hash": "770c02df33c474cf"
+    },
+    "widget-sun-moon": {
+      "since": "0.5.0",
+      "hash": "82e34b11eb70c171"
+    },
+    "widget-switches": {
+      "since": "0.5.0",
+      "hash": "9e1722fbe26b3479"
+    },
+    "widget-tracker": {
+      "since": "0.5.0",
+      "hash": "7428eee10366ae81"
+    },
+    "widget-trend": {
+      "since": "0.5.1",
+      "hash": "a1b78d717980b089"
+    },
+    "widget-weather": {
+      "since": "0.5.0",
+      "hash": "c438ed4fae29a42d"
+    },
+    "widget-world-clocks": {
+      "since": "0.5.0",
+      "hash": "936bda1db00a75ee"
+    },
+    "widgets": {
+      "since": "0.5.0",
+      "hash": "af53d4166a247a11"
+    },
+    "write-a-style": {
+      "since": "0.4.0",
+      "hash": "e84fd09327f3782f"
+    }
+  },
+  "map": {
+    "sections": [
+      {
+        "title": "Get started",
+        "part": "guides",
+        "open": true,
+        "places": [
+          [
+            "overview",
+            "Introduction"
+          ],
+          [
+            "installation",
+            "Installation"
+          ],
+          [
+            "styles",
+            "Styles and themes"
+          ],
+          [
+            "themes",
+            "Customize"
+          ],
+          "right-to-left",
+          "accessibility",
+          "contribute"
+        ]
+      },
+      {
+        "title": "Foundations",
+        "part": "guides",
+        "places": [
+          [
+            "text",
+            "Typography"
+          ],
+          [
+            "prose",
+            "Article text"
+          ],
+          "colors",
+          [
+            "grouping",
+            "Spacing"
+          ],
+          "shape",
+          "motion",
+          [
+            "icons",
+            "Icons"
+          ],
+          [
+            "background",
+            "Backgrounds"
+          ],
+          [
+            "renderer",
+            "Glass engine"
+          ]
+        ]
+      },
+      {
+        "title": "Actions",
+        "part": "components",
+        "places": [
+          "button",
+          "join",
+          "chip",
+          [
+            "fab",
+            "FAB"
+          ],
+          "link",
+          "segmented",
+          "swap",
+          "tile"
+        ]
+      },
+      {
+        "title": "Text fields",
+        "part": "components",
+        "places": [
+          "input-kinds",
+          "input",
+          "code-entry",
+          "date-field",
+          "field",
+          "file-input",
+          "input-group",
+          "search",
+          "stepper",
+          "textarea"
+        ]
+      },
+      {
+        "title": "Choices and pickers",
+        "part": "components",
+        "places": [
+          "calendar",
+          "checkbox",
+          "color-field",
+          "color-well",
+          "combobox",
+          "knob",
+          "picker",
+          "radio",
+          "range",
+          "rating",
+          "select",
+          "toggle"
+        ]
+      },
+      {
+        "title": "Layout",
+        "part": "components",
+        "places": [
+          "accordion",
+          "shell",
+          "card",
+          "carousel",
+          "divider",
+          "footer",
+          "hero",
+          "screen",
+          "stack"
+        ]
+      },
+      {
+        "title": "Data display",
+        "part": "components",
+        "places": [
+          "avatar",
+          "badge",
+          "chart",
+          "chat",
+          "code",
+          "countdown",
+          "cutout",
+          "data-table",
+          "display-text",
+          "icon",
+          "kbd",
+          "list",
+          "stat",
+          "swipe",
+          "table",
+          "timeline",
+          "tree"
+        ]
+      },
+      {
+        "title": "Navigation",
+        "part": "components",
+        "places": [
+          "appbar",
+          "breadcrumbs",
+          "look-switch",
+          "navbar-mega",
+          "menu",
+          "navbar",
+          "page-control",
+          "pagination",
+          "sidebar",
+          "steps",
+          "tabbar",
+          "tabs",
+          "toolbar"
+        ]
+      },
+      {
+        "title": "Feedback",
+        "part": "components",
+        "places": [
+          "alert",
+          "empty-state",
+          "indicator",
+          "meter",
+          "progress",
+          "refresh",
+          "skeleton",
+          "spinner",
+          "status",
+          "toast"
+        ]
+      },
+      {
+        "title": "Overlays",
+        "part": "components",
+        "places": [
+          "command",
+          "context-menu",
+          "drawer",
+          "dropdown",
+          "modal",
+          "popover",
+          "sheet",
+          "tooltip"
+        ]
+      },
+      {
+        "title": "Widgets",
+        "part": "components",
+        "places": [
+          [
+            "widgets",
+            "Overview"
+          ],
+          [
+            "widget-number",
+            "Number"
+          ],
+          [
+            "widget-goal",
+            "Goal"
+          ],
+          [
+            "widget-list",
+            "List"
+          ],
+          [
+            "widget-agenda",
+            "Agenda"
+          ],
+          [
+            "widget-service-status",
+            "Service status"
+          ],
+          [
+            "widget-weather",
+            "Weather"
+          ],
+          [
+            "widget-trend",
+            "Trend"
+          ],
+          [
+            "widget-bars",
+            "Bars"
+          ],
+          [
+            "widget-breakdown",
+            "Breakdown"
+          ],
+          [
+            "widget-heat-map",
+            "Heat map"
+          ],
+          [
+            "widget-funnel",
+            "Funnel"
+          ],
+          [
+            "widget-ranking",
+            "Ranking"
+          ],
+          [
+            "widget-gauge",
+            "Gauge"
+          ],
+          [
+            "widget-rings",
+            "Rings"
+          ],
+          [
+            "widget-checklist",
+            "Checklist"
+          ],
+          [
+            "widget-activity",
+            "Activity"
+          ],
+          [
+            "widget-inbox",
+            "Inbox"
+          ],
+          [
+            "widget-alert",
+            "Alert"
+          ],
+          [
+            "widget-tracker",
+            "Tracker"
+          ],
+          [
+            "widget-levels",
+            "Levels"
+          ],
+          [
+            "widget-month",
+            "Month"
+          ],
+          [
+            "widget-analog-clock",
+            "Analog clock"
+          ],
+          [
+            "widget-digital-clock",
+            "Digital clock"
+          ],
+          [
+            "widget-world-clocks",
+            "World clocks"
+          ],
+          [
+            "widget-countdown",
+            "Countdown"
+          ],
+          [
+            "widget-player",
+            "Player"
+          ],
+          [
+            "widget-photo",
+            "Photo"
+          ],
+          [
+            "widget-story",
+            "Story"
+          ],
+          [
+            "widget-memo",
+            "Memo"
+          ],
+          [
+            "widget-sun-moon",
+            "Sun and moon"
+          ],
+          [
+            "widget-quick-actions",
+            "Quick actions"
+          ],
+          [
+            "widget-switches",
+            "Switches"
+          ],
+          [
+            "widget-people",
+            "People"
+          ]
+        ]
+      },
+      {
+        "title": "Move",
+        "part": "more",
+        "places": [
+          [
+            "move",
+            "Overview"
+          ],
+          "move-areas",
+          "move-resize",
+          [
+            "move-menu",
+            "Menus"
+          ],
+          [
+            "move-drop",
+            "Folders and areas"
+          ],
+          "move-save",
+          "move-windows"
+        ]
+      },
+      {
+        "title": "Advanced",
+        "part": "more",
+        "places": [
+          "how-its-built",
+          "testing",
+          "benchmarks",
+          [
+            "write-a-style",
+            "Write a style"
+          ],
+          [
+            "tailwind",
+            "Tailwind"
+          ],
+          "use-with-ai"
+        ]
+      },
+      {
+        "title": "Reference",
+        "part": "more",
+        "places": [
+          [
+            "api",
+            "API"
+          ],
+          [
+            "css",
+            "@abgin/css"
+          ],
+          [
+            "configuration",
+            "@abgin/core"
+          ],
+          [
+            "behaviors",
+            "@abgin/ui"
+          ],
+          [
+            "standalone",
+            "@abgin/abgin"
+          ]
+        ]
+      }
+    ],
+    "partOf": {
+      "button-extra": "button",
+      "fab-openings": "fab",
+      "spinner-kinds": "spinner",
+      "status-motion": "status",
+      "switching": "styles"
+    }
+  }
+}

@@ -1,0 +1,1259 @@
+{
+  "frameworkVersion": "0.4.1",
+  "frameworkRef": "https://github.com/abginlabs/abgin.git#177b916381e245169c10cfa0721effcf646af819",
+  "commitSha": "177b916381e245169c10cfa0721effcf646af819",
+  "sourceRepository": "https://github.com/abginlabs/abgin.git",
+  "sourceRepositoryId": 1480513076,
+  "sourceTree": "5c42dcd7bce0e08f8ea869d4162e590a7e9d0b4f",
+  "documentationRevision": "177b916381e245169c10cfa0721effcf646af819",
+  "documentationSourceTree": "5c42dcd7bce0e08f8ea869d4162e590a7e9d0b4f",
+  "documentationSourceObjects": {
+    "CHANGELOG.md": {
+      "gitObject": "3aacdd770294a067d21b27273e2ff9adcb52b9e4",
+      "kind": "blob"
+    },
+    "docs/BACKGROUND.md": {
+      "gitObject": "1725839a3ef2b52647105e42827bb5a58760a4d9",
+      "kind": "blob"
+    },
+    "docs/DESIGN_LANGUAGES.md": {
+      "gitObject": "881044e1efca3003d3e01fee58eb5ab47a96cf43",
+      "kind": "blob"
+    },
+    "docs/GROUPING.md": {
+      "gitObject": "b8beea6eead0c64d64520e52dd44f53f61b4abea",
+      "kind": "blob"
+    },
+    "docs/INSTALLATION.md": {
+      "gitObject": "ccc99ea89d80dff4023ee5d85bd44686bf1de49b",
+      "kind": "blob"
+    },
+    "docs/PROSE.md": {
+      "gitObject": "0a38617e40b4599c0bda29b50b2d31a0d02f70eb",
+      "kind": "blob"
+    },
+    "docs/STYLES.md": {
+      "gitObject": "7cc6b80cff4ca9826b6befb28d6878f2bf34e52e",
+      "kind": "blob"
+    },
+    "docs/THEMES.md": {
+      "gitObject": "f8adb04dfef65bd414f63a58b0cce39890594a54",
+      "kind": "blob"
+    },
+    "docs/TYPE.md": {
+      "gitObject": "53c872b964c1d42318e8f4f9edd89e8307409d31",
+      "kind": "blob"
+    },
+    "docs/WRITING_A_STYLE.md": {
+      "gitObject": "a25e49671c868bb58e40cfd695b4f2176920b08d",
+      "kind": "blob"
+    },
+    "docs/components/": {
+      "gitObject": "0cacaae87bc85097056125ab4c780d985f1dc16d",
+      "kind": "tree"
+    },
+    "docs/components/README.md": {
+      "gitObject": "c4191ed5f085ec3815efadd3d07847cbb86862f0",
+      "kind": "blob"
+    },
+    "docs/components/accordion.md": {
+      "gitObject": "eb29d6b172b116991e02b46f8240e029d05dca6b",
+      "kind": "blob"
+    },
+    "docs/components/alert.md": {
+      "gitObject": "8cfb50605dd4c3cb2b46dd4d36d050c4c075f168",
+      "kind": "blob"
+    },
+    "docs/components/appbar.md": {
+      "gitObject": "f7e406aafd92b5cabe13287da6df44b7b6beb74d",
+      "kind": "blob"
+    },
+    "docs/components/avatar.md": {
+      "gitObject": "b2285aee4fcb562f80cf6e86ce0200323d4c3108",
+      "kind": "blob"
+    },
+    "docs/components/badge.md": {
+      "gitObject": "f3acdd96ab574e5989dfe5662d6dab769f82ffe5",
+      "kind": "blob"
+    },
+    "docs/components/breadcrumbs.md": {
+      "gitObject": "c61e8839bfcbfc170f198211aad62995bcd0e74d",
+      "kind": "blob"
+    },
+    "docs/components/button-extra.md": {
+      "gitObject": "b85d21c78e8dcd89affd68a7f622994e42e99eb6",
+      "kind": "blob"
+    },
+    "docs/components/button.md": {
+      "gitObject": "4a68562843e6b58cb89161b5af514a82a259d234",
+      "kind": "blob"
+    },
+    "docs/components/calendar.md": {
+      "gitObject": "fe88e11cb76ce66c5552c2e11f2b2bf97a80cc01",
+      "kind": "blob"
+    },
+    "docs/components/card.md": {
+      "gitObject": "aafabd3d8dd4fae64cfce1133f1983f654f35d47",
+      "kind": "blob"
+    },
+    "docs/components/carousel.md": {
+      "gitObject": "d0c8b27b351c3146caafbaf5a07e650ceb35faf4",
+      "kind": "blob"
+    },
+    "docs/components/chat.md": {
+      "gitObject": "a68cf868169ca3b2d4f97ad0ea49195e43144573",
+      "kind": "blob"
+    },
+    "docs/components/checkbox.md": {
+      "gitObject": "a4df9d8bae1a946190a70e231d52e8d792fa992c",
+      "kind": "blob"
+    },
+    "docs/components/chip.md": {
+      "gitObject": "dad2c69327214009b1698c5bd5ff754fa652024f",
+      "kind": "blob"
+    },
+    "docs/components/code-entry.md": {
+      "gitObject": "5f437c105a27fe1000bc9a135d6f5c8a3cd671be",
+      "kind": "blob"
+    },
+    "docs/components/code.md": {
+      "gitObject": "238ea1c8101c639f4daeeecbd32d88ded1cf305d",
+      "kind": "blob"
+    },
+    "docs/components/color-field.md": {
+      "gitObject": "3bc51edc866acbc0a8e9144963e5a05a0736afb3",
+      "kind": "blob"
+    },
+    "docs/components/color-well.md": {
+      "gitObject": "d48bb2b3d1327dd4163b4df365faf15de1ac3cad",
+      "kind": "blob"
+    },
+    "docs/components/combobox.md": {
+      "gitObject": "5128111b2493938d504be4d66ec605b6c79e9330",
+      "kind": "blob"
+    },
+    "docs/components/command.md": {
+      "gitObject": "60e0adaf932e965c034dd7978819b5e24d8e3dab",
+      "kind": "blob"
+    },
+    "docs/components/context-menu.md": {
+      "gitObject": "cc67fa59aeeb4c8c3757527b2bdb83c9e32ffd91",
+      "kind": "blob"
+    },
+    "docs/components/countdown.md": {
+      "gitObject": "45720b9291d511c55ce613c6aa3a4469d701ded4",
+      "kind": "blob"
+    },
+    "docs/components/cutout.md": {
+      "gitObject": "f2a181f40cf06758b86b53968b664930c5e4fc4f",
+      "kind": "blob"
+    },
+    "docs/components/data-table.md": {
+      "gitObject": "2b0131ca4b8e0030378e56f5c2bbef28bf2e1ff5",
+      "kind": "blob"
+    },
+    "docs/components/date-field.md": {
+      "gitObject": "1ff50c2dee5579a18d2ab2d287a4622b9a8de196",
+      "kind": "blob"
+    },
+    "docs/components/display-text.md": {
+      "gitObject": "a117f7f797d6808c404c8016be8a87b8652da3a6",
+      "kind": "blob"
+    },
+    "docs/components/divider.md": {
+      "gitObject": "9d114ce70d603ef47aabcbe753c0acfdd9838da1",
+      "kind": "blob"
+    },
+    "docs/components/drawer.md": {
+      "gitObject": "1146bc6979cd955fd8e4acdec327903534e17af8",
+      "kind": "blob"
+    },
+    "docs/components/dropdown.md": {
+      "gitObject": "0d7d611db2acc46fc00d80ace568b5be70984770",
+      "kind": "blob"
+    },
+    "docs/components/empty-state.md": {
+      "gitObject": "ea3fd6e3dbd0a6f90a163664652ea66aca19c08e",
+      "kind": "blob"
+    },
+    "docs/components/fab-openings.md": {
+      "gitObject": "9915a13c0998577e81fea4cb4a049e860cba19ea",
+      "kind": "blob"
+    },
+    "docs/components/fab.md": {
+      "gitObject": "3e7e2f4cfdb707bdc80032c2e0afc65fcde19feb",
+      "kind": "blob"
+    },
+    "docs/components/field.md": {
+      "gitObject": "c0d89e303c700d4426a5a17b513835219bde58fa",
+      "kind": "blob"
+    },
+    "docs/components/file-input.md": {
+      "gitObject": "868d688e75539f2335de5b8455089035dae0c4f2",
+      "kind": "blob"
+    },
+    "docs/components/footer.md": {
+      "gitObject": "aac2105a57e85f32bd4b0536df04dbc1e920e454",
+      "kind": "blob"
+    },
+    "docs/components/hero.md": {
+      "gitObject": "79edbd73d2ea03689d273a0a9eb332f33223cd7f",
+      "kind": "blob"
+    },
+    "docs/components/icon.md": {
+      "gitObject": "9719fa0ef5a37cd0daa5f349b82c276a4cee8c04",
+      "kind": "blob"
+    },
+    "docs/components/indicator.md": {
+      "gitObject": "be1aa58e958ff97c5d07de1e312bab055c0e4e74",
+      "kind": "blob"
+    },
+    "docs/components/input-group.md": {
+      "gitObject": "e736267b861b1d698221530b11e94d99c94141b9",
+      "kind": "blob"
+    },
+    "docs/components/input.md": {
+      "gitObject": "3cae345c47e1bead1d7fadfd610b4db8aa4c8255",
+      "kind": "blob"
+    },
+    "docs/components/join.md": {
+      "gitObject": "576823df14e3ad0ab21f3c2b87db146acba11c19",
+      "kind": "blob"
+    },
+    "docs/components/kbd.md": {
+      "gitObject": "db4e6f01019361144bd242e339b9fa3e0dc53203",
+      "kind": "blob"
+    },
+    "docs/components/knob.md": {
+      "gitObject": "f9e6ad885b72968a684076a84540f3d770d7538b",
+      "kind": "blob"
+    },
+    "docs/components/link.md": {
+      "gitObject": "1e53f60bc46d37d8e7ab4c997b9145d441824599",
+      "kind": "blob"
+    },
+    "docs/components/list.md": {
+      "gitObject": "21b590b913f64ca81a5c9e3acaecf38b6c6ab91c",
+      "kind": "blob"
+    },
+    "docs/components/look-switch.md": {
+      "gitObject": "4db8aa933653549bcb7e6d6b76effea8f80b02c1",
+      "kind": "blob"
+    },
+    "docs/components/menu.md": {
+      "gitObject": "057c6ebd9b8fd367ef3959715d2bc9481b743172",
+      "kind": "blob"
+    },
+    "docs/components/meter.md": {
+      "gitObject": "7505537800ac76bf835b03013722dca50acb245b",
+      "kind": "blob"
+    },
+    "docs/components/modal.md": {
+      "gitObject": "314fee0232227fedaceae708c8554a00ac0600cf",
+      "kind": "blob"
+    },
+    "docs/components/navbar-mega.md": {
+      "gitObject": "916cdf248364e9d58af2fcafd7ffc2f61efecc1d",
+      "kind": "blob"
+    },
+    "docs/components/navbar.md": {
+      "gitObject": "5d416512b9fc04b6202d1954edcd88edd47c3a9b",
+      "kind": "blob"
+    },
+    "docs/components/page-control.md": {
+      "gitObject": "e7fc14ac73ae80f313e39771ebb3a53c3b8f0de8",
+      "kind": "blob"
+    },
+    "docs/components/pagination.md": {
+      "gitObject": "3f2df82af699bbb096497211b10e2ff45ad80190",
+      "kind": "blob"
+    },
+    "docs/components/picker.md": {
+      "gitObject": "566f51dde2c341d1805486894e5ecb4843b44788",
+      "kind": "blob"
+    },
+    "docs/components/popover.md": {
+      "gitObject": "a20b4d8badd5eb068e4f12eebce7e29cac45a843",
+      "kind": "blob"
+    },
+    "docs/components/progress.md": {
+      "gitObject": "aa39e2f3ff535729caf5f8f0f53ce4aeba3c24c3",
+      "kind": "blob"
+    },
+    "docs/components/radio.md": {
+      "gitObject": "a8b0162fe11a7ba067c4b959948ba0920f5a17a3",
+      "kind": "blob"
+    },
+    "docs/components/range.md": {
+      "gitObject": "d46690f5cbb0510246e2498e2b64664777075ac7",
+      "kind": "blob"
+    },
+    "docs/components/rating.md": {
+      "gitObject": "ba73c5d9a47b4057a1937b0be3cd1d17c5d36502",
+      "kind": "blob"
+    },
+    "docs/components/refresh.md": {
+      "gitObject": "9b3b1d8e91faef700c080a54cd969062cd433e09",
+      "kind": "blob"
+    },
+    "docs/components/screen.md": {
+      "gitObject": "9ec7b970554fd447999e1609e1492ae093735668",
+      "kind": "blob"
+    },
+    "docs/components/search.md": {
+      "gitObject": "c27ab329c115eafdfa6a2b9971dc7e90ffc6a016",
+      "kind": "blob"
+    },
+    "docs/components/segmented.md": {
+      "gitObject": "d831b31b7a7d4ddfa2589481b551115bee77923f",
+      "kind": "blob"
+    },
+    "docs/components/select.md": {
+      "gitObject": "82e0c8db4745e12c60f3b4c3a762e7b2d4f55e0e",
+      "kind": "blob"
+    },
+    "docs/components/sheet.md": {
+      "gitObject": "741b540a3ffb8f27090fc78312a1147ced340b38",
+      "kind": "blob"
+    },
+    "docs/components/shell.md": {
+      "gitObject": "becf1138f96f201573011470e15abfd35d1a7f99",
+      "kind": "blob"
+    },
+    "docs/components/sidebar.md": {
+      "gitObject": "fa82a65255f726090affcd5fbdcae9eadddeabeb",
+      "kind": "blob"
+    },
+    "docs/components/skeleton.md": {
+      "gitObject": "02d7d44259a25ed5e5c12e3e1bb29c72635471ba",
+      "kind": "blob"
+    },
+    "docs/components/spinner-kinds.md": {
+      "gitObject": "760cf3f4de968ddef5f30c34a28ae47d815696fd",
+      "kind": "blob"
+    },
+    "docs/components/spinner.md": {
+      "gitObject": "12add1af6b2d8dd19fe98eb2ca483b97f8cb37aa",
+      "kind": "blob"
+    },
+    "docs/components/stack.md": {
+      "gitObject": "c41570656b135cb8ba819c099a3dd99bcbc410b1",
+      "kind": "blob"
+    },
+    "docs/components/stat.md": {
+      "gitObject": "22c7c9798fcb5b0c26d2d829c6bf8a1743174afe",
+      "kind": "blob"
+    },
+    "docs/components/status-motion.md": {
+      "gitObject": "0d82857f36dbc787aa069ec9495062b177e1a296",
+      "kind": "blob"
+    },
+    "docs/components/status.md": {
+      "gitObject": "a46c705e22cb456cc97bdcd69fa66f4dc9316b47",
+      "kind": "blob"
+    },
+    "docs/components/stepper.md": {
+      "gitObject": "3d91f5fff1773c52108aa81736cad20e9c887d7f",
+      "kind": "blob"
+    },
+    "docs/components/steps.md": {
+      "gitObject": "f0a015ad0210247d22db264ca5889b5cd527ad68",
+      "kind": "blob"
+    },
+    "docs/components/swap.md": {
+      "gitObject": "53892e718df6a87ea6a8441ad737446ad61b0e32",
+      "kind": "blob"
+    },
+    "docs/components/swipe.md": {
+      "gitObject": "f6c2e30bc568439206d7d8abb58c1bf9f01419cb",
+      "kind": "blob"
+    },
+    "docs/components/tabbar.md": {
+      "gitObject": "c69616d649da32eddf9346385572a449bca1f3bc",
+      "kind": "blob"
+    },
+    "docs/components/table.md": {
+      "gitObject": "e2c1f191ae213f1e3301a03734f5dd893653072b",
+      "kind": "blob"
+    },
+    "docs/components/tabs.md": {
+      "gitObject": "3040d7e9a16f5b629ee5a03e4f97034786b65686",
+      "kind": "blob"
+    },
+    "docs/components/textarea.md": {
+      "gitObject": "57a702b964f58d9f500df3be4890822f6988c6f4",
+      "kind": "blob"
+    },
+    "docs/components/tile.md": {
+      "gitObject": "e1bb135e1f354251894d8464c9b9e36cb5291039",
+      "kind": "blob"
+    },
+    "docs/components/timeline.md": {
+      "gitObject": "3995240d44837fff3a10d2e5e702d7b0dbd13f03",
+      "kind": "blob"
+    },
+    "docs/components/toast.md": {
+      "gitObject": "5197e41c4cc319589c9c7a960d5804a28daa6a7b",
+      "kind": "blob"
+    },
+    "docs/components/toggle.md": {
+      "gitObject": "e2b090f901b6301c46ad8f788c5fde4a2b42d58c",
+      "kind": "blob"
+    },
+    "docs/components/toolbar.md": {
+      "gitObject": "d9d841db250c1d72f1bb894f0b229057d8d517fb",
+      "kind": "blob"
+    },
+    "docs/components/tooltip.md": {
+      "gitObject": "533e6b0c86ae689b64b5f904280e947d1089ccc5",
+      "kind": "blob"
+    },
+    "docs/components/tree.md": {
+      "gitObject": "9aa108b5c4931219fabb3ed348ebbde8cf1ae41a",
+      "kind": "blob"
+    },
+    "docs/public-api.json": {
+      "gitObject": "f0c42f150c0d3b798ccfe96dad06ef4b4c1633d7",
+      "kind": "blob"
+    },
+    "examples/documentation/": {
+      "gitObject": "53c8816b8f3d53850d2d97e486da4e7f07078984",
+      "kind": "tree"
+    },
+    "examples/documentation/README.md": {
+      "gitObject": "037802cde0c96c3cb7eec8d163074a69c53a5114",
+      "kind": "blob"
+    },
+    "examples/documentation/assets/": {
+      "gitObject": "189de362c7c2c55c4680af1e163c535af2c130f3",
+      "kind": "tree"
+    },
+    "examples/documentation/assets/optical-background.png": {
+      "gitObject": "42c5f7e0c2bd506853f0cb7b31a79a954a234c31",
+      "kind": "blob"
+    },
+    "examples/documentation/catalog.config.mjs": {
+      "gitObject": "85554f886428accaf535e1283c47b3b5ad96f89a",
+      "kind": "blob"
+    },
+    "examples/documentation/catalog.tsconfig.json": {
+      "gitObject": "16bcaafa42c0b026a9470ecdf59e64757b424cff",
+      "kind": "blob"
+    },
+    "examples/documentation/code.html": {
+      "gitObject": "46eab0b384ba21b83788b50b2f7d6948aac24050",
+      "kind": "blob"
+    },
+    "examples/documentation/dashboard.html": {
+      "gitObject": "41f71d7f4dc6dea72c11c9f81d7fcc388fc8eef3",
+      "kind": "blob"
+    },
+    "examples/documentation/data-entry.html": {
+      "gitObject": "7159b55e8af9aef0dec852ea56c5bc4cb020a986",
+      "kind": "blob"
+    },
+    "examples/documentation/examples.json": {
+      "gitObject": "f0c7048c5e30a9c59eb810aed3cccd3236b64d3c",
+      "kind": "blob"
+    },
+    "examples/documentation/feedback.html": {
+      "gitObject": "61e1b3edd107e3df2d48e1c50f9ea768a615307f",
+      "kind": "blob"
+    },
+    "examples/documentation/index.html": {
+      "gitObject": "a507455a8a7b409dd1d976dad9d07c4926387101",
+      "kind": "blob"
+    },
+    "examples/documentation/landing.html": {
+      "gitObject": "e84cb3ece8473d5ec9e9921242c449b43c16acfb",
+      "kind": "blob"
+    },
+    "examples/documentation/meetup.html": {
+      "gitObject": "06ec87fcf40476b4148287e90127f28f21491207",
+      "kind": "blob"
+    },
+    "examples/documentation/navigation-next.html": {
+      "gitObject": "afa085f10a3fd02568a16e71ae9425670b936726",
+      "kind": "blob"
+    },
+    "examples/documentation/navigation.html": {
+      "gitObject": "a62c206940bde49b2d4f6ca2384f780845a108c1",
+      "kind": "blob"
+    },
+    "examples/documentation/optical.html": {
+      "gitObject": "865e04b4ffd6a05933bbc06a8d4fb509ab5b1093",
+      "kind": "blob"
+    },
+    "examples/documentation/overlays.html": {
+      "gitObject": "14bf279b956b35261de88599966a13ffa0d7bf2c",
+      "kind": "blob"
+    },
+    "examples/documentation/package.json": {
+      "gitObject": "f808283821b5929dbaa09668c4f243f2a821cac8",
+      "kind": "blob"
+    },
+    "examples/documentation/page.html": {
+      "gitObject": "395672605f8ef5cd5d1251e0d7e1da51b1e159e7",
+      "kind": "blob"
+    },
+    "examples/documentation/playground-stage.html": {
+      "gitObject": "3d0f5bc40335116251899593bbe37fa9eb5e10f9",
+      "kind": "blob"
+    },
+    "examples/documentation/playground.html": {
+      "gitObject": "84f87e59ad08d0d05ca2a0717af11a9b64c1af67",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/": {
+      "gitObject": "cbcf39ffc2fced0b197889604ff408740bf91c0f",
+      "kind": "tree"
+    },
+    "examples/documentation/quick-start/enhanced.html": {
+      "gitObject": "28788734a417b3bbd67b2805f01daa78cc70e208",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/enhanced.js": {
+      "gitObject": "1c05a9c8b23d68ddde7f73397eaec202b3ba5916",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/index.html": {
+      "gitObject": "d08ef77f17bfe7d04406098c3da021219a39a88e",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/package.json": {
+      "gitObject": "bd3066f11d0aec84fa9934bfa75f2ea28336e25f",
+      "kind": "blob"
+    },
+    "examples/documentation/quick-start/style.css": {
+      "gitObject": "de94f412afb00ecc2b00c63e13c1984a634aa008",
+      "kind": "blob"
+    },
+    "examples/documentation/reading.html": {
+      "gitObject": "3d3a607d0aa1947b440e6c099073186593bdc412",
+      "kind": "blob"
+    },
+    "examples/documentation/sample-app.html": {
+      "gitObject": "548ab084e96fea6d8c5c2415ed7cd0eae65b3281",
+      "kind": "blob"
+    },
+    "examples/documentation/screens.html": {
+      "gitObject": "f9f72a35e8554926973c88aa01b0fe38778110b4",
+      "kind": "blob"
+    },
+    "examples/documentation/settings.html": {
+      "gitObject": "82a2e7cd918409274b25b44da473cebd5f7283d6",
+      "kind": "blob"
+    },
+    "examples/documentation/sidebar.html": {
+      "gitObject": "f8e808fb12822f153c43dbf91843f7acbd280e5f",
+      "kind": "blob"
+    },
+    "examples/documentation/src/": {
+      "gitObject": "bfb46446d3337d6683d75ef7dad19e5545a01d9f",
+      "kind": "tree"
+    },
+    "examples/documentation/src/catalog.css": {
+      "gitObject": "baa290115284f0e30e776e38c8165be6803095ec",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/": {
+      "gitObject": "c23167b65e4a1daa7d8996f8ada5a78e38b53c19",
+      "kind": "tree"
+    },
+    "examples/documentation/src/catalog/code.ts": {
+      "gitObject": "35e2535b7f8cc93b835ff65f636a6046c3e3ae8f",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/dashboard.css": {
+      "gitObject": "5e5136fd9e31078d6be58088fdb9384dea398789",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/dashboard.ts": {
+      "gitObject": "78560320977076dac6640e2257342f8f7157518c",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/data-entry.ts": {
+      "gitObject": "dcda80849f71572fa8fa0f2d4df92f31d8bbf2a6",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/feedback.ts": {
+      "gitObject": "fe0b0eb9c8a7f27f4f53adb0ccafb62da04a2839",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/icons.ts": {
+      "gitObject": "b10d65271f177e25297596ef772e7516c4451b0f",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/landing.css": {
+      "gitObject": "2ae8312f12f8e907b9bd2c7ba5d1906b50a6115f",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/landing.ts": {
+      "gitObject": "f377e291e62b42a5ea148b1833646aba5837cd39",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/meetup.css": {
+      "gitObject": "76d28102c761fe06fa80dadc3bd7ba032d7cb872",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/meetup.ts": {
+      "gitObject": "904d09285c29191dfac79ec72d3c1f248870070b",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/navigation.ts": {
+      "gitObject": "750f7fcea1a8a61997e7f24d71aafb7557f3b10b",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/optical.css": {
+      "gitObject": "36f34aecb2bcee24c995489110b6dcb0d96d0c42",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/optical.ts": {
+      "gitObject": "4c7976ba184508748009deaa99f56bc4d5830566",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/overlays.ts": {
+      "gitObject": "3964bb15d55fc135a05e2e6cd1840b41886da599",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground-code.ts": {
+      "gitObject": "1a52897697de657772a411e15427ec6b70e99b7e",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground-specimens.ts": {
+      "gitObject": "77b4ca4c40c1c4e4a3b91019b8fa5ea1070d0a86",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground-stage.css": {
+      "gitObject": "d04ecd7a9c9920ee0cee6c186da75d201980d906",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground-stage.ts": {
+      "gitObject": "4af4aa3caec9008135eb1de51e91cf4d9293f9d7",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground.css": {
+      "gitObject": "a2e25f8f2b62ddcedffdd822667059302179788e",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/playground.ts": {
+      "gitObject": "197b1c297f64ae81a647c22d2750f2075c5b3fce",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/sample-app-fa.ts": {
+      "gitObject": "0806a669bc79aaedd85dd81a3e8f493dc8a9ade7",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/sample-app.css": {
+      "gitObject": "30f13a97c31670b8d1633c4b411fbc74a099a7b7",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/sample-app.ts": {
+      "gitObject": "7d565cadc56f0eab6e4f7e843e09eb80a8dd2f1f",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/screens.css": {
+      "gitObject": "f787ad2c541cc135d933a796719a2dfe3f964b4b",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/screens.ts": {
+      "gitObject": "9be2d9c37f6f4ba58e0a9e63ae6fb7ecca1a6731",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/settings.css": {
+      "gitObject": "91582920d661f408802e5375fcf6e471a531cbb1",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/settings.ts": {
+      "gitObject": "6dc8fd758bc25fc32d9a4804a7af52b5aba5e4f1",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/sidebar.css": {
+      "gitObject": "9c31d67837ee8bef1dec0eb239368928e64a4cad",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/sidebar.ts": {
+      "gitObject": "d54ca0c537ee769f2542f3313e764996f8f896e9",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/tabbar.css": {
+      "gitObject": "ad6362fe3e03b5587e3dfc789e0434b18e813ab2",
+      "kind": "blob"
+    },
+    "examples/documentation/src/catalog/tabbar.ts": {
+      "gitObject": "96d45ccbc07bcc0fa42681a258afdb897acf8bb5",
+      "kind": "blob"
+    },
+    "examples/documentation/src/layout.css": {
+      "gitObject": "74edec7df15a4cc01b938433289afb437fbae662",
+      "kind": "blob"
+    },
+    "examples/documentation/src/modular.ts": {
+      "gitObject": "a507591b45744850e4b1c0c59fd0751042c7f9c5",
+      "kind": "blob"
+    },
+    "examples/documentation/src/selective.css": {
+      "gitObject": "ada963acb8aefafd3cae6462af5509563e95d01d",
+      "kind": "blob"
+    },
+    "examples/documentation/src/standalone.js": {
+      "gitObject": "2f472fe49988a852dc47e677a0fce33a405d76c1",
+      "kind": "blob"
+    },
+    "examples/documentation/src/tailwind.css": {
+      "gitObject": "bcbaa33fa6109de50dc839a1fa70ba440d97a3d6",
+      "kind": "blob"
+    },
+    "examples/documentation/tabbar.html": {
+      "gitObject": "97d3771fb0d0e6ea4b7eca7bf8f0568e151a69f8",
+      "kind": "blob"
+    },
+    "examples/documentation/tsconfig.json": {
+      "gitObject": "a1968fc384c1ccd79058704d2bec8de101cda712",
+      "kind": "blob"
+    },
+    "examples/documentation/vite.config.ts": {
+      "gitObject": "179fe1593c500029ee0644573295105cd50a6fe7",
+      "kind": "blob"
+    },
+    "packages/abgin/README.md": {
+      "gitObject": "d8812fa6ad219d35ab929e90c85d1ddc784b0cd4",
+      "kind": "blob"
+    },
+    "packages/core/README.md": {
+      "gitObject": "45fdf12c38876a7089735726f77073ec349f5d59",
+      "kind": "blob"
+    },
+    "packages/create/README.md": {
+      "gitObject": "269a8d1e53f1235b109b1d74be1815f4de4330c8",
+      "kind": "blob"
+    },
+    "packages/css/README.md": {
+      "gitObject": "b4a701f0bc84daa6cebaef638f148e7449e0fa04",
+      "kind": "blob"
+    },
+    "packages/glass/README.md": {
+      "gitObject": "4707935fdcf7010c0c4ff7c5139feb1afd947c1d",
+      "kind": "blob"
+    },
+    "packages/icons/README.md": {
+      "gitObject": "cd8a819a35d66211b3551503af314a26c0964f1d",
+      "kind": "blob"
+    },
+    "packages/tailwind/README.md": {
+      "gitObject": "c9d9596103b4d1ce1161082911f9cbb71a55cfda",
+      "kind": "blob"
+    },
+    "packages/ui/README.md": {
+      "gitObject": "20ddb183859e80132f0d9b82cc8f6a3e50b5ab12",
+      "kind": "blob"
+    }
+  },
+  "generatedAt": "2026-12-24T21:19:49Z",
+  "releaseStatus": "stable",
+  "changelogSourcePath": "CHANGELOG.md",
+  "publicApiSourcePath": "docs/public-api.json",
+  "registryPublication": {
+    "schemaVersion": 1,
+    "tag": "v0.4.1",
+    "receiptSha256": "922949c4f00836ec07124cce36e34fa9986b096e287f806806863b13f8204aa9"
+  },
+  "packageTarballs": {
+    "@abgin/abgin": "package-candidates/abgin-abgin-0.4.1.tgz",
+    "@abgin/core": "package-candidates/abgin-core-0.4.1.tgz",
+    "@abgin/create": "package-candidates/abgin-create-0.4.1.tgz",
+    "@abgin/css": "package-candidates/abgin-css-0.4.1.tgz",
+    "@abgin/glass": "package-candidates/abgin-glass-0.4.1.tgz",
+    "@abgin/icons": "package-candidates/abgin-icons-0.4.1.tgz",
+    "@abgin/styles": "package-candidates/abgin-styles-0.4.1.tgz",
+    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.4.1.tgz",
+    "@abgin/ui": "package-candidates/abgin-ui-0.4.1.tgz"
+  },
+  "packageHashes": {
+    "@abgin/abgin": {
+      "sha512": "e0cbf97cd4e89b419ba8db6e1e7c7ecede484d6e0bcec77288f12f2bc7f561ca44d1fb7e95daf84a2395da835715c13655575a310ef7316815613a69e3837500",
+      "sha256": "8e80d6b93c75e1534892267cafc4c4da35292383c0843061fd2ac4a9de435e95",
+      "integrity": "sha512-4Mv5fNTom0GbqNtuHnx+zt5ITW4LzsdyiPEvK8f1YcpE0ft+ldr4SiOV2oNXFcE2VVdaMQ73MWgVYTpp44N1AA=="
+    },
+    "@abgin/core": {
+      "sha512": "40946bccf6c2c33ba93c91f116981e7df4ba1d4b5ff6a157240b8f75b3b47922673e5ce16ed69b96e3375f61bb16b4bd187ffe8b2b29c507c3fa49927e03a912",
+      "sha256": "5a567c223e9a585a7d910a2aeed23d2a23ada2bba9bdfc48e9d0e35ac52090b3",
+      "integrity": "sha512-QJRrzPbCwzupPJHxFpgeffS6HUtf9qFXJAuPdbO0eSJnPlzhbtabluM3X2G7FrS9GH/+iyspxQfD+kmSfgOpEg=="
+    },
+    "@abgin/create": {
+      "sha512": "57431cade52e74dd92c2431f094b70d0cbd09e342b7065768a682b8a52051eea17e2c05c786e2b6ef1dd12cb355c7a4f5728169b3690947a8cb94791559c8954",
+      "sha256": "322aeace8cdb59caf6b7d0b2f8352d83a0eecdae88a30ef34a16d2e6fbea2520",
+      "integrity": "sha512-V0McreUudN2SwkMfCUtw0MvQnjQrcGV2imgrilIFHuoX4sBceG4rbvHdEss1XHpPVygWmzaQlHqMuUeRVZyJVA=="
+    },
+    "@abgin/css": {
+      "sha512": "76536e5060ede8bde511a25bbcdfc54d8b23614e8e872c22abaa1aabf33125f8e617327299e1aa348dad49ab9f1804694012af27f77a92f0010bfa0272cdd5ed",
+      "sha256": "c2275e48a9f26e4a988ee5cb82b19eb2dccc6278b78a4e9e194ce7b0bdeaae2e",
+      "integrity": "sha512-dlNuUGDt6L3lEaJbvN/FTYsjYU6Ohywiq6oaq/MxJfjmFzJymeGqNI2tSaufGARpQBKvJ/d6kvABC/oCcs3V7Q=="
+    },
+    "@abgin/glass": {
+      "sha512": "88a451de931a32de1b07d5a823d1ff7c936b65196f331f7db3394b9086b5048ab8c10f4943cfc1c573795a0a8dad208fbb90cbc56fb6ec108cc457d0ec588cef",
+      "sha256": "ce210ef17461557cd9918418fb2d3dbec493c47c3aa0adadd1e828e00a6971c7",
+      "integrity": "sha512-iKRR3pMaMt4bB9WoI9H/fJNrZRlvMx99szlLkIa1BIq4wQ9JQ8/BxXN5WgqNrSCPu5DLxW+27BCMxFfQ7FiM7w=="
+    },
+    "@abgin/icons": {
+      "sha512": "93bdae03104f3bc5f09bb3c233ced512ca7201a81a765f93d66d43e772cc4237070faa124fdfd7338a3844f6fa3bc44c9b0bb69c995205e930b5afd0325db776",
+      "sha256": "890688e69f1e60887a9105f939123dd77a46c3b59247c6791d70055c422344c1",
+      "integrity": "sha512-k72uAxBPO8Xwm7PCM87VEspyAagadl+T1m1D53LMQjcHD6oST9/XM4o4RPb6O8RMmwu2nJlSBekwta/QMl23dg=="
+    },
+    "@abgin/styles": {
+      "sha512": "72b1782ea0cec592225a2f6562ae224f54e1bf2be3c66ee7c58aeec5fe25e09c7c2a9ba1780c7b0f484e82a4e714039998c8998a1d2ac04f3e24be93191ace57",
+      "sha256": "6d5f2523641452b6c80e8891fd88e7a7e2cd7faf567a441beaacbef2702f62a4",
+      "integrity": "sha512-crF4LqDOxZIiWi9lYq4iT1Thvyvjxm7nxYruxf4l4Jx8KpuheAx7D0hOgqTnFAOZmMiZih0qwE8+JL6TGRrOVw=="
+    },
+    "@abgin/tailwind": {
+      "sha512": "8e1cba928a0c4e23727d3585f2b23ffd29ad7b327235d172b1661667bbde7089a44daf0e964a35704f8dbc85456b4d3b0602a2aeda449c86cf66d33f936518a2",
+      "sha256": "e6aa93dd7ad3ce6f4e38928870d2383631585ebf0a5d826ba99f6fb395242a2f",
+      "integrity": "sha512-jhy6kooMTiNyfTWF8rI//SmtezJyNdFysWYWZ7vecImkTa8Olko1cE+NvIVFa007BgKirtpEnIbPZtM/k2UYog=="
+    },
+    "@abgin/ui": {
+      "sha512": "25d75434e5140ea3458d123971de1b826864c83d85eb28806b2989450eec3039da654ccdc6b2901af520ac6f8b2591c235d44acb46e2bc9ce2e3e59af7b17b1d",
+      "sha256": "78eee6f640fafc8ab06df1d65ec73016403506bf06736d6f1fb863d711262937",
+      "integrity": "sha512-JddUNOUUDqNFjRI5cd4bgmhkyD2F6yiAaymJRQ7sMDnaZUzNxrKQGvUgrG+LJZHCNdRKy0bivJzi4+Wa97F7HQ=="
+    }
+  },
+  "packages": {
+    "@abgin/abgin": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 835473,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/abgin.js"
+        },
+        "./abgin.css": "./dist/css/abgin.css",
+        "./standard.css": "./dist/css/standard.css",
+        "./glass.css": "./dist/css/glass.css",
+        "./tokens.css": "./dist/css/tokens.css",
+        "./base.css": "./dist/css/base.css",
+        "./prose.css": "./dist/css/prose.css",
+        "./type.css": "./dist/css/type.css",
+        "./background.css": "./dist/css/background.css",
+        "./utilities.css": "./dist/css/utilities.css",
+        "./layers.css": "./dist/css/layers.css",
+        "./themes/*.css": "./dist/css/themes/*.css",
+        "./components/*.css": "./dist/css/components/*.css",
+        "./glass/*.css": "./dist/css/glass/*.css",
+        "./manifest.json": "./dist/manifest.json",
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/core": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 39721,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./config": {
+          "types": "./dist/config.d.ts",
+          "default": "./dist/config.js"
+        },
+        "./lifecycle": {
+          "types": "./dist/lifecycle.d.ts",
+          "default": "./dist/lifecycle.js"
+        },
+        "./features": {
+          "types": "./dist/features.d.ts",
+          "default": "./dist/features.js"
+        },
+        "./scheduler": {
+          "types": "./dist/scheduler.d.ts",
+          "default": "./dist/scheduler.js"
+        },
+        "./motion": {
+          "types": "./dist/motion.d.ts",
+          "default": "./dist/motion.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/create": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 63515,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./theme": {
+          "types": "./dist/theme.d.ts",
+          "default": "./dist/theme.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/css": "0.4.1"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/css": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 440028,
+      "exports": {
+        ".": "./dist/standard.css",
+        "./standard.css": "./dist/standard.css",
+        "./layers.css": "./dist/layers.css",
+        "./tokens.css": "./dist/tokens.css",
+        "./themes/*.css": "./dist/themes/*.css",
+        "./themes/*.theme.json": "./dist/themes/*.theme.json",
+        "./base.css": "./dist/base.css",
+        "./prose.css": "./dist/prose.css",
+        "./type.css": "./dist/type.css",
+        "./background.css": "./dist/background.css",
+        "./utilities.css": "./dist/utilities.css",
+        "./components/*.css": "./dist/components/*.css",
+        "./select": {
+          "types": "./dist/select.d.ts",
+          "default": "./dist/select.js"
+        },
+        "./theme": {
+          "types": "./dist/theme.d.ts",
+          "default": "./dist/theme.js"
+        },
+        "./theme-file": {
+          "types": "./dist/theme-file.d.ts",
+          "default": "./dist/theme-file.js"
+        },
+        "./theme.schema.json": "./dist/theme.schema.json",
+        "./classes.json": "./dist/classes.json",
+        "./components.json": "./dist/components.json",
+        "./surfaces.json": "./dist/surfaces.json",
+        "./tokens.json": "./dist/tokens.json",
+        "./themes.json": "./dist/themes.json",
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/glass": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 327926,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./loader": {
+          "types": "./dist/loader.d.ts",
+          "default": "./dist/loader.js"
+        },
+        "./components": {
+          "types": "./dist/components.d.ts",
+          "default": "./dist/components.js"
+        },
+        "./diagnostic": {
+          "types": "./dist/diagnostic.d.ts",
+          "default": "./dist/diagnostic.js"
+        },
+        "./webgl": {
+          "types": "./dist/webgl.d.ts",
+          "default": "./dist/webgl.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.4.1"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/icons": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 15286,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./element": {
+          "types": "./dist/element.d.ts",
+          "default": "./dist/element.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/styles": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 423704,
+      "exports": {
+        "./styles.json": "./dist/styles.json",
+        "./*.css": "./dist/*.css",
+        "./light": {
+          "types": "./dist/shared/light.d.ts",
+          "default": "./dist/shared/light.js"
+        },
+        "./engine": {
+          "types": "./dist/engine.d.ts",
+          "default": "./dist/engine.js"
+        },
+        "./look": {
+          "types": "./dist/look.d.ts",
+          "default": "./dist/look.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.4.1"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/tailwind": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 253941,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {
+        "tailwindcss": "^4.3.5"
+      }
+    },
+    "@abgin/ui": {
+      "version": "0.4.1",
+      "private": false,
+      "bytes": 424073,
+      "exports": {
+        "./announce": {
+          "types": "./dist/announce.d.ts",
+          "default": "./dist/announce.js"
+        },
+        "./appbar": {
+          "types": "./dist/appbar.d.ts",
+          "default": "./dist/appbar.js"
+        },
+        "./auto": {
+          "types": "./dist/auto.d.ts",
+          "default": "./dist/auto.js"
+        },
+        "./behavior": {
+          "types": "./dist/behavior.d.ts",
+          "default": "./dist/behavior.js"
+        },
+        "./clipboard": {
+          "types": "./dist/clipboard.d.ts",
+          "default": "./dist/clipboard.js"
+        },
+        "./direction": {
+          "types": "./dist/direction.d.ts",
+          "default": "./dist/direction.js"
+        },
+        "./drawer": {
+          "types": "./dist/drawer.d.ts",
+          "default": "./dist/drawer.js"
+        },
+        "./color-field": {
+          "types": "./dist/color-field.d.ts",
+          "default": "./dist/color-field.js"
+        },
+        "./combobox": {
+          "types": "./dist/combobox.d.ts",
+          "default": "./dist/combobox.js"
+        },
+        "./command": {
+          "types": "./dist/command.d.ts",
+          "default": "./dist/command.js"
+        },
+        "./context-menu": {
+          "types": "./dist/context-menu.d.ts",
+          "default": "./dist/context-menu.js"
+        },
+        "./countdown": {
+          "types": "./dist/countdown.d.ts",
+          "default": "./dist/countdown.js"
+        },
+        "./dropdown": {
+          "types": "./dist/dropdown.d.ts",
+          "default": "./dist/dropdown.js"
+        },
+        "./field": {
+          "types": "./dist/field.d.ts",
+          "default": "./dist/field.js"
+        },
+        "./file-input": {
+          "types": "./dist/file-input.d.ts",
+          "default": "./dist/file-input.js"
+        },
+        "./focus": {
+          "types": "./dist/focus.d.ts",
+          "default": "./dist/focus.js"
+        },
+        "./keyboard": {
+          "types": "./dist/keyboard.d.ts",
+          "default": "./dist/keyboard.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./modal": {
+          "types": "./dist/modal.d.ts",
+          "default": "./dist/modal.js"
+        },
+        "./overlay": {
+          "types": "./dist/overlay.d.ts",
+          "default": "./dist/overlay.js"
+        },
+        "./popover": {
+          "types": "./dist/popover.d.ts",
+          "default": "./dist/popover.js"
+        },
+        "./position": {
+          "types": "./dist/position.d.ts",
+          "default": "./dist/position.js"
+        },
+        "./sidebar": {
+          "types": "./dist/sidebar.d.ts",
+          "default": "./dist/sidebar.js"
+        },
+        "./theme-switch": {
+          "types": "./dist/theme-switch.d.ts",
+          "default": "./dist/theme-switch.js"
+        },
+        "./sheet": {
+          "types": "./dist/sheet.d.ts",
+          "default": "./dist/sheet.js"
+        },
+        "./button": {
+          "types": "./dist/button.d.ts",
+          "default": "./dist/button.js"
+        },
+        "./calendar": {
+          "types": "./dist/calendar.d.ts",
+          "default": "./dist/calendar.js"
+        },
+        "./carousel": {
+          "types": "./dist/carousel.d.ts",
+          "default": "./dist/carousel.js"
+        },
+        "./chip-filter": {
+          "types": "./dist/chip-filter.d.ts",
+          "default": "./dist/chip-filter.js"
+        },
+        "./code-entry": {
+          "types": "./dist/code-entry.d.ts",
+          "default": "./dist/code-entry.js"
+        },
+        "./data-table": {
+          "types": "./dist/data-table.d.ts",
+          "default": "./dist/data-table.js"
+        },
+        "./date-field": {
+          "types": "./dist/date-field.d.ts",
+          "default": "./dist/date-field.js"
+        },
+        "./input-format": {
+          "types": "./dist/input-format.d.ts",
+          "default": "./dist/input-format.js"
+        },
+        "./input-group": {
+          "types": "./dist/input-group.d.ts",
+          "default": "./dist/input-group.js"
+        },
+        "./input-rules": {
+          "types": "./dist/input-rules.d.ts",
+          "default": "./dist/input-rules.js"
+        },
+        "./knob": {
+          "types": "./dist/knob.d.ts",
+          "default": "./dist/knob.js"
+        },
+        "./meter": {
+          "types": "./dist/meter.d.ts",
+          "default": "./dist/meter.js"
+        },
+        "./page-control": {
+          "types": "./dist/page-control.d.ts",
+          "default": "./dist/page-control.js"
+        },
+        "./picker": {
+          "types": "./dist/picker.d.ts",
+          "default": "./dist/picker.js"
+        },
+        "./refresh": {
+          "types": "./dist/refresh.d.ts",
+          "default": "./dist/refresh.js"
+        },
+        "./screen": {
+          "types": "./dist/screen.d.ts",
+          "default": "./dist/screen.js"
+        },
+        "./range-pair": {
+          "types": "./dist/range-pair.d.ts",
+          "default": "./dist/range-pair.js"
+        },
+        "./stepper": {
+          "types": "./dist/stepper.d.ts",
+          "default": "./dist/stepper.js"
+        },
+        "./status": {
+          "types": "./dist/status.d.ts",
+          "default": "./dist/status.js"
+        },
+        "./swipe": {
+          "types": "./dist/swipe.d.ts",
+          "default": "./dist/swipe.js"
+        },
+        "./tabbar": {
+          "types": "./dist/tabbar.d.ts",
+          "default": "./dist/tabbar.js"
+        },
+        "./events": {
+          "types": "./dist/events.d.ts",
+          "default": "./dist/events.js"
+        },
+        "./tabs": {
+          "types": "./dist/tabs.d.ts",
+          "default": "./dist/tabs.js"
+        },
+        "./toast": {
+          "types": "./dist/toast.d.ts",
+          "default": "./dist/toast.js"
+        },
+        "./toggle": {
+          "types": "./dist/toggle.d.ts",
+          "default": "./dist/toggle.js"
+        },
+        "./toolbar": {
+          "types": "./dist/toolbar.d.ts",
+          "default": "./dist/toolbar.js"
+        },
+        "./tooltip": {
+          "types": "./dist/tooltip.d.ts",
+          "default": "./dist/tooltip.js"
+        },
+        "./tree": {
+          "types": "./dist/tree.d.ts",
+          "default": "./dist/tree.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.4.1"
+      },
+      "peerDependencies": {}
+    }
+  }
+}

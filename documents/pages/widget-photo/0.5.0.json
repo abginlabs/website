@@ -1,0 +1,49 @@
+{
+  "since": "0.5.0",
+  "title": "Photo widget",
+  "route": "/docs/widgets/photo/",
+  "source": "docs/widgets/photo.md",
+  "lead": "One picture from edge to edge, with a few words on it.",
+  "tile": {
+    "also": "widget image picture gallery memory",
+    "html": "<article class=\"card widget widget-s widget-photo\" data-surface=\"bar\">\n  <img class=\"widget-art\" src=\"/lake.jpg\" alt=\"A snowy mountain behind a lake at night\" />\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">A night at the lake</h3>\n    <p class=\"widget-note\">Two years ago today</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/photo"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "The words are white on a dark shade, so they read on any picture.",
+      "code": "<article class=\"card widget widget-m [[widget-photo]]\" data-surface=\"bar\">\n  <img class=\"widget-art\" src=\"/lake.jpg\" alt=\"A snowy mountain behind a lake at night\" />\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">A night at the lake</h3>\n    <p class=\"widget-note\">Two years ago today</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-photo\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-photo\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-photo\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-photo\" data-surface=\"bar\">\n  <img class=\"widget-art\" src=\"/lake.jpg\" alt=\"A snowy mountain behind a lake at night\" />\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">A night at the lake</h3>\n    <p class=\"widget-note\">Two years ago today</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-photo\" data-surface=\"bar\">\n  <img class=\"widget-art\" src=\"/lake.jpg\" alt=\"A snowy mountain behind a lake at night\" />\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">A night at the lake</h3>\n    <p class=\"widget-note\">Two years ago today</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-photo\" data-surface=\"bar\">\n  <img class=\"widget-art\" src=\"/lake.jpg\" alt=\"A snowy mountain behind a lake at night\" />\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">A night at the lake</h3>\n    <p class=\"widget-note\">Two years ago today</p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "All of it a link",
+      "text": "Put the link around the title. The whole widget opens it.",
+      "code": "<h3 class=\"widget-title\"><a href=\"/photos/lake\">A night at the lake</a></h3>"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-photo-position",
+          "The part of the picture that always shows, such as 50% 20% for a face near the top"
+        ],
+        [
+          "--ab-photo-shade",
+          "The color of the shade. Keep it dark"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

@@ -1,0 +1,59 @@
+{
+  "since": "0.5.0",
+  "title": "Trend widget",
+  "route": "/docs/widgets/trend/",
+  "source": "docs/widgets/trend.md",
+  "lead": "One value and the way it took.",
+  "tile": {
+    "also": "widget line chart graph revenue sparkline",
+    "html": "<article class=\"card widget widget-s widget-trend\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/trend",
+    "chart"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-trend]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-trend\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-trend\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-trend\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-trend\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-trend\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-trend\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-trend\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.17 265)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-trend\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.16 155)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-trend\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.2 330)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-trend\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.17 265)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-trend\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.16 155)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-trend\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.2 330)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Revenue</h3>\n    <p class=\"widget-value\">$48,200</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+8%</span> this year</p>\n    <div class=\"widget-detail chart chart-line\" data-format=\"currency:USD\"\n      data-values=\"21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200\"\n      data-labels=\"Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec\" aria-label=\"Revenue this year\"></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The line",
+      "text": "Abgin’s chart draws it, so everything on its page works here too. The scale begins near the smallest number.",
+      "settings": [
+        [
+          "data-values",
+          "The numbers, with commas between them"
+        ],
+        [
+          "data-labels",
+          "Their names, in the same order"
+        ],
+        [
+          "data-min",
+          "Another beginning of the scale"
+        ],
+        [
+          "data-max",
+          "Another end"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

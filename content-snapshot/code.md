@@ -6,10 +6,10 @@ description: "Import @abgin/css/components/code.css or abgin/components/code.css
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 50
+order: 51
 sourcePath: "docs/components/code.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "code"
 optional: true

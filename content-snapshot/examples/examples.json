@@ -458,6 +458,10 @@
       "page": "dashboard.html",
       "sources": ["src/catalog/dashboard.css", "src/catalog/dashboard.ts", "src/catalog/icons.ts"],
       "components": {
+        "chart": {
+          "anchor": "chart",
+          "interaction": "enhanced"
+        },
         "fab": {
           "anchor": "fab",
           "interaction": "native"

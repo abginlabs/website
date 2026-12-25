@@ -1,0 +1,211 @@
+{
+  "since": "0.5.0",
+  "title": "Chart",
+  "lead": "Shows a few numbers as a picture: bars, a line, the parts of a whole, or busy and quiet hours.",
+  "tile": {
+    "also": "graph bars line heat map sparkline diagram",
+    "html": "<div class=\"chart chart-bars chart-sm\" data-values=\"24, 31, 18, 42, 39, 15, 28\" aria-label=\"Orders this week\"></div>"
+  },
+  "sheets": [
+    "chart",
+    "stat"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<div class=\"[[chart chart-bars]]\" [[data-values]]=\"240, 310, 180, 420, 390, 150, 280\"\n  [[data-labels]]=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Orders this week\"></div>"
+    },
+    {
+      "title": "Line",
+      "note": "For a value that flows, such as a price. The scale begins near the smallest number.",
+      "wide": true,
+      "code": "<div class=\"chart [[chart-line]]\" data-format=\"currency:USD\"\n  data-values=\"21000, 24500, 23800, 29000, 33500, 31800\"\n  data-labels=\"Jan, Feb, Mar, Apr, May, Jun\" aria-label=\"Revenue this year\"></div>"
+    },
+    {
+      "title": "Parts of a whole",
+      "note": "Keep it to five parts, and put the rest into “Other”.",
+      "wide": true,
+      "code": "<div class=\"chart [[chart-split]] chart-values\" data-format=\"percent\"\n  data-values=\"0.52, 0.26, 0.14, 0.08\"\n  data-labels=\"Card, Cash, Wallet, Other\" aria-label=\"How people pay\"></div>"
+    },
+    {
+      "title": "Busy and quiet",
+      "note": "The more, the stronger the color. A place without a number, such as 4, , 7, stays empty.",
+      "wide": true,
+      "code": "<div class=\"chart [[chart-heat]]\" data-values=\"8, 14, 22, 30, 10, 18, 27, 38, 6, 12, 20, 28\"\n  [[data-columns]]=\"9:00, 10:00, 11:00, 12:00\" [[data-rows]]=\"Mon, Tue, Wed\"\n  aria-label=\"Customers by day and hour\"></div>"
+    },
+    {
+      "title": "Days",
+      "note": "A small square for each day, seven to a column.",
+      "code": "<div class=\"chart chart-heat [[chart-days]] chart-success\" data-rows=\"Mon, , Wed, , Fri, , \"\n  data-values=\"4, 6, 3, 8, 5, 0, 0, 7, 9, 4, 6, 8, 1, 0, 3, 5, 8, 6, 9, 2, 0, 5, 7, 6, 4, 8, 1, 1\"\n  aria-label=\"Changes a day, in the last four weeks\" style=\"inline-size: 9.5rem\"></div>"
+    },
+    {
+      "title": "Numbers on the bars",
+      "note": "Then there is no scale at the side. One bar can stand out, by its name or as the last one.",
+      "wide": true,
+      "code": "<div class=\"chart chart-bars [[chart-values]]\" [[data-current=\"last\"]] data-values=\"26, 37, 34, 44, 39, 13, 36\"\n  data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Tickets this week\"></div>"
+    },
+    {
+      "title": "Small, beside a number",
+      "note": "No scale and no names.",
+      "code": "<dl class=\"stat\">\n  <div>\n    <dt>Visitors</dt>\n    <dd>1,284</dd>\n    <dd><div class=\"chart chart-line [[chart-xs]]\" data-values=\"5, 9, 7, 12, 8, 15\" aria-label=\"Visitors this week\"></div></dd>\n  </div>\n</dl>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<div class=\"chart chart-bars chart-sm [[chart-primary]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Primary\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-secondary]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Secondary\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-accent]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Accent\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-neutral]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Neutral\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-info]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Info\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-success]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Success\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-warning]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Warning\"></div>\n<div class=\"chart chart-bars chart-sm [[chart-error]]\" data-values=\"4, 7, 5, 9, 6\"\n  aria-label=\"Error\"></div>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The two small ones have no scale.",
+      "wide": true,
+      "code": "<div class=\"chart chart-line [[chart-xs]]\" data-values=\"5, 9, 7, 12, 8, 15\"\n  aria-label=\"Extra small\"></div>\n<div class=\"chart chart-line [[chart-sm]]\" data-values=\"5, 9, 7, 12, 8, 15\"\n  aria-label=\"Small\"></div>\n<div class=\"chart chart-line [[chart-md]]\" data-values=\"5, 9, 7, 12, 8, 15\"\n  aria-label=\"Medium\"></div>\n<div class=\"chart chart-line [[chart-lg]]\" data-values=\"5, 9, 7, 12, 8, 15\"\n  aria-label=\"Large\"></div>\n<div class=\"chart chart-line [[chart-xl]]\" data-values=\"5, 9, 7, 12, 8, 15\"\n  aria-label=\"Extra large\"></div>"
+    }
+  ],
+  "classes": [
+    [
+      "Shape",
+      "chart-bars chart-line chart-split chart-heat chart-days"
+    ],
+    [
+      "Extra",
+      "chart-values chart-plain"
+    ],
+    [
+      "Color",
+      "chart-primary chart-secondary chart-accent chart-neutral chart-info chart-success chart-warning chart-error"
+    ],
+    [
+      "Size",
+      "chart-xs chart-sm chart-md chart-lg chart-xl"
+    ],
+    [
+      "Drawn by the script",
+      "chart-scale chart-average chart-legend chart-name chart-name-row"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "The numbers",
+      "settings": [
+        [
+          "data-values",
+          "The numbers, with commas between them"
+        ],
+        [
+          "data-labels",
+          "Their names, in the same order"
+        ],
+        [
+          "data-format",
+          "compact for 12K, percent for 52%, or a currency such as currency:USD"
+        ],
+        [
+          "data-min",
+          "Where the scale begins"
+        ],
+        [
+          "data-max",
+          "Where it ends, or the whole of a split bar"
+        ],
+        [
+          "data-average",
+          "A word, such as Avg, for a dashed line at the average"
+        ],
+        [
+          "data-current",
+          "The bar that stands out: its name, or last"
+        ],
+        [
+          "data-colors",
+          "A color for each number"
+        ],
+        [
+          "data-columns",
+          "The names over a heat grid"
+        ],
+        [
+          "data-rows",
+          "The names beside it"
+        ]
+      ]
+    },
+    {
+      "title": "New numbers",
+      "text": "Change an attribute, and the chart moves to the new numbers. This does it in one line.",
+      "code": "import { setChart } from \"@abgin/ui/chart\";\n\nsetChart(document.querySelector(\"#orders\"), [240, 310, 180]);"
+    },
+    {
+      "title": "Without a script",
+      "text": "A server can draw bars, a split bar and a heat grid itself: one element for each number. A line needs the script.",
+      "code": "<div class=\"chart chart-bars chart-values\" role=\"list\" aria-label=\"Orders\" style=\"--ab-chart-max: 420\">\n  <i role=\"listitem\" style=\"--ab-chart-value: 240\"><span>Mon</span><b>240</b></i>\n  <i role=\"listitem\" style=\"--ab-chart-value: 420\"><span>Tue</span><b>420</b></i>\n</div>"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-chart-color",
+          "The color, of the chart or of one mark"
+        ],
+        [
+          "--ab-chart-height",
+          "The height of bars and lines"
+        ],
+        [
+          "--ab-chart-bar",
+          "The widest a bar gets"
+        ],
+        [
+          "--ab-chart-radius",
+          "The corners"
+        ],
+        [
+          "--ab-chart-line",
+          "How thick a line is"
+        ],
+        [
+          "--ab-chart-thickness",
+          "How thick a split bar is"
+        ],
+        [
+          "--ab-chart-scale",
+          "0 leaves out the scale"
+        ],
+        [
+          "--ab-chart-names",
+          "0 leaves out the names"
+        ],
+        [
+          "--ab-chart-columns",
+          "The columns of a heat grid without names"
+        ],
+        [
+          "--ab-chart-square",
+          "The tallest a square gets"
+        ],
+        [
+          "--ab-chart-duration",
+          "How long the way to new numbers takes"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give the chart a name. It is read as a list, each name with its number.",
+        "Tab goes to the chart, and the arrow keys go from number to number.",
+        "A small picture beside its number can be one image: role=\"img\" and a name.",
+        "Say the main thing in words over the chart, so nobody has to add up the bars."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Time runs from the right, and the scale stands at the left."
+    },
+    {
+      "title": "When you need more",
+      "text": "Zoom, many lines in one picture or thousands of points are work for a chart library."
+    }
+  ],
+  "icons": {}
+}

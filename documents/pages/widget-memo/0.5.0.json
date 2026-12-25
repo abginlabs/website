@@ -1,0 +1,44 @@
+{
+  "since": "0.5.0",
+  "title": "Memo widget",
+  "route": "/docs/widgets/memo/",
+  "source": "docs/widgets/memo.md",
+  "lead": "A few words to yourself, on ruled paper.",
+  "tile": {
+    "also": "widget note notes text reminder",
+    "html": "<article class=\"card widget widget-s widget-memo\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">For the meeting</h3>\n    <p class=\"widget-text\">Ask Mina about the new price list. Show the two drafts, the blue one first. Omar needs an answer on the chairs before noon. Book the big room for Tuesday.</p>\n    <p class=\"widget-note\">Changed two hours ago</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/memo"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "It shows as many whole lines as fit, so put the most important first.",
+      "code": "<article class=\"card widget widget-m [[widget-memo]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">For the meeting</h3>\n    <p class=\"widget-text\">Ask Mina about the new price list. Show the two drafts, the blue one first. Omar needs an answer on the chairs before noon. Book the big room for Tuesday.</p>\n    <p class=\"widget-note\">Changed two hours ago</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-memo\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-memo\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-memo\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-memo\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">For the meeting</h3>\n    <p class=\"widget-text\">Ask Mina about the new price list. Show the two drafts, the blue one first. Omar needs an answer on the chairs before noon. Book the big room for Tuesday.</p>\n    <p class=\"widget-note\">Changed two hours ago</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-memo\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">For the meeting</h3>\n    <p class=\"widget-text\">Ask Mina about the new price list. Show the two drafts, the blue one first. Omar needs an answer on the chairs before noon. Book the big room for Tuesday.</p>\n    <p class=\"widget-note\">Changed two hours ago</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-memo\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">For the meeting</h3>\n    <p class=\"widget-text\">Ask Mina about the new price list. Show the two drafts, the blue one first. Omar needs an answer on the chairs before noon. Book the big room for Tuesday.</p>\n    <p class=\"widget-note\">Changed two hours ago</p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-memo-color",
+          "The strip with the title"
+        ],
+        [
+          "--ab-memo-ink",
+          "The title on it"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

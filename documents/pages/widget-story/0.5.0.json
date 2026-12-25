@@ -1,0 +1,35 @@
+{
+  "since": "0.5.0",
+  "title": "Story widget",
+  "route": "/docs/widgets/story/",
+  "source": "docs/widgets/story.md",
+  "lead": "A piece of news or a post, with its picture and its headline.",
+  "tile": {
+    "also": "widget news article blog post",
+    "html": "<article class=\"card widget widget-s widget-story\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/story"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-story]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-story\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-story\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-story\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-story\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-story\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-story\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-story\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(48% 0.09 200)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-story\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.15 255)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-story\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.15 30)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-story\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(48% 0.09 200)\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-story\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.15 255)\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-story\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.15 30)\">\n  <div class=\"widget-body\">\n    <img class=\"widget-picture\" src=\"/waves.jpg\" alt=\"\" />\n    <h3 class=\"widget-title\"><a href=\"/blog/waves\">Three beaches for a windy weekend</a></h3>\n    <p class=\"widget-text widget-from-l\">Where the waves are high, the parking is easy, and the tea is hot.</p>\n    <p class=\"widget-note\">Travel blog, 4 minutes</p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [],
+  "icons": {}
+}

@@ -5,10 +5,10 @@ title: "Background"
 description: "Use Background to place decorative artwork behind ordinary content. Add the optional stylesheet alongside your Abgin styles."
 kind: "guide"
 category: "Glass and rendering"
-order: 101
+order: 102
 sourcePath: "docs/BACKGROUND.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 ---
 # Background

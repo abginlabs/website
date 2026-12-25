@@ -8,8 +8,8 @@ category: "Components"
 group: "Form controls"
 order: 27
 sourcePath: "docs/components/combobox.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "combobox"
 optional: true
@@ -313,7 +313,7 @@ fire. A form, a validator, or a framework sees no difference. A select or tags f
 | `--ab-combobox-max-size` | `24rem` | The widest the list gets. It is never narrower than the field. |
 | `--ab-combobox-inset` | `6px` | The space around the suggestions inside the list. |
 | `--ab-combobox-offset` | `--ab-gap-tight` (6px) | The gap between the field and the list. |
-| `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list. |
+| `--ab-combobox-radius` | `--ab-radius-container` | The corners of the list, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)). |
 | `--ab-combobox-bg`, `--ab-combobox-fg`, `--ab-combobox-border`, `--ab-combobox-shadow` | the menu's | The colors and shadow of the list. |
 
 ## Style slots

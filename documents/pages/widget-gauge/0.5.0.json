@@ -1,0 +1,51 @@
+{
+  "since": "0.5.0",
+  "title": "Gauge widget",
+  "route": "/docs/widgets/gauge/",
+  "source": "docs/widgets/gauge.md",
+  "lead": "Where a value stands between two ends.",
+  "tile": {
+    "also": "widget meter dial load speed temperature",
+    "html": "<article class=\"card widget widget-s widget-gauge\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/gauge",
+    "meter"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-gauge]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-gauge\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-gauge\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-gauge\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-gauge\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-gauge\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-gauge\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-gauge\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.13 215)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-gauge\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.18 40)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-gauge\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 300)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-gauge\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.13 215)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-gauge\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.18 40)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-gauge\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 300)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Server load</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.68\" style=\"--ab-meter-value: 0.68\" aria-label=\"Server load\"></meter>\n      <p class=\"widget-value\">68%</p>\n      <small>0</small><small>100</small>\n    </div>\n    <p class=\"widget-note widget-from-m\">Normal, 12 of 18 cores busy</p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "A warning",
+      "text": "Give the arc another color, and say it in the note too: “High, 17 of 18 cores busy”.",
+      "code": "<meter class=\"meter meter-circle meter-warning\" value=\"0.94\" style=\"--ab-meter-value: 0.94\" aria-label=\"Server load\"></meter>"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-gauge-ring",
+          "How big the arc is. Without it, the arc fills the widget"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

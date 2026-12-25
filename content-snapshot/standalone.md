@@ -5,10 +5,10 @@ title: "Standalone distribution"
 description: "Use @abgin/abgin to add styles and optional JavaScript behaviors to pages without a bundler. The distribution includes minified stylesheets, a browser-ready ES module, and the chunks it loads on demand."
 kind: "guide"
 category: "Integrations"
-order: 103
+order: 104
 sourcePath: "packages/abgin/README.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 ---
 # @abgin/abgin

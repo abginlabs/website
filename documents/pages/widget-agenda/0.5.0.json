@@ -1,0 +1,49 @@
+{
+  "since": "0.5.0",
+  "title": "Agenda widget",
+  "route": "/docs/widgets/agenda/",
+  "source": "docs/widgets/agenda.md",
+  "lead": "Today, and what comes next.",
+  "tile": {
+    "also": "widget calendar events day meetings schedule",
+    "html": "<article class=\"card widget widget-s widget-agenda\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/agenda"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-agenda]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "Give every size the same rows. Each one shows as many as fit.",
+      "code": "<article class=\"card widget [[widget-s]] widget-agenda\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-agenda\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-agenda\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-agenda\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-agenda\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-agenda\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-agenda\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 25)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-agenda\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.17 280)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-agenda\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.13 190)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-agenda\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 25)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-agenda\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.17 280)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-agenda\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.13 190)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Thursday</h3>\n    <p class=\"widget-value\">24</p>\n    <p class=\"widget-note widget-from-m\">6 events</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li aria-current=\"time\"><b>Design review</b><time>10:00 to 11:00</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Lunch with Sara</b><time>12:30 to 13:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-warning)\"><b>Release 0.5</b><time>15:00 to 15:30</time></li>\n      <li><b>Call with Berlin</b><time>16:00 to 16:45</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Gym</b><time>18:30 to 19:30</time></li>\n      <li style=\"--ab-agenda-color: var(--ab-color-success)\"><b>Dinner</b><time>20:00 to 21:30</time></li>\n    </ol>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The events",
+      "points": [
+        "aria-current=\"time\" marks the one that is on now.",
+        "Leave out those that are over, so the first is always the next one."
+      ],
+      "settings": [
+        [
+          "--ab-agenda-color",
+          "On an event: the color of its line, such as the calendar it is from"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

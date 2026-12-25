@@ -6,10 +6,10 @@ description: "Use a toolbar to group related commands into one Tab stop, with ar
 kind: "component"
 category: "Components"
 group: "Navigation"
-order: 80
+order: 81
 sourcePath: "docs/components/toolbar.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "toolbar"
 optional: false

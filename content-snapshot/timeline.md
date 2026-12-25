@@ -6,10 +6,10 @@ description: "Use a timeline to show what happened, and when, in order: the hist
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 65
+order: 66
 sourcePath: "docs/components/timeline.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "timeline"
 optional: true

@@ -1,0 +1,48 @@
+{
+  "since": "0.5.0",
+  "title": "World clocks widget",
+  "route": "/docs/widgets/world-clocks/",
+  "source": "docs/widgets/world-clocks.md",
+  "lead": "The time in several cities, light by day and dark by night.",
+  "tile": {
+    "also": "widget time zones cities office",
+    "html": "<article class=\"card widget widget-s widget-world-clocks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">World clocks</h3>\n    <ul class=\"widget-rows\">\n      <li><b>Berlin</b><span>Today</span><time>10:10</time></li>\n      <li data-night><b>Tokyo</b><span>+8 h</span><time>18:10</time></li>\n      <li data-night><b>New York</b><span>-6 h</span><time>4:10</time></li>\n    </ul>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/world-clocks"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "The script writes the time, and how far a city is from the reader’s own time.",
+      "code": "<article class=\"card widget widget-m [[widget-world-clocks]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">World clocks</h3>\n    <ul class=\"widget-rows\">\n      <li data-time-zone=\"Europe/Berlin\"><b>Berlin</b><span></span><time></time></li>\n      <li data-time-zone=\"Asia/Tokyo\"><b>Tokyo</b><span></span><time></time></li>\n      <li data-time-zone=\"America/New_York\"><b>New York</b><span></span><time></time></li>\n    </ul>\n  </div>\n</article>",
+      "next": [
+        "import { start } from \"@abgin/widgets\";\nimport { worldClocks } from \"@abgin/widgets/world-clocks\";\n\nstart(worldClocks);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "Give every size the same rows. Each one shows as many as fit.",
+      "code": "<article class=\"card widget [[widget-s]] widget-world-clocks\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-world-clocks\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-world-clocks\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-world-clocks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">World clocks</h3>\n    <ul class=\"widget-rows\">\n      <li data-time-zone=\"Europe/Berlin\"><b>Berlin</b><span></span><time></time></li>\n      <li data-time-zone=\"Asia/Tokyo\"><b>Tokyo</b><span></span><time></time></li>\n      <li data-time-zone=\"America/New_York\"><b>New York</b><span></span><time></time></li>\n      <li data-time-zone=\"Australia/Sydney\"><b>Sydney</b><span></span><time></time></li>\n      <li data-time-zone=\"America/Los_Angeles\"><b>Los Angeles</b><span></span><time></time></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-world-clocks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">World clocks</h3>\n    <ul class=\"widget-rows\">\n      <li data-time-zone=\"Europe/Berlin\"><b>Berlin</b><span></span><time></time></li>\n      <li data-time-zone=\"Asia/Tokyo\"><b>Tokyo</b><span></span><time></time></li>\n      <li data-time-zone=\"America/New_York\"><b>New York</b><span></span><time></time></li>\n      <li data-time-zone=\"Australia/Sydney\"><b>Sydney</b><span></span><time></time></li>\n      <li data-time-zone=\"America/Los_Angeles\"><b>Los Angeles</b><span></span><time></time></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-world-clocks\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">World clocks</h3>\n    <ul class=\"widget-rows\">\n      <li data-time-zone=\"Europe/Berlin\"><b>Berlin</b><span></span><time></time></li>\n      <li data-time-zone=\"Asia/Tokyo\"><b>Tokyo</b><span></span><time></time></li>\n      <li data-time-zone=\"America/New_York\"><b>New York</b><span></span><time></time></li>\n      <li data-time-zone=\"Australia/Sydney\"><b>Sydney</b><span></span><time></time></li>\n      <li data-time-zone=\"America/Los_Angeles\"><b>Los Angeles</b><span></span><time></time></li>\n    </ul>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "text": "Set them on the widget, or on one city.",
+      "settings": [
+        [
+          "--ab-world-day",
+          "The sky by day, a color or a gradient. Keep it light: the words on it are dark"
+        ],
+        [
+          "--ab-world-night",
+          "The sky by night. Keep it dark: the words on it are light"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

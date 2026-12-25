@@ -6,10 +6,10 @@ description: "Use a toast for a brief notification that appears above the page w
 kind: "component"
 category: "Components"
 group: "Feedback"
-order: 92
+order: 93
 sourcePath: "docs/components/toast.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "toast"
 optional: false

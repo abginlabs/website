@@ -6,10 +6,10 @@ description: "A context menu shows what you can do with one thing on the page, r
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 94
+order: 95
 sourcePath: "docs/components/context-menu.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "context-menu"
 optional: true
@@ -95,7 +95,7 @@ With reduced motion the menu appears and disappears at once, and the item doesn'
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-context-menu-bg` | the page color | The fill |
-| `--ab-context-menu-radius` | 1.5 × the container radius | The corners |
+| `--ab-context-menu-radius` | 1.5 × the container radius | The corners, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-context-menu-min-size` | `13.75rem` | The narrowest it gets |
 | `--ab-context-menu-max-size` | `20rem` | The widest it gets |
 | `--ab-context-menu-hold` | `500ms` | How long a finger holds an item before the menu opens. Set it on the item or the page. |

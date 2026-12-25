@@ -8,8 +8,8 @@ category: "Components"
 group: "Data display and layout"
 order: 47
 sourcePath: "docs/components/card.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "card"
 optional: false
@@ -72,7 +72,7 @@ The line of an outline card is stronger, since it has only the line.
 | `--ab-card-border` | the border color, or the tint | The line around it |
 | `--ab-card-shadow` | none | A shadow under the card |
 | `--ab-card-radius` | `--ab-radius-container` | The corners. A picture at the edge follows them |
-| `--ab-card-padding` | `20px` | The space inside |
+| `--ab-card-padding` | `20px` | The space inside. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-card-gap` | `--ab-gap-group` (16px) | The space between the parts. A paragraph right under the title stands half as far from it |
 | `--ab-card-title-size` | `--ab-text-lg` | The size of the title |
 

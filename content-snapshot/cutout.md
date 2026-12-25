@@ -6,10 +6,10 @@ description: "Use an image shape to cut a picture to a shape: a circle for a pro
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 59
+order: 60
 sourcePath: "docs/components/cutout.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "cutout"
 optional: true

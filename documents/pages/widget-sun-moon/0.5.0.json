@@ -1,0 +1,68 @@
+{
+  "since": "0.5.0",
+  "title": "Sun and moon widget",
+  "route": "/docs/widgets/sun-moon/",
+  "source": "docs/widgets/sun-moon.md",
+  "lead": "The sun on its way from sunrise to sunset, and the moon through the night.",
+  "tile": {
+    "also": "widget sunrise sunset day night weather sky",
+    "html": "<article class=\"card widget widget-s widget-sun-moon\" data-surface=\"bar\" data-rise=\"07:11\" data-set=\"16:58\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <p class=\"widget-value\">16:58</p>\n    <p class=\"widget-note\" data-for=\"day\">Sunset</p>\n    <div class=\"widget-way\"><i></i></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/sun-moon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "The script writes what comes next: the sunset by day, the sunrise by night.",
+      "code": "<article class=\"card widget widget-m [[widget-sun-moon]]\" data-surface=\"bar\" data-rise=\"07:11\" data-set=\"16:58\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\" data-for=\"day\">Sunset</p>\n    <p class=\"widget-note\" data-for=\"night\">Sunrise</p>\n    <div class=\"widget-way\" aria-hidden=\"true\"><i></i></div>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Sunrise</span><b>07:11</b></li>\n      <li><span>Daylight</span><b>9 h 47 min</b></li>\n      <li><span>Moon</span><b>Nearly full</b></li>\n    </ul>\n  </div>\n</article>",
+      "next": [
+        "import { start } from \"@abgin/widgets\";\nimport { sunMoon } from \"@abgin/widgets/sun-moon\";\n\nstart(sunMoon);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-sun-moon\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-sun-moon\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-sun-moon\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-sun-moon\" data-surface=\"bar\" data-rise=\"07:11\" data-set=\"16:58\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\" data-for=\"day\">Sunset</p>\n    <p class=\"widget-note\" data-for=\"night\">Sunrise</p>\n    <div class=\"widget-way\" aria-hidden=\"true\"><i></i></div>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Sunrise</span><b>07:11</b></li>\n      <li><span>Daylight</span><b>9 h 47 min</b></li>\n      <li><span>Moon</span><b>Nearly full</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-sun-moon\" data-surface=\"bar\" data-rise=\"07:11\" data-set=\"16:58\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\" data-for=\"day\">Sunset</p>\n    <p class=\"widget-note\" data-for=\"night\">Sunrise</p>\n    <div class=\"widget-way\" aria-hidden=\"true\"><i></i></div>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Sunrise</span><b>07:11</b></li>\n      <li><span>Daylight</span><b>9 h 47 min</b></li>\n      <li><span>Moon</span><b>Nearly full</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-sun-moon\" data-surface=\"bar\" data-rise=\"07:11\" data-set=\"16:58\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\" data-for=\"day\">Sunset</p>\n    <p class=\"widget-note\" data-for=\"night\">Sunrise</p>\n    <div class=\"widget-way\" aria-hidden=\"true\"><i></i></div>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Sunrise</span><b>07:11</b></li>\n      <li><span>Daylight</span><b>9 h 47 min</b></li>\n      <li><span>Moon</span><b>Nearly full</b></li>\n    </ul>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The time",
+      "settings": [
+        [
+          "data-rise",
+          "When the sun rises there today, as hours and minutes of 24. Your weather data has it"
+        ],
+        [
+          "data-set",
+          "When it sets"
+        ],
+        [
+          "data-time-zone",
+          "The zone of the place by its IANA name. Without it, the reader’s own"
+        ]
+      ]
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-sun-at",
+          "Without the script: how far it is on its way, from 0 to 1. Add data-night for the moon"
+        ],
+        [
+          "--ab-sun-day",
+          "The sky by day, a color or a gradient. Keep it light"
+        ],
+        [
+          "--ab-sun-night",
+          "The sky by night. Keep it dark"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

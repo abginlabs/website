@@ -1,5 +1,5 @@
 /* Harbor Roasters, the dashboard starter. Everything you see comes from Abgin components and tokens; this file only
-   lays the page out and draws the sales chart. */
+   lays the page out. */
 
 .dash {
   background-color: var(--ab-color-base-200);
@@ -87,95 +87,6 @@ html[data-style="glass"] .dash::before {
 @container dash (inline-size >= 52rem) {
   .dash-panels {
     grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
-  }
-}
-
-/* The chart: one bar for each day, week or month, as tall as its share of the highest. */
-.dash-chart {
-  --dash-chart-height: 12rem;
-  --dash-label-room: 1.75rem;
-
-  display: grid;
-  grid-template-columns: repeat(var(--dash-bars, 7), minmax(0, 1fr));
-  /* stylelint-disable-next-line abgin/named-gap -- inside a drawing: between the bars of the chart */
-  gap: 2px;
-  align-items: end;
-  block-size: calc(var(--dash-chart-height) + 1.5rem + var(--dash-label-room));
-  margin: var(--ab-gap-related) 0 0;
-  padding: 0 0 var(--dash-label-room);
-  list-style: none;
-  /* A baseline, and faint lines at a quarter, a half and three quarters of the highest bar. */
-  background-image:
-    linear-gradient(to top, var(--ab-color-border-strong) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--ab-color-border) 1px, transparent 1px);
-  background-position:
-    0 100%,
-    0 100%;
-  background-size:
-    100% 1px,
-    100% calc(var(--dash-chart-height) / 4);
-  background-repeat: no-repeat, repeat-y;
-  background-origin: content-box;
-  background-clip: content-box;
-}
-
-.dash-bar {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  align-content: end;
-  block-size: 100%;
-}
-
-.dash-bar-fill {
-  inline-size: min(60%, 2.5rem);
-  block-size: calc(var(--dash-chart-height) * var(--dash-value, 0));
-  min-block-size: 2px;
-  border-radius: 4px 4px 0 0;
-  background-color: var(--ab-color-primary);
-  transition: block-size var(--ab-duration-normal) var(--ab-ease-emphasized);
-}
-
-.dash-bar:hover .dash-bar-fill {
-  background-color: color-mix(in oklab, var(--ab-color-primary), var(--ab-color-base-content) 18%);
-}
-
-.dash-bar-label {
-  position: absolute;
-  inset-block-start: calc(100% + 0.375rem);
-  color: var(--ab-color-muted);
-  font-size: var(--ab-text-xs);
-  white-space: nowrap;
-}
-
-.dash-bar-value {
-  position: absolute;
-  inset-block-end: calc(var(--dash-chart-height) * var(--dash-value, 0) + 0.25rem);
-  padding: 0.125rem 0.375rem;
-  border-radius: var(--ab-radius-indicator);
-  background-color: var(--ab-color-base-100);
-  box-shadow: var(--ab-elevation-1);
-  font-size: var(--ab-text-xs);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity var(--ab-duration-fast) var(--ab-ease-standard);
-}
-
-.dash-bar-top .dash-bar-value,
-.dash-bar:hover .dash-bar-value {
-  opacity: 1;
-}
-
-/* When another bar is hovered, the top bar's value steps back so two values never overlap. */
-.dash-chart:has(.dash-bar:not(.dash-bar-top):hover) .dash-bar-top .dash-bar-value {
-  opacity: 0;
-}
-
-/* Many bars on a narrow card: label every other one. */
-@container dash (inline-size < 40rem) {
-  .dash-chart[data-many] .dash-bar:nth-child(even) .dash-bar-label {
-    visibility: hidden;
   }
 }
 

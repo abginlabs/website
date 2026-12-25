@@ -5,10 +5,10 @@ title: "Tailwind CSS"
 description: "Use Abgin tokens, themes, and component classes in Tailwind CSS 4. Tailwind scans your sources for component classes, including variants such as md:btn-lg."
 kind: "guide"
 category: "Integrations"
-order: 104
+order: 105
 sourcePath: "packages/tailwind/README.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 ---
 # @abgin/tailwind

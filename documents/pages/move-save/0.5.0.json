@@ -1,0 +1,53 @@
+{
+  "since": "0.5.0",
+  "title": "Undo and save",
+  "route": "/docs/move/save/",
+  "source": "docs/move/history-and-saving.md",
+  "lead": "Every step can be taken back, and the places stay for the next visit.",
+  "sheets": [
+    "move/move"
+  ],
+  "samples": [
+    {
+      "title": "Undo and redo",
+      "note": "Move a card, then take it back. Ctrl or Cmd with Z works in the area too.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"desk\" aria-label=\"Desk\" style=\"block-size: 15rem\">\n  <article class=\"card card-sm\" data-move=\"notes\" aria-label=\"Notes\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Notes</h3>\n      <p>Call the printer.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"to-do\" aria-label=\"To do\"\n    style=\"--ab-move-x: 11rem; --ab-move-y: 4rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">To do</h3>\n      <p>Send the invoice.</p>\n    </div>\n  </article>\n</div>\n<div class=\"join\" role=\"group\" aria-label=\"Steps\">\n  <button class=\"btn btn-square join-item\" id=\"undo\" aria-label=\"Undo\" disabled>{{undo}}</button>\n  <button class=\"btn btn-square join-item\" id=\"redo\" aria-label=\"Redo\" disabled>{{redo}}</button>\n</div>",
+      "next": [
+        "import { createScope } from \"@abgin/core/lifecycle\";\nimport { HISTORY_EVENT, moveHistory } from \"@abgin/move/history\";\n\nconst history = [[moveHistory]](desk, createScope());\nundo.addEventListener(\"click\", () => history.undo());\nredo.addEventListener(\"click\", () => history.redo());\n\ndesk.addEventListener(HISTORY_EVENT, ({ detail }) => {\n  undo.disabled = !detail.canUndo;\n  redo.disabled = !detail.canRedo;\n});"
+      ]
+    },
+    {
+      "title": "Save and load",
+      "note": "Save, move a card, then load. You get plain JSON and keep it where you keep everything. The area needs an id.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"board\" aria-label=\"Board\" style=\"block-size: 15rem\">\n  <article class=\"card card-sm\" data-move=\"notes\" aria-label=\"Notes\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Notes</h3>\n      <p>Call the printer.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"to-do\" aria-label=\"To do\"\n    style=\"--ab-move-x: 11rem; --ab-move-y: 4rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">To do</h3>\n      <p>Send the invoice.</p>\n    </div>\n  </article>\n</div>\n<div class=\"join\" role=\"group\" aria-label=\"Places\">\n  <button class=\"btn join-item\" id=\"save\">Save</button>\n  <button class=\"btn join-item\" id=\"load\" disabled>Load</button>\n</div>",
+      "next": [
+        "import { loadLayout, saveLayout } from \"@abgin/move/layout\";\n\nsave.addEventListener(\"click\", () => {\n  localStorage.setItem(\"board\", JSON.stringify([[saveLayout(board)]]));\n  load.disabled = false;\n});\nload.addEventListener(\"click\", () => {\n  [[loadLayout(board, JSON.parse(localStorage.getItem(\"board\")), { animate: true })]];\n});"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "title": "Steps of your own",
+      "text": "Moving, resizing, arranging and locking are kept by themselves. What only your app knows, you add after you did it.",
+      "code": "card.remove();\nhistory.add({\n  label: \"Delete\",\n  undo: () => desk.append(card),\n  redo: () => card.remove(),\n});"
+    },
+    {
+      "title": "What is saved",
+      "points": [
+        "The place, the size, the layer and the lock of each object, by its name.",
+        "The area it is in, and every area inside this one.",
+        "Not the objects themselves. Put them on the page first, then load."
+      ]
+    },
+    {
+      "title": "On a smaller screen",
+      "text": "The places come closer together, and nothing ends up on top of something else."
+    }
+  ],
+  "icons": {
+    "redo": "<path d=\"M12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C15.3313 3 18.2398 4.80989 19.796 7.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20.9991 3V4.27816C20.9991 6.47004 20.9991 7.56599 20.2918 8.16512C19.5846 8.76425 18.5036 8.58408 16.3415 8.22373L14.9991 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "undo": "<path d=\"M12 21C16.9706 21 21 16.9706 21 12C21 7.02944 16.9706 3 12 3C8.66873 3 5.76018 4.80989 4.20404 7.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3 3V4.27816C3 6.47004 3 7.56599 3.70725 8.16512C4.4145 8.76425 5.49553 8.58408 7.6576 8.22373L9 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

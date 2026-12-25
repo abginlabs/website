@@ -1,0 +1,46 @@
+{
+  "since": "0.5.0",
+  "title": "Goal widget",
+  "route": "/docs/widgets/goal/",
+  "source": "docs/widgets/goal.md",
+  "lead": "How far a value is to its target, on a ring.",
+  "tile": {
+    "also": "widget target progress ring percent",
+    "html": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/goal",
+    "meter"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-goal]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-goal\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-goal\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-goal\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(62% 0.17 150)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.2 300)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.15 220)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(62% 0.17 150)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.2 300)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.15 220)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n    <p class=\"widget-note widget-from-m\">$72k of $100k, 8 days left</p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-goal-ring",
+          "How big the ring is. Without it, the ring fills the widget"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

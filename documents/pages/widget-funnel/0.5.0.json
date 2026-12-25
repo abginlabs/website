@@ -1,0 +1,53 @@
+{
+  "since": "0.5.0",
+  "title": "Funnel widget",
+  "route": "/docs/widgets/funnel/",
+  "source": "docs/widgets/funnel.md",
+  "lead": "How many go on from step to step.",
+  "tile": {
+    "also": "widget conversion steps checkout visits",
+    "html": "<article class=\"card widget widget-s widget-funnel\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/funnel"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-funnel]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-funnel\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-funnel\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-funnel\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-funnel\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-funnel\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-funnel\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-funnel\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(54% 0.17 285)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-funnel\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.14 190)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-funnel\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 30)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-funnel\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(54% 0.17 285)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-funnel\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.14 190)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-funnel\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 30)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Conversion</h3>\n    <p class=\"widget-value\">16%</p>\n    <p class=\"widget-note\">of visits buy</p>\n    <ol class=\"widget-detail widget-rows\">\n      <li style=\"--ab-funnel-share: 1; --ab-funnel-next: 0.62\"><i></i><span>Visits</span><b>12,400</b></li>\n      <li style=\"--ab-funnel-share: 0.62; --ab-funnel-next: 0.34\"><i></i><span>Cart</span><b>7,690</b></li>\n      <li style=\"--ab-funnel-share: 0.34; --ab-funnel-next: 0.16\"><i></i><span>Checkout</span><b>4,220</b></li>\n      <li style=\"--ab-funnel-share: 0.16\"><i></i><span>Orders</span><b>1,980</b></li>\n    </ol>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-funnel-share",
+          "On a row: its share of the first step, from 0 to 1"
+        ],
+        [
+          "--ab-funnel-next",
+          "On a row: the share of the step after it. The last row has none"
+        ],
+        [
+          "--ab-funnel-color",
+          "The color. Each step is a little quieter than the one before"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

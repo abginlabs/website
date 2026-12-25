@@ -1,0 +1,97 @@
+---
+// The screen: the widget as it will be, on a page, on a photo, or among others. Only what is on the glass wears the
+// style and the theme.
+import { pictures } from "virtual:abgin/pictures";
+import { themes } from "../../../lib/docs/looks";
+import { scenes } from "../../../lib/widgets/generator";
+import Icon from "../../site/Icon.astro";
+import Keys from "../../themes/generator/Keys.astro";
+---
+
+<main class="desk-monitor" id="main-content" tabindex="-1">
+  <h1 class="desk-hidden">Widget generator</h1>
+  <div class="monitor-bar">
+    <Keys
+      name="size"
+      label="Size of the widget"
+      class="monitor-sizes"
+      keys={[
+        { value: "widget-s", label: "Small" },
+        { value: "widget-m", label: "Medium" },
+        { value: "widget-l", label: "Large" },
+        { value: "", label: "Free" },
+      ]}
+    />
+    <div class="monitor-side">
+      <Keys name="scene" label="Show it" class="desk-wide" chosen="page" keys={scenes} />
+      <select class="select select-sm desk-wide" id="page-theme" aria-label="Theme of your page">
+        {themes.map(({ name, label }) => (
+          <option value={name}>{label}</option>
+        ))}
+      </select>
+      <Keys
+        name="mode"
+        label="Your page is"
+        keys={[
+          { value: "light", label: "Light", icon: "sun-rays" },
+          { value: "dark", label: "Dark", icon: "moon" },
+        ]}
+      />
+      <button
+        class="btn btn-circle btn-sm desk-wide"
+        type="button"
+        data-do="try"
+        aria-pressed="false"
+        aria-label="Try the widget"
+        title="Try the widget: a press works as on your page"
+      >
+        <Icon name="touch" />
+      </button>
+      <button
+        class="btn btn-circle btn-sm desk-wide"
+        type="button"
+        data-do="full"
+        aria-pressed="false"
+        aria-label="Only the screen"
+        aria-keyshortcuts="F"
+      >
+        <Icon name="expand" class="when-off" />
+        <Icon name="shrink" class="when-on" />
+      </button>
+    </div>
+  </div>
+  <div class="monitor-glass bench-glass">
+    <div
+      class="scene"
+      id="scene"
+      data-scene="page"
+      style={`--wall: url("${pictures["lake.jpg"]}")`}
+    >
+      <div class="scene-set" id="set">
+        <div class="scene-live" id="stage"></div>
+        <button
+          class="scene-grip"
+          type="button"
+          id="grip"
+          aria-label="Pull to change the size. The arrow keys do it too."
+          hidden
+        ></button>
+      </div>
+      <div class="scene-hot" id="hot" hidden></div>
+    </div>
+    <div class="bench-foot">
+      <p id="about"></p>
+      <p class="reads-say" id="read" data-state="none">
+        <Icon name="good" class="when-good" />
+        <Icon name="alert" class="when-bad" />
+        <span id="read-say" role="status"></span>
+        <button class="btn btn-xs" type="button" data-do="mend" hidden>
+          Fix it
+        </button>
+      </p>
+    </div>
+    <noscript>
+      <p class="monitor-note">The generator works in the browser, so it needs JavaScript.</p>
+    </noscript>
+  </div>
+</main>

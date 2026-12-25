@@ -86,6 +86,10 @@ export default defineConfig({
             pattern: "/themes/generator",
             entrypoint: "./src/apps/theme-generator.astro",
           });
+          injectRoute({
+            pattern: "/widgets/generator",
+            entrypoint: "./src/apps/widget-generator.astro",
+          });
         },
       },
     },

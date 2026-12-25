@@ -1,0 +1,774 @@
+/* The workbench of the widget generator. It is built like the desk of the theme generator: a shelf on the left, the
+   screen in the middle, what the widget says on the right, and the tools for its look below. */
+.bench {
+  grid-template: auto minmax(0, 1fr) auto / 16.5rem minmax(0, 1fr) 19rem;
+  grid-template-areas: "top top top" "rack monitor panel" "deck deck deck";
+}
+.bench {
+  --bench-page-font: var(--ab-font-sans);
+}
+.bench[data-full] .bench-panel {
+  display: none;
+}
+.bench-panel,
+.bench-foot {
+  --ab-font-sans: var(--desk-font);
+  --ab-font-field: var(--desk-font);
+  --ab-font-mono: var(--desk-mono);
+  font-family: var(--desk-font);
+}
+.bench-name b {
+  font: 600 var(--ab-text-sm) / 1 var(--desk-mono);
+  font-stretch: 87%;
+}
+.bench-name {
+  min-inline-size: 17rem;
+  justify-content: space-between;
+}
+
+/* The shelf: small widgets, each drawn at two thirds of its size so that it keeps its own layout */
+.shelf {
+  padding-block-end: 0;
+}
+.shelf > .input {
+  flex: none;
+  inline-size: 100%;
+  box-sizing: border-box;
+}
+.shelf-list {
+  flex: 1;
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-section);
+  min-block-size: 0;
+  margin-inline: calc(var(--ab-gap-group) * -1);
+  padding: var(--ab-gap-tight) var(--ab-gap-group) var(--ab-gap-section);
+  overflow: auto;
+  scrollbar-width: none;
+}
+.shelf-group > h3 {
+  margin: 0 0 var(--ab-gap-related);
+  color: var(--sk-soft-ink);
+  font: var(--ab-weight-medium) var(--ab-text-xs) / 1.2 var(--desk-font);
+}
+.shelf-group > ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ab-gap-group);
+}
+.shelf-group[hidden],
+.shelf-place[hidden],
+.shelf-none[hidden] {
+  display: none;
+}
+.shelf-place {
+  position: relative;
+  display: grid;
+  gap: var(--ab-gap-tight);
+  justify-items: center;
+}
+.shelf-small {
+  --share: 0.655;
+  inline-size: calc(10.5rem * var(--share));
+  block-size: calc(10.5rem * var(--share));
+  border-radius: 1rem;
+  --ab-font-sans: var(--bench-page-font);
+  background: none;
+  font-family: var(--ab-font-sans);
+}
+.shelf-small > .widget {
+  inline-size: 10.5rem !important;
+  max-inline-size: none;
+  transform: scale(var(--share));
+  transform-origin: 0 0;
+}
+.shelf-place > button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--sk-soft-ink);
+  font: var(--ab-text-xs) / 1.2 var(--desk-font);
+  cursor: pointer;
+}
+.shelf-place > button::after {
+  content: "";
+  position: absolute;
+  inset: -0.25rem;
+  border-radius: 1.125rem;
+}
+.shelf-place > button:is(:hover, [aria-pressed="true"]) {
+  color: var(--sk-ink);
+}
+.shelf-place > button[aria-pressed="true"] {
+  font-weight: var(--ab-weight-bold);
+}
+.shelf-place > button:focus-visible {
+  outline: 0;
+}
+.shelf-place > button[aria-pressed="true"]::after {
+  outline: 2px solid var(--ab-color-primary);
+}
+.shelf-place > button:focus-visible::after {
+  outline: 3px solid var(--ab-color-primary);
+}
+
+/* The screen */
+.monitor-sizes {
+  inline-size: 20rem;
+}
+.bench .monitor-side .select {
+  inline-size: 8.5rem;
+}
+.bench-glass {
+  grid-template-rows: minmax(0, 1fr) auto;
+}
+.scene {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-block-size: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  background: var(--ab-color-base-200);
+  color: var(--ab-color-base-content);
+  font-family: var(--ab-theme-font-text, var(--ab-font-sans));
+}
+.scene[data-style="neumorphism"] {
+  background: var(--ab-color-base-100);
+}
+/* Glass needs something behind it to bend. */
+.scene[data-style="glass"] {
+  background:
+    radial-gradient(
+      at 12% 8%,
+      color-mix(in oklab, var(--ab-color-primary) 55%, transparent),
+      transparent 55%
+    ),
+    radial-gradient(
+      at 88% 18%,
+      color-mix(in oklab, var(--ab-color-secondary) 45%, transparent),
+      transparent 50%
+    ),
+    radial-gradient(
+      at 55% 95%,
+      color-mix(in oklab, var(--ab-color-accent) 45%, transparent),
+      transparent 55%
+    ),
+    var(--ab-color-base-200);
+}
+.scene[data-scene="wall"] {
+  background: var(--wall) center / cover;
+}
+.scene-live {
+  box-sizing: border-box;
+  inline-size: 22rem;
+}
+.scene-live[data-size="widget-s"] {
+  inline-size: 10.5rem;
+}
+.scene-live[data-size="own"] {
+  inline-size: max-content;
+}
+.scene-live[data-size="own"] > .widget {
+  max-inline-size: none;
+}
+.scene-live[data-size="fill"] {
+  inline-size: 28rem;
+  block-size: 18rem;
+}
+.scene-live,
+.scene-live * {
+  cursor: default;
+}
+@media (hover: hover) {
+  .scene:not([data-trial]) .scene-live :is(.widget, .widget *) {
+    cursor: pointer;
+  }
+}
+.scene-hot {
+  position: absolute;
+  pointer-events: none;
+  border: 2px dashed oklch(62% 0.2 262);
+  border-radius: 0.5rem;
+  box-shadow: 0 0 0 2px oklch(100% 0 0 / 0.7);
+}
+.scene-hot[hidden],
+.scene-grip[hidden] {
+  display: none;
+}
+.scene-grip {
+  position: absolute;
+  inset-block-end: -1.375rem;
+  inset-inline-end: -1.375rem;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+.scene-grip::after {
+  content: "";
+  position: absolute;
+  inset: 0.625rem 0.875rem 0.875rem 0.625rem;
+  border: solid var(--ab-color-primary);
+  border-width: 0 0.25rem 0.25rem 0;
+  border-end-end-radius: 1.25rem;
+  filter: drop-shadow(0 0 1px oklch(100% 0 0)) drop-shadow(0 0 1px oklch(100% 0 0));
+}
+.scene-grip:focus-visible {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: -6px;
+}
+
+/* Among others: a small dashboard. A place is as large as a small widget. */
+.scene-set {
+  position: relative;
+  zoom: var(--zoom, 1);
+}
+.scene[data-scene="board"] .scene-set {
+  display: grid;
+  grid-template-columns: repeat(4, 10.5rem);
+  grid-auto-rows: 10.5rem;
+  grid-auto-flow: dense;
+  gap: 1rem;
+}
+.scene-neighbor[data-size="m"] {
+  grid-column: span 2;
+}
+
+.bench-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+  min-block-size: 1.5rem;
+  padding: var(--ab-gap-related) var(--ab-gap-tight) 0;
+  color: oklch(88% 0.006 265);
+  font-size: var(--ab-text-xs);
+}
+.bench-foot > p:first-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bench-foot .reads-say {
+  flex: none;
+  font-size: inherit;
+}
+.reads-say[data-state="good"] .when-bad,
+.reads-say:not([data-state="good"]) .when-good,
+.reads-say[data-state="none"] .icon {
+  display: none;
+}
+.reads-say[data-state="good"] .when-good {
+  color: var(--desk-lamp);
+}
+.reads-say[data-state="bad"] {
+  color: var(--desk-warn);
+}
+
+/* The panel on the right */
+.bench-panel {
+  grid-area: panel;
+  display: grid;
+  grid-template: auto minmax(0, 1fr) / minmax(0, 1fr);
+  gap: var(--ab-gap-group);
+  min-block-size: 0;
+  padding: var(--ab-gap-group) var(--ab-gap-group) 0;
+  color: var(--sk-ink);
+}
+.panel-body:not([hidden]) {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-section);
+  margin-inline: calc(var(--ab-gap-group) * -1);
+  padding: 0 var(--ab-gap-group) var(--ab-gap-section);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.panel-code {
+  margin: 0 0 var(--ab-gap-group);
+  padding: var(--ab-gap-group);
+  overflow: auto;
+  font-size: 0.625rem;
+  line-height: 1.8;
+  scrollbar-width: thin;
+  scrollbar-color: oklch(86% 0.13 200 / 0.4) transparent;
+}
+.panel-code code,
+.get-code code {
+  font: inherit;
+}
+/* The code on dark glass: names are bright, values are warm. */
+:is(.panel-code, .get-code) :is(i, u, s, b) {
+  font-style: normal;
+  font-weight: inherit;
+  text-decoration: none;
+}
+:is(.panel-code, .get-code) i {
+  color: oklch(72% 0.03 230);
+}
+:is(.panel-code, .get-code) b {
+  color: oklch(90% 0.11 200);
+}
+:is(.panel-code, .get-code) u {
+  color: oklch(84% 0.08 285);
+}
+:is(.panel-code, .get-code) s {
+  color: oklch(86% 0.1 85);
+}
+
+/* The deck: color, style, shape */
+.bench-deck {
+  box-sizing: border-box;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr) auto auto;
+  /* One height for all of its pages, so that the screen above never jumps. */
+  block-size: clamp(18.75rem, 34vh, 20.5rem);
+}
+.paint {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--ab-gap-section);
+}
+.paint .wheel {
+  --size: clamp(8.5rem, min(11vw, 18.5vh), 12.5rem);
+  align-content: space-between;
+}
+.paint .wheel[data-off] {
+  opacity: 0.35;
+}
+.wheel-puck:not([data-hand]) {
+  inline-size: 1rem;
+  block-size: 1rem;
+  border-width: 2px;
+}
+.wheel-puck[data-hand] {
+  z-index: 1;
+}
+.paint-side:not([hidden]) {
+  display: grid;
+  align-content: space-between;
+  gap: var(--ab-gap-section);
+  min-inline-size: 0;
+}
+.paint-side:has(> .inks) {
+  grid-template-rows: minmax(0, 1fr);
+}
+.paint-side [hidden] {
+  display: none;
+}
+.paint-note {
+  align-self: center;
+  max-inline-size: 26rem;
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+  line-height: 1.5;
+}
+.inks {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  grid-auto-rows: minmax(2.25rem, 1fr);
+  gap: var(--ab-gap-related);
+}
+.inks-wide {
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+}
+.ink {
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: linear-gradient(170deg, oklch(100% 0 0 / 0.28), transparent 46%), var(--ink);
+  box-shadow:
+    0 0 0 1px var(--sk-edge),
+    0 2px 3px -1px var(--sk-drop);
+  cursor: pointer;
+}
+.inks-wide .ink {
+  min-block-size: 2rem;
+}
+.ink[aria-pressed="true"],
+.ink-theme[aria-pressed="true"] .desk-chips {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.inks-themes {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-auto-rows: minmax(1.5rem, 1fr);
+  gap: var(--ab-gap-group);
+}
+.ink-theme {
+  display: grid;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.ink-theme .desk-chips {
+  min-block-size: 1.5rem;
+}
+:is(.ink, .ink-theme, .strip-stop, .film button, .part-key):focus-visible {
+  outline: 3px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.paint-side .fader {
+  grid-template-columns: 5.5rem minmax(0, 1fr) 3.25rem;
+}
+/* The gradient lies flat; its colors are pins on it. */
+.strip {
+  position: relative;
+  block-size: 1.75rem;
+  margin-inline: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--strip);
+  box-shadow: var(--sk-sink-sm);
+}
+.strip-stop {
+  position: absolute;
+  inset-block: -0.25rem;
+  inset-inline-start: calc(var(--at) - 0.5rem);
+  inline-size: 1rem;
+  padding: 0;
+  border: 3px solid oklch(100% 0 0);
+  border-radius: 0.375rem;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px oklch(0% 0 0 / 0.45),
+    0 3px 6px oklch(0% 0 0 / 0.4);
+  cursor: pointer;
+}
+.strip-stop[aria-pressed="true"] {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+/* Photos as a film */
+.film {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
+  gap: var(--ab-gap-tight);
+  padding: 0.625rem var(--ab-gap-tight);
+  border-radius: 0.375rem;
+  background:
+    repeating-linear-gradient(90deg, oklch(94% 0 0) 0 0.25rem, transparent 0.25rem 0.625rem) 0
+      0.1875rem / 100% 0.25rem no-repeat,
+    repeating-linear-gradient(90deg, oklch(94% 0 0) 0 0.25rem, transparent 0.25rem 0.625rem) 0
+      calc(100% - 0.1875rem) / 100% 0.25rem no-repeat,
+    oklch(18% 0.006 60);
+  box-shadow: var(--sk-sink-sm);
+}
+.film button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.film img {
+  display: block;
+  inline-size: 100%;
+  block-size: 3rem;
+  object-fit: cover;
+  border-radius: 0.1875rem;
+}
+.film [aria-pressed="true"] img {
+  outline: 2px solid var(--desk-lamp);
+  outline-offset: 1px;
+}
+.film .g-drop {
+  block-size: 3rem;
+  box-sizing: border-box;
+  justify-content: center;
+  padding: 0;
+  border: 1px dashed oklch(80% 0 0 / 0.6);
+  border-radius: 0.1875rem;
+  color: oklch(92% 0 0);
+}
+.film .g-drop .g-glyph {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.film > .g-field {
+  display: contents;
+}
+.film .field-error {
+  align-self: center;
+  margin: 0;
+  color: oklch(80% 0.13 25);
+  font-size: var(--ab-text-xs);
+}
+.film .field-error:empty {
+  display: none;
+}
+.film .g-drop > span:not(.g-glyph) {
+  position: absolute;
+  inline-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* The style pads: pieces of the widget, each made of its style */
+.module-material {
+  inline-size: 19rem;
+}
+.module-material .desk-lamp {
+  margin-inline-start: auto;
+}
+.module-material .module-head > :last-child {
+  margin-inline-start: 0;
+}
+.pads {
+  display: grid;
+  grid-template: repeat(2, minmax(0, 1fr)) / repeat(3, minmax(0, 1fr));
+  gap: var(--ab-gap-group);
+}
+.pad {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--ab-gap-tight);
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+}
+.pad > input {
+  position: absolute;
+  opacity: 0;
+}
+.pad-bed {
+  display: grid;
+  min-block-size: 3.5rem;
+  padding: 0.625rem;
+  border-radius: 0.75rem;
+  background: color-mix(in oklab, var(--ab-color-base-200), var(--sk-ink) 4%);
+  box-shadow: var(--sk-sink-sm);
+}
+.pad-bed[data-bed="glass"] {
+  background: var(--glass-bed) center / cover;
+}
+.pad-piece.card {
+  --ab-card-radius: 0.75rem;
+  inline-size: auto;
+  block-size: auto;
+  min-inline-size: 0;
+  min-block-size: 0;
+  aspect-ratio: auto;
+}
+.pad:hover,
+.pad:has(:checked) {
+  color: var(--sk-ink);
+}
+.pad:has(:checked) {
+  font-weight: var(--ab-weight-bold);
+}
+.pad:has(:checked) .pad-bed {
+  outline: 2px solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.pad:has(:focus-visible) .pad-bed {
+  outline: 3px solid var(--ab-color-primary);
+}
+
+/* The shape module: its knobs say Auto while the style decides */
+.bench .knob-value {
+  border: 0;
+  cursor: pointer;
+}
+.bench :is(.knob, .fader)[data-auto-on] :is(.knob-value, output) {
+  color: oklch(74% 0.05 200);
+}
+.bench .font-row {
+  font-size: var(--ab-text-xs);
+}
+.shape-parts:not([hidden]) {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-related);
+}
+.part-key {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-tight) 0;
+  border: 0;
+  background: none;
+  color: var(--sk-ink);
+  font: var(--ab-text-sm) / 1.3 var(--desk-font);
+  text-align: start;
+  cursor: pointer;
+}
+.part-key i {
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 0.5rem;
+  background: var(--ink);
+  box-shadow:
+    0 0 0 1px var(--sk-edge),
+    0 2px 3px -1px var(--sk-drop);
+}
+.part-key[data-auto-on] i {
+  background: linear-gradient(135deg, transparent 47%, currentcolor 47% 53%, transparent 53%);
+}
+.part-key small {
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+}
+
+/* The window that hands the widget over */
+#get-widget {
+  --ab-modal-size: 62rem;
+}
+#get-widget .get {
+  grid-template-columns: 22rem minmax(0, 1fr);
+}
+.tray {
+  --zoom: 0.8;
+  align-content: center;
+  border-radius: 0.75rem;
+}
+.tray .scene-live {
+  zoom: var(--zoom);
+}
+#paste-box {
+  --ab-modal-size: 40rem;
+}
+.paste {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-section);
+  font-family: var(--desk-font, inherit);
+}
+#paste-text {
+  box-sizing: border-box;
+  inline-size: 100%;
+  font:
+    0.75rem / 1.7 "Martian Mono Variable",
+    ui-monospace,
+    monospace;
+}
+.paste-wrong {
+  color: var(--ab-color-error);
+  font-size: var(--ab-text-sm);
+}
+.paste-wrong:empty {
+  display: none;
+}
+
+/* A small laptop: the themes are in the color module too. */
+@media (max-width: 87.99rem) {
+  .monitor-sizes {
+    inline-size: 17.5rem;
+  }
+  .bench .monitor-side .select {
+    display: none;
+  }
+}
+@media (max-width: 47.99rem) {
+  .bench {
+    grid-template: auto minmax(0, 1fr) 20rem auto / minmax(0, 1fr);
+    grid-template-areas: "top" "monitor" "deck" "tabs";
+  }
+  .bench-name {
+    min-inline-size: 0;
+  }
+  .bench-panel {
+    grid-area: deck;
+  }
+  .bench-deck {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .shelf,
+  .bench-deck {
+    grid-template-columns: minmax(0, 1fr);
+    block-size: auto;
+    min-block-size: 0;
+  }
+  .monitor-sizes {
+    inline-size: auto;
+    flex: 1;
+  }
+  .bench :is(.monitor-sizes, .desk-tabs, .module-paint) .segmented-item {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding-inline: 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+  .bench .module-paint .module-head .segmented-item {
+    font-size: 0.625rem;
+  }
+  /* The key below says it already. */
+  #paint-title {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+  .paint-side .fader {
+    grid-template: auto auto / minmax(0, 1fr) auto;
+  }
+  .paint-side .fader > input {
+    grid-area: 2 / 1 / auto / span 2;
+  }
+  .bench-foot > p:first-child {
+    display: none;
+  }
+  .shelf-group > ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .shelf-small {
+    --share: 0.62;
+  }
+  .bench .module-material {
+    inline-size: auto;
+  }
+  .bench:not([data-tab="widgets"]) .shelf,
+  .bench:not([data-tab="content"]) .bench-panel,
+  .bench:is([data-tab="widgets"], [data-tab="content"]) .bench-deck,
+  .bench:not([data-tab="color"]) .module-paint,
+  .bench:not([data-tab="material"]) .module-material {
+    display: none;
+  }
+  .bench[data-tab] .shelf {
+    display: flex;
+  }
+  .bench:not([data-tab="widgets"]) .shelf {
+    display: none;
+  }
+  .paint {
+    gap: var(--ab-gap-group);
+  }
+  .paint .wheel {
+    --size: 9.25rem;
+  }
+  .paint-side:not([hidden]) {
+    gap: var(--ab-gap-related);
+  }
+  .inks {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+  .inks-wide {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-rows: 1.75rem;
+  }
+  .inks-wide .ink {
+    min-block-size: 0;
+  }
+  .film {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .film :is(img, .g-drop) {
+    block-size: 2.25rem;
+  }
+  #get-widget .get {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .tray {
+    display: none;
+  }
+}

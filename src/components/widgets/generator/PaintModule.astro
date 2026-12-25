@@ -1,0 +1,167 @@
+---
+// What the widget stands on. One wheel holds every color of it: a second color or the steps of a gradient are more
+// pucks on the same wheel. Beside it is what only this kind of ground has.
+import { rack } from "../../../lib/themes/rack";
+import { grounds, inks } from "../../../lib/widgets/generator";
+import Icon from "../../site/Icon.astro";
+import Keys from "../../themes/generator/Keys.astro";
+
+const numbers = [
+  ["l", "L", "lightness", 100],
+  ["c", "C", "strength", 0.4],
+  ["h", "H", "hue", 360],
+] as const;
+---
+
+<section class="desk-module module-paint" aria-labelledby="paint-title">
+  <div class="module-head">
+    <h2 class="desk-engraved" id="paint-title">
+      Color
+    </h2>
+    <Keys
+      name="ground"
+      label="What the widget stands on"
+      size="xs"
+      keys={grounds.map(([value, label]) => ({ value, label }))}
+    />
+    <button
+      class="desk-lock"
+      type="button"
+      data-do="keep"
+      data-keep="color"
+      aria-pressed="false"
+      aria-label="Keep the color when you shuffle"
+    >
+      <Icon name="unlock" class="when-off" />
+      <Icon name="lock" class="when-on" />
+    </button>
+  </div>
+  <div class="paint">
+    <div class="wheel" id="paint-wheel" role="group" aria-label="Color">
+      <div class="wheel-dial" aria-hidden="true">
+        <span class="wheel-scale"></span>
+        <span class="wheel-tab"></span>
+        <span class="wheel-rim">
+          <span class="wheel-disc" id="pucks"></span>
+        </span>
+      </div>
+      <div class="desk-led wheel-read">
+        {numbers.map(([part, letter, word, most]) => (
+          <label>
+            <span aria-hidden="true">{letter}</span>
+            <input
+              role="spinbutton"
+              inputmode="decimal"
+              autocomplete="off"
+              data-part={part}
+              aria-label={word}
+              aria-valuemin="0"
+              aria-valuemax={most}
+            />
+          </label>
+        ))}
+      </div>
+    </div>
+
+    <div class="paint-side" data-for="color sweep glow" hidden>
+      <div class="inks" role="group" aria-label="Colors to start from">
+        {inks.map(([name, ink]) => (
+          <button
+            class="ink"
+            type="button"
+            data-ink={ink}
+            style={`--ink: ${ink}`}
+            aria-label={name}
+            title={name}
+          />
+        ))}
+      </div>
+      <label class="fader" data-for="sweep glow">
+        <span>Second color</span>
+        <input
+          class="range range-xs"
+          type="range"
+          min="-180"
+          max="180"
+          step="1"
+          data-paint="turn"
+        />
+        <output class="desk-led" />
+      </label>
+      <p class="paint-note" data-for="color">
+        Words turn light or dark by themselves, so they always read.
+      </p>
+    </div>
+
+    <div class="paint-side" data-for="gradient" hidden>
+      <div
+        class="inks inks-wide"
+        id="blends"
+        role="group"
+        aria-label="Gradients to start from"
+      ></div>
+      <div class="strip" id="strip" role="group" aria-label="Colors of the gradient"></div>
+      <Keys
+        name="blend"
+        label="Shape of the gradient"
+        size="xs"
+        class="segmented-block"
+        keys={[
+          { value: "linear", label: "Straight" },
+          { value: "radial", label: "Round" },
+          { value: "conic", label: "Around" },
+        ]}
+      />
+      <label class="fader">
+        <span>Direction</span>
+        <input class="range range-xs" type="range" min="0" max="360" step="1" data-paint="angle" />
+        <output class="desk-led" />
+      </label>
+    </div>
+
+    <div class="paint-side" data-for="picture" hidden>
+      <div class="film" id="film" role="group" aria-label="Photos"></div>
+      <Keys
+        name="words"
+        label="Words on the picture"
+        size="xs"
+        class="segmented-block"
+        keys={[
+          { value: "light", label: "Light words" },
+          { value: "dark", label: "Dark words" },
+        ]}
+      />
+      <label class="fader">
+        <span>Shade</span>
+        <input class="range range-xs" type="range" min="0" max="100" step="1" data-paint="shade" />
+        <output class="desk-led" />
+      </label>
+    </div>
+
+    <div class="paint-side" data-for="page theme" hidden>
+      <div class="inks inks-themes" role="group" aria-label="Themes">
+        {rack.map(({ name, label, colors }) => (
+          <button
+            class="ink-theme"
+            type="button"
+            data-wears={name}
+            title={label}
+            aria-label={label}
+          >
+            <span class="desk-chips">
+              {colors.map((color) => (
+                <i style={`background: ${color}`} />
+              ))}
+            </span>
+          </button>
+        ))}
+      </div>
+      <p class="paint-note" data-for="page">
+        It takes the theme of the page it stands on, and changes with it.
+      </p>
+      <p class="paint-note" data-for="theme">
+        It keeps this theme on every page.
+      </p>
+    </div>
+  </div>
+</section>

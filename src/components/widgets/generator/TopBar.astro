@@ -1,0 +1,62 @@
+---
+// The top of the workbench: what is being made, what can be done to the whole of it, and the way out with it.
+import Icon from "../../site/Icon.astro";
+import Logo from "../../site/Logo.astro";
+---
+
+<header class="desk-plate desk-top">
+  <a class="desk-home" href="/" aria-label="Abgin, home page">
+    <Logo />
+  </a>
+  <p class="desk-led desk-name bench-name">
+    <b id="name"></b>
+    <span id="lines"></span>
+  </p>
+  <div class="desk-tools" role="group" aria-label="The whole widget">
+    <button
+      class="btn btn-circle btn-sm"
+      type="button"
+      data-do="undo"
+      aria-label="Undo"
+      aria-keyshortcuts="Control+Z"
+    >
+      <Icon name="undo" />
+    </button>
+    <button
+      class="btn btn-circle btn-sm desk-wide"
+      type="button"
+      data-do="redo"
+      aria-label="Redo"
+      aria-keyshortcuts="Control+Shift+Z"
+    >
+      <Icon name="redo" />
+    </button>
+    <button
+      class="btn btn-sm"
+      type="button"
+      data-do="shuffle"
+      title="Deal another look (S)"
+      aria-keyshortcuts="S"
+    >
+      <Icon name="shuffle" />
+      <span class="desk-wide">Shuffle</span>
+    </button>
+    <button class="btn btn-sm desk-wide" type="button" data-do="over">
+      Start over
+    </button>
+  </div>
+  <div class="desk-out">
+    <button
+      class="btn btn-sm btn-ghost desk-wide"
+      type="button"
+      command="show-modal"
+      commandfor="paste-box"
+    >
+      <Icon name="paste" />
+      Paste a widget
+    </button>
+    <button class="btn btn-primary" type="button" command="show-modal" commandfor="get-widget">
+      Get<span class="desk-wide">the widget</span>
+    </button>
+  </div>
+</header>

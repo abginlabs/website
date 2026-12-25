@@ -86,6 +86,10 @@ import {
   ColorPickerIcon,
   MoreHorizontalIcon,
   CursorMagicSelection02Icon,
+  ClipboardPasteIcon,
+  RefreshIcon,
+  Touch01Icon,
+  ImageAdd02Icon,
 } from "@hugeicons/core-free-icons";
 
 type Shape = readonly (readonly [string, Readonly<Record<string, string | number>>])[];
@@ -176,6 +180,10 @@ const icons = {
   pipette: ColorPickerIcon,
   more: MoreHorizontalIcon,
   pick: CursorMagicSelection02Icon,
+  paste: ClipboardPasteIcon,
+  again: RefreshIcon,
+  touch: Touch01Icon,
+  "add-image": ImageAdd02Icon,
 } as const satisfies Record<string, unknown>;
 
 export type IconName = keyof typeof icons;

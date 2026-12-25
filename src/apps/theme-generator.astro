@@ -1,6 +1,7 @@
 ---
 // The theme generator: a desk of instruments around a monitor. The desk never changes; the theme being made and the
 // chosen style show only on the monitor.
+import "../styles/themes/framework.css";
 import ColorModule from "../components/themes/generator/ColorModule.astro";
 import ContrastModule from "../components/themes/generator/ContrastModule.astro";
 import GetTheme from "../components/themes/generator/GetTheme.astro";
@@ -13,6 +14,8 @@ import DeskLayout from "../layouts/DeskLayout.astro";
 import { sheetFiles } from "../lib/docs/files";
 import { lookFiles, styles } from "../lib/docs/looks";
 import skeuo from "~abgin/styles/dist/skeuo/base.css?url";
+import "../styles/themes/generator.css";
+import "../styles/themes/board.css";
 
 const known = new Set<string>(styles.map(([name]) => name));
 /**

@@ -1,15 +1,13 @@
 ---
 // The shell of a page that works like an application: one screen, no bar and no footer of the website around it. The desk
-// is always Skeuo with Skeuo's own theme, light or dark as the rest of the website. Only the preview on it changes.
-import "../styles/themes/framework.css";
+// is always Skeuo with Skeuo's own theme, light or dark as the rest of the website. Only the preview on it changes. A page
+// brings the parts of Abgin it needs before this file, and its own instruments after it.
 import "@fontsource-variable/mona-sans/wdth.css";
 import "@fontsource-variable/martian-mono/wdth.css";
 import letters from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
 import codeLetters from "@fontsource-variable/martian-mono/files/martian-mono-latin-wdth-normal.woff2?url";
 import firstPaint from "../scripts/themes/first-paint.js?raw";
 import "../styles/themes/desk.css";
-import "../styles/themes/generator.css";
-import "../styles/themes/board.css";
 
 interface Props {
   title: string;

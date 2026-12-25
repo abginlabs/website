@@ -1,0 +1,95 @@
+---
+// Everything else about the look: corners and edges, light, letters, and the colors of single parts.
+import {
+  knobs,
+  letterDials,
+  lightDials,
+  parts,
+  shapePages,
+  type Dial,
+} from "../../../lib/widgets/generator";
+import Icon from "../../site/Icon.astro";
+import Keys from "../../themes/generator/Keys.astro";
+
+const range = ({ min, max, step, name }: Dial) => ({
+  type: "range" as const,
+  min,
+  max,
+  step,
+  "data-dial": name,
+});
+---
+
+<section class="desk-module module-shape" aria-label="Shape">
+  <div class="module-head">
+    <Keys
+      name="shape-page"
+      label="Settings of the shape"
+      size="xs"
+      chosen="shape"
+      keys={shapePages.map(([value, label]) => ({ value, label }))}
+    />
+    <button
+      class="desk-lock"
+      type="button"
+      data-do="keep"
+      data-keep="shape"
+      aria-pressed="false"
+      aria-label="Keep the shape when you shuffle"
+    >
+      <Icon name="unlock" class="when-off" />
+      <Icon name="lock" class="when-on" />
+    </button>
+  </div>
+  <div class="shape-knobs" data-shape="shape">
+    {knobs.map((dial) => (
+      <div class="knob">
+        <input class="knob-input" {...range(dial)} aria-label={dial.label} />
+        <button class="knob-value" type="button" data-auto={dial.name} />
+        <span class="knob-label" aria-hidden="true">
+          {dial.label}
+        </span>
+      </div>
+    ))}
+  </div>
+  <div class="shape-faders" data-shape="light" hidden>
+    <label class="font-row">
+      <span>Shadow</span>
+      <select class="select select-sm" id="shadow-kind"></select>
+    </label>
+    {lightDials.map((dial) => (
+      <label class="fader">
+        <span>{dial.label}</span>
+        <input class="range range-xs" {...range(dial)} />
+        <output class="desk-led" />
+      </label>
+    ))}
+    <label class="font-row">
+      <span>Shine</span>
+      <select class="select select-sm" id="shine-kind"></select>
+    </label>
+  </div>
+  <div class="shape-faders" data-shape="letters" hidden>
+    <label class="font-row">
+      <span>Font</span>
+      <select class="select select-sm" id="font-kind"></select>
+    </label>
+    {letterDials.map((dial) => (
+      <label class="fader">
+        <span>{dial.label}</span>
+        <input class="range range-xs" {...range(dial)} />
+        <output class="desk-led" />
+      </label>
+    ))}
+  </div>
+  <div class="shape-parts" data-shape="parts" hidden>
+    {parts.map(([name, label]) => (
+      <button class="part-key" type="button" data-tint={name} popovertarget="part-card">
+        <i aria-hidden="true"></i>
+        <span>{label}</span>
+        <small></small>
+      </button>
+    ))}
+  </div>
+</section>
+<div class="popover color-card" id="part-card" popover aria-label="Color of a part"></div>

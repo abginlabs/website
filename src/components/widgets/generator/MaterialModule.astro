@@ -1,0 +1,54 @@
+---
+// The six styles, as six pieces of the same widget: each pad is made of what it stands for, in the color of the moment.
+import { pictures } from "virtual:abgin/pictures";
+import { styles } from "../../../lib/docs/looks";
+import Icon from "../../site/Icon.astro";
+---
+
+<section class="desk-module module-material" aria-labelledby="material-title">
+  <div class="module-head">
+    <h2 class="desk-engraved" id="material-title">
+      Style
+    </h2>
+    <button
+      class="desk-lamp"
+      type="button"
+      data-do="hold"
+      aria-pressed="false"
+      title="The widget keeps this style, whatever page it stands on"
+    >
+      Always this style
+    </button>
+    <button
+      class="desk-lock"
+      type="button"
+      data-do="keep"
+      data-keep="material"
+      aria-pressed="false"
+      aria-label="Keep the style when you shuffle"
+    >
+      <Icon name="unlock" class="when-off" />
+      <Icon name="lock" class="when-on" />
+    </button>
+  </div>
+  <fieldset
+    class="pads"
+    aria-label="Style of the widget"
+    style={`--glass-bed: url("${pictures["magnolia.jpg"]}")`}
+  >
+    {styles.map(([name, label]) => (
+      <label class="pad">
+        <input type="radio" name="material" value={name} />
+        <span class="pad-bed" data-bed={name}>
+          <span
+            class="card widget pad-piece"
+            data-piece={name}
+            data-style={name}
+            aria-hidden="true"
+          ></span>
+        </span>
+        <span class="pad-name">{label}</span>
+      </label>
+    ))}
+  </fieldset>
+</section>

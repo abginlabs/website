@@ -1,0 +1,568 @@
+/* The fields of the panel. What they are for differs from widget to widget, so the page builds them as you work. */
+.g-glyph {
+  display: inline-grid;
+  flex: none;
+}
+:is(.bench-panel, .paint) [hidden] {
+  display: none !important;
+}
+.g-section {
+  display: grid;
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+}
+.g-heading {
+  font-size: var(--ab-text-md);
+  font-weight: var(--ab-weight-semibold);
+  line-height: var(--ab-leading-tight);
+}
+.g-section .segmented {
+  margin: 0;
+}
+.g-section .segmented-xs > .segmented-item {
+  flex: 1 1 auto;
+  padding-inline: 0.375rem;
+}
+.g-fold {
+  display: block;
+}
+.g-fold > summary,
+.g-row > summary,
+.g-more > summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  list-style: none;
+  cursor: pointer;
+}
+.g-fold > summary {
+  min-block-size: 2.25rem;
+}
+:is(.g-fold, .g-row, .g-more) > summary::-webkit-details-marker {
+  display: none;
+}
+:is(.g-fold, .g-row, .g-more) > summary::after {
+  content: "";
+  flex: none;
+  inline-size: 0.4rem;
+  block-size: 0.4rem;
+  margin-inline: 0.25rem;
+  border: solid currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -2px;
+  transition: rotate calc(var(--ab-duration-normal) * var(--ab-motion-scale))
+    var(--ab-ease-standard);
+}
+:is(.g-fold, .g-row, .g-more)[open] > summary::after {
+  rotate: 225deg;
+  translate: 0 2px;
+}
+:is(.bench-panel, .color-card) summary:focus-visible {
+  outline: var(--ab-focus-width) solid var(--ab-focus-color);
+  outline-offset: 2px;
+  border-radius: var(--ab-radius-indicator);
+}
+.g-fold-body {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding-block-start: var(--ab-gap-related);
+}
+.g-locked {
+  position: relative;
+}
+.g-lock {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 0;
+}
+.g-panel-body > .g-section + *,
+.g-panel-body > .g-locked + * {
+  border-block-start: 1px solid var(--sk-edge);
+  padding-block-start: var(--ab-gap-group);
+}
+.g-panel-body {
+  gap: var(--ab-gap-group);
+}
+.g-locked > .g-lock {
+  inset-block-start: var(--ab-gap-group);
+}
+.g-field {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  margin: 0;
+  min-inline-size: 0;
+}
+.g-field-head {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-block-size: 1.5rem;
+}
+.g-field .field-label,
+.g-switch .field-label {
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+}
+.g-field-head > :nth-child(2) {
+  margin-inline-start: auto;
+}
+.g-state {
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+:is(.bench-panel, .color-card) .field-hint {
+  margin: 0;
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+}
+.g-reset {
+  --ab-btn-height: 1.5rem;
+}
+:is(.bench-panel, .color-card) .field-error:empty {
+  display: none;
+}
+.g-switch {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+  min-block-size: 2rem;
+}
+.g-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-tight);
+}
+.g-pair {
+  display: flex;
+}
+
+/* A color. */
+.g-color-row {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+}
+.g-color {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-inline-size: 0;
+  min-block-size: 2.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+  border-radius: var(--ab-radius-control);
+}
+.g-color-name {
+  display: grid;
+  min-inline-size: 0;
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+  line-height: var(--ab-leading-tight);
+}
+.g-color-name .g-state {
+  font-weight: var(--ab-weight-regular);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.g-well {
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: 50%;
+  background: var(--c);
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 22%, transparent);
+}
+.g-well[data-none] {
+  background: linear-gradient(135deg, transparent 47%, currentcolor 47% 53%, transparent 53%);
+  opacity: 0.55;
+}
+.g-editor {
+  display: grid;
+  gap: var(--ab-gap-group);
+  min-inline-size: 0;
+}
+.g-color-row + .g-editor {
+  padding: var(--ab-gap-group);
+  border-radius: var(--ab-radius-control);
+  background: color-mix(in oklab, var(--ab-color-base-content) 5%, transparent);
+}
+.g-dots {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: var(--ab-gap-related);
+}
+.g-wide-dots {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+.g-dot {
+  block-size: 2rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ab-radius-indicator);
+  background: var(--c);
+  cursor: pointer;
+  box-shadow: inset 0 0 0 1px color-mix(in oklab, currentcolor 16%, transparent);
+}
+.g-dot[aria-pressed="true"] {
+  outline: var(--ab-border-width-strong) solid var(--ab-color-base-content);
+  outline-offset: 2px;
+}
+.g-slides {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.g-slide {
+  display: grid;
+  grid-template-columns: 4rem minmax(0, 1fr);
+  align-items: center;
+  gap: var(--ab-gap-related);
+  font-size: var(--ab-text-sm);
+}
+.g-slide .range {
+  --ab-range-fill: transparent;
+  --ab-range-track-size: calc(var(--ab-range-size) * 0.55);
+}
+.g-slide .range::-webkit-slider-runnable-track {
+  background-image: var(--g-track);
+}
+.g-slide .range::-moz-range-track {
+  background-image: var(--g-track);
+}
+.g-slide .range::-moz-range-progress {
+  background: transparent;
+}
+.g-code-field {
+  font-family: var(--ab-font-mono);
+  font-size: var(--ab-text-xs);
+}
+.g-stops {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+:is(.bench-panel, .color-card) .range {
+  inline-size: 100%;
+  margin: 0;
+}
+
+/* Pictures. */
+.g-drop {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-related);
+  border: 2px dashed color-mix(in oklab, var(--ab-color-base-content) 28%, transparent);
+  border-radius: var(--ab-radius-control);
+  cursor: pointer;
+}
+.g-drop:is(:hover, [data-over]) {
+  border-color: var(--ab-color-primary);
+  background: color-mix(in oklab, var(--ab-color-primary) 8%, transparent);
+}
+.g-drop:focus-within {
+  outline: var(--ab-focus-width) solid var(--ab-focus-color);
+  outline-offset: 2px;
+}
+.g-drop[aria-busy] {
+  opacity: 0.6;
+}
+.g-drop img {
+  inline-size: 3.5rem;
+  block-size: 2.75rem;
+  object-fit: cover;
+  border-radius: var(--ab-radius-indicator);
+}
+.g-drop .g-glyph {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  place-items: center;
+}
+.g-drop span {
+  display: grid;
+  min-inline-size: 0;
+  font-size: var(--ab-text-sm);
+}
+.g-drop b {
+  font-weight: var(--ab-weight-medium);
+}
+.g-drop small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--sk-soft-ink);
+  font-size: var(--ab-text-xs);
+}
+.g-samples {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ab-gap-related);
+}
+.g-samples button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  border-radius: var(--ab-radius-indicator);
+}
+.g-samples img {
+  display: block;
+  inline-size: 100%;
+  block-size: 3rem;
+  object-fit: cover;
+  border-radius: inherit;
+}
+.g-samples [aria-pressed="true"] {
+  outline: var(--ab-border-width-strong) solid var(--ab-color-primary);
+  outline-offset: 2px;
+}
+.g-pad {
+  position: relative;
+  justify-self: start;
+  max-inline-size: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: var(--ab-radius-indicator);
+}
+.g-pad img {
+  display: block;
+  max-inline-size: 100%;
+  max-block-size: 11rem;
+  border-radius: inherit;
+  pointer-events: none;
+  user-select: none;
+}
+.g-pad i {
+  position: absolute;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+  margin: -0.625rem 0 0 -0.625rem;
+  border: 3px solid oklch(100% 0 0);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 1px oklch(0% 0 0 / 0.45),
+    0 2px 6px oklch(0% 0 0 / 0.4);
+  pointer-events: none;
+}
+
+/* Icons, rows, days, numbers. */
+.g-icon-now {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: var(--ab-radius-indicator);
+  background: color-mix(in oklab, var(--ab-color-base-content) 8%, transparent);
+}
+.g-icon-now svg {
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
+}
+.g-icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.25rem, 1fr));
+  gap: 2px;
+  max-block-size: 11.5rem;
+  overflow-y: auto;
+}
+.g-icons button {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: var(--ab-radius-indicator);
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.g-icons button:hover {
+  background: color-mix(in oklab, var(--ab-color-base-content) 10%, transparent);
+}
+.g-icons svg {
+  inline-size: 1.375rem;
+  block-size: 1.375rem;
+}
+.g-icons .field-hint {
+  grid-column: 1 / -1;
+}
+.g-rows {
+  display: grid;
+  border: 1px solid var(--sk-edge);
+  border-radius: var(--ab-radius-control);
+}
+.g-row + .g-row {
+  border-block-start: 1px solid var(--sk-edge);
+}
+.g-row > summary {
+  min-block-size: 2.5rem;
+  padding-inline: var(--ab-gap-group) var(--ab-gap-related);
+  font-size: var(--ab-text-sm);
+}
+.g-row > summary b {
+  flex: 0 1 auto;
+  font-weight: var(--ab-weight-medium);
+}
+.g-row > summary :is(b, span) {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.g-row > summary span {
+  flex: 1 1 0;
+  color: var(--sk-soft-ink);
+  text-align: end;
+}
+.g-row > summary::after {
+  margin-inline-start: auto;
+}
+.g-row-body {
+  display: grid;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-tight) var(--ab-gap-group) var(--ab-gap-group);
+}
+.g-chips,
+.g-days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ab-gap-tight);
+}
+.g-chip,
+.g-day {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+  min-block-size: 2rem;
+  padding-inline: 0.75rem;
+  border: 1px solid var(--ab-color-border-strong);
+  border-radius: var(--ab-radius-pill);
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ab-text-sm);
+  cursor: pointer;
+}
+.g-chip::before {
+  content: "";
+  inline-size: 0.625rem;
+  block-size: 0.625rem;
+  border: solid transparent;
+}
+.g-chip[aria-pressed="true"] {
+  background: color-mix(in oklab, var(--ab-color-primary) 16%, transparent);
+  border-color: transparent;
+}
+.g-chip[aria-pressed="true"]::before {
+  inline-size: 0.3125rem;
+  margin-inline: 0.125rem 0.1875rem;
+  border-color: currentcolor;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+  translate: 0 -1px;
+}
+.g-chip[aria-pressed="false"] {
+  color: var(--sk-soft-ink);
+}
+.g-day svg {
+  inline-size: 0.75rem;
+  block-size: 0.75rem;
+}
+.g-days .input {
+  flex: 1 1 9rem;
+}
+.g-strip {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  align-items: end;
+  gap: 2px;
+  block-size: 2rem;
+}
+.g-strip button {
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 3px;
+  background: var(--ab-color-success);
+  cursor: pointer;
+}
+.g-strip [data-level="slow"] {
+  block-size: 65%;
+  background: var(--ab-color-warning);
+}
+.g-strip [data-level="down"] {
+  block-size: 35%;
+  background: var(--ab-color-error);
+}
+.g-series {
+  display: grid;
+  gap: var(--ab-gap-tight);
+  padding: 0;
+  list-style: none;
+}
+.g-series li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+}
+.g-grid {
+  overflow-x: auto;
+  border: 1px solid var(--sk-edge);
+  border-radius: var(--ab-radius-control);
+}
+.g-grid table {
+  border-collapse: collapse;
+}
+.g-grid :is(th, td) {
+  padding: 0;
+  border: 1px solid var(--sk-edge);
+}
+.g-grid input {
+  box-sizing: border-box;
+  inline-size: 2.625rem;
+  block-size: 2rem;
+  padding: 0 0.25rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--ab-text-xs);
+  text-align: center;
+}
+.g-grid th input {
+  font-weight: var(--ab-weight-semibold);
+}
+.g-grid input:focus-visible {
+  outline: 2px solid var(--ab-focus-color);
+  outline-offset: -2px;
+}
+.g-more > summary {
+  font-size: var(--ab-text-sm);
+  font-weight: var(--ab-weight-medium);
+  min-block-size: 2rem;
+}
+.g-flash {
+  animation: g-flash 1s var(--ab-ease-standard);
+  border-radius: var(--ab-radius-control);
+}
+@keyframes g-flash {
+  from {
+    background: color-mix(in oklab, var(--ab-color-primary) 26%, transparent);
+    box-shadow: 0 0 0 0.375rem color-mix(in oklab, var(--ab-color-primary) 26%, transparent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .g-flash {
+    animation: none;
+  }
+}

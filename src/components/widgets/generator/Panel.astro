@@ -1,0 +1,27 @@
+---
+// What the widget says: its words, numbers, icons and rows. And the code, which is written as you work.
+import Keys from "../../themes/generator/Keys.astro";
+---
+
+<aside class="desk-plate bench-panel" aria-label="Content and code" data-panel="content">
+  <Keys
+    name="panel"
+    label="Content or code"
+    class="segmented-block"
+    chosen="content"
+    keys={[
+      { value: "content", label: "Content" },
+      { value: "code", label: "Code" },
+    ]}
+  />
+  <div class="panel-body" id="panel"></div>
+  <pre
+    class="desk-led panel-code"
+    id="live-code"
+    dir="ltr"
+    tabindex="0"
+    role="region"
+    aria-label="Code of the widget"
+    hidden
+  ><code></code></pre>
+</aside>

@@ -1,0 +1,79 @@
+---
+// The window that hands the widget over: the widget itself on a tray, and its code to copy.
+import Icon from "../../site/Icon.astro";
+import Keys from "../../themes/generator/Keys.astro";
+---
+
+<dialog class="modal" id="get-widget" aria-labelledby="get-title" closedby="any">
+  <div class="modal-box get">
+    <div class="scene tray" id="tray" aria-hidden="true" inert>
+      <div class="scene-live"></div>
+    </div>
+    <div class="get-main">
+      <div class="get-head">
+        <h2 class="desk-engraved" id="get-title" tabindex="-1" autofocus>
+          Get the widget
+        </h2>
+        <Keys
+          name="as"
+          label="Which code"
+          size="xs"
+          chosen="html"
+          keys={[
+            { value: "html", label: "HTML" },
+            { value: "css", label: "CSS files" },
+            { value: "js", label: "Script" },
+          ]}
+        />
+      </div>
+      <pre
+        class="desk-led get-code"
+        dir="ltr"
+        tabindex="0"
+        role="region"
+        aria-label="Code"
+      ><code id="code" /></pre>
+      <p class="get-how" id="get-how"></p>
+      <div class="get-do">
+        <button class="btn btn-ghost" type="button" command="close" commandfor="get-widget">
+          Close
+        </button>
+        <button class="btn btn-primary btn-copy" type="button" data-copy-from="code">
+          <Icon name="copy" />
+          <span class="btn-say">
+            <span>Copy</span>
+            <span data-say="done" aria-hidden="true">
+              Copied
+            </span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<dialog class="modal" id="paste-box" aria-labelledby="paste-title" closedby="any">
+  <div class="modal-box paste">
+    <h2 class="desk-engraved" id="paste-title">
+      Go on with a widget you have
+    </h2>
+    <textarea
+      class="textarea"
+      id="paste-text"
+      rows="9"
+      spellcheck="false"
+      aria-label="HTML of the widget"
+      aria-describedby="paste-wrong"
+      placeholder='<article class="card widget …">'
+    ></textarea>
+    <p class="paste-wrong" id="paste-wrong" role="alert"></p>
+    <div class="get-do">
+      <button class="btn btn-ghost" type="button" command="close" commandfor="paste-box">
+        Close
+      </button>
+      <button class="btn btn-primary" type="button" data-do="paste">
+        Use it
+      </button>
+    </div>
+  </div>
+</dialog>

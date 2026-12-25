@@ -1,7 +1,7 @@
 ---
 // The first screen is the dial of a watch. Its frame follows the shape of the window, its color follows the hour, and
 // its hands and the widgets on it follow the clock of the visitor.
-import { shownHtml, type WidgetSize } from "../../../lib/widgets/gallery";
+import { shownHtml, widgetNames, type WidgetSize } from "../../../lib/widgets/gallery";
 import type { WidgetName } from "@abgin/widgets/about";
 
 /** The day the agenda has here, so that every hour has something. */
@@ -24,7 +24,7 @@ const html = (name: WidgetName, size: WidgetSize) => {
     return text
       .replace("New year sale", "New year")
       .replace("Time left until the sale", "Time left until the new year")
-      .replace(/<p class="widget-note">[^<]*/, '<p class="widget-note">Midnight, where you are');
+      .replace(/<p class="widget-note">[^<]*/, '<p class="widget-note">Starts at midnight');
   return text;
 };
 const sides: readonly (readonly [WidgetName, WidgetSize][])[] = [
@@ -55,7 +55,8 @@ const hands = [
       Widgets that keep your time
     </h1>
     <p class="home-lead">
-      Set by the clock of your own device, in whatever city you open this page.
+      {widgetNames.length} widgets, already built. Copy one, and keep the hours you would have spent
+      making it.
     </p>
   </div>
   <div class="dial-hands" aria-hidden="true" data-dial-hands>
@@ -77,7 +78,6 @@ const hands = [
   </div>
   <p class="dial-now">
     <time data-dial-time></time>
-    <span data-dial-zone></span>
   </p>
   {sides.map((side, i) => (
     <div class={`dial-side dial-side-${i + 1}`} data-dial-side>

@@ -20,7 +20,6 @@ test.describe("in Tehran", () => {
   test("the dial and its widgets show the time of the device", async ({ page }) => {
     await open(page);
     await expect(page.locator(".dial-now")).toContainText("10:10");
-    await expect(page.locator(".dial-now")).toContainText("Tehran time");
     // The clock runs while the page loads.
     expect(Math.abs((await angle(page, "hour")) - 305.2)).toBeLessThan(1);
     expect(Math.abs((await angle(page, "minute")) - 62.4)).toBeLessThan(6);
@@ -56,7 +55,6 @@ test.describe("in New York", () => {
   test("the same moment is another time", async ({ page }) => {
     await open(page);
     await expect(page.locator(".dial-now")).toContainText("1:40 AM");
-    await expect(page.locator(".dial-now")).toContainText("New York time");
   });
 });
 

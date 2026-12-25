@@ -144,7 +144,6 @@ export function dial(section: HTMLElement) {
 
   // ---- What else follows the clock: the color, the time in words, and the widgets ----
   const clock = find<HTMLTimeElement>("time");
-  const zone = find("zone");
   const write = (element: Element | null, words: string) => {
     if (element && element.textContent !== words) element.textContent = words;
   };
@@ -194,11 +193,6 @@ export function dial(section: HTMLElement) {
     }
     clock.dateTime = now.toTimeString().slice(0, 5);
     write(clock, words);
-    const place = Intl.DateTimeFormat().resolvedOptions().timeZone.split("/").pop() ?? "";
-    write(
-      zone,
-      /^(UTC|GMT|Etc)/.test(place) || !place ? "Your time" : `${place.replaceAll("_", " ")} time`,
-    );
     sheen.style.setProperty("--hour", `${(minutes / 720) * 360}deg`);
 
     const share = minutes / 1440;

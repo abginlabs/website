@@ -115,6 +115,9 @@
 .dial-shade circle {
   fill: oklch(0% 0 0);
 }
+.dial-words .home-lead {
+  text-wrap: balance;
+}
 .dial-now {
   grid-area: now;
   display: grid;
@@ -127,10 +130,6 @@
   font-stretch: 112%;
   font-weight: 560;
   letter-spacing: -0.02em;
-}
-.dial-now span {
-  color: var(--tone-quiet);
-  font-size: 1rem;
 }
 
 /* The widgets are the small dials beside the large one: the same metal, a little sunken. */

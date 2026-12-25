@@ -1,0 +1,21 @@
+---
+// The last room is empty and the lamp is on: it waits for the theme of the visitor.
+import { characters } from "../../../lib/themes/gallery";
+import { photo } from "../../../lib/themes/photos";
+---
+
+<section class="vacant" aria-labelledby="vacant-title">
+  <img src={photo("empty")} alt="" width="1858" height="1080" loading="lazy" decoding="async" />
+  <div class="vacant-words">
+    <h2 class="home-subtitle" id="vacant-title">
+      This place is yours
+    </h2>
+    <p class="home-lead">
+      Start from any of the {characters.length}, or from one color you love. The generator works out
+      the rest in light and dark, and checks that every word can be read.
+    </p>
+    <a class="home-action" href="/themes/generator/">
+      Open the theme generator
+    </a>
+  </div>
+</section>

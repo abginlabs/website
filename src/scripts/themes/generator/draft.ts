@@ -37,14 +37,16 @@ export interface Draft {
 
 export const data = tokens as unknown as TokenData;
 
-/** Abgin's own themes, which a new one can start from. */
+/** Abgin's own themes, which a new one can start from. Packages up to 0.5.1 call Caspian by its first name. */
 export const ready: Readonly<Record<string, ThemeFile>> = Object.fromEntries(
-  byName(
-    import.meta.glob<ThemeFile>("~abgin/css/dist/themes/*.theme.json", {
-      eager: true,
-      import: "default",
-    }),
-  ),
+  [
+    ...byName(
+      import.meta.glob<ThemeFile>("~abgin/css/dist/themes/*.theme.json", {
+        eager: true,
+        import: "default",
+      }),
+    ),
+  ].map(([name, file]) => [name, name === "khazar" ? { ...file, label: "Caspian" } : file]),
 );
 
 export const labelOf = (name: string | undefined) => (name && ready[name]?.label) || "Abgineh";

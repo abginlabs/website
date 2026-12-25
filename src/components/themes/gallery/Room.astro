@@ -1,0 +1,91 @@
+---
+// One theme in a room of its own: its glass, its story, and a piece of an app that wears it.
+import type { Character } from "../../../lib/themes/gallery";
+import { generatorOf, themeOf, wears } from "../../../lib/themes/gallery";
+import { photo } from "../../../lib/themes/photos";
+import Icon from "../../site/Icon.astro";
+import Piece from "./Piece.astro";
+
+interface Props {
+  character: Character;
+}
+
+const { character } = Astro.props;
+const { id, name, meaning, promise, story, madeFor, card } = character;
+---
+
+<article
+  class:list={["room", character.wide && "room-wide"]}
+  {id}
+  aria-labelledby={`${id}-name`}
+  data-theme={wears(character)}
+  style={`--room:var(--room-${id})`}
+>
+  <picture class="room-photo">
+    {character.wide && (
+      <source
+        media="(min-width: 48.01rem)"
+        srcset={photo(`${id}-wide`)}
+        width="1858"
+        height="1080"
+      />
+    )}
+    <img
+      src={photo(`${id}-tall`)}
+      alt={character.photo}
+      width="960"
+      height="1200"
+      loading="lazy"
+      decoding="async"
+    />
+  </picture>
+  <div class="room-words">
+    <header>
+      <h3 id={`${id}-name`}>{name}</h3>
+      <p class="room-meaning">{meaning}</p>
+    </header>
+    <p class="room-promise">{promise}</p>
+    <p class="room-story">{story}</p>
+    <p class="room-for">
+      <strong>Made for</strong> {madeFor}
+    </p>
+  </div>
+  <div class="room-proof">
+    <div
+      class="card room-card"
+      data-style={character.style}
+      data-theme={wears(character)}
+      data-wears
+    >
+      <div class="card-body">
+        <div class="room-card-head">
+          <h4 class="card-title">{card.title}</h4>
+          <p>{card.note}</p>
+        </div>
+        <Piece piece={card.piece} name={id} />
+        <button type="button" class="btn btn-primary btn-block">
+          {card.action}
+        </button>
+      </div>
+    </div>
+    <div class="room-ways">
+      <a href={generatorOf(character)} aria-label={`Make it yours, starting from ${name}`}>
+        Make it yours
+      </a>
+      <button type="button" data-copy={themeOf(character)} aria-label={`Copy the name of ${name}`}>
+        <Icon name="copy" />
+      </button>
+      <button
+        type="button"
+        data-turn
+        aria-pressed={character.night ? "true" : "false"}
+        aria-label={`${name} in the dark`}
+      >
+        <span class="swap" aria-hidden="true">
+          <Icon name="sun-rays" />
+          <Icon name="moon" />
+        </span>
+      </button>
+    </div>
+  </div>
+</article>

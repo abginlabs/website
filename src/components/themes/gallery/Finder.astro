@@ -1,0 +1,33 @@
+---
+// "What should people feel?": a word lights the names of the themes that give it.
+import { characters, feelings, wears } from "../../../lib/themes/gallery";
+---
+
+<section class="home-section finder" id="themes" aria-labelledby="finder-title" data-finder>
+  <div class="home-words">
+    <h2 class="home-subtitle" id="finder-title">
+      What should people feel?
+    </h2>
+    <p class="home-lead">
+      Start with the feeling, and the color follows. Choose a word to see who brings it, then visit
+      them below.
+    </p>
+  </div>
+  <div class="finder-feelings" role="group" aria-label="Feelings">
+    {feelings.map((feeling) => (
+      <button type="button" aria-pressed="false" data-feeling={feeling}>
+        {feeling}
+      </button>
+    ))}
+  </div>
+  <ul class="finder-names">
+    {characters.map((character) => (
+      <li data-feels={character.feels.join(" ")} data-theme={wears(character, false)}>
+        <a href={`#${character.id}`}>
+          <i aria-hidden="true" />
+          {character.name}
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,57 @@
+/* The empty place under a lamp, on the ink that the footer goes on with. */
+.vacant {
+  position: relative;
+  display: grid;
+  align-items: center;
+  min-block-size: max(44rem, 52vw);
+  padding: var(--ab-gap-page) var(--home-edge);
+  overflow: hidden;
+  background: var(--home-deep);
+  color: var(--home-clear);
+}
+.vacant > img {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  mask: linear-gradient(black 80%, transparent);
+}
+.vacant-words {
+  position: relative;
+  display: grid;
+  gap: var(--ab-gap-section);
+  justify-items: start;
+  max-inline-size: min(24rem, 32.5vw - var(--home-edge));
+}
+.home .vacant .home-lead {
+  color: var(--home-crystal);
+}
+.home .vacant .home-action {
+  background: var(--home-clear);
+  color: var(--home-ink);
+}
+.home .vacant .home-action:hover {
+  background: var(--home-crystal);
+}
+@media (max-width: 77.99rem) {
+  .vacant {
+    min-block-size: 54rem;
+  }
+  .vacant > img {
+    object-position: 0% 50%;
+  }
+  .vacant-words {
+    max-inline-size: 24rem;
+  }
+}
+@media (max-width: 59.99rem) {
+  .vacant {
+    align-items: end;
+    min-block-size: 52rem;
+  }
+  .vacant > img {
+    block-size: 62%;
+    object-position: 50% 50%;
+  }
+}

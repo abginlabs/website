@@ -18,7 +18,7 @@ export const ownTheme = "abgineh";
 
 /** The themes in the order of the menu: around the color circle, two in a row. */
 const order =
-  "zaferan zarin pesteh sabzeh zomorrod firuzeh khazar lajevard abgineh nilufar banafsheh sadaf yalda arghavan golab mahtab simin abnus golnar kavir";
+  "zaferan zarin pesteh sabzeh zomorrod firuzeh caspian khazar lajevard abgineh nilufar banafsheh sadaf yalda arghavan golab mahtab simin abnus golnar kavir";
 
 const inks = ["primary", "accent", "secondary"] as const;
 type Ink = (typeof inks)[number];
@@ -59,7 +59,7 @@ export const themes = names.map((name) => {
   const drop = inks
     .map((ink, index) => `--drop-${index + 1}:light-dark(${light[ink]},${dark[ink]})`)
     .join(";");
-  return { name, label: labels.get(name) ?? "Abgineh", drop };
+  return { name, label: name === "khazar" ? "Caspian" : (labels.get(name) ?? "Abgineh"), drop };
 });
 
 const styleFiles = byName(

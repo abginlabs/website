@@ -1,4 +1,5 @@
-/* The bar: on the metal of the dial first, on the page once the dial is gone. */
+/* The bar of the widgets and the themes: on the first picture first, on the page once that is gone. Each page gives it
+   its colors: --tone-ink, --tone-page and --tone-metal. */
 .top {
   position: sticky;
   inset-block-start: 0;

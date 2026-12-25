@@ -1,0 +1,91 @@
+---
+// The one control or number in the card of a room.
+import type { Piece } from "../../../lib/themes/gallery";
+import Range from "../../home/parts/Range.astro";
+import Segmented from "../../home/parts/Segmented.astro";
+import Stepper from "../../home/parts/Stepper.astro";
+import Toggle from "../../home/parts/Toggle.astro";
+
+interface Props {
+  piece: Piece;
+  /** The name of the room, so that no two choices on the page are one. */
+  name: string;
+}
+
+const { piece, name } = Astro.props;
+---
+
+{piece.kind === "figure" && (
+  <p class="piece-figure">
+    <strong>{piece.figure}</strong>
+    {piece.text}
+  </p>
+)}
+{piece.kind === "progress" && (
+  <div class="piece-progress">
+    <meter class="meter" value={piece.value / 100} aria-label="So far">
+      {piece.value}%
+    </meter>
+    <p class="piece-row">
+      <span>{piece.from}</span>
+      <span>{piece.to}</span>
+    </p>
+  </div>
+)}
+{piece.kind === "slider" && (
+  <div class="piece-progress">
+    <p class="piece-row">
+      <span>{piece.label}</span>
+      <span>{piece.value}%</span>
+    </p>
+    <Range label={piece.label} value={piece.value} />
+  </div>
+)}
+{piece.kind === "stepper" && (
+  <div class="piece-row">
+    <span>{piece.label}</span>
+    <Stepper label={piece.label} value={piece.value} />
+  </div>
+)}
+{piece.kind === "choice" && (
+  <Segmented
+    name={`${name}-choice`}
+    legend={piece.label}
+    items={piece.items}
+    chosen={piece.chosen}
+  />
+)}
+{piece.kind === "switches" && (
+  <div class="piece-switches">
+    {piece.items.map(([label, on]) => (
+      <Toggle {label} checked={on} />
+    ))}
+  </div>
+)}
+{piece.kind === "people" && (
+  <div class="piece-row">
+    <div class="avatar-group" role="group" aria-label={piece.text}>
+      {piece.items.map((who, index) => (
+        <span class={`avatar avatar-${["primary", "secondary", "accent"][index]}`}>{who}</span>
+      ))}
+    </div>
+    <span>{piece.text}</span>
+  </div>
+)}
+{piece.kind === "stars" && (
+  <div class="piece-row">
+    <fieldset class="rating">
+      <legend class="visually-hidden">Rating</legend>
+      {[1, 2, 3, 4, 5].map((star) => (
+        <input
+          type="radio"
+          name={`${name}-stars`}
+          value={star}
+          aria-label={star === 1 ? "1 star" : `${star} stars`}
+          checked={star === piece.value}
+        />
+      ))}
+    </fieldset>
+    <span>{piece.text}</span>
+  </div>
+)}

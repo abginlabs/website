@@ -1,0 +1,61 @@
+---
+// The first screen: all twenty glasses on three steps, in the light of the visitor's own hour. Each one is a link.
+import wide from "../../../lib/themes/stage-wide.json";
+import tall from "../../../lib/themes/stage-tall.json";
+import { characters } from "../../../lib/themes/gallery";
+import { photo } from "../../../lib/themes/photos";
+
+const place = (spots: Record<string, number[]>, id: string, kind: string) => {
+  const [left = 0, top = 0, right = 0, bottom = 0] = spots[id] ?? [];
+  const share = (value: number) => `${(value * 100).toFixed(2)}%`;
+  return `--${kind}:${share(top)} ${share(1 - right)} ${share(1 - bottom)} ${share(left)};`;
+};
+const pictures = (["wide", "tall"] as const)
+  .flatMap((shape) =>
+    ([0, 1] as const).map(
+      (night) => `--${shape}-${night ? "night" : "day"}:url("${photo(`stage-${shape}-${night}`)}")`,
+    ),
+  )
+  .join(";");
+---
+
+<section class="stage" aria-labelledby="stage-title" data-stage style={pictures}>
+  <script is:inline>
+    // Before the picture loads, so that only the one of this hour does.
+    {
+      const hour = new Date().getHours();
+      document.currentScript.parentElement.dataset.light = hour >= 7 && hour < 18 ? "day" : "night";
+    }
+  </script>
+  <div class="stage-words">
+    <h1 class="home-title" id="stage-title">
+      Twenty ways to be remembered
+    </h1>
+    <p class="home-lead">
+      People feel your colors before they read a word. Each of our themes has a character, a story,
+      and someone it was made for.
+    </p>
+  </div>
+  <div class="stage-picture">
+    <div class="stage-glow" aria-hidden="true"></div>
+    <ul>
+      {characters.map((character) => (
+        <li
+          style={
+            place(wide, character.was ?? character.id, "in-wide") +
+            place(tall, character.was ?? character.id, "in-tall")
+          }
+        >
+          <a href={`#${character.id}`} data-glass={character.id}>
+            <span>
+              <strong>{character.name}</strong> {character.promise}
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <p class="stage-today" data-today hidden>
+    Today belongs to <a href="#lajevard">Lajevard</a>
+  </p>
+</section>

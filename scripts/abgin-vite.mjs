@@ -1,7 +1,7 @@
 // The website shows one version of Abgin at a time: its packages, and the pages that belong to it. This Vite plugin
 // hands both to the code in `src`. An older version is the same website, built once more with the packages it had.
 
-import { readFileSync, readdirSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { openDocuments } from "./documents.mjs";
 
@@ -60,6 +60,15 @@ export function abginVersion({ packages, installed, ...reading }) {
         alias: [
           // For patterns that find many files at once, such as `~abgin/css/dist/themes/*.css`.
           { find: /^~abgin\//, replacement: slashes(packages) + "/" },
+          // The theme Khazar is called Caspian from the release after 0.5.1 on.
+          ...(existsSync(join(packages, "css/dist/themes/caspian.css"))
+            ? []
+            : [
+                {
+                  find: "@abgin/css/themes/caspian.css",
+                  replacement: slashes(join(packages, "css/dist/themes/khazar.css")),
+                },
+              ]),
           ...(installed ? [] : packageAliases(packages)),
         ],
       },

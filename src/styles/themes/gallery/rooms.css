@@ -1,0 +1,238 @@
+/* The rooms. One wide room leads each family, the others stand two by two. */
+.family-words {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--ab-gap-section);
+  padding: var(--ab-gap-page) var(--home-edge);
+}
+.family + .family .family-words {
+  padding-block-start: var(--home-room);
+}
+.family-words .home-lead {
+  max-inline-size: 24em;
+}
+.family-rooms {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.room {
+  position: relative;
+  display: grid;
+  grid-template: 1fr auto / minmax(0, 19rem) 1fr;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  min-block-size: max(58rem, 62vw);
+  scroll-margin-block-start: 4.5rem;
+  padding: calc(var(--ab-gap-page) * 1.25) var(--home-edge) var(--ab-gap-page);
+  overflow: hidden;
+  background: var(--room);
+  color: var(--ab-color-base-content);
+}
+.room-wide {
+  grid-column: 1 / -1;
+  grid-template: 1fr / min(26rem, 32.5vw - var(--home-edge)) 1fr minmax(0, 20rem);
+  align-items: center;
+  min-block-size: max(46rem, 58vw);
+  scroll-margin-block-start: 0;
+  padding-block: var(--ab-gap-page);
+}
+.room-photo {
+  position: absolute;
+  inset: 0;
+}
+.room-photo > img {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.room-words,
+.room-proof {
+  position: relative;
+}
+.room-words {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-group);
+}
+.room h3 {
+  font-family: inherit;
+  font-size: clamp(3rem, 5vw, 5.25rem);
+  font-stretch: 114%;
+  font-weight: 620;
+  letter-spacing: -0.05em;
+  line-height: 0.95;
+}
+.room-wide h3 {
+  font-size: clamp(3.5rem, 7vw, 8rem);
+}
+.room-meaning {
+  margin-block-start: var(--ab-gap-related);
+  font-size: 1.0625rem;
+}
+.room-promise {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  font-stretch: 108%;
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+.room-story {
+  max-inline-size: 25em;
+  text-wrap: pretty;
+}
+.room-for {
+  font-size: 1rem;
+}
+.room-for strong {
+  display: block;
+  font-weight: 640;
+}
+
+.room-proof {
+  display: grid;
+  align-content: end;
+  gap: var(--ab-gap-group);
+  grid-column: 1;
+  max-inline-size: 19rem;
+}
+.room-wide .room-proof {
+  grid-column: 3;
+  align-content: center;
+}
+.room-card {
+  --ab-font-sans: var(--home-font);
+
+  inline-size: 100%;
+}
+.room-card .card-body {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.room-card-head p,
+.piece-row,
+.piece-figure {
+  font-size: 0.9375rem;
+}
+.room-card-head p {
+  color: var(--ab-color-muted);
+}
+.piece-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related);
+}
+.piece-progress,
+.piece-switches {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.piece-progress > * {
+  inline-size: 100%;
+}
+.piece-figure strong {
+  display: block;
+  font-size: 2.75rem;
+  font-stretch: 108%;
+  font-weight: 620;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+}
+.room-ways {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-tight);
+}
+.room-ways a {
+  flex: 1;
+  color: inherit;
+  font-weight: 600;
+  line-height: 44px;
+  text-underline-offset: 0.3em;
+}
+.room-ways button {
+  display: grid;
+  place-items: center;
+  inline-size: 44px;
+  block-size: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.room-ways button:hover {
+  background: color-mix(in oklab, currentcolor 12%, transparent);
+}
+.room-ways button[data-copied] {
+  background: var(--ab-color-base-content);
+  color: var(--ab-color-base-100);
+}
+
+/* Up to a small laptop there is room for one at a time, and the card goes below the words. */
+@media (max-width: 77.99rem) {
+  .family-rooms {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room,
+  .room-wide {
+    grid-template: 1fr auto / minmax(0, 22rem) 1fr;
+    align-items: stretch;
+    min-block-size: 54rem;
+    scroll-margin-block-start: 4.5rem;
+  }
+  .room-wide .room-proof {
+    grid-column: 1;
+    align-content: end;
+  }
+  .room-photo > img {
+    object-position: 50% 70%;
+  }
+  .room-wide .room-photo > img {
+    object-position: 0% 50%;
+  }
+}
+@media (max-width: 59.99rem) {
+  .family-words {
+    display: grid;
+    justify-content: start;
+    gap: var(--ab-gap-group);
+  }
+  .room-wide .room-photo > img {
+    object-position: 12% 50%;
+  }
+}
+/* On a phone the glass stands above its words. */
+@media (max-width: 48rem) {
+  .room,
+  .room-wide {
+    display: block;
+    min-block-size: 0;
+    padding: 0 0 var(--ab-gap-page);
+  }
+  .room-photo {
+    position: static;
+  }
+  .room .room-photo > img {
+    display: block;
+    block-size: 27rem;
+    object-position: 94% 62%;
+    mask: linear-gradient(black 78%, transparent);
+  }
+  .room-words,
+  .room-proof {
+    padding-inline: var(--home-edge);
+  }
+  .room-proof {
+    max-inline-size: none;
+    margin-block-start: var(--ab-gap-section);
+  }
+  .room h3,
+  .room-wide h3 {
+    font-size: 3.5rem;
+  }
+}

@@ -1,5 +1,7 @@
 // What the home page says about Abgin, in one place: the styles, the themes, the links, and the sample numbers.
 
+import { caspian } from "../themes/renamed";
+
 export type StyleId = "standard" | "glass" | "neumorphism" | "clay" | "jelly" | "skeuo";
 
 export interface HomeStyle {
@@ -24,7 +26,7 @@ export const themes = [
   { id: "sabzeh", name: "Sabzeh", meaning: "the new green of spring" },
   { id: "zomorrod", name: "Zomorrod", meaning: "emerald" },
   { id: "firuzeh", name: "Firuzeh", meaning: "turquoise" },
-  { id: "khazar", name: "Khazar", meaning: "the Caspian Sea" },
+  { id: caspian, name: "Caspian", meaning: "the sea in the north" },
   { id: "lajevard", name: "Lajevard", meaning: "lapis lazuli" },
   { id: "", name: "Abgineh", meaning: "glass" },
   { id: "nilufar", name: "Nilufar", meaning: "water lily" },

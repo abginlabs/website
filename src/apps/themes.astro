@@ -1,0 +1,48 @@
+---
+// The themes page: twenty glasses on one stage, a way to find yours, and a room for each of them.
+import HomeLayout from "../layouts/HomeLayout.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import PageBar from "../components/site/PageBar.astro";
+import Finder from "../components/themes/gallery/Finder.astro";
+import Last from "../components/themes/gallery/Last.astro";
+import Room from "../components/themes/gallery/Room.astro";
+import Stage from "../components/themes/gallery/Stage.astro";
+import { documentationVersions } from "../lib/documentation-context";
+import { families } from "../lib/themes/gallery";
+import "../styles/themes/gallery/page.css";
+
+const { docsNamespace: docs } = documentationVersions.default;
+---
+
+<HomeLayout
+  title="Themes | Abgin"
+  description="Twenty themes with a character, a story and someone they were made for. Find the one that sounds like you, or make it yours in the generator."
+>
+  <PageBar slot="header" things="themes" docs={`${docs}styling/themes/`} />
+  <Stage />
+  <Finder />
+  <div data-rooms>
+    {families.map(({ id, title, text, members }) => (
+      <section class="family" aria-labelledby={`from-${id}`}>
+        <header class="family-words">
+          <h2 class="home-subtitle" id={`from-${id}`}>
+            {title}
+          </h2>
+          <p class="home-lead">{text}</p>
+        </header>
+        <div class="family-rooms">
+          {members.map((character) => (
+            <Room {character} />
+          ))}
+        </div>
+      </section>
+    ))}
+    <p class="visually-hidden" role="status" data-said></p>
+  </div>
+  <Last />
+  <HomeFooter {docs} home={false} slot="footer" />
+</HomeLayout>
+
+<script>
+  import "../scripts/themes/gallery";
+</script>

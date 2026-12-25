@@ -2,10 +2,10 @@
 // The widgets page: a dial that runs on the visitor's own clock, what a widget is, and every one there is.
 import HomeLayout from "../layouts/HomeLayout.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
+import PageBar from "../components/site/PageBar.astro";
 import Dial from "../components/widgets/gallery/Dial.astro";
 import Last from "../components/widgets/gallery/Last.astro";
 import Sizes from "../components/widgets/gallery/Sizes.astro";
-import Top from "../components/widgets/gallery/Top.astro";
 import Trays from "../components/widgets/gallery/Trays.astro";
 import { lookFiles } from "../lib/docs/looks";
 import { documentationVersions } from "../lib/documentation-context";
@@ -18,7 +18,7 @@ const { docsNamespace: docs } = documentationVersions.default;
   title="Widgets | Abgin"
   description="Clocks, charts, lists and more: small widgets in plain HTML and CSS, in six styles. Copy one, or make it yours in the generator."
 >
-  <Top slot="header" {docs} />
+  <PageBar slot="header" things="widgets" docs={`${docs}widgets/`} />
   <Dial />
   <div data-files={JSON.stringify(lookFiles.styles)} data-gallery>
     <Sizes />

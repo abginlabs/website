@@ -1,0 +1,19 @@
+/* The bar takes the light of the stage first, and stays on paper below it. Only this page loads this file. */
+.home {
+  --tone-page: oklch(96.5% 0.006 305);
+  --tone-ink: oklch(21% 0.02 300);
+  --tone-metal: oklch(62% 0.075 75);
+  background: var(--tone-page);
+}
+.home[data-light="night"] .top:not([data-past]) {
+  --tone-page: oklch(17% 0.045 300);
+  --tone-ink: oklch(97% 0.006 80);
+}
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

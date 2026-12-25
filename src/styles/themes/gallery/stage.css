@@ -1,0 +1,178 @@
+/* Twenty glasses on three steps. The picture is wider than most windows and stands on the lower edge. */
+.stage {
+  --stage-image: var(--wide-day);
+  --stage-width: max(100%, min(max(198svh, 1268px), 160vw));
+
+  position: relative;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  justify-items: center;
+  min-block-size: max(100svh, 50.5vw + 7rem);
+  overflow: hidden;
+  background: oklch(89% 0.02 308);
+  color: oklch(21% 0.03 300);
+}
+.stage[data-light="night"] {
+  --stage-image: var(--wide-night);
+
+  background: oklch(10% 0.03 295);
+  color: oklch(98% 0.01 80);
+}
+.stage-picture {
+  position: absolute;
+  inset-block-end: 0;
+  inset-inline-start: 50%;
+  inline-size: var(--stage-width);
+  aspect-ratio: 2.1 / 1.06;
+  background: var(--stage-image) center / cover;
+  mask: linear-gradient(transparent, black 9%);
+  translate: -50% 0;
+}
+/* At night the words stand on the dark part of the wall. */
+.stage[data-light="night"] .stage-picture::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    oklch(13% 0.05 322 / 0.9) 16%,
+    oklch(19% 0.08 330 / 0.72) 27%,
+    transparent 40%
+  );
+  content: "";
+}
+.stage-words {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--ab-gap-group);
+  justify-items: center;
+  padding: 6rem var(--home-edge) 0;
+  text-align: center;
+  pointer-events: none;
+}
+.stage .home-title {
+  font-size: clamp(2.5rem, min(5.6vw, 9.4svh), 6.4rem);
+}
+.stage .home-lead {
+  max-inline-size: 42em;
+  color: inherit;
+  font-size: clamp(1rem, 1.25vw, 1.2rem);
+  text-wrap: balance;
+}
+
+/* Pointing at a glass gives the room its color. */
+.stage-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 34% 60% at var(--glow-x, 50%) var(--glow-y, 60%),
+    var(--glow, transparent),
+    transparent
+  );
+  opacity: 0;
+  mix-blend-mode: multiply;
+  transition: opacity 0.6s;
+}
+.stage[data-light="night"] .stage-glow {
+  mix-blend-mode: color;
+}
+.stage[data-lit] .stage-glow {
+  opacity: 0.85;
+}
+.stage-picture li {
+  position: absolute;
+  inset: var(--in-wide);
+}
+.stage-picture a {
+  position: absolute;
+  inset: 0;
+  border-radius: 1rem;
+  color: oklch(21% 0.03 300);
+  text-decoration: none;
+}
+/* The card with its name and promise. It stands on the step, below the glass. */
+.stage-picture a > span {
+  position: absolute;
+  inset-block-end: 100%;
+  inset-inline-start: 50%;
+  z-index: 2;
+  display: grid;
+  inline-size: max-content;
+  max-inline-size: 15rem;
+  padding: var(--ab-gap-related) var(--ab-gap-group);
+  border-radius: 0.9rem;
+  background: oklch(99% 0.004 300);
+  box-shadow: 0 0.75rem 2rem oklch(20% 0.05 300 / 0.22);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+  opacity: 0;
+  pointer-events: none;
+  translate: -50% 0.4rem;
+  transition:
+    opacity 0.25s,
+    translate 0.35s var(--home-ease);
+}
+.stage-picture strong {
+  font-size: 1.125rem;
+  font-stretch: 110%;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.stage-picture a:is(:hover, :focus-visible) > span {
+  opacity: 1;
+  translate: -50% -0.4rem;
+}
+.stage-today {
+  position: absolute;
+  inset-block-end: 1.1rem;
+  inset-inline: 0;
+  font-size: 0.9375rem;
+  text-align: center;
+  pointer-events: none;
+}
+.stage-today a {
+  color: inherit;
+  font-weight: 640;
+  text-underline-offset: 0.25em;
+  pointer-events: auto;
+}
+
+/* In a low window the glasses step down, so that the words stay above them. */
+@media (max-height: 50rem) {
+  .stage {
+    --stage-width: max(100%, min(1268px, 160vw));
+
+    min-block-size: max(100svh, 50.5vw + 7rem, 44rem);
+  }
+}
+@media (max-aspect-ratio: 1/1) {
+  .stage {
+    min-block-size: min(100svh, 52rem);
+  }
+}
+/* A phone has five steps of four. */
+@media (max-width: 40rem) and (max-aspect-ratio: 1/1) {
+  .stage {
+    --stage-image: var(--tall-day);
+    --stage-width: 100%;
+
+    min-block-size: max(100svh, 200vw + 5rem);
+  }
+  .stage[data-light="night"] {
+    --stage-image: var(--tall-night);
+  }
+  .stage-picture {
+    aspect-ratio: 0.5 / 1;
+  }
+  .stage-picture li {
+    inset: var(--in-tall);
+  }
+  .stage-picture li:nth-child(4n + 1) a > span {
+    inset-inline-start: 0;
+  }
+  .stage-words {
+    padding-block-start: 5.25rem;
+  }
+  .stage-today {
+    inset-block-end: 0.5rem;
+  }
+}

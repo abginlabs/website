@@ -1,0 +1,31 @@
+---
+// The bar of a page that shows a whole collection: the way to its documentation, to its generator, and down the page.
+import Logo from "./Logo.astro";
+
+interface Props {
+  /** What the page shows: "widgets" or "themes". */
+  things: "widgets" | "themes";
+  docs: string;
+}
+
+const { things, docs } = Astro.props;
+const kind = things === "widgets" ? "Widget" : "Theme";
+---
+
+<header class="top" data-top>
+  <a class="top-brand" href="/" aria-label="Abgin, home page">
+    <Logo />
+    <span>Abgin</span>
+  </a>
+  <nav class="top-ways" aria-label={`${kind}s`}>
+    <a class="top-link" href={docs} aria-label={`Docs of the ${things}`}>
+      Docs
+    </a>
+    <a class="top-link" href={`/${things}/generator/`}>
+      <span class="top-more">{kind}</span> generator
+    </a>
+    <a class="top-action" href={`#${things}`}>
+      See the {things}
+    </a>
+  </nav>
+</header>

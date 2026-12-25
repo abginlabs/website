@@ -1,0 +1,15 @@
+/* The themes page in one file, so that its parts keep this order in the finished build. */
+@import "@abgin/css/themes/sabzeh.css";
+@import "@abgin/css/themes/sadaf.css";
+@import "@abgin/css/themes/simin.css";
+@import "@abgin/css/themes/yalda.css";
+@import "@abgin/css/themes/zaferan.css";
+@import "@abgin/css/themes/zarin.css";
+@import "@abgin/css/themes/zomorrod.css";
+@import "../../home/page-bar.css";
+@import "./light.css";
+@import "./stage.css";
+@import "./finder.css";
+@import "./room-colors.css";
+@import "./rooms.css";
+@import "./vacant.css";

@@ -20,6 +20,8 @@ export interface DocumentationContext extends CanonicalExampleCatalog, Documenta
   documents: DocumentationEntry[];
   registry: { documents: { id: string; file: string }[] };
   lock: typeof lock;
+  /** The release on GitHub. A private candidate has none. */
+  release?: { date?: string };
   publicApi: typeof api;
   metadata: typeof packedMetadata;
   resolvePackage: (specifier: string) => string;

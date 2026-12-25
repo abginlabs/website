@@ -285,6 +285,7 @@ test("repeat versions stay in place and delivery protects the change scope", () 
     "documents/pages/card/1.3.0.demo.js",
     "documents/pictures/tulips.jpg",
     "documents/releases/1.3.0.json",
+    "documents/changelog/1.3.0.json",
   ])
     expect(isReleaseUpdatePath(path), path).toBe(true);
   // The texts of an older version come from its commit again, so they are never stored twice.
@@ -292,6 +293,7 @@ test("repeat versions stay in place and delivery protects the change scope", () 
     isReleaseUpdatePath("documentation-contexts/v1-2-2/content-snapshot/installation.md"),
   ).toBe(false);
   expect(isReleaseUpdatePath("documents/pages/card/next.json")).toBe(false);
+  expect(isReleaseUpdatePath("documents/changelog/next.json")).toBe(false);
   expect(isReleaseUpdatePath("documents/../package.json")).toBe(false);
   expect(isReleaseUpdatePath(".github/workflows/npm-release.yml")).toBe(false);
   expect(isReleaseUpdatePath("content-snapshot/../.npmrc")).toBe(false);

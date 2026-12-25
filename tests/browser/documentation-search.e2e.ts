@@ -18,10 +18,12 @@ test("loads Pagefind on a query and supports shortcuts and native keyboard navig
   page.on("request", (request) => {
     requests.push(new URL(request.url()).pathname);
   });
+  // The build may name the stylesheet of the frame after search-metadata.ts, which every page has.
   const searchAssets = () =>
     requests.filter(
       (path) =>
-        path.startsWith("/pagefind/") || /\/[^/]*search(?!-controller)[^/]*\.(js|css)$/.test(path),
+        path.startsWith("/pagefind/") ||
+        /\/[^/]*search(?!-controller|-metadata)[^/]*\.(js|css)$/.test(path),
     );
   await page.goto("/docs/");
   const { trigger, dialog, input, results } = controls(page);
@@ -63,9 +65,9 @@ test("keeps Changelog results separate and renders highlights without inserting 
   await expect(results.first()).toHaveAttribute("href", /^\/docs\/components\/button\//);
   await expect(results.locator("mark").first()).toBeVisible();
   await dialog.locator('[data-search-scope][value="changelog"]').check();
-  await input.fill('"low-contrast text"');
-  // The release, or the New, Improved, or Fixed group inside it.
-  await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#release-0\.1\.0/);
+  await input.fill('"search and replace"');
+  // The release, or a part of it.
+  await expect(results.first()).toHaveAttribute("href", /^\/changelog\/#release-0\.4\.0/);
   await expect(dialog.locator('[data-search-results] a:not([href^="/changelog/"])')).toHaveCount(0);
 
   await input.fill('<img src=x onerror="window.abginSearchProbe=1">florpzmurk24719');

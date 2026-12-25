@@ -1,0 +1,119 @@
+/* The changelog: the newest version open, the ones before it closed. */
+.docs-release {
+  margin-block-start: var(--ab-gap-page);
+}
+.docs-release > header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+.docs-release > header h2 {
+  font-size: 2rem;
+  font-stretch: 112%;
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.docs-release > header p {
+  flex-basis: 100%;
+  font-size: 1.1875rem;
+}
+.docs-changelog time {
+  color: var(--docs-quiet);
+}
+.docs-changelog h3 {
+  font-size: 1.0625rem;
+  font-weight: 640;
+  letter-spacing: -0.006em;
+  line-height: 1.4;
+}
+.docs-release-new,
+.docs-release-part {
+  margin-block-start: calc(var(--ab-gap-section) * 1.5);
+}
+.docs-release-part > p {
+  color: var(--docs-quiet);
+}
+@media (width >= 40rem) {
+  /* Three or fewer are what the version is about, so they are as wide as the page. */
+  .docs-release-new:is([data-count="1"], [data-count="2"], [data-count="3"])
+    > ul:not(docs-stage *) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .docs-release-new:is([data-count="1"], [data-count="2"], [data-count="3"])
+    .docs-tile.docs-stage[data-style] {
+    block-size: 13rem;
+  }
+}
+.docs-changes > div {
+  grid-template-columns: 13rem 1fr;
+  gap: var(--ab-gap-group);
+  padding-block: var(--ab-gap-related);
+}
+.docs-changes a {
+  color: var(--docs-ink);
+  text-decoration: none;
+}
+.docs-changes a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+.docs-changes dd {
+  color: var(--docs-word);
+}
+.docs-renamed > div {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ab-gap-group);
+  overflow-wrap: anywhere;
+}
+.docs-renamed s {
+  color: var(--docs-quiet);
+}
+
+.docs-releases summary {
+  display: grid;
+  grid-template-columns: 5rem 1fr auto auto;
+  gap: var(--ab-gap-group);
+  min-block-size: 4rem;
+}
+.docs-releases summary h2 {
+  font-size: 1.0625rem;
+}
+.docs-changelog dd p {
+  text-wrap: pretty;
+}
+.docs-releases summary p {
+  color: var(--docs-word);
+}
+.docs-release-body {
+  padding-block-end: var(--ab-gap-page);
+}
+.docs-release-body > :first-child {
+  margin-block-start: var(--ab-gap-related);
+}
+@media (max-width: 40rem) {
+  :is(.docs-changes, .docs-renamed) > div {
+    grid-template-columns: 1fr;
+    gap: var(--ab-gap-tight);
+  }
+  .docs-releases summary {
+    grid-template-columns: 1fr auto;
+    gap: var(--ab-gap-tight) var(--ab-gap-group);
+    padding-block: var(--ab-gap-group);
+  }
+  .docs-releases summary :is(p, time) {
+    grid-column: 1;
+  }
+  .docs-releases summary .icon {
+    grid-area: 1 / 2 / span 3;
+  }
+}
+@media (width < 40rem) {
+  /* Three tiles in two columns: the first one takes a row of its own. */
+  .docs-release-new[data-count="3"] > ul > li:first-child {
+    grid-column: 1 / -1;
+  }
+}

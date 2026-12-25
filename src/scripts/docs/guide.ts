@@ -4,15 +4,9 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
+import { mountRows } from "./rows";
 import { site } from "./site";
 import { mountTemplates } from "./templates";
-
-/** A row that is closed hides its text from a link that points into it, so the row opens. */
-function openTarget() {
-  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-  const row = target?.closest("details");
-  if (row) row.open = true;
-}
 
 /** A press on another page in a menu marks it as the one people are on, as the reader's app would. */
 function moveCurrent(link: Element) {
@@ -54,7 +48,6 @@ export async function mountGuide(page: HTMLElement, scope: Scope) {
   mountTemplates(page.querySelectorAll<HTMLImageElement>("[data-template]"), scope);
   autoInit(scope);
   mountClipboard(document, scope);
-  scope.listen(window, "hashchange", openTarget);
-  openTarget();
+  mountRows(scope);
   await startDemo(page, page, scope);
 }

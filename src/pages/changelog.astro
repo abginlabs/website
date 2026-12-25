@@ -1,69 +1,92 @@
 ---
-import { readChangelog } from "../../scripts/changelog.mjs";
-import { isRehearsalSourceReference } from "../../scripts/content-links.mjs";
+// What each version brings: the newest one open, the ones before it closed.
+import ReleaseBody from "../components/docs/ReleaseBody.astro";
+import SourceNote from "../components/docs/SourceNote.astro";
+import Icon from "../components/site/Icon.astro";
 import DocsLayout from "../layouts/DocsLayout.astro";
-import { presentChangelog, releaseStatusLabel } from "../lib/changelog-view";
+import { pageNames, releases } from "../lib/docs/releases";
+import { tileSheets } from "../lib/docs/tile-styles";
 import { documentationPage, documentationVersions } from "../lib/documentation-context";
 import { searchMetadata } from "../lib/search-metadata";
-import "../styles/docs/reading.css";
-import "../styles/changelog.css";
+import "../styles/docs/changelog.css";
 
-const { title, titleId, outline, html, source } = await readChangelog(documentationVersions);
 const primary = documentationVersions.default;
-const changelogEntry = primary.documents.find(({ kind }) => kind === "changelog");
-if (!changelogEntry) throw new Error("Missing registered Changelog.");
-const { documentation, versions } = documentationPage(primary.id, Astro.url.pathname);
+const entry = primary.documents.find(({ kind }) => kind === "changelog");
+if (!entry) throw new Error("Missing registered Changelog.");
+const { context, documentation, versions } = documentationPage(primary.id, Astro.url.pathname);
 
-const { intro, releases } = presentChangelog(html);
+const { title } = entry;
+const lead = "What each version of Abgin brings.";
+const routes = new Map(
+  [...documentation.entries, ...documentation.pages].map(({ id, route }) => [id, route]),
+);
+const places = new Map(
+  [...pageNames(documentation.map)].map(([id, name]) => [id, { name, route: routes.get(id) }]),
+);
+
+const day = new Intl.DateTimeFormat("en", { dateStyle: "long", timeZone: "UTC" });
+const shown = releases(primary.release?.date).map((release) => ({
+  ...release,
+  id: `release-${release.version}`,
+  name: release.version === "next" ? "Next" : release.version,
+  day: release.date && release.date !== "next" && day.format(new Date(release.date)),
+}));
+const [newest, ...older] = shown;
+if (!newest) throw new Error("The changelog is empty.");
 ---
 
 <DocsLayout
   {title}
-  description="Framework changes and release notes for Abgin."
-  toc={outline}
+  description={lead}
+  toc={shown.map(({ name, id }) => ({ text: name, slug: id }))}
   {documentation}
   {versions}
+  sheets={tileSheets.all}
+  glassSheets={tileSheets.glass}
+  looks="all"
 >
   <article
-    class="docs-article"
-    data-document="changelog"
-    {...searchMetadata(title, changelogEntry.category)}
+    class="docs-guide docs-changelog"
+    data-document={entry.id}
+    data-tiles
+    {...searchMetadata(title, entry.category)}
   >
-    <h1 class="page-title" id={titleId} data-pagefind-body>
-      {title}
-    </h1>
-    <div class="prose prose-reading source-article changelog-copy" data-pagefind-body>
-      {intro.trim() && <Fragment set:html={intro} />}
-      {releases.map((release) => (
-        <section aria-labelledby={release.id} data-release-status={release.status}>
-          <div class="changelog-release-head">
-            <Fragment set:html={release.heading} />
-            {releaseStatusLabel(release.status) && (
-              <span class="changelog-pill">{releaseStatusLabel(release.status)}</span>
-            )}
-          </div>
-          {release.links && <Fragment set:html={release.links} />}
-          {release.before.trim() && <Fragment set:html={release.before} />}
-          {release.groups?.map(({ kind, label, entries }) => (
-            <>
-              <h3 id={release.id + "-" + kind}>{label}</h3>
-              <ul class="changelog-items">
-                {entries.map((entry) => (
-                  <li set:html={entry} />
-                ))}
-              </ul>
-            </>
-          ))}
-          {release.after.trim() && <Fragment set:html={release.after} />}
-        </section>
-      ))}
-    </div>
-    <p class="source-note">
-      <a href={source.href}>
-        {isRehearsalSourceReference(source.href)
-          ? "Rehearsal source reference"
-          : "The source of this page, on GitHub"}
-      </a>
-    </p>
+    <header data-pagefind-body>
+      <h1>{title}</h1>
+      <p class="docs-lead">{lead}</p>
+    </header>
+
+    <section class="docs-release" aria-labelledby={newest.id} data-pagefind-body>
+      <header>
+        <h2 id={newest.id}>{newest.name}</h2>
+        {newest.day && <time datetime={newest.date}>{newest.day}</time>}
+        {newest.lead && <p>{newest.lead}</p>}
+      </header>
+      <ReleaseBody release={newest} {places} />
+    </section>
+
+    {older.length > 0 && (
+      <div class="docs-rows docs-releases" data-pagefind-body>
+        {older.map((release) => (
+          <details>
+            <summary>
+              <h2 id={release.id}>{release.name}</h2>
+              <p>{release.lead}</p>
+              {release.day && <time datetime={release.date}>{release.day}</time>}
+              <Icon name="arrow-right" strokeWidth={2} />
+            </summary>
+            <div class="docs-release-body">
+              <ReleaseBody {release} {places} />
+            </div>
+          </details>
+        ))}
+      </div>
+    )}
+
+    <SourceNote
+      {context}
+      sourcePath={entry.sourcePath}
+      label="Every detail, and older versions, on GitHub"
+    />
   </article>
 </DocsLayout>

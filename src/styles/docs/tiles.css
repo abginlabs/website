@@ -141,7 +141,7 @@
 .docs-tile[data-tile="small"] {
   --docs-tile-zoom: 0.78;
 }
-.docs-tile[data-tile="tiny"] {
+.docs-tile:is([data-tile="tiny"], [data-tile="sample"]) {
   --docs-tile-zoom: 0.55;
 }
 .docs-tile[data-tile="mini"] {
@@ -157,6 +157,11 @@
 }
 .docs-tile-in > * {
   max-inline-size: 100%;
+}
+/* The area of Move is made for a wide page. Here it is as large as what lies in it. */
+.docs-tile[data-tile="sample"] .move-area {
+  inline-size: 21rem;
+  block-size: 13rem !important;
 }
 .docs-tile-in
   > :is(

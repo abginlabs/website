@@ -1,0 +1,31 @@
+---
+// A component as a small real one, with its name below. It stands in a list item.
+import { hasGlass } from "../../lib/docs/glass";
+import { type ComponentGuide, tileMarkup } from "../../lib/docs/sample";
+
+interface Props {
+  id: string;
+  name: string;
+  route: string;
+  guide: ComponentGuide;
+}
+
+const { id, name, route, guide } = Astro.props;
+const { tile } = guide;
+const html = tileMarkup(id, guide);
+// A page without a tile of its own shows its first sample, which is made for a wide page.
+const size = tile ? (tile.size ?? "") : "sample";
+---
+
+<docs-stage
+  class="docs-stage docs-tile"
+  data-tile={size}
+  data-bare={tile?.plain || !hasGlass(html) || undefined}
+  data-quality="lite"
+  data-pagefind-ignore
+  inert
+  aria-hidden="true"
+>
+  <div class="docs-tile-in" set:html={html} />
+</docs-stage>
+<a href={route}>{name}</a>

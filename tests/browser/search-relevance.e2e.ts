@@ -94,7 +94,7 @@ test(
     };
     const unmatched = "florpzmurk24719";
     const unmatchedIdentifier = "btn-nonexistent-24719";
-    const changelogQuery = '"standalone browser distribution"';
+    const changelogQuery = '"starts a new app again"';
     const matches = await search(page, [
       ...Object.keys(expected),
       unmatched,
@@ -116,16 +116,16 @@ test(
     expect(matches[unmatchedIdentifier]).toHaveLength(0);
     expect(matches[changelogQuery]?.every(({ url }) => url.startsWith("/docs/"))).toBe(true);
 
-    const changelog = await search(page, ['"low-contrast text"', changelogQuery], {
+    const changelog = await search(page, ['"search and replace"', changelogQuery], {
       kind: "changelog",
     });
     for (const [query, anchor] of [
-      ['"low-contrast text"', "release-0.1.0"],
-      [changelogQuery, "010-candidate"],
+      ['"search and replace"', "release-0.4.0"],
+      [changelogQuery, "release-0.4.1"],
     ] as const) {
       const destinations = changelog[query];
       expect(destinations?.map(({ url }) => url)).toEqual(["/changelog/"]);
-      // A hit lands on the release or on its New, Improved, or Fixed group.
+      // A hit lands on the release or on a part of it.
       expect(
         destinations?.[0]?.sub_results.some(({ url }) =>
           new RegExp("^/changelog/#" + anchor + "[-a-z0-9]*$").test(url),

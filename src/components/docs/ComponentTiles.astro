@@ -2,15 +2,15 @@
 // All components, as small real ones in the groups of the sidebar. They wear the style and theme of the top bar.
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { guideFor } from "../../lib/docs/documents";
-import { hasGlass } from "../../lib/docs/glass";
 import { componentGroups } from "../../lib/docs/map";
-import { slug, tileMarkup } from "../../lib/docs/sample";
+import { slug } from "../../lib/docs/sample";
 import { tileSheets } from "../../lib/docs/tile-styles";
 import type { DocumentationEntry } from "../../lib/documentation";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import SourceNote from "./SourceNote.astro";
+import Tile from "./Tile.astro";
 
 interface Props {
   entry: DocumentationEntry;
@@ -28,7 +28,7 @@ const groups = componentGroups(documentation.map).map(({ title, places }) => ({
     const route = routes.get(id);
     const guide = guideFor(id);
     if (!route || !guide) return [];
-    return [{ id, name: name ?? guide.title, route, guide, html: tileMarkup(id, guide) }];
+    return [{ id, name: name ?? guide.title, route, guide }];
   }),
 }));
 const all = groups.flatMap(({ tiles }) => tiles);
@@ -69,19 +69,9 @@ const lead = `${count} of them, each in six styles. Choose a style above, and th
       <section class="docs-tiles" aria-labelledby={slug(title)}>
         <h2 id={slug(title)}>{title}</h2>
         <ul>
-          {tiles.map(({ id, name, route, guide, html }) => (
+          {tiles.map(({ id, name, route, guide }) => (
             <li data-words={[name, id, guide.tile?.also].join(" ").toLowerCase()}>
-              <docs-stage
-                class="docs-stage docs-tile"
-                data-tile={guide.tile?.size ?? ""}
-                data-bare={guide.tile?.plain || !hasGlass(html) || undefined}
-                data-quality="lite"
-                inert
-                aria-hidden="true"
-              >
-                <div class="docs-tile-in" set:html={html} />
-              </docs-stage>
-              <a href={route}>{name}</a>
+              <Tile {id} {name} {route} {guide} />
             </li>
           ))}
         </ul>

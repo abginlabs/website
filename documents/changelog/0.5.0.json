@@ -1,0 +1,85 @@
+{
+  "date": "2026-12-25",
+  "lead": "Charts, widgets, and things people can move around a page.",
+  "added": [
+    "chart",
+    "widgets",
+    "move"
+  ],
+  "improved": [
+    {
+      "pages": [
+        "card",
+        "modal",
+        "sheet",
+        "list"
+      ],
+      "text": "What stands inside keeps clear of round corners."
+    },
+    {
+      "pages": [
+        "menu",
+        "combobox",
+        "command"
+      ],
+      "text": "A little less round, so the rows fit the corners."
+    },
+    {
+      "pages": [
+        "checkbox",
+        "radio",
+        "toggle"
+      ],
+      "text": "Easier to see when they are empty, in Neumorphism, Clay, Skeuo and Jelly."
+    }
+  ],
+  "fixed": [
+    {
+      "pages": [
+        "data-table"
+      ],
+      "text": "Large pages change much faster in Chrome, also pages without a table."
+    },
+    {
+      "pages": [
+        "checkbox",
+        "radio",
+        "toggle"
+      ],
+      "text": "They keep their depth when a page loads only one style."
+    },
+    {
+      "pages": [
+        "styles"
+      ],
+      "text": "A card or a list with its own theme takes all of that theme’s colors."
+    },
+    {
+      "pages": [
+        "list"
+      ],
+      "text": "`list-plain` has no panel in Clay, Jelly and Skeuo."
+    },
+    {
+      "pages": [
+        "knob",
+        "range",
+        "meter"
+      ],
+      "text": "Skeuo shows all of their marks in Firefox."
+    },
+    {
+      "pages": [
+        "code-entry"
+      ],
+      "text": "The line under each box shows in Firefox too."
+    },
+    {
+      "pages": [
+        "steps"
+      ],
+      "text": "Long names break between words."
+    }
+  ],
+  "renamed": []
+}

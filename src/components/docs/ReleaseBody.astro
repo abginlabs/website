@@ -1,0 +1,84 @@
+---
+// What is new, improved and fixed in one version. New components are tiles, as on the page of all components.
+import { guideFor } from "../../lib/docs/documents";
+import type { Release } from "../../lib/docs/releases";
+import Tile from "./Tile.astro";
+
+interface Props {
+  release: Release;
+  /** Where a page is, and what it is called. A page that a later version took away has no address. */
+  places: ReadonlyMap<string, { name: string; route: string | undefined }>;
+}
+
+const { release, places } = Astro.props;
+const tiles = release.added.flatMap((id) => {
+  const guide = guideFor(id);
+  const { name, route } = places.get(id) ?? {};
+  return guide && name && route ? [{ id, guide, name, route }] : [];
+});
+const groups = [
+  { title: "Improved", changes: release.improved },
+  { title: "Fixed", changes: release.fixed },
+].filter(({ changes }) => changes.length > 0);
+/** The search leads to a part of a version, not only to the version. */
+const part = (name: string) => `release-${release.version}-${name}`;
+/** Every second piece stood between backticks. */
+const pieces = (text: string) => text.split("`");
+---
+
+{tiles.length > 0 && (
+  <section class="docs-tiles docs-release-new" data-count={tiles.length}>
+    <h3 id={part("new")}>New</h3>
+    <ul>
+      {tiles.map((tile) => (
+        <li>
+          <Tile {...tile} />
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+{groups.map(({ title, changes }) => (
+  <section class="docs-release-part">
+    <h3 id={part(title.toLowerCase())}>{title}</h3>
+    <dl class="docs-facts docs-changes">
+      {changes.map(({ pages, text }) => (
+        <div>
+          <dt>
+            {pages
+              .flatMap((id) => places.get(id) ?? [])
+              .map(({ name, route }, index) => (
+                <>
+                  {index > 0 && ", "}
+                  {route ? <a href={route}>{name}</a> : name}
+                </>
+              ))}
+          </dt>
+          <dd>
+            <p>{pieces(text).map((piece, index) => (index % 2 ? <code>{piece}</code> : piece))}</p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+))}
+{release.renamed.length > 0 && (
+  <section class="docs-release-part">
+    <h3 id={part("update")}>How to update</h3>
+    <p>Search and replace:</p>
+    <dl class="docs-facts docs-renamed">
+      {release.renamed.map(([before, now]) => (
+        <div>
+          <dt>
+            <code>
+              <s>{before}</s>
+            </code>
+          </dt>
+          <dd>
+            <code>{now}</code>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+)}

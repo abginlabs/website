@@ -6,6 +6,7 @@
 //   documents/pages/<id>/<since>.demo.js   what its samples do by script
 //   documents/pictures/                    the pictures of the samples
 //   documents/releases/<version>.json      the pages a release has, and their places in the sidebar
+//   documents/changelog/<version>.json     what a release brings, for the changelog
 //
 //   node scripts/documents.mjs take <framework folder> [version]
 
@@ -46,14 +47,42 @@ export function newerStable(version, base) {
   return difference !== -1 && parts[difference] > current[difference];
 }
 
+/** The versions that have a file in a folder. */
+const versionsIn = (folder) =>
+  existsSync(folder)
+    ? readdirSync(folder)
+        .filter((name) => name.endsWith(".json"))
+        .map((name) => name.slice(0, -".json".length))
+    : [];
+
 /** The releases with pages, the newest one first. */
-function releasesIn(folder) {
-  const releases = join(folder, "releases");
-  if (!existsSync(releases)) return [];
-  return readdirSync(releases)
-    .filter((name) => name.endsWith(".json"))
-    .map((name) => name.slice(0, -".json".length))
+const releasesIn = (folder) =>
+  versionsIn(join(folder, "releases")).sort((a, b) => (newerStable(a, b) ? -1 : 1));
+
+/**
+ * What each version brings, the newest one first, up to the one people read. Without a version it is everything that
+ * is written, and the one still to come says `next`.
+ */
+export function openChangelog(folder, version) {
+  const files = join(folder, "changelog");
+  const all = versionsIn(files);
+  const numbers = all
+    .filter((one) => one !== next && !(version && newerStable(one, version)))
     .sort((a, b) => (newerStable(a, b) ? -1 : 1));
+  return [...(!version && all.includes(next) ? [next] : []), ...numbers].map((one) => ({
+    version: one,
+    ...readJson(join(files, one + ".json")),
+  }));
+}
+
+/** Takes the changelog as the framework has it now, so a corrected line comes too. */
+function takeChangelog(from, folder, version, unreleased) {
+  const files = join(from, "changelog");
+  for (const one of versionsIn(files)) {
+    if (!unreleased && (one === next || newerStable(one, version))) continue;
+    mkdirSync(join(folder, "changelog"), { recursive: true });
+    writeJson(join(folder, "changelog", one + ".json"), readJson(join(files, one + ".json")));
+  }
 }
 
 const readRelease = (folder, version) => readJson(join(folder, "releases", version + ".json"));
@@ -160,6 +189,7 @@ export function takeDocuments(from, folder, version, { unreleased = false } = {}
   mkdirSync(join(folder, "pictures"), { recursive: true });
   for (const name of readdirSync(join(from, "pictures")))
     copyFileSync(join(from, "pictures", name), join(folder, "pictures", name));
+  takeChangelog(from, folder, version, unreleased);
   mkdirSync(join(folder, "releases"), { recursive: true });
   writeJson(join(folder, "releases", version + ".json"), {
     pages: Object.fromEntries(entries),

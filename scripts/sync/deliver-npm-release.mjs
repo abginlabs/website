@@ -48,7 +48,7 @@ export function isReleaseUpdatePath(path) {
   return (
     !path.split("/").some((part) => !part || part.startsWith(".")) &&
     !/\.(?:tgz|zip|pem|key)$/i.test(path) &&
-    /^(?:content-snapshot\/[\w./-]+|documentation-contexts\/[a-z][a-z0-9-]*\/(?:framework\.lock\.json|registry-publication\.json|package(?:-lock)?\.json)|documents\/(?:pages\/[a-z][a-z0-9-]*\/\d+\.\d+\.\d+(?:\.demo\.js|\.json)|pictures\/[a-z0-9-]+\.jpg|releases\/\d+\.\d+\.\d+\.json))$/.test(
+    /^(?:content-snapshot\/[\w./-]+|documentation-contexts\/[a-z][a-z0-9-]*\/(?:framework\.lock\.json|registry-publication\.json|package(?:-lock)?\.json)|documents\/(?:pages\/[a-z][a-z0-9-]*\/\d+\.\d+\.\d+(?:\.demo\.js|\.json)|pictures\/[a-z0-9-]+\.jpg|(?:changelog|releases)\/\d+\.\d+\.\d+\.json))$/.test(
       path,
     )
   );

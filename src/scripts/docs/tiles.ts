@@ -1,9 +1,11 @@
 import type { Scope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { mountRows } from "./rows";
 
-/** The page of all components: its field leaves only the tiles that fit what people type. */
+/** A page with tiles: all components, or what is new. Its field, if it has one, leaves only what fits the words. */
 export function mountTiles(page: HTMLElement, scope: Scope) {
   autoInit(scope);
+  mountRows(scope);
   const field = page.querySelector<HTMLElement>("[data-docs-filter]");
   const input = field?.querySelector("input");
   const found = page.querySelector<HTMLElement>(".docs-found");

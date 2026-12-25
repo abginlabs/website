@@ -2,7 +2,12 @@ import { mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSyn
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { openDocuments, pagesWithoutDocument, takeDocuments } from "../../scripts/documents.mjs";
+import {
+  openChangelog,
+  openDocuments,
+  pagesWithoutDocument,
+  takeDocuments,
+} from "../../scripts/documents.mjs";
 
 let root;
 let documents;
@@ -21,7 +26,7 @@ const map = (...places) => ({
 });
 
 /** What the framework makes of its pages: the version each one is written for, and what it says. */
-function framework(pages) {
+function framework(pages, changelog = {}) {
   const from = mkdtempSync(join(root, "framework-"));
   mkdirSync(join(from, "pictures"));
   writeFileSync(join(from, "pictures", "tulips.jpg"), "tulips");
@@ -35,6 +40,10 @@ function framework(pages) {
     JSON.stringify({ version: "0.0.0", format: 1, pages: Object.fromEntries(index) }),
   );
   writeFileSync(join(from, "map.json"), JSON.stringify(map(...Object.keys(pages))));
+  for (const [version, lead] of Object.entries(changelog)) {
+    mkdirSync(join(from, "changelog"), { recursive: true });
+    writeFileSync(join(from, "changelog", version + ".json"), JSON.stringify({ lead }));
+  }
   return from;
 }
 
@@ -119,5 +128,42 @@ describe("the pages of a release", () => {
     expect(pagesWithoutDocument(opened, [{ id: "card" }])).toMatchObject([
       { id: "colors", description: "two", category: "Styling and customization" },
     ]);
+  });
+});
+
+describe("the changelog", () => {
+  const takeWith = (version, changelog, options) =>
+    takeDocuments(framework({}, changelog), documents, version, options);
+  const read = (version) =>
+    openChangelog(documents, version).map(({ version, lead }) => [version, lead]);
+
+  it("has a file for each version, the newest one first", () => {
+    takeWith("0.10.0", { "0.9.0": "one", "0.10.0": "two" });
+    expect(read("0.10.0")).toEqual([
+      ["0.10.0", "two"],
+      ["0.9.0", "one"],
+    ]);
+    // An older version doesn't know what came after it.
+    expect(read("0.9.3")).toEqual([["0.9.0", "one"]]);
+  });
+
+  it("keeps what is here, and takes a line that was corrected", () => {
+    takeWith("0.4.0", { "0.4.0": "one" });
+    takeWith("0.5.0", { "0.4.0": "better", "0.5.0": "two" });
+    // A release from before the framework wrote a changelog brings none.
+    takeWith("0.6.0", {});
+    expect(read("0.6.0")).toEqual([
+      ["0.5.0", "two"],
+      ["0.4.0", "better"],
+    ]);
+  });
+
+  it("shows what is still to come only where people write it", () => {
+    const changelog = { "0.4.0": "one", "0.5.0": "two", next: "three" };
+    takeWith("0.4.0", changelog);
+    expect(read()).toEqual([["0.4.0", "one"]]);
+    takeWith("0.4.0", changelog, { unreleased: true });
+    expect(read().map(([version]) => version)).toEqual(["next", "0.5.0", "0.4.0"]);
+    expect(read("0.4.0")).toEqual([["0.4.0", "one"]]);
   });
 });

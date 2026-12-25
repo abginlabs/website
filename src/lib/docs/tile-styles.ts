@@ -3,6 +3,7 @@ import { documentationPage, reading } from "../documentation-context";
 import { guideFor } from "./documents";
 import { byName, byPackage, inOrder } from "./files";
 import { componentGroups } from "./map";
+import { addedPages } from "./releases";
 
 const componentFiles = import.meta.glob<string>("~abgin/css/dist/components/*.css", {
   eager: true,
@@ -24,13 +25,13 @@ const packageFiles = byPackage(
 
 const { context, documentation } = documentationPage(reading.id, "/docs/");
 
-/** The two stylesheets of the page of all components: what its tiles need, and what they need besides in Glass. */
+/** The two stylesheets of the pages with tiles: what its tiles need, and what they need besides in Glass. */
 export function tileStyles() {
-  const names = new Set(
-    componentGroups(documentation.map).flatMap(({ places }) =>
-      places.flatMap(({ id }) => guideFor(id)?.sheets ?? []),
-    ),
-  );
+  const shown = [
+    ...componentGroups(documentation.map).flatMap(({ places }) => places.map(({ id }) => id)),
+    ...addedPages,
+  ];
+  const names = new Set(shown.flatMap((id) => guideFor(id)?.sheets ?? []));
   const join = (files: Record<string, string>, others = new Map<string, string>()) => {
     const sheets = byName(files);
     return inOrder([...names], packageFiles)

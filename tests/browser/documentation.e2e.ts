@@ -137,7 +137,7 @@ test("wide tables of the API and the guides scroll by themselves", async ({ page
   );
   await expectNoSideScroll(page);
 
-  await page.goto("/docs/glass/renderer/");
+  await page.goto("/docs/api/configuration/");
   const table = page.locator("main .source-article .table-scroll").first();
   await table.focus();
   await page.keyboard.press("ArrowRight");
@@ -157,7 +157,13 @@ test("the pages load nothing from elsewhere and don't jump while they load", asy
     }).observe({ type: "layout-shift", buffered: true });
     Reflect.set(window, "moved", () => moved);
   });
-  for (const route of ["/docs/", "/docs/installation/", button, "/changelog/"]) {
+  for (const route of [
+    "/docs/",
+    "/docs/installation/",
+    "/docs/glass/renderer/",
+    button,
+    "/changelog/",
+  ]) {
     await page.goto(route, { waitUntil: "networkidle" });
     const moved = await page.evaluate(() => (Reflect.get(window, "moved") as () => number)());
     expect(moved, route).toBeLessThan(0.02);
@@ -169,7 +175,13 @@ test("the pages load nothing from elsewhere and don't jump while they load", asy
 for (const colorScheme of ["light", "dark"] as const) {
   test(`the ${colorScheme} pages pass the automatic accessibility checks`, async ({ page }) => {
     await page.emulateMedia({ colorScheme, reducedMotion: "reduce" });
-    for (const route of ["/docs/", "/docs/installation/", button, "/changelog/"]) {
+    for (const route of [
+      "/docs/",
+      "/docs/installation/",
+      "/docs/glass/renderer/",
+      button,
+      "/changelog/",
+    ]) {
       await page.goto(route, { waitUntil: "networkidle" });
       const { violations } = await new AxeBuilder({ page })
         .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

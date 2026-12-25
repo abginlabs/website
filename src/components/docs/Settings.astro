@@ -1,0 +1,19 @@
+---
+// Names, and what each one does.
+interface Props {
+  settings: readonly (readonly [name: string, meaning: string])[];
+}
+
+const { settings } = Astro.props;
+---
+
+<dl class="docs-facts docs-facts-wide">
+  {settings.map(([name, meaning]) => (
+    <div>
+      <dt>
+        <code>{name}</code>
+      </dt>
+      <dd>{meaning}</dd>
+    </div>
+  ))}
+</dl>

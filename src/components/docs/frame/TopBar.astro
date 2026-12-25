@@ -5,7 +5,7 @@ import LookMenus from "./LookMenus.astro";
 
 interface Props {
   componentsPath: string;
-  looks: boolean;
+  looks?: "all" | "themes";
 }
 
 const { componentsPath, looks } = Astro.props;
@@ -58,7 +58,7 @@ const current = (href: string) =>
     </kbd>
   </button>
   <div class="docs-tools">
-    {looks && <LookMenus />}
+    {looks && <LookMenus styled={looks === "all"} />}
     <button class="docs-tool docs-mode" type="button" aria-label="Dark mode" data-docs-mode>
       <Icon name="moon" />
       <Icon name="sun-rays" />

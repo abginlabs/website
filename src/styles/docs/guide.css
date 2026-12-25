@@ -88,6 +88,74 @@
   pointer-events: none;
 }
 
+/* A sample with a photo of its own shows the glass itself: large pieces in the middle of the picture. */
+.docs-stage[data-photo] .docs-pieces {
+  justify-content: center;
+  gap: var(--ab-gap-section);
+  min-block-size: 17rem;
+}
+.docs-stage[data-photo] .card {
+  inline-size: 11rem;
+  min-block-size: 8rem;
+}
+.docs-stage[data-photo] .card[data-size="large"] {
+  inline-size: 18rem;
+  min-block-size: 11rem;
+  font-size: 1.25rem;
+}
+.docs-stage[data-photo] .card-body {
+  justify-content: center;
+  align-items: center;
+  font-weight: 560;
+}
+.docs-stage[data-photo] .toolbar > .btn {
+  transition: opacity 200ms;
+}
+/* The engine draws the edge of a growing shape. Without this the line of the full bar stays behind. */
+.docs-stage[data-photo] .toolbar[data-abgin-shared] {
+  border-color: transparent;
+}
+.docs-stage[data-photo] .toolbar > [inert] {
+  opacity: 0;
+}
+.docs-photo {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.docs-stage[data-photo] [data-glass-group] {
+  display: flex;
+  gap: calc(var(--ab-gap-section) * 1.5);
+}
+
+/* Sliders under a sample. */
+.docs-knobs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--ab-gap-group) var(--ab-gap-section);
+  margin-block: var(--ab-gap-section);
+}
+.docs-knobs > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--ab-gap-tight);
+}
+.docs-knobs label {
+  font-weight: 560;
+}
+.docs-knobs output {
+  color: var(--docs-quiet);
+  font-variant-numeric: tabular-nums;
+}
+.docs-knobs input {
+  grid-column: 1 / -1;
+  inline-size: 100%;
+  margin: 0;
+  accent-color: var(--docs-ink);
+}
+
 /* Code. */
 .docs-code {
   position: relative;

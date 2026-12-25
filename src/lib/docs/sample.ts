@@ -14,8 +14,22 @@ export interface Sample {
   code: string;
   /** Markup for the page alone, when the code needs an app around it, such as a request that takes time. */
   live?: string;
+  /** A pair of photos in `src/assets/docs`, `-light` and `-dark`, for a sample that is always glass. */
+  photo?: string;
+  /** Numbers to play with. Each one is a custom property in the `style` of the sample, and its code follows along. */
+  knobs?: readonly Knob[];
   /** Headings of the older page that other articles still link to. They lead here now. */
   formerly?: readonly string[];
+}
+
+export interface Knob {
+  label: string;
+  property: string;
+  min: number;
+  max: number;
+  step: number;
+  value: number;
+  unit?: string;
 }
 
 /** A closed row at the end of the page. */
@@ -29,12 +43,16 @@ export interface GuideRow {
 }
 
 export interface ComponentGuide {
+  /** What the page is called, when the framework's own document has a more technical title. */
+  name?: string;
   /** One sentence under the name. */
   lead: string;
   /** The component stylesheets the samples need besides `@abgin/css/standard.css`. */
   sheets?: readonly string[];
   samples: readonly Sample[];
-  classes: readonly (readonly [group: string, names: string])[];
+  classes?: readonly (readonly [group: string, names: string])[];
+  /** What can be set, for a page that isn't about a component. */
+  settings?: readonly (readonly [name: string, meaning: string])[];
   rows: readonly GuideRow[];
 }
 

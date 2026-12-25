@@ -28,21 +28,13 @@ interface Props {
   documentation: DocumentationModel;
   versions: readonly DocumentationVersionChoice[];
   toc?: readonly { text: string; slug: string }[];
-  /** The page has components that wear the chosen style and theme, so the bar offers the menus. */
-  looks?: boolean;
+  /** The page has components that wear the chosen style and theme, or glass in the chosen theme, so the bar offers the menus. */
+  looks?: "all" | "themes";
   /** Stylesheets for this page alone. */
   sheets?: readonly string[];
 }
 
-const {
-  title,
-  description,
-  documentation,
-  versions,
-  toc = [],
-  looks = false,
-  sheets = [],
-} = Astro.props;
+const { title, description, documentation, versions, toc = [], looks, sheets = [] } = Astro.props;
 const searchContext = documentationVersions.contexts.find(
   ({ id }) => id === versions.find(({ selected }) => selected)?.id,
 );
@@ -67,7 +59,12 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     ))}
     {/* A chosen style can arrive before the framework itself, so the order of the layers is said first. */}
     <style is:inline set:html={layers}></style>
-    <script is:inline data-files={JSON.stringify(lookFiles)} set:html={firstPaint}></script>
+    <script
+      is:inline
+      data-files={JSON.stringify(lookFiles)}
+      data-always={looks === "themes" ? "glass" : undefined}
+      set:html={firstPaint}
+    ></script>
   </head>
   <body class="docs">
     {/* These add to the framework's own rules, so they come after them. */}

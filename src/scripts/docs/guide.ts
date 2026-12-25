@@ -1,6 +1,7 @@
 import type { Scope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
+import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
 
 const demos = import.meta.glob<{ start(page: HTMLElement): void }>("../../samples/*.demo.ts");
@@ -15,6 +16,7 @@ function openTarget() {
 /** Brings the samples of a component page to life. */
 export async function mountGuide(page: HTMLElement, scope: Scope) {
   mountPhotos(scope);
+  mountKnobs(scope);
   autoInit(scope);
   mountClipboard(document, scope);
   scope.listen(window, "hashchange", openTarget);

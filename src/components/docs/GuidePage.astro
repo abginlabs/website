@@ -9,6 +9,8 @@ import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
+import Knobs from "./Knobs.astro";
+import Settings from "./Settings.astro";
 import Stage from "./Stage.astro";
 
 const componentSheets = import.meta.glob<string>("/node_modules/@abgin/css/dist/components/*.css", {
@@ -31,35 +33,39 @@ const sheets = guide.sheets?.map((name) => {
   if (!href) throw new Error(`Abgin has no stylesheet ${name}.`);
   return href;
 });
-// The search leads from a class to the page that explains it.
-const names = [
-  ...classesIn(guide.samples[0]?.code ?? ""),
-  ...guide.classes.flatMap(([, classes]) => classes.split(" ")),
-];
-const toc = [...guide.samples.map(({ title }) => title), "All classes"].map((text) => ({
+const { name = entry.title, classes = [], settings = [] } = guide;
+// The search leads from a class or a setting to the page that explains it.
+const names = classes.length
+  ? [
+      ...classesIn(guide.samples[0]?.code ?? ""),
+      ...classes.flatMap(([, classes]) => classes.split(" ")),
+    ]
+  : settings.map(([name]) => name);
+const last = classes.length ? "All classes" : "All settings";
+const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
   text,
   slug: slug(text),
 }));
 ---
 
 <DocsLayout
-  title={entry.title}
+  title={name}
   description={guide.lead}
   {toc}
   {documentation}
   {versions}
   {sheets}
-  looks
+  looks={guide.samples.every(({ photo }) => photo) ? "themes" : "all"}
 >
   <article
     class="docs-guide"
     data-document={entry.id}
     data-guide
     data-search-names={[...new Set(names)].join(" ")}
-    {...searchMetadata(entry.title, entry.category, context.id)}
+    {...searchMetadata(name, entry.category, context.id)}
   >
     <header data-pagefind-body>
-      <h1>{entry.title}</h1>
+      <h1>{name}</h1>
       <p class="docs-lead">{guide.lead}</p>
     </header>
 
@@ -72,20 +78,22 @@ const toc = [...guide.samples.map(({ title }) => title), "All classes"].map((tex
           <h2 id={slug(sample.title)}>{sample.title}</h2>
           {sample.note && <p>{sample.note}</p>}
         </div>
-        <Stage html={liveMarkup(sample)} />
+        <Stage html={liveMarkup(sample)} photo={sample.photo} />
+        {sample.knobs && <Knobs knobs={sample.knobs} />}
         <CodeCard code={sample.code} label={"Code of " + sample.title} />
       </section>
     ))}
 
-    <section class="docs-sample" aria-labelledby="all-classes" data-pagefind-body>
-      <h2 id="all-classes">All classes</h2>
-      <dl class="docs-facts">
-        {guide.classes.map(([group, names]) => (
+    <section class="docs-sample" aria-labelledby={slug(last)} data-pagefind-body>
+      <h2 id={slug(last)}>{last}</h2>
+      {settings.length > 0 && <Settings {settings} />}
+      <dl class="docs-facts" hidden={!classes.length}>
+        {classes.map(([group, names]) => (
           <div>
             <dt>{group}</dt>
             <dd>
-              {names.split(" ").map((name) => (
-                <code>{name}</code>
+              {names.split(" ").map((one) => (
+                <code>{one}</code>
               ))}
             </dd>
           </div>
@@ -110,18 +118,7 @@ const toc = [...guide.samples.map(({ title }) => title), "All classes"].map((tex
                 ))}
               </ul>
             )}
-            {settings && (
-              <dl class="docs-facts docs-facts-wide">
-                {settings.map(([name, meaning]) => (
-                  <div>
-                    <dt>
-                      <code>{name}</code>
-                    </dt>
-                    <dd>{meaning}</dd>
-                  </div>
-                ))}
-              </dl>
-            )}
+            {settings && <Settings {settings} />}
           </div>
         </details>
       ))}
@@ -131,7 +128,7 @@ const toc = [...guide.samples.map(({ title }) => title), "All classes"].map((tex
       <a href={source}>
         {isRehearsalSourceReference(source)
           ? "Rehearsal source reference"
-          : `Everything about ${entry.title}, on GitHub`}
+          : `Everything about ${name}, on GitHub`}
       </a>
     </p>
   </article>

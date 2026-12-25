@@ -1,16 +1,43 @@
 ---
 // Where a sample stands. It wears the style and theme of the top bar, and only it does: the page around it stays as it
-// is. The photo is there for Glass, and is fetched only then.
+// is. The photo is there for Glass, and is fetched only then. A sample with photos of its own is always glass, in a
+// plain box, where the pieces can stretch and move.
 interface Props {
   html: string;
+  photo?: string;
 }
 
-const { html } = Astro.props;
+const { html, photo } = Astro.props;
+const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const own = (mode: "light" | "dark") => {
+  if (!photo) return undefined;
+  const url = photos[`../../assets/docs/${photo}-${mode}.jpg`];
+  if (!url) throw new Error(`There is no photo ${photo}-${mode}.`);
+  return url;
+};
 ---
 
-<docs-stage class="docs-stage" data-quality="balanced">
-  <div class="background background-cover docs-scene">
-    <img class="background-media" data-stage-photo data-backdrop-source alt="" hidden />
-    <div class="background-content docs-pieces" set:html={html} />
+<docs-stage
+  class="docs-stage"
+  data-quality="balanced"
+  data-as={photo ? "glass" : undefined}
+  data-photo={photo}
+>
+  <div class:list={["docs-scene", !photo && "background background-cover"]}>
+    <img
+      class={photo ? "docs-photo" : "background-media"}
+      data-stage-photo
+      data-light={own("light")}
+      data-dark={own("dark")}
+      data-backdrop-source
+      alt=""
+      loading={photo ? "lazy" : undefined}
+      hidden
+    />
+    <div class:list={["docs-pieces", !photo && "background-content"]} set:html={html} />
   </div>
 </docs-stage>

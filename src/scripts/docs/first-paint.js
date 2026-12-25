@@ -5,6 +5,8 @@
 (() => {
   const root = document.documentElement;
   const files = JSON.parse(document.currentScript.dataset.files);
+  // A page about one style always needs it, whatever was chosen for the others.
+  const { always } = document.currentScript.dataset;
   const pageKey = "abgin.website.preferences";
   const lookKey = "abgin.docs.look";
   const first = { style: "standard", theme: "abgineh" };
@@ -108,6 +110,7 @@
   root.dataset.lookStyle = look.style;
   root.dataset.lookTheme = look.theme;
   wear(look).catch(() => wear(first));
+  if (always) load("styles", always).catch(() => {});
 
   customElements.define(
     "docs-stage",

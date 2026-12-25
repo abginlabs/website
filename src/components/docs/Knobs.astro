@@ -1,0 +1,29 @@
+---
+// Sliders under a sample. They change its custom properties, and the numbers in its code.
+import type { Knob } from "../../lib/docs/sample";
+
+interface Props {
+  knobs: readonly Knob[];
+}
+
+const { knobs } = Astro.props;
+---
+
+<div class="docs-knobs" data-docs-knobs>
+  {knobs.map(({ label, property, min, max, step, value, unit = "" }) => (
+    <div>
+      <label for={"knob" + property}>{label}</label>
+      <output for={"knob" + property}>{value + unit}</output>
+      <input
+        type="range"
+        id={"knob" + property}
+        {min}
+        {max}
+        {step}
+        {value}
+        data-knob={property}
+        data-unit={unit}
+      />
+    </div>
+  ))}
+</div>

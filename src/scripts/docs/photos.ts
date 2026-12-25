@@ -34,7 +34,10 @@ export function mountPhotos(scope: Scope) {
       const small = image.dataset["stagePhoto"] === "small";
       image.hidden = !glass;
       if (glass) {
-        const source = small ? (isDark() ? lakeSmall : magnoliaSmall) : isDark() ? lake : magnolia;
+        const { light, dark } = image.dataset;
+        const source = isDark()
+          ? (dark ?? (small ? lakeSmall : lake))
+          : (light ?? (small ? magnoliaSmall : magnolia));
         if (image.getAttribute("src") !== source) image.src = source;
       }
       const pieces = stage?.querySelector<HTMLElement>(".docs-pieces");

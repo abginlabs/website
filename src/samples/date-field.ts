@@ -63,7 +63,7 @@ export const guide: ComponentGuide = {
     {
       title: "Days nobody can pick",
       formerly: ["days-you-cannot-pick"],
-      note: "The weekend is the one of the reader's country: Saturday and Sunday in most, Friday in Iran.",
+      note: "The weekend is the one of the reader’s country: Saturday and Sunday in most, Friday in Iran.",
       columns: true,
       code: `<div class="field">
   <label class="field-label" for="delivery">Delivery</label>
@@ -116,7 +116,7 @@ export const guide: ComponentGuide = {
         ["data-clear", "Clear, or false for no button"],
         ["data-days", "{count} days"],
         ["data-pick-end", "Now pick the end"],
-        ["data-blocked", "This day can't be chosen."],
+        ["data-blocked", "This day can’t be chosen."],
       ],
     },
     {

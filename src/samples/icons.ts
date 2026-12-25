@@ -92,7 +92,7 @@ lu.render("house");`,
       points: [
         "An icon beside a word needs no label.",
         "A button with only an icon needs an aria-label that says what it does.",
-        "Use one set in the whole app, and don't mix lines with filled shapes.",
+        "Use one set in the whole app, and don’t mix lines with filled shapes.",
       ],
     },
   ],

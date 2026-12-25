@@ -1,0 +1,26 @@
+---
+// The button that starts the test, and a bar for each kind of glass, still empty.
+const kinds = [
+  ["lite", "Lite"],
+  ["balanced", "Balanced"],
+  ["ultra", "Ultra"],
+] as const;
+---
+
+<div class="docs-test" data-test>
+  <button class="docs-test-start" type="button">
+    Test this device
+  </button>
+  <p role="status"></p>
+  <dl class="docs-bars">
+    {kinds.map(([kind, name]) => (
+      <div data-kind={kind}>
+        <dt>{name}</dt>
+        <dd>
+          <span class="docs-bar-line" />
+          <span class="docs-bar-value">–</span>
+        </dd>
+      </div>
+    ))}
+  </dl>
+</div>

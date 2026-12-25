@@ -10,11 +10,13 @@ import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
+import DeviceTest from "./DeviceTest.astro";
 import Files from "./Files.astro";
 import KindMenu from "./KindMenu.astro";
 import Knobs from "./Knobs.astro";
 import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
+import Sizes from "./Sizes.astro";
 import SourceNote from "./SourceNote.astro";
 import Stage from "./Stage.astro";
 import StylePicks from "./StylePicks.astro";
@@ -34,7 +36,8 @@ const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
 // A page where every sample is glass is about the engine, which loads its own files.
 const engine = guide.samples.every(({ photo }) => photo);
 const pictures = guide.samples.some(({ picture }) => picture);
-const shows = guide.samples.some(({ codeOnly }) => !codeOnly);
+const components = guide.samples.filter((sample) => !sample.codeOnly && !sample.sizes);
+const onlyGlass = components.length > 0 && components.every(({ photo }) => photo);
 const files = engine ? undefined : filesOf(entry.id, guide.sheets ?? []);
 // The search leads from a class or a setting to the page that explains it.
 const names = classes.length
@@ -44,7 +47,7 @@ const names = classes.length
     ]
   : settings.map(([name]) => name);
 const listed = classes.length > 0 || settings.length > 0;
-const last = classes.length ? "All classes" : "All settings";
+const last = classes.length ? "All classes" : (guide.settingsTitle ?? "All settings");
 const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [])].map((text) => ({
   text,
   slug: slug(text),
@@ -59,7 +62,7 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
   {versions}
   {sheets}
   {glassSheets}
-  looks={engine ? "themes" : pictures ? "styles" : shows ? "all" : undefined}
+  looks={onlyGlass ? "themes" : pictures ? "styles" : components.length ? "all" : undefined}
 >
   <article
     class="docs-guide"
@@ -100,6 +103,8 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
           </form>
         ) : sample.picture ? (
           <TemplatePicture name={sample.picture[0]} about={sample.picture[1]} />
+        ) : sample.sizes ? (
+          <Sizes of={sample.sizes} />
         ) : sample.codeOnly ? null : sample.screen ? (
           <Screen
             id={entry.id}
@@ -119,6 +124,7 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
           />
         )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}
+        {sample.deviceTest && <DeviceTest />}
         {[sample.code, ...(sample.next ?? [])].filter(Boolean).map((code, index) => (
           <CodeCard
             code={guide.kinds ? withKindPlaces(code) : code}
@@ -183,10 +189,12 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
       ))}
     </div>
 
-    <SourceNote
-      {context}
-      sourcePath={entry.sourcePath}
-      label={`Everything about ${name}, on GitHub`}
-    />
+    {entry.sourcePath && (
+      <SourceNote
+        {context}
+        sourcePath={entry.sourcePath}
+        label={`Everything about ${name}, on GitHub`}
+      />
+    )}
   </article>
 </DocsLayout>

@@ -78,7 +78,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "With Tailwind Typography",
-      text: "It uses the same name, prose. Choose one of the two for an article, or give Abgin's classes a prefix.",
+      text: "It uses the same name, prose. Choose one of the two for an article, or give Abgin’s classes a prefix.",
     },
   ],
 };

@@ -338,6 +338,8 @@ export function inspectSite(
       } else {
         internal++;
         localDestinations.add(target.route + (target.fragment ? "#" + target.fragment : ""));
+        // The documentation is there as plain text too, which has no headings to lead to.
+        if (target.route.endsWith(".txt") && existsSync(join(folder, target.route))) continue;
         const destination = pages.get(target.route);
         if (!destination) recordError(route, "Internal route does not exist", href);
         const destinationOwner = docsOwners.get(target.route) ?? exampleOwners.get(target.route);

@@ -68,7 +68,7 @@ export const guide: ComponentGuide = {
         .join("\n"),
     },
     {
-      title: "When space isn't enough",
+      title: "When space isn’t enough",
       formerly: ["then-a-tint-then-a-line"],
       note: "Rows that belong together go in a list. What stands on its own goes in a card.",
       columns: true,
@@ -107,7 +107,7 @@ export const guide: ComponentGuide = {
       points: [
         "Half close your eyes. You still see where one group ends and the next begins.",
         "One button in each part stands out.",
-        "Nothing looks chosen when it isn't.",
+        "Nothing looks chosen when it isn’t.",
       ],
     },
     {

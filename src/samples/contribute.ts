@@ -51,7 +51,7 @@ pnpm install --frozen-lockfile
   rows: [
     {
       title: "A security problem",
-      text: "Please don't open an issue for it. SECURITY.md in the repository says how to tell us in private.",
+      text: "Please don’t open an issue for it. SECURITY.md in the repository says how to tell us in private.",
     },
   ],
 };

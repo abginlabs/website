@@ -107,7 +107,7 @@ export const guide: ComponentGuide = {
       title: "Which one to choose",
       points: [
         "One primary button in a dialog, a card or a form. The others stay plain.",
-        "Red for what can't be undone, and nothing else.",
+        "Red for what can’t be undone, and nothing else.",
         "The same color for the same job on every page, so people learn it once.",
       ],
     },

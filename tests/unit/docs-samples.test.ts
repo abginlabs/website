@@ -167,7 +167,11 @@ describe.each(pages.filter(([, guide]) => !onlyGlass(guide)))("the page of %s", 
     const known = (name: string) => everyClass.has(name) || whole.has(name);
     // A class of the reader's own is one that the same code gives a style, or looks for by script.
     const own = (name: string) => new RegExp(`\\.${name}\\b`).test(code);
-    expect([...classesIn(code)].filter((name) => !known(name) && !own(name))).toEqual([]);
+    // On the page of Tailwind a class can have a variant in front, or be one of Tailwind's own.
+    const names = [...classesIn(code)]
+      .map((name) => (id === "tailwind" ? name.slice(name.indexOf(":") + 1) : name))
+      .filter((name) => id !== "tailwind" || !/^(?:px|rounded|bg|text)-/.test(name));
+    expect(names.filter((name) => !known(name) && !own(name))).toEqual([]);
     // What only the page has, such as a square in a color, says so in its name.
     expect(
       [...classesIn(live)].filter((name) => !known(name) && !name.startsWith("docs-")),
@@ -188,7 +192,8 @@ describe.each(pages.filter(([, guide]) => !onlyGlass(guide)))("the page of %s", 
       .map((part) => (part in shipped ? stylesheet(part) : standard + wholeFile("background")))
       .join("\n");
     const settings = [...all, ...rows.flatMap(({ settings = [] }) => settings)].map(
-      ([name]) => name,
+      // Three dots stand for many names that begin the same way.
+      ([name]) => name.replace("…", ""),
     );
     const known = (name: string) =>
       styles.includes(name) ||

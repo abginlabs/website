@@ -114,7 +114,7 @@ export const guide: ComponentGuide = {
       points: [
         "A screen reader finds one text field with one name, not six.",
         "Say what the code looks like in a hint, such as “Six digits”.",
-        "Red and a shake aren't enough for everyone, so say in words that the code is wrong.",
+        "Red and a shake aren’t enough for everyone, so say in words that the code is wrong.",
         "With reduced motion nothing shakes.",
       ],
     },

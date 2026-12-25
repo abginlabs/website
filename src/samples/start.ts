@@ -43,7 +43,7 @@ export const guide: ComponentGuide = {
     {
       title: "What is in a new app",
       settings: [
-        ["index.html", "The page, in plain HTML with Abgin's classes."],
+        ["index.html", "The page, in plain HTML with Abgin’s classes."],
         ["src/main.ts", "The stylesheets, and the code that makes the page work."],
         ["src/style.css", "The layout of the page."],
         ["src/theme.css", "Your colors and corners. Empty at first."],

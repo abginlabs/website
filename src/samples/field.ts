@@ -115,8 +115,8 @@ export const guide: ComponentGuide = {
       text: "Each reason has an attribute on the field. Without one, people read the message of their browser, in their own language.",
       settings: [
         ["data-required", "Nothing is written"],
-        ["data-type", "It isn't an email address, a web address or a number"],
-        ["data-pattern", "It doesn't match the pattern"],
+        ["data-type", "It isn’t an email address, a web address or a number"],
+        ["data-pattern", "It doesn’t match the pattern"],
         ["data-short", "It has fewer letters than minlength"],
         ["data-long", "It has more letters than maxlength"],
         ["data-min", "The number or the date is too early or too small"],

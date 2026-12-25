@@ -84,5 +84,36 @@
     "category": "Getting started",
     "guide": "contribute",
     "source": "CONTRIBUTING.md"
+  },
+  {
+    "route": "/docs/how-its-built/",
+    "title": "How it’s built",
+    "description": "The packages of Abgin, how a style reaches a component, and when scripts and the glass engine are loaded.",
+    "category": "Advanced",
+    "guide": "how-its-built",
+    "source": "docs/spec/ARCHITECTURE.md"
+  },
+  {
+    "route": "/docs/testing/",
+    "title": "Testing",
+    "description": "Test a page that uses Abgin, and see what Abgin checks about itself.",
+    "category": "Advanced",
+    "guide": "testing",
+    "source": "docs/spec/QUALITY_STRATEGY.md"
+  },
+  {
+    "route": "/docs/benchmarks/",
+    "title": "Benchmarks",
+    "description": "The size of every part of Abgin, and a test of the speed of its glass on your own device.",
+    "category": "Advanced",
+    "guide": "benchmarks",
+    "source": "docs/spec/QUALITY_STRATEGY.md"
+  },
+  {
+    "route": "/docs/use-with-ai/",
+    "title": "Use with AI",
+    "description": "The documentation as one text file, rules for your project, and a check of what an assistant wrote.",
+    "category": "Advanced",
+    "guide": "use-with-ai"
   }
 ]

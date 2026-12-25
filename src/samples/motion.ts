@@ -123,7 +123,7 @@ export const guide: ComponentGuide = {
     {
       title: "Which spring to choose",
       points: [
-        "Take snappy when you don't know. It suits nearly everything.",
+        "Take snappy when you don’t know. It suits nearly everything.",
         "Take smooth when a big part of the screen moves.",
         "Keep bouncy for something people are glad about, such as a like.",
       ],

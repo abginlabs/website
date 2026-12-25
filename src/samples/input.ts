@@ -94,9 +94,9 @@ export const guide: ComponentGuide = {
       title: "Accessibility",
       points: [
         "Give every input a label people can see. Use aria-label only where the place says it already, such as a search.",
-        "A placeholder is an example. It goes away while people type, so it can't be the label.",
+        "A placeholder is an example. It goes away while people type, so it can’t be the label.",
         "Connect a hint or an error with aria-describedby, so a screen reader reads it too.",
-        "On a touch screen the text is at least 16 pixels, so the phone doesn't zoom in.",
+        "On a touch screen the text is at least 16 pixels, so the phone doesn’t zoom in.",
       ],
     },
     {

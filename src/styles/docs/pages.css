@@ -80,3 +80,80 @@
   align-items: center;
   gap: var(--ab-gap-related);
 }
+
+/* How much something weighs, or how fast it is: a name, a line, a number. */
+.docs-bars {
+  display: grid;
+  gap: var(--ab-gap-group);
+  margin-block-start: var(--ab-gap-section);
+}
+.docs-bars > div {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+.docs-bars dt {
+  font-weight: 560;
+}
+.docs-bars dd {
+  display: grid;
+  grid-template-columns: 1fr 5rem;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  color: var(--docs-quiet);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.docs-bar-line {
+  block-size: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(var(--docs-ink), var(--docs-ink)) no-repeat 0 /
+    calc(var(--share, 0) * 100%) var(--docs-field);
+}
+.docs-bar-line:dir(rtl) {
+  background-position: 100%;
+}
+
+/* The test of the glass. */
+.docs-test {
+  display: grid;
+  gap: var(--ab-gap-related);
+  justify-items: start;
+  margin-block-start: var(--ab-gap-section);
+}
+.docs-test .docs-bars {
+  inline-size: 100%;
+  margin-block-start: var(--ab-gap-group);
+}
+.docs-test .docs-bars dd {
+  grid-template-columns: 1fr 9.5rem;
+}
+.docs-test [role="status"] {
+  min-block-size: 1.5em;
+  color: var(--docs-quiet);
+}
+.docs-test-start {
+  min-block-size: 2.75rem;
+  padding-inline: var(--ab-gap-section);
+  border: 0;
+  border-radius: 1.375rem;
+  background: var(--docs-ink);
+  color: var(--docs-page);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.docs-test-start:disabled {
+  background: var(--docs-field);
+  color: var(--docs-quiet);
+  cursor: default;
+}
+.docs-panes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--ab-gap-group);
+  inline-size: 100%;
+}
+.docs-stage[data-photo] .docs-panes .card {
+  inline-size: auto;
+  min-block-size: 7rem;
+}

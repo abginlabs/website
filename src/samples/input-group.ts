@@ -167,7 +167,7 @@ export const guide: ComponentGuide = {
     {
       title: "Accessibility",
       points: [
-        "The control needs a name of its own. A unit isn't part of it, so say it there: “Weight in kilograms”.",
+        "The control needs a name of its own. A unit isn’t part of it, so say it there: “Weight in kilograms”.",
         "Give each empty button a name with aria-label. It keeps the same name when it is pressed.",
         "A screen reader hears how much room is left near the end, not at every letter.",
         "Set the words data-copied, data-failed and data-left for a page in another language.",

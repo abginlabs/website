@@ -1,7 +1,7 @@
 import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
-  lead: "The keyboard, screen readers and people's own settings work from the start. A few things are yours to add.",
+  lead: "The keyboard, screen readers and people’s own settings work from the start. A few things are yours to add.",
   sheets: ["icon"],
   samples: [
     {

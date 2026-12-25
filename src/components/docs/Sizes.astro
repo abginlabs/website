@@ -1,0 +1,24 @@
+---
+// How much a page loads, as bars. All of them on the site are drawn to the same scale.
+import { sizes } from "../../lib/docs/sizes";
+
+interface Props {
+  of: keyof typeof sizes;
+}
+
+const all = sizes[Astro.props.of]();
+const most = Math.max(...Object.values(sizes).flatMap((list) => list().map(([, bytes]) => bytes)));
+const kilobytes = (bytes: number) => `${(bytes / 1000).toFixed(1)} KB`;
+---
+
+<dl class="docs-bars">
+  {all.map(([name, bytes]) => (
+    <div>
+      <dt>{name}</dt>
+      <dd>
+        <span class="docs-bar-line" style={`--share: ${(bytes / most).toFixed(4)}`} />
+        {kilobytes(bytes)}
+      </dd>
+    </div>
+  ))}
+</dl>

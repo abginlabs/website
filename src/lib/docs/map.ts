@@ -176,8 +176,12 @@ export const sections: readonly Section[] = [
     title: "Advanced",
     part: "more",
     places: [
+      "how-its-built",
+      "testing",
+      "benchmarks",
       ["write-a-style", "Write a style"],
       ["tailwind", "Tailwind"],
+      "use-with-ai",
     ],
   },
   {

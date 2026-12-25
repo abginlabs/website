@@ -22,6 +22,10 @@ export interface Sample {
   picks?: "styles" | "themes";
   /** A picture of a template, by the name of the template, and what is on it. */
   picture?: readonly [name: string, about: string];
+  /** How much something weighs, measured while the website is built. */
+  sizes?: "pages" | "styles" | "scripts";
+  /** Under the sample stands a button that measures the speed of its glass. */
+  deviceTest?: boolean;
   /** Markup for the page alone, when the code needs an app around it, such as a request that takes time. */
   live?: string;
   /** The component takes the whole width, like a table or a paragraph, instead of standing in a row with others. */
@@ -108,6 +112,8 @@ export interface ComponentGuide {
   classes?: readonly (readonly [group: string, names: string])[];
   /** What can be set, for a page that isn't about a component. */
   settings?: readonly (readonly [name: string, meaning: string])[];
+  /** What the list of settings is called, when it lists something else. */
+  settingsTitle?: string;
   rows: readonly GuideRow[];
 }
 
@@ -186,6 +192,13 @@ export function copiedCodeWithPlaces(code: string) {
 
 /** Words from right to left, which would move the code around them to the other side. */
 const rightToLeft = /[\u0600-\u06ff\u200c]+(?: [\u0600-\u06ff\u200c]+)*/g;
+
+/** The code as plain text, with the drawings left out. */
+export const readCode = (code: string) =>
+  withoutMarks(code)
+    .replace(icon, (_, _name: string, names?: string) => `<svg${classOf(names)}>…</svg>`)
+    .replaceAll(kindPlace, "")
+    .replaceAll(stylePlace, firstStyle);
 
 /** The code people read: quiet, with only the part that matters in bold and the visible words a little darker. */
 export function shownCode(code: string) {

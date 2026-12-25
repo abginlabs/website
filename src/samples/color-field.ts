@@ -123,7 +123,7 @@ export const guide: ComponentGuide = {
       points: [
         "Name both parts: the swatch with aria-label, the code with a label.",
         "Say in words what a right code looks like.",
-        "Without the script both parts still work, but they don't follow each other.",
+        "Without the script both parts still work, but they don’t follow each other.",
       ],
     },
     {

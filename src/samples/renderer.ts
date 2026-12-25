@@ -210,7 +210,7 @@ export const guide: ComponentGuide = {
         "The browser has no WebGL 2, or no graphics card behind it.",
         "Someone asked for less transparency, more contrast or their own colors.",
         "The piece is turned or skewed, or it stays in place while the page scrolls under it.",
-        "The picture comes from another site that doesn't allow reading it.",
+        "The picture comes from another site that doesn’t allow reading it.",
         "Something else lies between the glass and the picture.",
       ],
     },

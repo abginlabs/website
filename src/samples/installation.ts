@@ -83,10 +83,10 @@ export default {
     {
       title: "Something looks wrong",
       points: [
-        "No styles at all: Abgin's stylesheet isn't loaded, or a component needs a file of its own. Its page lists it.",
-        "Tabs or a menu don't answer the keyboard: the script isn't running yet.",
+        "No styles at all: Abgin’s stylesheet isn’t loaded, or a component needs a file of its own. Its page lists it.",
+        "Tabs or a menu don’t answer the keyboard: the script isn’t running yet.",
         "The dark mode shows light colors: the build rewrote them. Set the browsers as above.",
-        "Glass looks solid: the device asks for less transparency, or the browser can't blur.",
+        "Glass looks solid: the device asks for less transparency, or the browser can’t blur.",
       ],
     },
     {

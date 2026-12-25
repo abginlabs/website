@@ -90,7 +90,7 @@ export const guide: ComponentGuide = {
     },
     {
       title: "Accessibility",
-      text: "When people ask for more contrast, Abgin draws stronger lines. A shadow alone can't be seen by everyone, so a menu has a line too.",
+      text: "When people ask for more contrast, Abgin draws stronger lines. A shadow alone can’t be seen by everyone, so a menu has a line too.",
     },
   ],
 };

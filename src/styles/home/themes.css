@@ -223,11 +223,6 @@
   gap: var(--ab-gap-related);
   max-width: 560px;
 }
-.window-ways p {
-  flex-basis: 100%;
-  text-wrap: balance;
-  margin-block-end: var(--ab-gap-related);
-}
 .home-themes .home-action {
   border: 1.5px solid var(--home-clear);
   background: var(--home-clear);

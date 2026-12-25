@@ -1,0 +1,184 @@
+{
+  "since": "0.4.0",
+  "title": "Tab bar",
+  "lead": "The three to five parts of a phone app, at the bottom, where the thumb is.",
+  "tile": {
+    "also": "bottom navigation dock",
+    "size": "small",
+    "html": "<div class=\"tabbar-dock\"><nav class=\"tabbar\">\n  <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n  <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n</nav></div>"
+  },
+  "sheets": [
+    "tabbar",
+    "indicator",
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<div class=\"[[tabbar-dock]]\">\n  <nav class=\"[[tabbar]]\" aria-label=\"Main\">\n    <a class=\"[[tabbar-item]]\" href=\"/home\" [[aria-current=\"page\"]]>{{home.icon}}<span class=\"[[tabbar-label]]\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "note": "The color of the tab people are on.",
+      "columns": true,
+      "code": "<div class=\"tabbar-dock [[tabbar-primary]]\">\n  <nav class=\"tabbar\" aria-label=\"Primary\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-secondary]]\">\n  <nav class=\"tabbar\" aria-label=\"Secondary\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-accent]]\">\n  <nav class=\"tabbar\" aria-label=\"Accent\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-neutral]]\">\n  <nav class=\"tabbar\" aria-label=\"Neutral\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-info]]\">\n  <nav class=\"tabbar\" aria-label=\"Info\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-success]]\">\n  <nav class=\"tabbar\" aria-label=\"Success\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-warning]]\">\n  <nav class=\"tabbar\" aria-label=\"Warning\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>\n<div class=\"tabbar-dock [[tabbar-error]]\">\n  <nav class=\"tabbar\" aria-label=\"Error\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "At the bottom of the screen",
+      "note": "It floats over the page. Leave room under your content, so the last line can scroll above the bar.",
+      "screen": {
+        "title": "A tab bar at the bottom of a phone",
+        "height": 14
+      },
+      "code": "<div class=\"tabbar-dock [[tabbar-fixed]]\">\n  <nav class=\"tabbar\" aria-label=\"Main\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "With a badge",
+      "note": "An empty one is only a dot.",
+      "wide": true,
+      "code": "<div class=\"tabbar-dock\">\n  <nav class=\"tabbar\" aria-label=\"With a badge\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/inbox\">{{mail.icon}}<span class=\"tabbar-label\">Inbox</span><span class=\"[[indicator-item tabbar-badge]]\">3</span></a>\n    <a class=\"tabbar-item\" href=\"/news\">{{bell.icon}}<span class=\"tabbar-label\">News</span><span class=\"[[indicator-item tabbar-badge]]\"></span></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "With search",
+      "note": "In a round button of its own, when it looks through the whole app.",
+      "wide": true,
+      "code": "<div class=\"tabbar-dock\">\n  <nav class=\"tabbar\" aria-label=\"With search\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n  <a class=\"[[tabbar-search]]\" href=\"/search\" aria-label=\"Search\">{{search}}</a>\n</div>"
+    },
+    {
+      "title": "Smaller while people read",
+      "note": "Scroll down, and it steps aside. Scroll up, and it comes back.",
+      "screen": {
+        "title": "A tab bar that gets smaller",
+        "height": 24,
+        "plain": true
+      },
+      "code": "<div class=\"tabbar-dock tabbar-fixed\" [[data-minimize=\"scroll\"]]>\n  <nav class=\"tabbar\" aria-label=\"Main\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n  <a class=\"[[tabbar-search]]\" href=\"/search\" aria-label=\"Search\">{{search}}</a>\n</div>",
+      "live": "<img src=\"/field.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<img src=\"/waves.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<img src=\"/window.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<img src=\"/lake.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<img src=\"/field.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<img src=\"/waves.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n<div class=\"tabbar-dock tabbar-fixed\" [[data-minimize=\"scroll\"]]>\n  <nav class=\"tabbar\" aria-label=\"Main\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n  <a class=\"[[tabbar-search]]\" href=\"/search\" aria-label=\"Search\">{{search}}</a>\n</div>"
+    },
+    {
+      "title": "With a player above",
+      "note": "For something people come back to often, but that is no part of the app.",
+      "wide": true,
+      "code": "<div class=\"tabbar-dock\">\n  <div class=\"[[tabbar-accessory]]\">\n    <span>Rain</span>\n    <button class=\"btn btn-ghost btn-circle btn-sm\" style=\"margin-inline-start: auto\" aria-label=\"Pause\">{{pause}}</button>\n  </div>\n  <nav class=\"tabbar\" aria-label=\"With a player\">\n    <a class=\"tabbar-item\" href=\"/home\" aria-current=\"page\">{{home.icon}}<span class=\"tabbar-label\">Home</span></a>\n    <a class=\"tabbar-item\" href=\"/library\">{{music.icon}}<span class=\"tabbar-label\">Library</span></a>\n    <a class=\"tabbar-item\" href=\"/liked\">{{heart.icon}}<span class=\"tabbar-label\">Liked</span></a>\n  </nav>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "tabbar-item tabbar-label tabbar-badge tabbar-search tabbar-accessory"
+    ],
+    [
+      "Place",
+      "tabbar-fixed"
+    ],
+    [
+      "Set by the script",
+      "tabbar-minimized"
+    ],
+    [
+      "Color",
+      "tabbar-primary tabbar-secondary tabbar-accent tabbar-neutral tabbar-info tabbar-success tabbar-warning tabbar-error"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "On a computer",
+      "text": "A sidebar serves better there. Show the tab bar only on small screens."
+    },
+    {
+      "title": "From your own code",
+      "code": "import { setMinimized } from \"@abgin/ui/tabbar\";\n\nsetMinimized(dock, true);\ndock.addEventListener(\"abgin:tabbar\", ({ detail }) => console.log(detail.minimized));"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-tabbar-height",
+          "The height of the bar"
+        ],
+        [
+          "--ab-tabbar-mini-height",
+          "Its height while people read"
+        ],
+        [
+          "--ab-tabbar-icon-size",
+          "The size of the icons"
+        ],
+        [
+          "--ab-tabbar-label-size",
+          "The size of the names"
+        ],
+        [
+          "--ab-tabbar-color",
+          "The color of the tab people are on"
+        ],
+        [
+          "--ab-tabbar-current",
+          "The icon and the name of that tab"
+        ],
+        [
+          "--ab-tabbar-lens",
+          "The shape behind that tab"
+        ],
+        [
+          "--ab-tabbar-lens-scale",
+          "In Glass, how much that shape grows while it moves"
+        ],
+        [
+          "--ab-tabbar-fg",
+          "The icons and names of the others"
+        ],
+        [
+          "--ab-tabbar-bg",
+          "The fill"
+        ],
+        [
+          "--ab-tabbar-shadow",
+          "The shadow"
+        ],
+        [
+          "--ab-tabbar-inset",
+          "The space between the edge and the tabs"
+        ],
+        [
+          "--ab-tabbar-gap",
+          "The space to the search button or the player"
+        ],
+        [
+          "--ab-tabbar-margin",
+          "The space to the sides of the screen"
+        ],
+        [
+          "--ab-tabbar-bottom",
+          "The space to the bottom of the screen"
+        ],
+        [
+          "--ab-tabbar-max-width",
+          "How wide it can get"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the nav, and mark the tab people are on with aria-current=\"page\".",
+        "Keep the names to one short word. A long one is cut off.",
+        "Search is only an icon, so give it a name."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first tab stands on the right and search on the left."
+    }
+  ],
+  "icons": {
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "heart": "<path d=\"M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "home": "<path d=\"M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "mail": "<path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "music": "<circle cx=\"9.49219\" cy=\"17\" r=\"4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13.4922 17V3C13.4922 5.76142 15.7308 8 18.4922 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "pause": "<path d=\"M4 7C4 5.58579 4 4.87868 4.43934 4.43934C4.87868 4 5.58579 4 7 4C8.41421 4 9.12132 4 9.56066 4.43934C10 4.87868 10 5.58579 10 7V17C10 18.4142 10 19.1213 9.56066 19.5607C9.12132 20 8.41421 20 7 20C5.58579 20 4.87868 20 4.43934 19.5607C4 19.1213 4 18.4142 4 17V7Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M14 7C14 5.58579 14 4.87868 14.4393 4.43934C14.8787 4 15.5858 4 17 4C18.4142 4 19.1213 4 19.5607 4.43934C20 4.87868 20 5.58579 20 7V17C20 18.4142 20 19.1213 19.5607 19.5607C19.1213 20 18.4142 20 17 20C15.5858 20 14.8787 20 14.4393 19.5607C14 19.1213 14 18.4142 14 17V7Z\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "search": "<path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

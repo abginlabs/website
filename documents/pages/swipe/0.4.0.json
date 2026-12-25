@@ -1,0 +1,79 @@
+{
+  "since": "0.4.0",
+  "title": "Swipe actions",
+  "lead": "Swipe a row to the side, and its buttons appear. Best on phones.",
+  "tile": {
+    "also": "row actions delete",
+    "size": "small",
+    "html": "<ul class=\"list\">\n  <li class=\"docs-tile-swipe\">\n    <span class=\"list-item\"><span class=\"list-title\">Lunch</span></span>\n    <span class=\"btn btn-sm btn-error\">Delete</span>\n  </li>\n</ul>"
+  },
+  "sheets": [
+    "list",
+    "swipe"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "At the end. Swipe with a finger, drag with a mouse, or press Tab.",
+      "columns": true,
+      "code": "<ul class=\"list\" aria-label=\"Inbox\">\n  <li class=\"[[swipe]]\">\n    <a class=\"list-item\" href=\"/mail\">\n      <span class=\"list-content\">\n        <span class=\"list-title\">Lunch on Friday</span>\n        <span class=\"list-subtitle\">Are we still on for noon?</span>\n      </span>\n    </a>\n    <div class=\"[[swipe-actions]]\">\n      <button class=\"btn btn-warning\">Flag</button>\n      <button class=\"btn btn-error\">Delete</button>\n    </div>\n  </li>\n</ul>"
+    },
+    {
+      "title": "At both sides",
+      "note": "Actions before the row show when people swipe the other way.",
+      "columns": true,
+      "code": "<ul class=\"list\" aria-label=\"Archive\">\n  <li class=\"swipe\">\n    <div class=\"swipe-actions\">\n      <button class=\"btn btn-primary\">Unread</button>\n    </div>\n    <a class=\"list-item\" href=\"/mail\">\n      <span class=\"list-content\">\n        <span class=\"list-title\">The train to Shiraz</span>\n        <span class=\"list-subtitle\">Leaves at 8:40</span>\n      </span>\n    </a>\n    <div class=\"swipe-actions\">\n      <button class=\"btn btn-error\">Delete</button>\n    </div>\n  </li>\n  <li class=\"swipe\">\n    <div class=\"swipe-actions\">\n      <button class=\"btn btn-primary\">Unread</button>\n    </div>\n    <a class=\"list-item\" href=\"/mail\">\n      <span class=\"list-content\">\n        <span class=\"list-title\">Your photos are ready</span>\n        <span class=\"list-subtitle\">Twenty prints</span>\n      </span>\n    </a>\n    <div class=\"swipe-actions\">\n      <button class=\"btn btn-error\">Delete</button>\n    </div>\n  </li>\n</ul>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "swipe-actions"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-swipe-action-size",
+          "The least width of a button"
+        ],
+        [
+          "--ab-swipe-gap",
+          "The space between the buttons"
+        ],
+        [
+          "--ab-swipe-padding",
+          "The space around them"
+        ],
+        [
+          "--ab-swipe-radius",
+          "Their corners"
+        ],
+        [
+          "--ab-swipe-text",
+          "The size of their text"
+        ]
+      ]
+    },
+    {
+      "title": "From your own code",
+      "text": "One row is open at a time. The script opens and closes it for you.",
+      "code": "import { closeSwipe, openSwipe } from \"@abgin/ui/swipe\";\n\nopenSwipe(row, \"end\");\ncloseSwipe(row);"
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "The buttons are part of the page, so Tab and screen readers reach them without a swipe.",
+        "Few people think of dragging with a mouse. Offer the same actions in another place too.",
+        "Escape closes the row."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The end is on the left, so people swipe to the right."
+    }
+  ],
+  "icons": {}
+}

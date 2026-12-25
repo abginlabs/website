@@ -1,0 +1,70 @@
+{
+  "since": "0.4.0",
+  "title": "Right-to-left",
+  "route": "/docs/right-to-left/",
+  "source": "docs/spec/ACCESSIBILITY.md",
+  "lead": "One attribute turns everything round, for Persian, Arabic, Hebrew and every language that reads that way.",
+  "sheets": [
+    "code",
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "On the page, or on one part of it. Name the language too, so it is read aloud well.",
+      "code": "<div class=\"card\" [[dir=\"rtl\"]] lang=\"fa\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">سفارش ۱۰۴۲</h3>\n    <p>فردا به شیراز می‌رسد.</p>\n    <progress class=\"progress progress-primary\" value=\"60\" max=\"100\" aria-label=\"ارسال\"></progress>\n    <div class=\"card-actions\">\n      <button class=\"btn btn-primary\">پیگیری</button>\n      <button class=\"btn\">لغو</button>\n    </div>\n  </div>\n</div>",
+      "columns": true
+    },
+    {
+      "title": "Arrows",
+      "note": "An icon that points forward turns round with this class. A check or a clock stays as it is.",
+      "code": "<button class=\"btn btn-primary\" dir=\"rtl\" lang=\"fa\">\n  ادامه\n  [[{{arrow-right.icon mirror-rtl}}]]\n</button>\n<button class=\"btn btn-primary\">\n  Continue\n  [[{{arrow-right.icon mirror-rtl}}]]\n</button>",
+      "live": "<button class=\"btn btn-primary\" dir=\"rtl\" lang=\"fa\">ادامه {{arrow-right.icon mirror-rtl}}</button>\n<button class=\"btn btn-primary\">Continue {{arrow-right.icon mirror-rtl}}</button>"
+    },
+    {
+      "title": "Names and numbers",
+      "note": "A word from the other direction keeps its place in the sentence.",
+      "wide": true,
+      "code": "<p dir=\"rtl\" lang=\"fa\">[[<bdi>Mina Karimi</bdi>]] و ۳ نفر دیگر</p>"
+    },
+    {
+      "title": "Code stays from left to right",
+      "wide": true,
+      "code": "<p dir=\"rtl\" lang=\"fa\">\n  بنویسید <code class=\"code-inline\" [[dir=\"ltr\"]]>npm install @abgin/css</code>\n</p>"
+    },
+    {
+      "title": "Tabs",
+      "note": "The arrow keys turn round too. Here the left one goes forward.",
+      "wide": true,
+      "code": "<div class=\"tabs\" dir=\"rtl\" lang=\"fa\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"حساب\">\n    <button class=\"tab\" role=\"tab\" id=\"me\" aria-controls=\"me-panel\" aria-selected=\"true\">نمایه</button>\n    <button class=\"tab\" role=\"tab\" id=\"bills\" aria-controls=\"bills-panel\" aria-selected=\"false\">پرداخت</button>\n    <button class=\"tab\" role=\"tab\" id=\"team\" aria-controls=\"team-panel\" aria-selected=\"false\">گروه</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"me-panel\" aria-labelledby=\"me\">نام و عکس شما.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"bills-panel\" aria-labelledby=\"bills\" hidden>کارت‌ها و صورت‌حساب‌ها.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"team-panel\" aria-labelledby=\"team\" hidden>همکاران شما.</div>\n</div>"
+    },
+    {
+      "title": "Your own CSS",
+      "note": "Write start and end in place of left and right.",
+      "codeOnly": true,
+      "code": ".photo {\n  [[margin-inline-start]]: var(--ab-gap-group);\n  translate: calc(1rem * [[var(--ab-direction-sign)]]);\n}"
+    },
+    {
+      "title": "A font",
+      "note": "Abgin has none for these letters, so the device chooses. Name one in your theme.",
+      "codeOnly": true,
+      "code": "{\n  \"name\": \"ocean\",\n  \"light\": { \"primary\": \"oklch(52% 0.12 210)\" },\n  \"font\": { \"text\": \"[[Vazirmatn, sans-serif]]\" }\n}",
+      "more": [
+        "Make a theme",
+        "/docs/styling/themes/"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "title": "What turns round, and what stays",
+      "points": [
+        "Turns: the layout, the gaps, drawers, tabs, sliders and where a menu opens.",
+        "Stays: pictures, logos, checks, clocks, play buttons, and the light of the styles."
+      ]
+    }
+  ],
+  "icons": {
+    "arrow-right": "<path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

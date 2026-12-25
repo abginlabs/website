@@ -1,0 +1,81 @@
+{
+  "since": "0.4.0",
+  "title": "Look switcher",
+  "lead": "Lets visitors choose the style, the colors, and light or dark. Your site remembers it.",
+  "tile": {
+    "also": "theme switcher dark mode style",
+    "size": "small",
+    "html": "<div class=\"chip-group\">\n  <label class=\"chip\"><input type=\"radio\" name=\"look\" checked />Glass</label>\n  <label class=\"chip\"><input type=\"radio\" name=\"look\" />Clay</label>\n  <label class=\"chip\"><input type=\"radio\" name=\"look\" />Jelly</label>\n</div>"
+  },
+  "sheets": [
+    "look-switch",
+    "swap",
+    "chip"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "The style alone. Here only the box around it changes, on your site the whole page.",
+      "wide": true,
+      "code": "<form class=\"[[look-switch]]\" aria-label=\"Look\">\n  <fieldset class=\"field\" [[data-look=\"style\"]]>\n    <legend class=\"field-label\">Style</legend>\n    <div class=\"chip-group\">\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"standard\" /> Standard</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"glass\" /> Glass</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"neumorphism\" /> Neumorphism</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"clay\" /> Clay</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"jelly\" /> Jelly</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"style\" value=\"skeuo\" /> Skeuo</label>\n    </div>\n  </fieldset>\n</form>"
+    },
+    {
+      "title": "Style and theme",
+      "note": "Each dot shows the colors of its theme.",
+      "wide": true,
+      "code": "<form class=\"look-switch\" aria-label=\"Style and theme\">\n  <fieldset class=\"field\" data-look=\"style\">\n    <legend class=\"field-label\">Style</legend>\n    <div class=\"chip-group\">\n      <label class=\"chip\"><input type=\"radio\" name=\"both-style\" value=\"standard\" /> Standard</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-style\" value=\"glass\" /> Glass</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-style\" value=\"neumorphism\" /> Neumorphism</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-style\" value=\"clay\" /> Clay</label>\n    </div>\n  </fieldset>\n  <fieldset class=\"field\" [[data-look=\"colors\"]]>\n    <legend class=\"field-label\">Theme</legend>\n    <div class=\"chip-group\">\n      <label class=\"chip\"><input type=\"radio\" name=\"both-colors\" value=\"own\" /> <span class=\"[[look-switch-swatch]]\"></span> Abgineh</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-colors\" value=\"sadaf\" /> <span class=\"[[look-switch-swatch]]\"></span> Sadaf</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-colors\" value=\"golab\" /> <span class=\"[[look-switch-swatch]]\"></span> Golab</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-colors\" value=\"pesteh\" /> <span class=\"[[look-switch-swatch]]\"></span> Pesteh</label>\n      <label class=\"chip\"><input type=\"radio\" name=\"both-colors\" value=\"zaferan\" /> <span class=\"[[look-switch-swatch]]\"></span> Zaferan</label>\n    </div>\n  </fieldset>\n</form>"
+    },
+    {
+      "title": "Light and dark",
+      "plain": true,
+      "wide": true,
+      "code": "<form class=\"look-switch\" aria-label=\"Light and dark\">\n  <div class=\"[[look-switch-mode]]\">\n    <button type=\"button\" class=\"btn btn-circle btn-ghost\" aria-pressed=\"false\" aria-label=\"Dark\" [[data-look=\"dark\"]]>\n      <span class=\"swap swap-theme\" aria-hidden=\"true\">{{sun}}{{moon}}</span>\n    </button>\n    <label class=\"field-inline\">\n      <input class=\"toggle\" type=\"checkbox\" role=\"switch\" [[data-look=\"system\"]] />\n      <span class=\"field-label\">Same as the device</span>\n    </label>\n  </div>\n</form>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "look-switch-mode look-switch-swatch"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Start it",
+      "text": "It shows only the styles and themes that your page has loaded.",
+      "code": "import { startLook } from \"@abgin/styles/look\";\n\nconst form = document.querySelector(\".look-switch\");\nstartLook(form);\nform.addEventListener(\"abgin:look\", ({ detail }) => {\n  console.log(detail.style, detail.colors, detail.mode);\n});"
+    },
+    {
+      "title": "No flash on the next visit",
+      "text": "Put this in the head, so the page starts in the look people chose.",
+      "code": "<script type=\"module\">\n  import { restoreLook } from \"@abgin/styles/look\";\n  restoreLook();\n</script>"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-look-switch-main",
+          "The middle of a dot. The script sets it"
+        ],
+        [
+          "--ab-look-switch-page",
+          "The ring of a dot. The script sets it"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Each group is a fieldset with a legend, so people hear what they choose.",
+        "The dots are only pictures. The name of a theme is in words."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first choice stands on the right. There is nothing to set."
+    }
+  ],
+  "icons": {
+    "moon": "<path d=\"M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "sun": "<path d=\"M16.9991 12C16.9991 14.7614 14.7605 17 11.9991 17C9.23766 17 6.99908 14.7614 6.99908 12C6.99908 9.23858 9.23766 7 11.9991 7C14.7605 7 16.9991 9.23858 16.9991 12Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12.1247 3.25H11.9997M12.1242 20.75H11.9992M20.75 12.125V12M3.25 12.125V12M18.2752 5.90098L18.1868 5.81259M5.90051 18.275L5.81212 18.1866M18.0987 18.2756L18.187 18.1872M5.72429 5.9012L5.81267 5.81282M12.2497 3.25C12.2497 3.38807 12.1378 3.5 11.9997 3.5C11.8616 3.5 11.7497 3.38807 11.7497 3.25C11.7497 3.11193 11.8616 3 11.9997 3C12.1378 3 12.2497 3.11193 12.2497 3.25ZM12.2492 20.75C12.2492 20.8881 12.1373 21 11.9992 21C11.8611 21 11.7492 20.8881 11.7492 20.75C11.7492 20.6119 11.8611 20.5 11.9992 20.5C12.1373 20.5 12.2492 20.6119 12.2492 20.75ZM20.75 12.25C20.6119 12.25 20.5 12.1381 20.5 12C20.5 11.8619 20.6119 11.75 20.75 11.75C20.8881 11.75 21 11.8619 21 12C21 12.1381 20.8881 12.25 20.75 12.25ZM3.25 12.25C3.11193 12.25 3 12.1381 3 12C3 11.8619 3.11193 11.75 3.25 11.75C3.38807 11.75 3.5 11.8619 3.5 12C3.5 12.1381 3.38807 12.25 3.25 12.25ZM18.3636 5.98937C18.266 6.087 18.1077 6.087 18.01 5.98937C17.9124 5.89174 17.9124 5.73345 18.01 5.63582C18.1077 5.53819 18.266 5.53819 18.3636 5.63582C18.4612 5.73345 18.4612 5.89174 18.3636 5.98937ZM5.9889 18.3634C5.89127 18.461 5.73297 18.461 5.63534 18.3634C5.53771 18.2658 5.53771 18.1075 5.63534 18.0099C5.73297 17.9122 5.89127 17.9122 5.9889 18.0099C6.08653 18.1075 6.08653 18.2658 5.9889 18.3634ZM18.0103 18.364C17.9126 18.2663 17.9126 18.108 18.0103 18.0104C18.1079 17.9128 18.2662 17.9128 18.3638 18.0104C18.4614 18.108 18.4614 18.2663 18.3638 18.364C18.2662 18.4616 18.1079 18.4616 18.0103 18.364ZM5.6359 5.98959C5.53827 5.89196 5.53827 5.73367 5.6359 5.63604C5.73353 5.53841 5.89182 5.53841 5.98945 5.63604C6.08708 5.73367 6.08708 5.89196 5.98945 5.98959C5.89182 6.08722 5.73353 6.08722 5.6359 5.98959Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

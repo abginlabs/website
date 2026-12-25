@@ -1,4 +1,5 @@
 import { mapDocumentationRoute } from "../../scripts/documentation-routes.mjs";
+import type { DocumentationMap } from "./docs/map";
 import indexes from "./documentation-indexes.json";
 
 export interface DocumentationEntry {
@@ -23,17 +24,30 @@ export interface DocumentationLink {
 
 export interface DocumentationIndex extends DocumentationLink {
   category: string;
-  /** A page of the website's own: the name of its file in `src/samples`, and the document in the repository behind it. */
-  guide?: string;
-  source?: string;
+}
+
+/** A page about something that has no document of its own in the framework, such as the colors. */
+export interface DocumentationPage extends DocumentationIndex {
+  id: string;
+  /** The document in the repository of the framework that says more. */
+  sourcePath?: string;
 }
 
 export const documentationIndexes: readonly DocumentationIndex[] = indexes;
 
-export function buildDocumentationModel(
-  entries: readonly DocumentationEntry[],
-  docsNamespace: string,
-) {
+export interface DocumentationSource {
+  docsNamespace: string;
+  documents: readonly DocumentationEntry[];
+  pages: readonly DocumentationPage[];
+  map: DocumentationMap;
+}
+
+export function buildDocumentationModel({
+  docsNamespace,
+  documents: entries,
+  pages,
+  map,
+}: DocumentationSource) {
   const indexes = documentationIndexes.map((entry) => ({
     ...entry,
     route: mapDocumentationRoute(entry.route, docsNamespace),
@@ -48,11 +62,7 @@ export function buildDocumentationModel(
     throw new Error(`Documentation navigation contains an article outside ${docsNamespace}.`);
   }
 
-  /** The website's own pages, by the name of their file. */
-  const pages: Readonly<Record<string, string>> = Object.fromEntries(
-    indexes.flatMap(({ guide, route }) => (guide ? [[guide, route]] : [])),
-  );
-  return { entries, indexes, overview: rootIndex, apiOverview, pages };
+  return { entries, pages, map, indexes, overview: rootIndex, apiOverview };
 }
 
 export type DocumentationModel = ReturnType<typeof buildDocumentationModel>;

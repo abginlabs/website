@@ -9,6 +9,7 @@ export default defineConfig(
     ".review/",
     "**/content-snapshot/",
     "dist/",
+    "documents/",
     "package-candidates/",
     "test-results/",
     "playwright-report/",

@@ -8,7 +8,7 @@ import {
   isReleaseUpdatePath,
   matchesReleasePull,
 } from "../../scripts/sync/deliver-npm-release.mjs";
-import { newerStable } from "../../scripts/sync/registry-release.mjs";
+import { newerStable } from "../../scripts/documents.mjs";
 import {
   readPublicationEvent,
   verifyPublicationEvent,

@@ -1,0 +1,88 @@
+{
+  "since": "0.4.0",
+  "title": "Radio",
+  "lead": "One choice from a few that stand next to each other.",
+  "tile": {
+    "also": "option choice",
+    "html": "<input class=\"radio radio-primary radio-xl\" type=\"radio\" name=\"tile\" checked />\n<input class=\"radio radio-primary radio-xl\" type=\"radio\" name=\"tile\" />"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"[[radio]]\" type=\"radio\" name=\"size\" value=\"small\" checked />\n  <span class=\"field-label\">Small</span>\n</label>\n<label class=\"field-inline\">\n  <input class=\"[[radio]]\" type=\"radio\" name=\"size\" value=\"large\" />\n  <span class=\"field-label\">Large</span>\n</label>"
+    },
+    {
+      "title": "Colors",
+      "code": "<input class=\"radio [[radio-primary]]\" type=\"radio\" name=\"primary\" checked aria-label=\"Primary\" />\n<input class=\"radio [[radio-secondary]]\" type=\"radio\" name=\"secondary\" checked aria-label=\"Secondary\" />\n<input class=\"radio [[radio-accent]]\" type=\"radio\" name=\"accent\" checked aria-label=\"Accent\" />\n<input class=\"radio [[radio-neutral]]\" type=\"radio\" name=\"neutral\" checked aria-label=\"Neutral\" />\n<input class=\"radio [[radio-info]]\" type=\"radio\" name=\"info\" checked aria-label=\"Info\" />\n<input class=\"radio [[radio-success]]\" type=\"radio\" name=\"success\" checked aria-label=\"Success\" />\n<input class=\"radio [[radio-warning]]\" type=\"radio\" name=\"warning\" checked aria-label=\"Warning\" />\n<input class=\"radio [[radio-error]]\" type=\"radio\" name=\"error\" checked aria-label=\"Error\" />"
+    },
+    {
+      "title": "Sizes",
+      "code": "<input class=\"radio [[radio-xs]]\" type=\"radio\" name=\"xs\" checked aria-label=\"Extra small\" />\n<input class=\"radio [[radio-sm]]\" type=\"radio\" name=\"sm\" checked aria-label=\"Small\" />\n<input class=\"radio [[radio-md]]\" type=\"radio\" name=\"md\" checked aria-label=\"Medium\" />\n<input class=\"radio [[radio-lg]]\" type=\"radio\" name=\"lg\" checked aria-label=\"Large\" />\n<input class=\"radio [[radio-xl]]\" type=\"radio\" name=\"xl\" checked aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "In a field",
+      "wide": true,
+      "code": "<fieldset class=\"[[field]]\">\n  <legend class=\"[[field-label]]\">Pay</legend>\n  <label class=\"field-inline\">\n    <input class=\"radio\" type=\"radio\" name=\"pay\" value=\"month\" checked />\n    <span class=\"field-label\">Every month</span>\n  </label>\n  <label class=\"field-inline\">\n    <input class=\"radio\" type=\"radio\" name=\"pay\" value=\"year\" />\n    <span class=\"field-label\">Once a year</span>\n  </label>\n</fieldset>"
+    },
+    {
+      "title": "Disabled",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"radio\" type=\"radio\" name=\"ship\" checked />\n  <span class=\"field-label\">By post</span>\n</label>\n<label class=\"field-inline\">\n  <input class=\"radio\" type=\"radio\" name=\"ship\" [[disabled]] />\n  <span class=\"field-label\">Pick it up</span>\n</label>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "radio-primary radio-secondary radio-accent radio-neutral radio-info radio-success radio-warning radio-error"
+    ],
+    [
+      "Size",
+      "radio-xs radio-sm radio-md radio-lg radio-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-radio-color",
+          "The fill when chosen"
+        ],
+        [
+          "--ab-radio-content",
+          "The dot"
+        ],
+        [
+          "--ab-radio-size",
+          "The size of the circle"
+        ],
+        [
+          "--ab-radio-bg",
+          "The fill when not chosen"
+        ],
+        [
+          "--ab-radio-border",
+          "The line when not chosen"
+        ],
+        [
+          "--ab-radio-target",
+          "The area that reacts to a press"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give the radio buttons of a group the same name. The arrow keys then move between them.",
+        "Name the group with a fieldset and a legend.",
+        "Choose one from the start when there is a sensible one."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The circle moves to the right of its text. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

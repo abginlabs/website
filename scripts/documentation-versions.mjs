@@ -11,6 +11,7 @@ import {
   readSourceLock,
 } from "./content-source.mjs";
 import { documentationIndexRoutes, mapDocumentationRoute } from "./documentation-routes.mjs";
+import { openDocuments, pagesWithoutDocument } from "./documents.mjs";
 import { readFrameworkLock, verifyPackageInstall } from "./framework.mjs";
 import { coreGitUrl, historicalCoreGitUrl } from "./repository-identity.mjs";
 
@@ -220,7 +221,7 @@ function readContextInputs(root, record) {
   };
 }
 
-function loadContext(root, registry, record) {
+function loadContext(root, registry, record, documentsRoot) {
   const {
     contextRoot,
     lock,
@@ -248,9 +249,16 @@ function loadContext(root, registry, record) {
   const documents = content.documents
     .filter(({ kind }) => isDefault || kind !== "changelog")
     .map((article) => ({ ...article, route: mapDocumentationRoute(article.route, docsNamespace) }));
+  const opened = openDocuments(documentsRoot, lock.frameworkVersion);
+  const pages = (opened ? pagesWithoutDocument(opened, documents) : []).map((page) => ({
+    ...page,
+    route: mapDocumentationRoute(page.route, docsNamespace),
+  }));
   return {
     ...record,
     ...content,
+    pages,
+    map: opened?.map,
     root: contextRoot,
     configuredRoot: record.root,
     snapshotRoot,
@@ -289,10 +297,15 @@ export function preparePortableDocumentationVersion(id, proof, read, root = webs
   return preparePortableSnapshot(contextRoot, proof, read, options);
 }
 
-export function readDocumentationVersions(root = websiteRoot) {
+export function readDocumentationVersions(
+  root = websiteRoot,
+  { documents = join(resolve(root), "documents") } = {},
+) {
   const directory = resolve(root);
   const registry = readDocumentationRegistry(directory);
-  const contexts = registry.versions.map((record) => loadContext(directory, registry, record));
+  const contexts = registry.versions.map((record) =>
+    loadContext(directory, registry, record, documents),
+  );
   const versions = new Set();
   const routes = new Set();
   const exampleRoutes = new Set();
@@ -302,7 +315,7 @@ export function readDocumentationVersions(root = websiteRoot) {
       throw new Error(`Duplicate registered framework version ${version}.`);
     versions.add(version);
     for (const route of [
-      ...context.documents.map(({ route }) => route),
+      ...[...context.documents, ...context.pages].map(({ route }) => route),
       ...documentationIndexRoutes.map((route) =>
         mapDocumentationRoute(route, context.docsNamespace),
       ),

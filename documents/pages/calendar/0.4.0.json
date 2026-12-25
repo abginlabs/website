@@ -1,0 +1,107 @@
+{
+  "since": "0.4.0",
+  "title": "Calendar",
+  "lead": "A month of days to pick a date from.",
+  "tile": {
+    "also": "date picker range month",
+    "size": "mini"
+  },
+  "sheets": [
+    "calendar"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<div class=\"[[calendar]]\">\n  <input type=\"date\" value=\"2027-03-16\" aria-label=\"Check-in\" />\n</div>"
+    },
+    {
+      "title": "Colors",
+      "note": "Two of the eight. The others are in the list of classes.",
+      "columns": true,
+      "code": "<div class=\"calendar [[calendar-secondary]]\">\n  <input type=\"date\" value=\"2027-03-16\" aria-label=\"Rehearsal\" />\n</div>\n<div class=\"calendar [[calendar-success]]\">\n  <input type=\"date\" value=\"2027-03-16\" aria-label=\"Harvest\" />\n</div>"
+    },
+    {
+      "title": "From and to",
+      "formerly": [
+        "a-range"
+      ],
+      "note": "The first press is the start, the second one the end. With data-months=\"2\" two months stand beside each other.",
+      "code": "<div class=\"calendar\">\n  [[<input type=\"date\" value=\"2027-03-16\" aria-label=\"Arrival\" />]]\n  [[<input type=\"date\" value=\"2027-03-21\" aria-label=\"Departure\" />]]\n</div>"
+    },
+    {
+      "title": "Days nobody can pick",
+      "formerly": [
+        "days-you-cannot-pick"
+      ],
+      "code": "<div class=\"calendar\" [[data-disabled-days=\"weekend\"]] [[data-disabled-dates=\"2027-03-25 2027-03-26\"]]>\n  <input type=\"date\" [[min=\"2027-03-10\"]] value=\"2027-03-16\" aria-label=\"Delivery\" />\n</div>"
+    },
+    {
+      "title": "Persian calendar",
+      "formerly": [
+        "languages-and-calendars"
+      ],
+      "note": "The calendar follows the language around it. The form still gets an ordinary date, such as 2027-03-21.",
+      "code": "<div class=\"calendar\" [[lang=\"fa\" dir=\"rtl\"]]>\n  <input type=\"date\" value=\"2027-03-21\" aria-label=\"تاریخ سفر\" />\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "calendar-primary calendar-secondary calendar-accent calendar-neutral calendar-info calendar-success calendar-warning calendar-error"
+    ],
+    [
+      "Drawn by the script",
+      "calendar-header calendar-title calendar-button calendar-grid calendar-week calendar-weekday calendar-weeks calendar-day"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Read and set the date",
+      "text": "The input keeps the date. When your script sets it, tell the calendar with a change event.",
+      "code": "input.addEventListener(\"change\", () => console.log(input.value));\n\ninput.value = \"2027-03-05\";\ninput.dispatchEvent(new Event(\"change\", { bubbles: true }));"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-calendar-color",
+          "The color of today and the chosen day"
+        ],
+        [
+          "--ab-calendar-content",
+          "The text on that color"
+        ],
+        [
+          "--ab-calendar-day",
+          "The size of a day, and so of the calendar"
+        ],
+        [
+          "--ab-calendar-max",
+          "The widest it gets in a form"
+        ],
+        [
+          "--ab-calendar-gap",
+          "The space between the month and the days"
+        ],
+        [
+          "--ab-calendar-chevron",
+          "The size of the arrows"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give the input a name with aria-label. The calendar takes it.",
+        "Each day says its full date, and whether it is today or chosen.",
+        "The arrow keys move a day or a week, Page Up and Page Down a month, with Shift a year.",
+        "Without the script people get the date field of their browser."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The week runs from right to left and the arrows trade places."
+    }
+  ],
+  "icons": {}
+}

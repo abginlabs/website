@@ -1,0 +1,103 @@
+{
+  "since": "0.4.0",
+  "title": "Avatar",
+  "lead": "Shows who someone is, with a picture or with initials.",
+  "tile": {
+    "also": "profile picture user",
+    "html": "<div class=\"avatar-group\">\n  <img class=\"avatar\" src=\"/tulips.jpg\" alt=\"\" />\n  <img class=\"avatar\" src=\"/lupines.jpg\" alt=\"\" />\n  <span class=\"avatar\">+5</span>\n</div>"
+  },
+  "sheets": [
+    "avatar",
+    "indicator"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<img class=\"[[avatar]]\" src=\"/tulips.jpg\" alt=\"Leila Ahmadi\" />"
+    },
+    {
+      "title": "Colors",
+      "code": "<span class=\"avatar [[avatar-primary]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-secondary]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-accent]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-neutral]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-info]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-success]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-warning]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-error]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<span class=\"avatar [[avatar-xs]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-sm]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-md]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-lg]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n<span class=\"avatar [[avatar-xl]]\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>"
+    },
+    {
+      "title": "Initials",
+      "note": "For people without a picture. One or two letters.",
+      "code": "<span class=\"avatar\" [[role=\"img\" aria-label=\"Mina Rahimi\"]]>MR</span>"
+    },
+    {
+      "title": "A group",
+      "code": "<div class=\"[[avatar-group]]\" role=\"group\" aria-label=\"Reviewers\">\n  <img class=\"avatar\" src=\"/tulips.jpg\" alt=\"Leila Ahmadi\" />\n  <span class=\"avatar avatar-primary\" role=\"img\" aria-label=\"Mina Rahimi\">MR</span>\n  <img class=\"avatar\" src=\"/lupines.jpg\" alt=\"Navid Karimi\" />\n  <span class=\"avatar\" role=\"img\" aria-label=\"Two more reviewers\">+2</span>\n</div>"
+    },
+    {
+      "title": "Square",
+      "note": "For a team, a shop or an app.",
+      "code": "<img class=\"avatar avatar-lg [[avatar-square]]\" src=\"/magnolia.jpg\" alt=\"Magnolia Flowers\" />\n<span class=\"avatar avatar-lg avatar-accent [[avatar-square]]\" role=\"img\" aria-label=\"Cove\">C</span>"
+    },
+    {
+      "title": "With an online dot",
+      "code": "<span class=\"[[indicator indicator-circle indicator-bottom indicator-success]]\">\n  <span class=\"avatar\" role=\"img\" aria-label=\"Mina Rahimi, online\">MR</span>\n  <span class=\"[[indicator-item]]\" aria-hidden=\"true\"></span>\n</span>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "avatar-primary avatar-secondary avatar-accent avatar-neutral avatar-info avatar-success avatar-warning avatar-error"
+    ],
+    [
+      "Size",
+      "avatar-xs avatar-sm avatar-md avatar-lg avatar-xl"
+    ],
+    [
+      "Shape",
+      "avatar-square"
+    ],
+    [
+      "Around several",
+      "avatar-group"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-avatar-size",
+          "The width and the height"
+        ],
+        [
+          "--ab-avatar-radius",
+          "The corners"
+        ],
+        [
+          "--ab-avatar-color",
+          "The color behind the initials"
+        ],
+        [
+          "--ab-avatar-content",
+          "The color of the initials"
+        ],
+        [
+          "--ab-avatar-gap",
+          "In a group, the gap where one stands over the next"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Initials need the whole name in aria-label, or people hear “M R”.",
+        "Is the name written beside it? Then hide the avatar, with an empty alt or aria-hidden.",
+        "Something to press goes around it: a link or a button, with the name."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "A group starts on the right. The plus of a count stays in front of its number."
+    }
+  ],
+  "icons": {}
+}

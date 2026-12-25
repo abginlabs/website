@@ -1,0 +1,66 @@
+{
+  "since": "0.4.0",
+  "title": "Button group",
+  "lead": "Joins buttons and fields that work together into one piece.",
+  "tile": {
+    "also": "button group",
+    "size": "small",
+    "html": "<div class=\"join\">\n  <button class=\"btn join-item\">Day</button>\n  <button class=\"btn join-item\">Week</button>\n</div>"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<div class=\"[[join]]\" role=\"group\" aria-label=\"Page\">\n  <button class=\"btn [[join-item]]\">Previous</button>\n  <button class=\"btn [[join-item]]\">Today</button>\n  <button class=\"btn [[join-item]]\">Next</button>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<div class=\"join [[join-xs]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn join-item\">Out</button>\n  <button class=\"btn join-item\">In</button>\n</div>\n<div class=\"join [[join-sm]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn join-item\">Out</button>\n  <button class=\"btn join-item\">In</button>\n</div>\n<div class=\"join [[join-md]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn join-item\">Out</button>\n  <button class=\"btn join-item\">In</button>\n</div>\n<div class=\"join [[join-lg]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn join-item\">Out</button>\n  <button class=\"btn join-item\">In</button>\n</div>\n<div class=\"join [[join-xl]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn join-item\">Out</button>\n  <button class=\"btn join-item\">In</button>\n</div>"
+    },
+    {
+      "title": "Search field with a button",
+      "code": "<form class=\"join\" role=\"search\">\n  <input class=\"input [[join-item]]\" type=\"search\" placeholder=\"City or street\" aria-label=\"Search\" />\n  <button class=\"btn btn-primary btn-square [[join-item]]\" aria-label=\"Search\">{{search}}</button>\n</form>"
+    },
+    {
+      "title": "Choose one",
+      "note": "A segmented control does this without a script.",
+      "code": "<div class=\"join\" id=\"view\" role=\"group\" aria-label=\"View\">\n  <button class=\"btn join-item\" [[aria-pressed=\"true\"]]>Day</button>\n  <button class=\"btn join-item\" [[aria-pressed=\"false\"]]>Week</button>\n  <button class=\"btn join-item\" [[aria-pressed=\"false\"]]>Month</button>\n</div>\n\n<script type=\"module\">\n  for (const button of view.children)\n    button.onclick = () => {\n      for (const one of view.children) one.ariaPressed = one === button;\n    };\n</script>"
+    },
+    {
+      "title": "Vertical",
+      "code": "<div class=\"join [[join-vertical]]\" role=\"group\" aria-label=\"Zoom\">\n  <button class=\"btn btn-square join-item\" aria-label=\"Zoom in\">{{plus}}</button>\n  <button class=\"btn btn-square join-item\" aria-label=\"Zoom out\">{{minus}}</button>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Inside",
+      "join-item"
+    ],
+    [
+      "Size",
+      "join-xs join-sm join-md join-lg join-xl"
+    ],
+    [
+      "Direction",
+      "join-vertical"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give the group role=\"group\" and a name with aria-label. A search uses a form with role=\"search\".",
+        "Each button keeps its own place in the Tab order.",
+        "The focused one comes to the front, so its ring is never cut."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first item moves to the right, and the round corners move with it. There is nothing to set."
+    }
+  ],
+  "icons": {
+    "minus": "<path d=\"M20 12L4 12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "plus": "<path d=\"M12 4V20M20 12H4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "search": "<path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

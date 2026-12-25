@@ -1,0 +1,119 @@
+{
+  "since": "0.4.0",
+  "title": "Tree view",
+  "lead": "Folders and what is in them, one inside the other.",
+  "tile": {
+    "also": "files folders nested",
+    "size": "small"
+  },
+  "sheets": [
+    "tree"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<ul class=\"[[tree]]\" aria-label=\"Project\">\n  <li>\n    <details open>\n      <summary class=\"[[tree-item]]\">src</summary>\n      <ul>\n        <li><a class=\"[[tree-item]]\" href=\"/main\" [[aria-current=\"page\"]]>main.ts</a></li>\n        <li><a class=\"tree-item\" href=\"/theme\">theme.ts</a></li>\n      </ul>\n    </details>\n  </li>\n  <li>\n    <details>\n      <summary class=\"tree-item\">tests</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/smoke\">smoke.ts</a></li>\n      </ul>\n    </details>\n  </li>\n  <li><a class=\"tree-item\" href=\"/readme\">README.md</a></li>\n</ul>"
+    },
+    {
+      "title": "Colors",
+      "note": "The color of the row people are on.",
+      "columns": true,
+      "code": "<ul class=\"tree [[tree-primary]]\" aria-label=\"Primary\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Primary</a></li>\n</ul>\n<ul class=\"tree [[tree-secondary]]\" aria-label=\"Secondary\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Secondary</a></li>\n</ul>\n<ul class=\"tree [[tree-accent]]\" aria-label=\"Accent\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Accent</a></li>\n</ul>\n<ul class=\"tree [[tree-neutral]]\" aria-label=\"Neutral\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Neutral</a></li>\n</ul>\n<ul class=\"tree [[tree-info]]\" aria-label=\"Info\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Info</a></li>\n</ul>\n<ul class=\"tree [[tree-success]]\" aria-label=\"Success\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Success</a></li>\n</ul>\n<ul class=\"tree [[tree-warning]]\" aria-label=\"Warning\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Warning</a></li>\n</ul>\n<ul class=\"tree [[tree-error]]\" aria-label=\"Error\">\n  <li><a class=\"tree-item\" href=\"/file\" aria-current=\"page\">Error</a></li>\n</ul>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<ul class=\"tree [[tree-xs]]\" aria-label=\"Extra small\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Extra small</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/main\">main.ts</a></li>\n      </ul>\n    </details>\n  </li>\n</ul>\n<ul class=\"tree [[tree-sm]]\" aria-label=\"Small\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Small</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/main\">main.ts</a></li>\n      </ul>\n    </details>\n  </li>\n</ul>\n<ul class=\"tree [[tree-md]]\" aria-label=\"Medium\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Medium</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/main\">main.ts</a></li>\n      </ul>\n    </details>\n  </li>\n</ul>\n<ul class=\"tree [[tree-lg]]\" aria-label=\"Large\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Large</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/main\">main.ts</a></li>\n      </ul>\n    </details>\n  </li>\n</ul>\n<ul class=\"tree [[tree-xl]]\" aria-label=\"Extra large\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Extra large</summary>\n      <ul>\n        <li><a class=\"tree-item\" href=\"/main\">main.ts</a></li>\n      </ul>\n    </details>\n  </li>\n</ul>"
+    },
+    {
+      "title": "With lines",
+      "note": "They help in a deep tree.",
+      "columns": true,
+      "code": "<ul class=\"tree [[tree-lines]]\" aria-label=\"Library\">\n  <li>\n    <details open>\n      <summary class=\"tree-item\">Photos</summary>\n      <ul>\n        <li>\n          <details open>\n            <summary class=\"tree-item\">Shiraz</summary>\n            <ul>\n              <li><a class=\"tree-item\" href=\"/garden\">Garden.jpg</a></li>\n              <li><a class=\"tree-item\" href=\"/bazaar\">Bazaar.jpg</a></li>\n            </ul>\n          </details>\n        </li>\n      </ul>\n    </details>\n  </li>\n</ul>"
+    },
+    {
+      "title": "Disabled",
+      "columns": true,
+      "code": "<ul class=\"tree\" aria-label=\"Shared\">\n  <li><a class=\"tree-item\" href=\"/plans\">Plans</a></li>\n  <li><a class=\"tree-item\" href=\"/salaries\" [[aria-disabled=\"true\"]]>Salaries</a></li>\n</ul>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "tree-item"
+    ],
+    [
+      "Look",
+      "tree-lines"
+    ],
+    [
+      "Color",
+      "tree-primary tree-secondary tree-accent tree-neutral tree-info tree-success tree-warning tree-error"
+    ],
+    [
+      "Size",
+      "tree-xs tree-sm tree-md tree-lg tree-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Keys",
+      "points": [
+        "Up and Down go to the next row that shows, Home and End to the first and the last.",
+        "Right opens a folder or goes into it. Left closes it or goes up.",
+        "Letters go to the next name that starts with them."
+      ]
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-tree-color",
+          "The color of the row people are on"
+        ],
+        [
+          "--ab-tree-height",
+          "The height of a row"
+        ],
+        [
+          "--ab-tree-padding",
+          "The space at its sides"
+        ],
+        [
+          "--ab-tree-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-tree-chevron",
+          "The size of the arrow"
+        ],
+        [
+          "--ab-tree-gap",
+          "The space between the arrow and the name"
+        ],
+        [
+          "--ab-tree-indent",
+          "How far the rows of a folder stand in"
+        ],
+        [
+          "--ab-tree-guide",
+          "The color of the lines"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the tree with aria-label.",
+        "Without the script it still works: each row is a stop of the Tab key.",
+        "On a phone more than three levels get narrow. Show one level per screen there."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The arrows stand on the right and point left, and the Left key opens a folder."
+    }
+  ],
+  "icons": {}
+}

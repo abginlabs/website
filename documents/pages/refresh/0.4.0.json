@@ -1,0 +1,86 @@
+{
+  "since": "0.4.0",
+  "title": "Pull to refresh",
+  "lead": "Pull a list down to get what is new. For phones and tablets.",
+  "tile": {
+    "also": "pull to refresh reload",
+    "html": "<span class=\"spinner spinner-lg\"></span>"
+  },
+  "sheets": [
+    "refresh",
+    "list"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "On a phone, pull the list down with a finger. The spinner turns until your work is done.",
+      "screen": {
+        "title": "An inbox to pull down",
+        "height": 16,
+        "room": true,
+        "opens": "#inbox"
+      },
+      "code": "<div class=\"[[refresh]]\" id=\"inbox\">\n  <div class=\"[[refresh-indicator]]\" aria-hidden=\"true\"></div>\n  <ul class=\"list\">\n    <li>\n      <a class=\"list-item\" href=\"/mail\">\n        <span class=\"list-content\">\n          <span class=\"list-title\">Mina Rahimi</span>\n          <span class=\"list-subtitle\">The tickets for Friday</span>\n        </span>\n      </a>\n    </li>\n    <li>\n      <a class=\"list-item\" href=\"/mail\">\n        <span class=\"list-content\">\n          <span class=\"list-title\">Navid Karimi</span>\n          <span class=\"list-subtitle\">Photos of the garden</span>\n        </span>\n      </a>\n    </li>\n  </ul>\n</div>\n\n<script type=\"module\">\n  inbox.addEventListener(\"[[abgin:refresh]]\", ({ detail }) => {\n    [[detail.waitUntil]](loadNewMail());\n  });\n</script>"
+    },
+    {
+      "title": "With a refresh button",
+      "note": "A mouse and a keyboard can’t pull, so give them a button that does the same.",
+      "screen": {
+        "title": "An inbox with a refresh button",
+        "height": 18,
+        "room": true
+      },
+      "code": "<button class=\"btn\" id=\"check\">Check for mail</button>\n<div class=\"refresh\" id=\"mails\">\n  <div class=\"refresh-indicator\" aria-hidden=\"true\"></div>\n  <ul class=\"list\">\n    <li>\n      <a class=\"list-item\" href=\"/mail\">\n        <span class=\"list-content\">\n          <span class=\"list-title\">Mina Rahimi</span>\n          <span class=\"list-subtitle\">The tickets for Friday</span>\n        </span>\n      </a>\n    </li>\n    <li>\n      <a class=\"list-item\" href=\"/mail\">\n        <span class=\"list-content\">\n          <span class=\"list-title\">Navid Karimi</span>\n          <span class=\"list-subtitle\">Photos of the garden</span>\n        </span>\n      </a>\n    </li>\n  </ul>\n</div>\n\n<script type=\"module\">\n  import { startRefresh } from \"@abgin/ui/refresh\";\n  check.onclick = () => [[startRefresh]](mails);\n</script>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "refresh-indicator"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Without the script",
+      "text": "While the area has aria-busy=\"true\" it makes room and the spinner turns. Take it away, and the list moves back up.",
+      "code": "inbox.ariaBusy = \"true\";\nawait loadNewMail();\ninbox.ariaBusy = \"false\";"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-refresh-height",
+          "The room for the spinner, and how far to pull"
+        ],
+        [
+          "--ab-refresh-size",
+          "The size of the spinner"
+        ],
+        [
+          "--ab-refresh-color",
+          "The color of the spinner"
+        ],
+        [
+          "--ab-refresh-pull",
+          "How far the finger has pulled. The script sets it"
+        ],
+        [
+          "--ab-refresh-progress",
+          "How close the pull is to an update, from 0 to 1. The script sets it"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Always offer a refresh button too.",
+        "Say what came in, such as “2 new messages”, in a role=\"status\"."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "People pull down in every language. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

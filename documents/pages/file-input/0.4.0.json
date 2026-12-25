@@ -1,0 +1,138 @@
+{
+  "since": "0.4.0",
+  "title": "File input",
+  "lead": "Picks files from the device, or takes them when people drop them.",
+  "tile": {
+    "also": "upload",
+    "size": "small"
+  },
+  "sheets": [
+    "file-input"
+  ],
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<input class=\"[[file-input]]\" type=\"file\" aria-label=\"Your photo\" />"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<input class=\"file-input [[file-input-primary]]\" type=\"file\" aria-label=\"Primary\" />\n<input class=\"file-input [[file-input-secondary]]\" type=\"file\" aria-label=\"Secondary\" />\n<input class=\"file-input [[file-input-accent]]\" type=\"file\" aria-label=\"Accent\" />\n<input class=\"file-input [[file-input-neutral]]\" type=\"file\" aria-label=\"Neutral\" />\n<input class=\"file-input [[file-input-info]]\" type=\"file\" aria-label=\"Info\" />\n<input class=\"file-input [[file-input-success]]\" type=\"file\" aria-label=\"Success\" />\n<input class=\"file-input [[file-input-warning]]\" type=\"file\" aria-label=\"Warning\" />\n<input class=\"file-input [[file-input-error]]\" type=\"file\" aria-label=\"Error\" />"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<input class=\"file-input [[file-input-xs]]\" type=\"file\" aria-label=\"Extra small\" />\n<input class=\"file-input [[file-input-sm]]\" type=\"file\" aria-label=\"Small\" />\n<input class=\"file-input [[file-input-md]]\" type=\"file\" aria-label=\"Medium\" />\n<input class=\"file-input [[file-input-lg]]\" type=\"file\" aria-label=\"Large\" />\n<input class=\"file-input [[file-input-xl]]\" type=\"file\" aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "Drop files on a zone",
+      "formerly": [
+        "a-zone-to-drop-files-on"
+      ],
+      "note": "The files stay in the field, so your form sends them as usual.",
+      "wide": true,
+      "code": "<div>\n  <label class=\"[[file-input-zone]]\">\n    <input class=\"file-input\" id=\"papers\" type=\"file\" multiple />\n    {{file}}\n    <strong>Drop your papers here</strong>\n    <span>or click to choose them</span>\n  </label>\n</div>"
+    },
+    {
+      "title": "Pictures with a preview",
+      "note": "Every picture in the list shows itself. There is nothing to set.",
+      "wide": true,
+      "code": "<div>\n  <label class=\"[[file-input-zone]]\">\n    <input class=\"file-input\" id=\"photos\" type=\"file\" multiple [[accept=\"image/*\"]] />\n    {{image}}\n    <strong>Drop photos here</strong>\n    <span>or click to choose them</span>\n  </label>\n</div>"
+    },
+    {
+      "title": "Upload progress",
+      "formerly": [
+        "files-on-their-way"
+      ],
+      "note": "Your app sends the files and says how far each one is.",
+      "wide": true,
+      "code": "<div>\n  <label class=\"[[file-input-zone]]\">\n    <input class=\"file-input\" id=\"sending\" type=\"file\" multiple />\n    {{cloud}}\n    <strong>Drop files to send them</strong>\n    <span>or click to choose them</span>\n  </label>\n</div>\n\n<script type=\"module\">\n  import { [[setFileState]] } from \"@abgin/ui/file-input\";\n\n  sending.onchange = async () => {\n    for (const file of sending.files) {\n      await send(file, (progress) => setFileState(sending, file, [[{ progress }]]));\n      setFileState(sending, file, [[{ state: \"done\" }]]);\n    }\n  };\n</script>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "file-input-primary file-input-secondary file-input-accent file-input-neutral file-input-info file-input-success file-input-warning file-input-error"
+    ],
+    [
+      "Size",
+      "file-input-xs file-input-sm file-input-md file-input-lg file-input-xl"
+    ],
+    [
+      "Zone",
+      "file-input-zone"
+    ],
+    [
+      "Drawn by the script",
+      "file-input-list file-input-item file-input-thumb file-input-name file-input-remove file-input-progress"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "States of a file",
+      "text": "A file is the File itself, or its place in input.files.",
+      "code": "setFileState(input, file, { progress: 0.4 });\nsetFileState(input, file, { state: \"done\" });\nsetFileState(input, file, { state: \"error\", message: \"No room left\" });\nsetFileState(input, file, null);"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-file-input-color",
+          "A color for the line and the button"
+        ],
+        [
+          "--ab-file-input-bg",
+          "The fill"
+        ],
+        [
+          "--ab-file-input-border",
+          "The line around it"
+        ],
+        [
+          "--ab-file-input-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-file-input-radius",
+          "The corners"
+        ],
+        [
+          "--ab-file-input-inset",
+          "The space around the button"
+        ],
+        [
+          "--ab-file-input-zone-border",
+          "The dashed line of the zone"
+        ],
+        [
+          "--ab-file-input-zone-icon",
+          "The size of the picture in the zone"
+        ],
+        [
+          "--ab-file-input-thumb",
+          "The size of a preview"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Without the script the zone still opens the file window and takes files.",
+        "Each remove button says the name of its file. Set its word with data-remove-label in another language.",
+        "After a file is removed, the focus moves to the next one, so nobody loses their place.",
+        "A screen reader can read how far a file is."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The button and the previews move to the right. A size such as 2.4 MB stays in its own order."
+    }
+  ],
+  "icons": {
+    "cloud": "<path d=\"M17.4776 10.0001C17.485 10 17.4925 10 17.5 10C19.9853 10 22 12.0147 22 14.5C22 16.9853 19.9853 19 17.5 19H7C4.23858 19 2 16.7614 2 14C2 11.4003 3.98398 9.26407 6.52042 9.0227M17.4776 10.0001C17.4924 9.83536 17.5 9.66856 17.5 9.5C17.5 6.46243 15.0376 4 12 4C9.12324 4 6.76233 6.20862 6.52042 9.0227M17.4776 10.0001C17.3753 11.1345 16.9286 12.1696 16.2428 13M6.52042 9.0227C6.67826 9.00768 6.83823 9 7 9C8.12582 9 9.16474 9.37209 10.0005 10\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "file": "<path d=\"M8 7L16 7\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M8 11L12 11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "image": "<circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424\" stroke=\"currentColor\" stroke-width=\"1.6\" />"
+  }
+}

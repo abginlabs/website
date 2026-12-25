@@ -1,0 +1,118 @@
+{
+  "since": "0.4.0",
+  "title": "Card",
+  "lead": "Keeps what belongs together in one box: a picture, a title, a text and what to do next.",
+  "tile": {
+    "also": "panel box",
+    "size": "small"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<article class=\"[[card]]\">\n  <div class=\"[[card-body]]\">\n    <h3 class=\"[[card-title]]\">Saffron rice</h3>\n    <p>Ready in forty minutes.</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<article class=\"card [[card-primary]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Primary</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-secondary]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Secondary</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-accent]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Accent</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-neutral]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Neutral</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-info]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Info</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-success]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Success</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-warning]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Warning</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>\n<article class=\"card [[card-error]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Error</h3>\n    <p>A card that asks for attention.</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<article class=\"card [[card-xs]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Extra small</h3>\n    <p>The space inside grows too.</p>\n  </div>\n</article>\n<article class=\"card [[card-sm]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Small</h3>\n    <p>The space inside grows too.</p>\n  </div>\n</article>\n<article class=\"card [[card-md]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Medium</h3>\n    <p>The space inside grows too.</p>\n  </div>\n</article>\n<article class=\"card [[card-lg]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Large</h3>\n    <p>The space inside grows too.</p>\n  </div>\n</article>\n<article class=\"card [[card-xl]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Extra large</h3>\n    <p>The space inside grows too.</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "With a picture",
+      "note": "The first or the last thing in the card. It follows the corners.",
+      "columns": true,
+      "code": "<article class=\"card\">\n  <img class=\"[[card-media]]\" src=\"/field.jpg\" alt=\"Lupines under a wide sky\" />\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Lake Tekapo</h3>\n    <p>The lupines bloom until January.</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "With actions",
+      "columns": true,
+      "code": "<article class=\"card\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Your trip on Friday</h3>\n    <p>The train leaves at 8:40.</p>\n    <div class=\"[[card-actions]]\">\n      <button class=\"btn btn-primary\">Check in</button>\n      <button class=\"btn\">Change</button>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Soft and outline",
+      "columns": true,
+      "code": "<article class=\"card [[card-soft]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Soft</h3>\n    <p>A quiet fill.</p>\n  </div>\n</article>\n<article class=\"card [[card-outline]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Outline</h3>\n    <p>Only a line.</p>\n  </div>\n</article>\n<article class=\"card card-soft card-info\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Soft, in a color</h3>\n    <p>The fill has the color.</p>\n  </div>\n</article>\n<article class=\"card card-outline card-info\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Outline, in a color</h3>\n    <p>The line has the color.</p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Floating over a photo",
+      "note": "In Glass this card is made of glass. A card in the page stays solid, so its text is easy to read.",
+      "wide": true,
+      "code": "<div class=\"background\">\n  <img class=\"background-media\" src=\"/field.jpg\" alt=\"\" data-backdrop-source />\n  <div class=\"background-content\" style=\"padding: var(--ab-gap-section)\">\n    <article class=\"card\" [[data-surface=\"overlay\"]] style=\"inline-size: 17rem\">\n      <div class=\"card-body\">\n        <h3 class=\"card-title\">Lake Tekapo</h3>\n        <p>18 degrees and a light wind.</p>\n      </div>\n    </article>\n  </div>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "card-media card-body card-title card-actions"
+    ],
+    [
+      "Color",
+      "card-primary card-secondary card-accent card-neutral card-info card-success card-warning card-error"
+    ],
+    [
+      "Look",
+      "card-soft card-outline"
+    ],
+    [
+      "Size",
+      "card-xs card-sm card-md card-lg card-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-card-bg",
+          "The fill"
+        ],
+        [
+          "--ab-card-border",
+          "The line around it"
+        ],
+        [
+          "--ab-card-color",
+          "A color of your own, for the line and a soft fill"
+        ],
+        [
+          "--ab-card-shadow",
+          "A shadow. There is none at first"
+        ],
+        [
+          "--ab-card-radius",
+          "The corners"
+        ],
+        [
+          "--ab-card-padding",
+          "The space inside"
+        ],
+        [
+          "--ab-card-gap",
+          "The space between the parts"
+        ],
+        [
+          "--ab-card-title-size",
+          "The size of the title"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use an article for something that stands alone, a list item in a list of cards, and a div for the rest.",
+        "Take the heading level the page needs. The class only gives it its look.",
+        "Put the link in the title or the actions, not around the whole card."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The text and the actions start on the right. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

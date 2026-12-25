@@ -1,0 +1,130 @@
+{
+  "since": "0.4.0",
+  "title": "Chip",
+  "lead": "A small filter to turn on and off, or a value to remove.",
+  "tile": {
+    "also": "tag filter"
+  },
+  "sheets": [
+    "chip"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<label class=\"[[chip]]\"><input type=\"checkbox\" checked />Unread</label>"
+    },
+    {
+      "title": "Colors",
+      "code": "<label class=\"chip [[chip-primary]]\"><input type=\"checkbox\" checked />Unread</label>\n<label class=\"chip [[chip-secondary]]\"><input type=\"checkbox\" checked />Flagged</label>\n<label class=\"chip [[chip-accent]]\"><input type=\"checkbox\" checked />New</label>\n<label class=\"chip [[chip-neutral]]\"><input type=\"checkbox\" checked />Archived</label>\n<label class=\"chip [[chip-info]]\"><input type=\"checkbox\" checked />Sent</label>\n<label class=\"chip [[chip-success]]\"><input type=\"checkbox\" checked />Paid</label>\n<label class=\"chip [[chip-warning]]\"><input type=\"checkbox\" checked />Due soon</label>\n<label class=\"chip [[chip-error]]\"><input type=\"checkbox\" checked />Overdue</label>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<label class=\"chip [[chip-xs]]\"><input type=\"checkbox\" checked />Paid</label>\n<label class=\"chip [[chip-sm]]\"><input type=\"checkbox\" checked />Paid</label>\n<label class=\"chip\"><input type=\"checkbox\" checked />Paid</label>\n<label class=\"chip [[chip-lg]]\"><input type=\"checkbox\" checked />Paid</label>\n<label class=\"chip [[chip-xl]]\"><input type=\"checkbox\" checked />Paid</label>"
+    },
+    {
+      "title": "Soft and outline",
+      "code": "<label class=\"chip [[chip-soft]]\"><input type=\"checkbox\" checked />Vegan</label>\n<label class=\"chip [[chip-soft]]\"><input type=\"checkbox\" />Spicy</label>\n<label class=\"chip [[chip-outline]]\"><input type=\"checkbox\" checked />Vegan</label>\n<label class=\"chip [[chip-outline]]\"><input type=\"checkbox\" />Spicy</label>"
+    },
+    {
+      "title": "Filters in a row",
+      "code": "<fieldset class=\"[[chip-group]]\" aria-label=\"Show\">\n  <label class=\"chip\"><input type=\"checkbox\" name=\"show\" value=\"open\" checked />Open now</label>\n  <label class=\"chip\"><input type=\"checkbox\" name=\"show\" value=\"near\" checked />Near me</label>\n  <label class=\"chip\"><input type=\"checkbox\" name=\"show\" value=\"garden\" />With a garden</label>\n  <label class=\"chip\"><input type=\"checkbox\" name=\"show\" value=\"music\" />Live music</label>\n</fieldset>"
+    },
+    {
+      "title": "Choose one, with a reset",
+      "formerly": [
+        "a-row-of-filters"
+      ],
+      "wide": true,
+      "note": "Choose another one, and Clear appears. On a narrow screen the row scrolls.",
+      "code": "<form>\n  <fieldset class=\"[[chip-filter]]\" aria-label=\"Kind\">\n    <label class=\"chip\"><input type=\"radio\" name=\"kind\" value=\"all\" checked />All</label>\n    <label class=\"chip\"><input type=\"radio\" name=\"kind\" value=\"photos\" />Photos</label>\n    <label class=\"chip\"><input type=\"radio\" name=\"kind\" value=\"videos\" />Videos</label>\n    <label class=\"chip\"><input type=\"radio\" name=\"kind\" value=\"files\" />Files</label>\n    <button class=\"chip [[chip-reset]]\" type=\"reset\">Clear</button>\n  </fieldset>\n</form>"
+    },
+    {
+      "title": "Remove a value",
+      "code": "<div class=\"chip-group\" id=\"guests\">\n  <span class=\"chip\">Mina<button class=\"[[chip-remove]]\" aria-label=\"Remove Mina\"></button></span>\n  <span class=\"chip\">Navid<button class=\"[[chip-remove]]\" aria-label=\"Remove Navid\"></button></span>\n  <span class=\"chip\">Leila<button class=\"[[chip-remove]]\" aria-label=\"Remove Leila\"></button></span>\n</div>\n\n<script type=\"module\">\n  guests.onclick = ({ target }) => {\n    if (target.matches(\".chip-remove\")) target.parentElement.remove();\n  };\n</script>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "chip-primary chip-secondary chip-accent chip-neutral chip-info chip-success chip-warning chip-error"
+    ],
+    [
+      "Look",
+      "chip-soft chip-outline"
+    ],
+    [
+      "Size",
+      "chip-xs chip-sm chip-md chip-lg chip-xl"
+    ],
+    [
+      "Inside",
+      "chip-remove"
+    ],
+    [
+      "Together",
+      "chip-group chip-filter chip-reset"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-chip-color",
+          "The color when it is on"
+        ],
+        [
+          "--ab-chip-content",
+          "The text on that color"
+        ],
+        [
+          "--ab-chip-fill",
+          "The gray when it is off"
+        ],
+        [
+          "--ab-chip-border",
+          "The line around it"
+        ],
+        [
+          "--ab-chip-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-chip-padding",
+          "The space at each end"
+        ],
+        [
+          "--ab-chip-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-chip-radius",
+          "The corners"
+        ],
+        [
+          "--ab-chip-icon",
+          "The size of an icon inside"
+        ],
+        [
+          "--ab-chip-target",
+          "The height that reacts to a finger"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Put filters in a fieldset with a name, so a screen reader says what they are for.",
+        "Name each remove button after its value, such as “Remove Mina”.",
+        "After a chip is removed, move the focus to the next one, or to the group after the last one.",
+        "A chip reacts in an area 44 pixels tall on a touch screen.",
+        "Turn a chip off with disabled on its input. A button uses aria-pressed=\"true\" when it is on."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The row starts on the right and scrolls from there. The remove button moves to the left end."
+    }
+  ],
+  "icons": {}
+}

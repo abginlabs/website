@@ -1,0 +1,83 @@
+{
+  "since": "0.4.0",
+  "title": "Accordion",
+  "lead": "Sections that open and close, for text people read one part at a time.",
+  "tile": {
+    "also": "collapse faq disclosure details",
+    "size": "small"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<div class=\"[[accordion]]\">\n  <details class=\"[[accordion-item]]\">\n    <summary>When does it arrive?</summary>\n    <p>Two days after you order.</p>\n  </details>\n  <details class=\"[[accordion-item]]\">\n    <summary>Can I send it back?</summary>\n    <p>Yes, for thirty days.</p>\n  </details>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<div class=\"accordion [[accordion-xs]]\">\n  <details class=\"accordion-item\">\n    <summary>Extra small</summary>\n    <p>The text has the size of the title.</p>\n  </details>\n</div>\n<div class=\"accordion [[accordion-sm]]\">\n  <details class=\"accordion-item\">\n    <summary>Small</summary>\n    <p>The text has the size of the title.</p>\n  </details>\n</div>\n<div class=\"accordion [[accordion-md]]\">\n  <details class=\"accordion-item\">\n    <summary>Medium</summary>\n    <p>The text has the size of the title.</p>\n  </details>\n</div>\n<div class=\"accordion [[accordion-lg]]\">\n  <details class=\"accordion-item\">\n    <summary>Large</summary>\n    <p>The text has the size of the title.</p>\n  </details>\n</div>\n<div class=\"accordion [[accordion-xl]]\">\n  <details class=\"accordion-item\">\n    <summary>Extra large</summary>\n    <p>The text has the size of the title.</p>\n  </details>\n</div>"
+    },
+    {
+      "title": "Only one open at a time",
+      "note": "Sections with the same name close each other.",
+      "wide": true,
+      "code": "<div class=\"accordion\">\n  <details class=\"accordion-item\" [[name=\"questions\"]] open>\n    <summary>When does it arrive?</summary>\n    <p>Two days after you order.</p>\n  </details>\n  <details class=\"accordion-item\" [[name=\"questions\"]]>\n    <summary>Can I send it back?</summary>\n    <p>Yes, for thirty days.</p>\n  </details>\n  <details class=\"accordion-item\" [[name=\"questions\"]]>\n    <summary>Do you ship abroad?</summary>\n    <p>To forty countries.</p>\n  </details>\n</div>"
+    },
+    {
+      "title": "Open from the start",
+      "wide": true,
+      "code": "<div class=\"accordion\">\n  <details class=\"accordion-item\" [[open]]>\n    <summary>When does it arrive?</summary>\n    <p>Two days after you order.</p>\n  </details>\n  <details class=\"accordion-item\">\n    <summary>Can I send it back?</summary>\n    <p>Yes, for thirty days.</p>\n  </details>\n  <details class=\"accordion-item\">\n    <summary>Do you ship abroad?</summary>\n    <p>To forty countries.</p>\n  </details>\n</div>"
+    },
+    {
+      "title": "Disabled",
+      "wide": true,
+      "code": "<div class=\"accordion\">\n  <details class=\"accordion-item\">\n    <summary>Print</summary>\n    <p>On paper or as a PDF.</p>\n  </details>\n  <details class=\"accordion-item\">\n    <summary [[aria-disabled=\"true\"]]>Export</summary>\n    <p>Part of the Pro plan.</p>\n  </details>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "accordion-item"
+    ],
+    [
+      "Size",
+      "accordion-xs accordion-sm accordion-md accordion-lg accordion-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-accordion-padding-block",
+          "The space above and below a title"
+        ],
+        [
+          "--ab-accordion-padding-inline",
+          "The space at the sides"
+        ],
+        [
+          "--ab-accordion-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-accordion-radius",
+          "The corners"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Enter and Space open and close a section. The browser tells screen readers which it is.",
+        "A heading inside the summary keeps the look of the title: <summary><h3>…</h3></summary>.",
+        "A section that is turned off stays reachable with Tab, so people can still find it."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The arrow moves to the left end. It points down and up, so it doesn’t mirror."
+    }
+  ],
+  "icons": {}
+}

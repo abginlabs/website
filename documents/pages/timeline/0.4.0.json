@@ -1,0 +1,113 @@
+{
+  "since": "0.4.0",
+  "title": "Timeline",
+  "lead": "What happened, and when, one thing under the other.",
+  "tile": {
+    "also": "history steps events",
+    "size": "small",
+    "html": "<ol class=\"timeline\">\n  <li><strong>Ordered</strong></li>\n  <li><strong>On its way</strong></li>\n  <li><strong>Delivered</strong></li>\n</ol>"
+  },
+  "sheets": [
+    "timeline"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<ol class=\"[[timeline]]\">\n  <li>\n    <time datetime=\"2026-07-02\">July 2</time>\n    <strong>Ordered</strong>\n    <p>Two chairs and a lamp.</p>\n  </li>\n  <li>\n    <time datetime=\"2026-07-03\">July 3</time>\n    <strong>On its way</strong>\n  </li>\n  <li>\n    <time datetime=\"2026-07-05\">July 5</time>\n    <strong>Delivered</strong>\n  </li>\n</ol>"
+    },
+    {
+      "title": "Colors",
+      "note": "On one event, or on the list for all of them.",
+      "wide": true,
+      "code": "<ol class=\"timeline\">\n  <li class=\"[[timeline-primary]]\"><strong>Primary</strong></li>\n  <li class=\"[[timeline-secondary]]\"><strong>Secondary</strong></li>\n  <li class=\"[[timeline-accent]]\"><strong>Accent</strong></li>\n  <li class=\"[[timeline-neutral]]\"><strong>Neutral</strong></li>\n  <li class=\"[[timeline-info]]\"><strong>Info</strong></li>\n  <li class=\"[[timeline-success]]\"><strong>Success</strong></li>\n  <li class=\"[[timeline-warning]]\"><strong>Warning</strong></li>\n  <li class=\"[[timeline-error]]\"><strong>Error</strong></li>\n</ol>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<ol class=\"timeline [[timeline-xs]]\">\n  <li>\n    <time>July 2</time>\n    <strong>Extra small</strong>\n  </li>\n  <li>\n    <time>July 3</time>\n    <strong>On its way</strong>\n  </li>\n</ol>\n<ol class=\"timeline [[timeline-sm]]\">\n  <li>\n    <time>July 2</time>\n    <strong>Small</strong>\n  </li>\n  <li>\n    <time>July 3</time>\n    <strong>On its way</strong>\n  </li>\n</ol>\n<ol class=\"timeline [[timeline-md]]\">\n  <li>\n    <time>July 2</time>\n    <strong>Medium</strong>\n  </li>\n  <li>\n    <time>July 3</time>\n    <strong>On its way</strong>\n  </li>\n</ol>\n<ol class=\"timeline [[timeline-lg]]\">\n  <li>\n    <time>July 2</time>\n    <strong>Large</strong>\n  </li>\n  <li>\n    <time>July 3</time>\n    <strong>On its way</strong>\n  </li>\n</ol>\n<ol class=\"timeline [[timeline-xl]]\">\n  <li>\n    <time>July 2</time>\n    <strong>Extra large</strong>\n  </li>\n  <li>\n    <time>July 3</time>\n    <strong>On its way</strong>\n  </li>\n</ol>"
+    },
+    {
+      "title": "With icons",
+      "wide": true,
+      "code": "<ol class=\"timeline\">\n  <li class=\"timeline-success\">\n    <span class=\"[[timeline-icon]]\" aria-hidden=\"true\">{{check}}</span>\n    <time>9:12</time>\n    <strong>Tests passed</strong>\n  </li>\n  <li class=\"timeline-info\">\n    <span class=\"[[timeline-icon]]\" aria-hidden=\"true\">{{rocket}}</span>\n    <time>9:20</time>\n    <strong>Published</strong>\n  </li>\n</ol>"
+    },
+    {
+      "title": "Now and later",
+      "note": "What comes after now is hollow.",
+      "wide": true,
+      "code": "<ol class=\"timeline timeline-primary\">\n  <li>\n    <time>July 2</time>\n    <strong>Shared with the team</strong>\n  </li>\n  <li [[aria-current=\"time\"]]>\n    <time>Today</time>\n    <strong>In review</strong>\n  </li>\n  <li>\n    <time>July 8</time>\n    <strong>Planned to go online</strong>\n  </li>\n</ol>"
+    },
+    {
+      "title": "More inside an event",
+      "note": "Anything lines up with the text.",
+      "wide": true,
+      "code": "<ol class=\"timeline\">\n  <li>\n    <time>Monday</time>\n    <strong>At the lake</strong>\n    <p>We stayed until the stars came out.</p>\n    <img src=\"/lake.jpg\" alt=\"A lake under the stars\" width=\"280\" />\n  </li>\n  <li>\n    <time>Tuesday</time>\n    <strong>The way home</strong>\n    <p><button class=\"btn btn-sm\">Show the route</button></p>\n  </li>\n</ol>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "timeline-icon"
+    ],
+    [
+      "Color",
+      "timeline-primary timeline-secondary timeline-accent timeline-neutral timeline-info timeline-success timeline-warning timeline-error"
+    ],
+    [
+      "Size",
+      "timeline-xs timeline-sm timeline-md timeline-lg timeline-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-timeline-color",
+          "The color of the dots"
+        ],
+        [
+          "--ab-timeline-track",
+          "The color of the line"
+        ],
+        [
+          "--ab-timeline-line",
+          "How thick the line is"
+        ],
+        [
+          "--ab-timeline-dot",
+          "The size of a dot"
+        ],
+        [
+          "--ab-timeline-icon",
+          "The size of an icon’s circle"
+        ],
+        [
+          "--ab-timeline-gap",
+          "The space between events"
+        ],
+        [
+          "--ab-timeline-font-size",
+          "The size of the text"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give each time a datetime, so software reads it as a date.",
+        "Say in words what is planned. A hollow dot alone doesn’t say it.",
+        "Say in the name what a color means, such as “Failed”."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The dots stand on the right. There is nothing to set."
+    }
+  ],
+  "icons": {
+    "check": "<path d=\"M5 14L8.5 17.5L19 6.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "rocket": "<path d=\"M6.21875 11.618L3.31189 11.2378C2.71644 11.1606 2.31883 10.5841 2.58348 10.0458C3.42523 8.33365 5.6195 6.35437 9.73988 6.68079M6.21875 11.618C7.27445 9.85426 8.57175 8.00435 9.73988 6.68079M6.21875 11.618L11.882 17.2812M9.73988 6.68079C13.4105 2.58986 17.1745 1.728 19.5937 2.06685C20.5508 2.2009 21.2991 2.94917 21.4332 3.90626C21.772 6.32551 20.9101 10.0895 16.8192 13.7601M11.882 17.2812L12.2622 20.1881C12.3394 20.7836 12.9159 21.1812 13.4542 20.9165C15.1664 20.0748 17.1456 17.8805 16.8192 13.7601M11.882 17.2812C13.6457 16.2255 15.4956 14.9282 16.8192 13.7601\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M17.5 8C17.5 6.89543 16.6046 6 15.5 6C14.3954 6 13.5 6.89543 13.5 8C13.5 9.10457 14.3954 10 15.5 10C16.6046 10 17.5 9.10457 17.5 8Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M4 22L8 18M4 17L5.5 15.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

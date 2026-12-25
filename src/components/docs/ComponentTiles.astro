@@ -1,6 +1,7 @@
 ---
 // All components, as small real ones in the groups of the sidebar. They wear the style and theme of the top bar.
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { guideFor } from "../../lib/docs/documents";
 import { hasGlass } from "../../lib/docs/glass";
 import { componentGroups } from "../../lib/docs/map";
 import { slug, tileMarkup } from "../../lib/docs/sample";
@@ -8,7 +9,6 @@ import { tileSheets } from "../../lib/docs/tile-styles";
 import type { DocumentationEntry } from "../../lib/documentation";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
-import { guideFor } from "../../samples";
 import Icon from "../site/Icon.astro";
 import SourceNote from "./SourceNote.astro";
 
@@ -19,27 +19,16 @@ interface Props {
 
 const { entry, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
-const routes = new Map([
-  ...documentation.entries.map(({ id, title, route }) => [id, { title, route }] as const),
-  ...documentation.indexes.flatMap(({ guide, title, route }) =>
-    guide ? [[guide, { title, route }] as const] : [],
-  ),
-]);
-const groups = componentGroups.map(({ title, places }) => ({
+const routes = new Map(
+  [...documentation.entries, ...documentation.pages].map(({ id, route }) => [id, route]),
+);
+const groups = componentGroups(documentation.map).map(({ title, places }) => ({
   title,
   tiles: places.flatMap(({ id, name }) => {
-    const page = routes.get(id);
+    const route = routes.get(id);
     const guide = guideFor(id);
-    if (!page || !guide) return [];
-    return [
-      {
-        id,
-        name: name ?? guide.name ?? page.title,
-        route: page.route,
-        guide,
-        html: tileMarkup(id, guide),
-      },
-    ];
+    if (!route || !guide) return [];
+    return [{ id, name: name ?? guide.title, route, guide, html: tileMarkup(id, guide) }];
   }),
 }));
 const all = groups.flatMap(({ tiles }) => tiles);

@@ -1,0 +1,110 @@
+{
+  "since": "0.4.0",
+  "title": "Stepper",
+  "lead": "Changes a small number one step at a time.",
+  "tile": {
+    "also": "number quantity plus minus"
+  },
+  "sheets": [
+    "stepper"
+  ],
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Hold a button, and the number runs.",
+      "code": "<div class=\"[[stepper]]\">\n  <button type=\"button\" class=\"[[stepper-button]]\" tabindex=\"-1\" aria-label=\"Fewer tickets\">−</button>\n  <input class=\"[[stepper-input]]\" type=\"number\" value=\"2\" min=\"1\" max=\"10\" aria-label=\"Tickets\" />\n  <button type=\"button\" class=\"[[stepper-button]]\" tabindex=\"-1\" aria-label=\"More tickets\">+</button>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "code": "<div class=\"stepper [[stepper-primary]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Primary\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-secondary]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Secondary\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-accent]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Accent\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-neutral]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Neutral\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-info]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Info\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-success]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Success\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-warning]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Warning\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-error]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Error\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<div class=\"stepper [[stepper-xs]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Extra small\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-sm]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Small\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-md]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Medium\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-lg]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Large\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>\n<div class=\"stepper [[stepper-xl]]\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"2\" aria-label=\"Extra large\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>"
+    },
+    {
+      "title": "With a unit",
+      "code": "<div class=\"stepper\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"1.5\" min=\"0.5\" step=\"0.5\" aria-label=\"Weight in kilograms\" />\n  <span class=\"[[stepper-unit]]\">kg</span>\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>"
+    },
+    {
+      "title": "Smallest and largest number",
+      "note": "At the end a button fades and stops.",
+      "code": "<div class=\"stepper\">\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"Less\">−</button>\n  <input class=\"stepper-input\" type=\"number\" value=\"4\" [[min=\"1\" max=\"4\"]] aria-label=\"Guests\" />\n  <button type=\"button\" class=\"stepper-button\" tabindex=\"-1\" aria-label=\"More\">+</button>\n</div>"
+    },
+    {
+      "title": "Set the value from somewhere else",
+      "formerly": [
+        "the-value-somewhere-else"
+      ],
+      "code": "<input class=\"input\" id=\"size\" type=\"number\" value=\"17\" min=\"12\" max=\"28\" aria-label=\"Text size\" style=\"inline-size: 5rem\" />\n<div class=\"stepper\" role=\"group\" aria-label=\"Text size\">\n  <button type=\"button\" class=\"stepper-button\" [[aria-controls=\"size\"]] aria-label=\"Smaller\">−</button>\n  <button type=\"button\" class=\"stepper-button\" [[aria-controls=\"size\"]] aria-label=\"Larger\">+</button>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "stepper-primary stepper-secondary stepper-accent stepper-neutral stepper-info stepper-success stepper-warning stepper-error"
+    ],
+    [
+      "Size",
+      "stepper-xs stepper-sm stepper-md stepper-lg stepper-xl"
+    ],
+    [
+      "Inside",
+      "stepper-unit"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-stepper-color",
+          "The color of the two signs"
+        ],
+        [
+          "--ab-stepper-bg",
+          "The fill"
+        ],
+        [
+          "--ab-stepper-border",
+          "The line around it"
+        ],
+        [
+          "--ab-stepper-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-stepper-font-size",
+          "The size of the number"
+        ],
+        [
+          "--ab-stepper-radius",
+          "The corners"
+        ],
+        [
+          "--ab-stepper-button-width",
+          "How wide a button is"
+        ],
+        [
+          "--ab-stepper-input-width",
+          "The room for the number: 5ch for five digits"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the input, and say on each button what it does: “Fewer tickets”.",
+        "Keep tabindex=\"-1\" on the buttons when the input is inside. The arrow keys change the number there.",
+        "A screen reader says the new number after each press.",
+        "On a touch screen each button is at least 44 pixels wide and tall."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The minus moves to the right and the plus to the left."
+    }
+  ],
+  "icons": {}
+}

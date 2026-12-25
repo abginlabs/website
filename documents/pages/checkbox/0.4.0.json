@@ -1,0 +1,98 @@
+{
+  "since": "0.4.0",
+  "title": "Checkbox",
+  "lead": "A choice to check or leave.",
+  "tile": {
+    "also": "tick check",
+    "html": "<input class=\"checkbox checkbox-primary checkbox-xl\" type=\"checkbox\" checked />"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"[[checkbox]]\" type=\"checkbox\" checked />\n  <span class=\"field-label\">Send me the news</span>\n</label>"
+    },
+    {
+      "title": "Colors",
+      "code": "<input class=\"checkbox [[checkbox-primary]]\" type=\"checkbox\" checked aria-label=\"Primary\" />\n<input class=\"checkbox [[checkbox-secondary]]\" type=\"checkbox\" checked aria-label=\"Secondary\" />\n<input class=\"checkbox [[checkbox-accent]]\" type=\"checkbox\" checked aria-label=\"Accent\" />\n<input class=\"checkbox [[checkbox-neutral]]\" type=\"checkbox\" checked aria-label=\"Neutral\" />\n<input class=\"checkbox [[checkbox-info]]\" type=\"checkbox\" checked aria-label=\"Info\" />\n<input class=\"checkbox [[checkbox-success]]\" type=\"checkbox\" checked aria-label=\"Success\" />\n<input class=\"checkbox [[checkbox-warning]]\" type=\"checkbox\" checked aria-label=\"Warning\" />\n<input class=\"checkbox [[checkbox-error]]\" type=\"checkbox\" checked aria-label=\"Error\" />"
+    },
+    {
+      "title": "Sizes",
+      "code": "<input class=\"checkbox [[checkbox-xs]]\" type=\"checkbox\" checked aria-label=\"Extra small\" />\n<input class=\"checkbox [[checkbox-sm]]\" type=\"checkbox\" checked aria-label=\"Small\" />\n<input class=\"checkbox [[checkbox-md]]\" type=\"checkbox\" checked aria-label=\"Medium\" />\n<input class=\"checkbox [[checkbox-lg]]\" type=\"checkbox\" checked aria-label=\"Large\" />\n<input class=\"checkbox [[checkbox-xl]]\" type=\"checkbox\" checked aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "Half checked",
+      "note": "Only a script can set this state. HTML has no attribute for it.",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"checkbox\" id=\"half\" type=\"checkbox\" />\n  <span class=\"field-label\">All photos</span>\n</label>\n\n<script type=\"module\">\n  half.[[indeterminate = true]];\n</script>"
+    },
+    {
+      "title": "A list with one for all",
+      "wide": true,
+      "code": "<fieldset class=\"field\" id=\"extras\">\n  <legend class=\"field-label\">Breakfast</legend>\n  <label class=\"field-inline\">\n    <input class=\"checkbox\" id=\"everything\" type=\"checkbox\" />\n    <span class=\"field-label\">Everything</span>\n  </label>\n  <label class=\"field-inline\">\n    <input class=\"checkbox\" type=\"checkbox\" name=\"extras\" value=\"bread\" checked />\n    <span class=\"field-label\">Fresh bread</span>\n  </label>\n  <label class=\"field-inline\">\n    <input class=\"checkbox\" type=\"checkbox\" name=\"extras\" value=\"honey\" checked />\n    <span class=\"field-label\">Honey</span>\n  </label>\n  <label class=\"field-inline\">\n    <input class=\"checkbox\" type=\"checkbox\" name=\"extras\" value=\"tea\" />\n    <span class=\"field-label\">Tea</span>\n  </label>\n</fieldset>\n\n<script type=\"module\">\n  const items = [...extras.querySelectorAll(\"[name=extras]\")];\n\n  const show = () => {\n    const count = items.filter((item) => item.checked).length;\n    everything.checked = count === items.length;\n    [[everything.indeterminate = count > 0 && count < items.length;]]\n  };\n  extras.onchange = ({ target }) => {\n    if (target === everything) for (const item of items) item.checked = everything.checked;\n    show();\n  };\n  show();\n</script>"
+    },
+    {
+      "title": "Disabled",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"checkbox\" type=\"checkbox\" checked [[disabled]] />\n  <span class=\"field-label\">Updates</span>\n</label>\n<label class=\"field-inline\">\n  <input class=\"checkbox\" type=\"checkbox\" [[disabled]] />\n  <span class=\"field-label\">Offers</span>\n</label>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "checkbox-primary checkbox-secondary checkbox-accent checkbox-neutral checkbox-info checkbox-success checkbox-warning checkbox-error"
+    ],
+    [
+      "Size",
+      "checkbox-xs checkbox-sm checkbox-md checkbox-lg checkbox-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-checkbox-color",
+          "The fill when checked"
+        ],
+        [
+          "--ab-checkbox-content",
+          "The check mark"
+        ],
+        [
+          "--ab-checkbox-size",
+          "The size of the box"
+        ],
+        [
+          "--ab-checkbox-bg",
+          "The fill when not checked"
+        ],
+        [
+          "--ab-checkbox-border",
+          "The line when not checked"
+        ],
+        [
+          "--ab-checkbox-radius",
+          "The corners"
+        ],
+        [
+          "--ab-checkbox-target",
+          "The area that reacts to a press"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Put the input and its text in one label, so a press on the text works too.",
+        "Name a group with a fieldset and a legend.",
+        "On a touch screen it reacts in an area of 44 by 44 pixels, however small it looks."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The box moves to the right of its text. The check mark keeps its direction."
+    }
+  ],
+  "icons": {}
+}

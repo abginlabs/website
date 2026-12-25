@@ -1,13 +1,15 @@
 import { version } from "@abgin/css/package.json";
-import { guideFor } from "../../samples";
+import { documentationPage, reading } from "../documentation-context";
+import { guideFor } from "./documents";
+import { byName } from "./files";
 import { componentGroups } from "./map";
 
-const componentFiles = import.meta.glob<string>("/node_modules/@abgin/css/dist/components/*.css", {
+const componentFiles = import.meta.glob<string>("~abgin/css/dist/components/*.css", {
   eager: true,
   query: "?raw",
   import: "default",
 });
-const glassFiles = import.meta.glob<string>("/node_modules/@abgin/styles/dist/glass/*.css", {
+const glassFiles = import.meta.glob<string>("~abgin/styles/dist/glass/*.css", {
   eager: true,
   query: "?raw",
   import: "default",
@@ -15,15 +17,17 @@ const glassFiles = import.meta.glob<string>("/node_modules/@abgin/styles/dist/gl
 
 /** The two stylesheets of the page of all components: what its tiles need, and what they need besides in Glass. */
 export function tileStyles() {
+  const { documentation } = documentationPage(reading.id, "/docs/");
   const names = new Set(
-    componentGroups.flatMap(({ places }) => places.flatMap(({ id }) => guideFor(id)?.sheets ?? [])),
+    componentGroups(documentation.map).flatMap(({ places }) =>
+      places.flatMap(({ id }) => guideFor(id)?.sheets ?? []),
+    ),
   );
-  const join = (files: Record<string, string>, folder: string) =>
-    [...names].flatMap((name) => files[`${folder}/${name}.css`] ?? []).join("\n");
-  return {
-    components: join(componentFiles, "/node_modules/@abgin/css/dist/components"),
-    "components-glass": join(glassFiles, "/node_modules/@abgin/styles/dist/glass"),
+  const join = (files: Record<string, string>) => {
+    const sheets = byName(files);
+    return [...names].flatMap((name) => sheets.get(name) ?? []).join("\n");
   };
+  return { components: join(componentFiles), "components-glass": join(glassFiles) };
 }
 
 /** Where they are. The version makes a browser fetch them again after an update. */

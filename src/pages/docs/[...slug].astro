@@ -9,55 +9,53 @@ import DocumentationHome from "../../components/docs/DocumentationHome.astro";
 import GuidePage from "../../components/docs/GuidePage.astro";
 import MovedPage from "../../components/docs/MovedPage.astro";
 import MarkdownPage from "../../layouts/MarkdownPage.astro";
-import { documentationPage, documentationVersions } from "../../lib/documentation-context";
-import type { DocumentationEntry, DocumentationIndex } from "../../lib/documentation";
-import { partOf } from "../../lib/docs/map";
-import { guideFor } from "../../samples";
+import { documentationPage, reading } from "../../lib/documentation-context";
+import type {
+  DocumentationEntry,
+  DocumentationIndex,
+  DocumentationPage,
+} from "../../lib/documentation";
+import { guideFor } from "../../lib/docs/documents";
 
-export const getStaticPaths = (() =>
-  documentationVersions.contexts.flatMap((context) => {
-    const { documentation } = documentationPage(context.id, context.docsNamespace);
-    const path = (route: string) => ({ slug: route.slice("/docs/".length, -1) || undefined });
-    return [
-      ...documentation.entries
-        .filter(({ kind }) => kind !== "changelog")
-        .map((entry) => ({ params: path(entry.route), props: { versionId: context.id, entry } })),
-      ...documentation.indexes.map((section) => ({
-        params: path(section.route),
-        props: { versionId: context.id, section },
-      })),
-    ];
-  })) satisfies GetStaticPaths;
+// Only the version this website is built with. An older one is built by itself, with the packages it had.
+export const getStaticPaths = (() => {
+  const { context, documentation } = documentationPage(reading.id, "/docs/");
+  const path = (route: string) => ({ slug: route.slice("/docs/".length, -1) || undefined });
+  const props = { versionId: context.id };
+  return [
+    ...documentation.entries
+      .filter(({ kind }) => kind !== "changelog")
+      .map((entry) => ({ params: path(entry.route), props: { ...props, entry } })),
+    ...documentation.pages.map((page) => ({ params: path(page.route), props: { ...props, page } })),
+    ...documentation.indexes.map((section) => ({
+      params: path(section.route),
+      props: { ...props, section },
+    })),
+  ];
+}) satisfies GetStaticPaths;
 
 interface Props {
   versionId: string;
   entry?: DocumentationEntry;
+  /** A page that has no document of its own in the framework. */
+  page?: DocumentationPage;
   section?: DocumentationIndex;
 }
 
-const { entry, section, versionId } = Astro.props;
+const { entry, page, section, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
 const componentId = entry?.componentId;
-// The samples are written for the newest version; an older one keeps its own page.
-const guide = entry && context.configuredRoot === "." ? guideFor(entry.id) : undefined;
-const own = section?.guide && context.configuredRoot === "." ? guideFor(section.guide) : undefined;
-// What was a small page of its own is told on the page of its component now.
+const written = entry ?? page;
+const guide = written && guideFor(written.id);
+// A small document is told on the page of its component.
 const bigger =
-  entry && context.configuredRoot === "."
-    ? documentation.entries.find(({ id }) => id === partOf[entry.id])
-    : undefined;
+  entry && documentation.entries.find(({ id }) => id === documentation.map.partOf[entry.id]);
 const reference =
   componentId && createReferenceMetadata(context).getComponentReference(componentId);
 const referenceHeadings = [{ text: "Reference details", slug: "component-reference" }];
 ---
 
-{section?.guide && own ? (
-  <GuidePage
-    entry={{ ...section, id: section.guide, sourcePath: section.source }}
-    guide={own}
-    {versionId}
-  />
-) : section ? (
+{section ? (
   section.route === documentation.overview.route ? (
     <DocumentationHome {versionId} />
   ) : section.route === documentation.apiOverview.route ? (
@@ -77,10 +75,10 @@ const referenceHeadings = [{ text: "Reference details", slug: "component-referen
   </MarkdownPage>
 ) : entry && bigger ? (
   <MovedPage {entry} to={bigger} {versionId} />
-) : entry?.kind === "catalog" && context.configuredRoot === "." ? (
+) : entry?.kind === "catalog" ? (
   <ComponentTiles {entry} {versionId} />
-) : entry && guide ? (
-  <GuidePage {entry} {guide} {versionId} />
+) : written && guide ? (
+  <GuidePage entry={written} {guide} {versionId} />
 ) : entry && componentId && reference ? (
   <MarkdownPage entryId={entry.id} {versionId} {referenceHeadings}>
     <ComponentMetadata {componentId} {reference} slot="reference" />

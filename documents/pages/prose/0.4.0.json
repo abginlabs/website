@@ -1,0 +1,59 @@
+{
+  "since": "0.4.0",
+  "title": "Article text",
+  "route": "/docs/styling/prose/",
+  "source": "docs/PROSE.md",
+  "lead": "One class on an article, and plain HTML in it reads well. Made for a blog, help pages, or text from an editor.",
+  "sheets": [
+    "prose",
+    "code"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<article class=\"[[prose]]\">\n  <h2>The night ferry</h2>\n  <p>It leaves at ten each evening. <a href=\"/cabins\">See the cabins</a>.</p>\n  <h3>What to bring</h3>\n  <ul>\n    <li>A warm jacket for the deck</li>\n    <li>Something to read</li>\n  </ul>\n  <blockquote>The best seat is outside, at the back.</blockquote>\n</article>"
+    },
+    {
+      "title": "Easy to read",
+      "note": "Lines stay short, about 68 letters, on a screen of any size.",
+      "wide": true,
+      "code": "<article class=\"prose [[prose-reading]]\">\n  <p>\n    The ferry is older than the road. It carried letters, oranges\n    and wedding guests before anyone thought of a bridge, and\n    people here still set their clocks by its horn. In winter it\n    waits for the wind, and nobody minds.\n  </p>\n</article>"
+    },
+    {
+      "title": "Tables and code",
+      "wide": true,
+      "code": "<article class=\"[[prose]]\">\n  <table>\n    <thead><tr><th>Day</th><th>Leaves</th></tr></thead>\n    <tbody>\n      <tr><td>Friday</td><td>22:00</td></tr>\n      <tr><td>Sunday</td><td>21:30</td></tr>\n    </tbody>\n  </table>\n  <p>Press <kbd>Esc</kbd> to close, or run <code>npm start</code>.</p>\n</article>"
+    },
+    {
+      "title": "A component in an article",
+      "formerly": [
+        "keep-examples-isolated"
+      ],
+      "note": "It keeps its own look and its own space.",
+      "wide": true,
+      "code": "<article class=\"prose\">\n  <p>Your cabin is ready.</p>\n  <div class=\"[[prose-exclude]]\">\n    <div class=\"card\">\n      <div class=\"card-body\">\n        <p>Cabin 12, two beds</p>\n        <div class=\"card-actions\">\n          <button class=\"btn btn-primary\">Open the door</button>\n        </div>\n      </div>\n    </div>\n  </div>\n</article>"
+    }
+  ],
+  "classes": [
+    [
+      "All",
+      "prose-reading prose-exclude"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Good to know",
+      "points": [
+        "Put prose-exclude right inside the article, not in a paragraph or a list.",
+        "A wide table needs a box that scrolls, as on the page of the table.",
+        "On paper the article takes the whole width."
+      ]
+    },
+    {
+      "title": "With Tailwind Typography",
+      "text": "It uses the same name, prose. Choose one of the two for an article, or give Abgin’s classes a prefix."
+    }
+  ],
+  "icons": {}
+}

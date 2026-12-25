@@ -1,0 +1,97 @@
+{
+  "since": "0.4.0",
+  "title": "Display text",
+  "lead": "One very big thing on a screen. In Glass its letters are made of glass.",
+  "tile": {
+    "also": "big glass letters headline",
+    "size": "small"
+  },
+  "sheets": [
+    "display-text"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<p class=\"[[display-text]]\">Salam</p>"
+    },
+    {
+      "title": "Colors",
+      "note": "Neutral and warning are too pale to read on a light page. Use them on a dark one.",
+      "plain": true,
+      "code": "<time class=\"display-text display-text-sm [[display-text-primary]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-secondary]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-accent]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-neutral]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-info]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-success]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-warning]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text display-text-sm [[display-text-error]]\" datetime=\"09:41\">9:41</time>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<time class=\"display-text [[display-text-xs]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text [[display-text-sm]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text [[display-text-md]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text [[display-text-lg]]\" datetime=\"09:41\">9:41</time>\n<time class=\"display-text [[display-text-xl]]\" datetime=\"09:41\">9:41</time>"
+    },
+    {
+      "title": "A clock",
+      "note": "Change the text as the time goes on, and the glass follows.",
+      "code": "<div>\n  <p>Sunday 21 March</p>\n  <time class=\"display-text [[display-text-lg]]\" datetime=\"09:41\">9:41</time>\n</div>"
+    },
+    {
+      "title": "Letters that bend the photo behind them",
+      "note": "In Glass, with the glass engine and a photo marked as the backdrop.",
+      "wide": true,
+      "code": "<div class=\"background\">\n  <img class=\"background-media\" src=\"/field.jpg\" alt=\"\" [[data-backdrop-source]] />\n  <div class=\"background-content\" style=\"padding: var(--ab-gap-section)\">\n    <p class=\"display-text display-text-lg\">Bahar</p>\n  </div>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "display-text-primary display-text-secondary display-text-accent display-text-neutral display-text-info display-text-success display-text-warning display-text-error"
+    ],
+    [
+      "Size",
+      "display-text-xs display-text-sm display-text-md display-text-lg display-text-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-display-text-size",
+          "The size"
+        ],
+        [
+          "--ab-display-text-weight",
+          "The weight. Heavy letters show more glass"
+        ],
+        [
+          "--ab-display-text-tracking",
+          "The space between letters"
+        ],
+        [
+          "--ab-display-text-color",
+          "A color of your own"
+        ],
+        [
+          "--ab-display-text-blur",
+          "How soft the picture behind the letters gets"
+        ],
+        [
+          "--ab-display-text-rim",
+          "The light along the edges"
+        ],
+        [
+          "--ab-display-text-rim-width",
+          "How wide that light is"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "It stays real text. People can select it, and screen readers read it.",
+        "Glass letters are harder to read than solid ones, so write what matters a second time.",
+        "With less transparency or more contrast, the letters turn solid."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The text follows its language. The light always comes from above."
+    }
+  ],
+  "icons": {}
+}

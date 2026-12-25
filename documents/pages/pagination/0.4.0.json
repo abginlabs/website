@@ -1,0 +1,91 @@
+{
+  "since": "0.4.0",
+  "title": "Pagination",
+  "lead": "Goes through long results, page by page.",
+  "tile": {
+    "also": "pages numbers next",
+    "size": "small"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<nav class=\"[[pagination]]\" aria-label=\"Results\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" [[aria-current=\"page\"]]>1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Colors",
+      "code": "<nav class=\"pagination [[pagination-primary]]\" aria-label=\"Primary\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-secondary]]\" aria-label=\"Secondary\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-accent]]\" aria-label=\"Accent\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-neutral]]\" aria-label=\"Neutral\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-info]]\" aria-label=\"Info\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-success]]\" aria-label=\"Success\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-warning]]\" aria-label=\"Warning\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-error]]\" aria-label=\"Error\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<nav class=\"pagination [[pagination-xs]]\" aria-label=\"Extra small\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-sm]]\" aria-label=\"Small\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-md]]\" aria-label=\"Medium\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-lg]]\" aria-label=\"Large\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>\n<nav class=\"pagination [[pagination-xl]]\" aria-label=\"Extra large\">\n  <ul>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Previous and next",
+      "note": "On the first page there is nothing before it, so that link leads nowhere.",
+      "code": "<nav class=\"pagination\" aria-label=\"Orders\">\n  <ul>\n    <li><a [[role=\"link\" aria-disabled=\"true\"]]>Previous</a></li>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\" aria-current=\"page\">1</a></li>\n    <li><a href=\"/results?page=2\" aria-label=\"Page 2\">2</a></li>\n    <li><a href=\"/results?page=3\" aria-label=\"Page 3\">3</a></li>\n    <li><a href=\"/orders?page=2\">Next</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "With gaps between the numbers",
+      "code": "<nav class=\"pagination\" aria-label=\"Photos\">\n  <ul>\n    <li><a href=\"/photos?page=4\" aria-label=\"Previous page\">{{arrow-left.mirror-rtl}}</a></li>\n    <li><a href=\"/results?page=1\" aria-label=\"Page 1\">1</a></li>\n    <li>[[<span>…</span>]]</li>\n    <li><a href=\"/results?page=4\" aria-label=\"Page 4\">4</a></li>\n    <li><a href=\"/results?page=5\" aria-label=\"Page 5\" aria-current=\"page\">5</a></li>\n    <li><a href=\"/results?page=6\" aria-label=\"Page 6\">6</a></li>\n    <li>[[<span>…</span>]]</li>\n    <li><a href=\"/results?page=12\" aria-label=\"Page 12\">12</a></li>\n    <li><a href=\"/photos?page=6\" aria-label=\"Next page\">{{arrow-right.mirror-rtl}}</a></li>\n  </ul>\n</nav>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "pagination-primary pagination-secondary pagination-accent pagination-neutral pagination-info pagination-success pagination-warning pagination-error"
+    ],
+    [
+      "Size",
+      "pagination-xs pagination-sm pagination-md pagination-lg pagination-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Without a new page",
+      "text": "Do you change the results in place? Then take buttons instead of links, and move the focus to the title of the results.",
+      "code": "<button type=\"button\" aria-label=\"Page 2\">2</button>"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-pagination-color",
+          "The color of this page"
+        ],
+        [
+          "--ab-pagination-content",
+          "The number on that color"
+        ],
+        [
+          "--ab-pagination-height",
+          "The size of a number’s box"
+        ],
+        [
+          "--ab-pagination-font-size",
+          "The size of the numbers"
+        ],
+        [
+          "--ab-pagination-target",
+          "The least size a finger or a mouse can press"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the nav after what it goes through, such as “Results”.",
+        "Give a number a whole name, such as “Page 2”.",
+        "Mark this page with aria-current=\"page\"."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first page stands on the right. Put mirror-rtl on arrows, so they turn around."
+    }
+  ],
+  "icons": {
+    "arrow-left": "<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "arrow-right": "<path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

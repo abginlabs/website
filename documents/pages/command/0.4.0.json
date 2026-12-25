@@ -1,0 +1,165 @@
+{
+  "since": "0.4.0",
+  "title": "Command palette",
+  "lead": "Type a few letters, and go to any page or do anything in an app.",
+  "tile": {
+    "also": "palette search spotlight shortcut",
+    "size": "small",
+    "html": "<div class=\"command docs-tile-open\">\n  <input class=\"command-input\" placeholder=\"Search\" />\n  <div class=\"command-list\">\n    <ul>\n      <li><a class=\"command-item\" href=\"/orders\">Orders</a></li>\n      <li><a class=\"command-item\" href=\"/customers\">Customers</a></li>\n    </ul>\n  </div>\n</div>"
+  },
+  "sheets": [
+    "command",
+    "kbd",
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "⌘K opens it on a Mac, and Ctrl and K everywhere else.",
+      "screen": {
+        "width": 46,
+        "tall": true,
+        "room": true,
+        "title": "An open command palette",
+        "height": 20,
+        "opens": "#pages"
+      },
+      "code": "<button class=\"btn\" [[command=\"show-modal\" commandfor=\"pages\"]]>Search <kbd class=\"kbd\">⌘K</kbd></button>\n\n<dialog class=\"[[command]]\" id=\"pages\" aria-label=\"Go to\" closedby=\"any\">\n  <input class=\"[[command-input]]\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\" />\n  <div class=\"[[command-list]]\">\n    <ul>\n      <li><a class=\"[[command-item]]\" href=\"/orders\">Orders</a></li>\n      <li><a class=\"[[command-item]]\" href=\"/customers\">Customers</a></li>\n      <li><a class=\"[[command-item]]\" href=\"/invoices\">Invoices</a></li>\n    </ul>\n  </div>\n  <p class=\"[[command-empty]]\">Nothing found</p>\n</dialog>"
+    },
+    {
+      "title": "In groups",
+      "note": "Words in a small element say more about a row, in gray.",
+      "screen": {
+        "width": 46,
+        "tall": true,
+        "room": true,
+        "title": "A command palette with two groups",
+        "height": 27,
+        "opens": "#groups"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"groups\">Search <kbd class=\"kbd\">⌘K</kbd></button>\n\n<dialog class=\"command\" id=\"groups\" aria-label=\"Go to\" closedby=\"any\">\n  <input class=\"command-input\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\" />\n  <div class=\"command-list\">\n    <section class=\"[[command-group]]\" aria-labelledby=\"go-to\">\n      <h2 id=\"go-to\">Pages</h2>\n      <ul>\n        <li><a class=\"command-item\" href=\"/home\">{{home.icon}}Home</a></li>\n        <li><a class=\"command-item\" href=\"/mail\">{{mail.icon}}Messages [[<small>3 new</small>]]</a></li>\n      </ul>\n    </section>\n    <section class=\"[[command-group]]\" aria-labelledby=\"people\">\n      <h2 id=\"people\">Albums</h2>\n      <ul>\n        <li><a class=\"command-item\" href=\"/image\">{{image.icon}}Spring in Shiraz</a></li>\n        <li><a class=\"command-item\" href=\"/camera\">{{camera.icon}}The old bridge</a></li>\n      </ul>\n    </section>\n  </div>\n  <p class=\"command-empty\">Nothing found</p>\n</dialog>"
+    },
+    {
+      "title": "With shortcuts",
+      "note": "data-keywords holds other words people may type.",
+      "screen": {
+        "width": 46,
+        "tall": true,
+        "room": true,
+        "title": "A command palette with shortcuts",
+        "height": 21,
+        "opens": "#actions"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"actions\">Search <kbd class=\"kbd\">⌘K</kbd></button>\n\n<dialog class=\"command\" id=\"actions\" aria-label=\"Go to\" closedby=\"any\">\n  <input class=\"command-input\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\" />\n  <div class=\"command-list\">\n    <ul>\n      <li><button class=\"command-item\">{{plus.icon}}New album [[<kbd class=\"kbd command-kbd\">N</kbd>]]</button></li>\n      <li><button class=\"command-item\">{{share.icon}}Share <kbd class=\"kbd command-kbd\">S</kbd></button></li>\n      <li><button class=\"command-item\" [[data-keywords=\"theme night\"]]>{{moon.icon}}Dark mode <kbd class=\"kbd command-kbd\">D</kbd></button></li>\n    </ul>\n  </div>\n  <p class=\"command-empty\">Nothing found</p>\n</dialog>"
+    },
+    {
+      "title": "Nothing found",
+      "note": "Say what people can try instead.",
+      "screen": {
+        "width": 46,
+        "tall": true,
+        "room": true,
+        "title": "A command palette that found nothing",
+        "height": 14,
+        "opens": "#nothing"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"nothing\">Search <kbd class=\"kbd\">⌘K</kbd></button>\n\n<dialog class=\"command\" id=\"nothing\" aria-label=\"Go to\" closedby=\"any\">\n  <input class=\"command-input\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\" />\n  <div class=\"command-list\">\n    <ul>\n      <li><a class=\"command-item\" href=\"/orders\">Orders</a></li>\n      <li><a class=\"command-item\" href=\"/customers\">Customers</a></li>\n    </ul>\n  </div>\n  <p class=\"command-empty\">[[Nothing found. Try the name of a page.]]</p>\n</dialog>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "command-input command-list command-group command-item command-kbd command-empty"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "The script",
+      "text": "It searches, marks the best row, and opens the palette with the keys.",
+      "code": "import { command } from \"@abgin/ui/command\";\n\ncommand.mount(document.querySelector(\".command\"));"
+    },
+    {
+      "title": "Other keys",
+      "text": "Name them on the dialog. With more than one palette on a page, let only one of them listen.",
+      "code": "<dialog class=\"command\" aria-keyshortcuts=\"Control+K Meta+K /\">…</dialog>\n<dialog class=\"command\" data-shortcut=\"none\">…</dialog>"
+    },
+    {
+      "title": "Thousands of rows",
+      "text": "The script searches what is in the page. Fetch the matches while people type, and put them in the list. It follows."
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-command-size",
+          "The width"
+        ],
+        [
+          "--ab-command-offset",
+          "How far from the top it stands"
+        ],
+        [
+          "--ab-command-max-block",
+          "The tallest the list gets"
+        ],
+        [
+          "--ab-command-padding",
+          "The space around the list"
+        ],
+        [
+          "--ab-command-font-size",
+          "The size of the rows"
+        ],
+        [
+          "--ab-command-input-size",
+          "The size of what people type"
+        ],
+        [
+          "--ab-command-bg",
+          "The fill"
+        ],
+        [
+          "--ab-command-border",
+          "The line around it"
+        ],
+        [
+          "--ab-command-shadow",
+          "The shadow"
+        ],
+        [
+          "--ab-command-radius",
+          "The corners"
+        ],
+        [
+          "--ab-command-scrim",
+          "The shade over the page"
+        ],
+        [
+          "--ab-command-active",
+          "The fill of the marked row"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give the dialog and the field a name.",
+        "The arrow keys move the mark, and Enter runs it. The focus stays in the field.",
+        "Keep the same pages in the menu of your app. Not everybody knows the keys."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The rows start on the right, and the shortcuts stand on the left."
+    }
+  ],
+  "icons": {
+    "camera": "<path d=\"M12.6974 3.5H11.303C10.5884 3.5 10.2311 3.5 9.91067 3.612C9.71499 3.68039 9.53113 3.77879 9.36568 3.90367C9.09474 4.10816 8.89655 4.40544 8.50018 5L8.50017 5.00001C8.29717 5.30453 7.99794 5.75337 7.87867 5.87871C7.58314 6.18927 7.19563 6.39666 6.77329 6.47029C6.60284 6.5 6.41985 6.5 6.05387 6.5C5.07379 6.5 4.58376 6.5 4.18307 6.61342C3.18074 6.89716 2.39734 7.68055 2.1136 8.68289C2.00018 9.08357 2.00018 9.57361 2.00018 10.5537V14.5C2.00018 17.3284 2.00018 18.7426 2.87886 19.6213C3.75754 20.5 5.17176 20.5 8.00018 20.5H16.0002C18.8286 20.5 20.2428 20.5 21.1215 19.6213C22.0002 18.7426 22.0002 17.3284 22.0002 14.5V10.5537C22.0002 9.57361 22.0002 9.08357 21.8868 8.68289C21.603 7.68055 20.8196 6.89716 19.8173 6.61342C19.4166 6.5 18.9266 6.5 17.9465 6.5C17.5805 6.5 17.3975 6.5 17.2271 6.47029C16.8047 6.39666 16.4172 6.18927 16.1217 5.87871C16.0024 5.75336 15.7032 5.30451 15.5002 5C15.1038 4.40544 14.9056 4.10816 14.6347 3.90367C14.4692 3.77879 14.2854 3.68039 14.0897 3.612C13.7693 3.5 13.412 3.5 12.6974 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16.0002 13C16.0002 15.2091 14.2093 17 12.0002 17C9.79104 17 8.00018 15.2091 8.00018 13C8.00018 10.7909 9.79104 9 12.0002 9C14.2093 9 16.0002 10.7909 16.0002 13Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19.1252 9.5H19.0002M19.2502 9.5C19.2502 9.63807 19.1383 9.75 19.0002 9.75C18.8621 9.75 18.7502 9.63807 18.7502 9.5C18.7502 9.36193 18.8621 9.25 19.0002 9.25C19.1383 9.25 19.2502 9.36193 19.2502 9.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "home": "<path d=\"M3 11.9896V14.5C3 17.7998 3 19.4497 4.02513 20.4749C5.05025 21.5 6.70017 21.5 10 21.5H14C17.2998 21.5 18.9497 21.5 19.9749 20.4749C21 19.4497 21 17.7998 21 14.5V11.9896C21 10.3083 21 9.46773 20.6441 8.74005C20.2882 8.01237 19.6247 7.49628 18.2976 6.46411L16.2976 4.90855C14.2331 3.30285 13.2009 2.5 12 2.5C10.7991 2.5 9.76689 3.30285 7.70242 4.90855L5.70241 6.46411C4.37533 7.49628 3.71179 8.01237 3.3559 8.74005C3 9.46773 3 10.3083 3 11.9896Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "image": "<circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "mail": "<path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "moon": "<path d=\"M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "plus": "<path d=\"M12 4V20M20 12H4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "share": "<path d=\"M21 6.5C21 8.15685 19.6569 9.5 18 9.5C16.3431 9.5 15 8.15685 15 6.5C15 4.84315 16.3431 3.5 18 3.5C19.6569 3.5 21 4.84315 21 6.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M9 12C9 13.6569 7.65685 15 6 15C4.34315 15 3 13.6569 3 12C3 10.3431 4.34315 9 6 9C7.65685 9 9 10.3431 9 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M21 17.5C21 19.1569 19.6569 20.5 18 20.5C16.3431 20.5 15 19.1569 15 17.5C15 15.8431 16.3431 14.5 18 14.5C19.6569 14.5 21 15.8431 21 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M8.72852 10.7495L15.2285 7.75M8.72852 13.25L15.2285 16.2495\" stroke=\"currentColor\" stroke-width=\"1.6\" />"
+  }
+}

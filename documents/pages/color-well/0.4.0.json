@@ -1,0 +1,93 @@
+{
+  "since": "0.4.0",
+  "title": "Color well",
+  "lead": "A round button that shows a color and opens the color window of the device.",
+  "tile": {
+    "also": "color picker swatch",
+    "html": "<input class=\"color-well color-well-xl\" type=\"color\" value=\"#0a84ff\" />"
+  },
+  "sheets": [
+    "color-well"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<input class=\"[[color-well]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Highlight color\" />"
+    },
+    {
+      "title": "Colors",
+      "note": "On a radio button it is a swatch, and a class gives it its color.",
+      "code": "<fieldset class=\"[[color-well-group]]\" aria-label=\"Label\">\n  <input class=\"color-well [[color-well-primary]]\" type=\"radio\" name=\"label\" value=\"primary\" aria-label=\"Primary\" checked />\n  <input class=\"color-well [[color-well-secondary]]\" type=\"radio\" name=\"label\" value=\"secondary\" aria-label=\"Secondary\" />\n  <input class=\"color-well [[color-well-accent]]\" type=\"radio\" name=\"label\" value=\"accent\" aria-label=\"Accent\" />\n  <input class=\"color-well [[color-well-neutral]]\" type=\"radio\" name=\"label\" value=\"neutral\" aria-label=\"Neutral\" />\n  <input class=\"color-well [[color-well-info]]\" type=\"radio\" name=\"label\" value=\"info\" aria-label=\"Info\" />\n  <input class=\"color-well [[color-well-success]]\" type=\"radio\" name=\"label\" value=\"success\" aria-label=\"Success\" />\n  <input class=\"color-well [[color-well-warning]]\" type=\"radio\" name=\"label\" value=\"warning\" aria-label=\"Warning\" />\n  <input class=\"color-well [[color-well-error]]\" type=\"radio\" name=\"label\" value=\"error\" aria-label=\"Error\" />\n</fieldset>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<input class=\"color-well [[color-well-xs]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Extra small\" />\n<input class=\"color-well [[color-well-sm]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Small\" />\n<input class=\"color-well [[color-well-md]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Medium\" />\n<input class=\"color-well [[color-well-lg]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Large\" />\n<input class=\"color-well [[color-well-xl]]\" type=\"color\" value=\"#0a84ff\" aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "Swatches to choose from",
+      "formerly": [
+        "well-or-swatches"
+      ],
+      "note": "The colors of your app, and a well at the end for any other color.",
+      "code": "<fieldset class=\"color-well-group\" id=\"tag\">\n  <legend>Tag color</legend>\n  <input class=\"color-well\" type=\"radio\" name=\"tag\" value=\"sky\" aria-label=\"Sky\" checked style=\"[[--ab-color-well-color]]: oklch(70% 0.14 235)\" />\n  <input class=\"color-well\" type=\"radio\" name=\"tag\" value=\"mint\" aria-label=\"Mint\" style=\"[[--ab-color-well-color]]: oklch(80% 0.13 165)\" />\n  <input class=\"color-well\" type=\"radio\" name=\"tag\" value=\"saffron\" aria-label=\"Saffron\" style=\"[[--ab-color-well-color]]: oklch(80% 0.16 75)\" />\n  <input class=\"color-well\" type=\"radio\" name=\"tag\" value=\"rose\" aria-label=\"Rose\" style=\"[[--ab-color-well-color]]: oklch(65% 0.21 12)\" />\n  <input class=\"color-well\" type=\"color\" value=\"#bf5af2\" aria-label=\"Another color\" />\n</fieldset>\n\n<script type=\"module\">\n  // Another color takes the ring away from the swatches.\n  tag.querySelector(\"[type=color]\").oninput = () => {\n    for (const swatch of tag.querySelectorAll(\"[type=radio]\")) swatch.checked = false;\n  };\n</script>"
+    }
+  ],
+  "classes": [
+    [
+      "Together",
+      "color-well-group"
+    ],
+    [
+      "Color",
+      "color-well-primary color-well-secondary color-well-accent color-well-neutral color-well-info color-well-success color-well-warning color-well-error"
+    ],
+    [
+      "Size",
+      "color-well-xs color-well-sm color-well-md color-well-lg color-well-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-color-well-color",
+          "The color of a swatch"
+        ],
+        [
+          "--ab-color-well-size",
+          "The size, with its ring"
+        ],
+        [
+          "--ab-color-well-ring",
+          "How wide the ring is"
+        ],
+        [
+          "--ab-color-well-gap",
+          "The space between the ring and the color"
+        ],
+        [
+          "--ab-color-well-spectrum",
+          "The rainbow around a well"
+        ],
+        [
+          "--ab-color-well-target",
+          "The area that reacts to a finger"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name each swatch after its color, and the group with a legend.",
+        "The chosen one has a ring, so nobody has to see its color to find it.",
+        "The arrow keys move between the swatches."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "A row of swatches starts on the right. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

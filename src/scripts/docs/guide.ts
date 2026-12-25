@@ -1,13 +1,11 @@
+import { demos } from "virtual:abgin/demos";
 import type { Scope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
+import { site } from "./site";
 import { mountTemplates } from "./templates";
-
-const demos = import.meta.glob<{ start(page: HTMLElement, scope: Scope): void }>(
-  "../../samples/*.demo.ts",
-);
 
 /** A row that is closed hides its text from a link that points into it, so the row opens. */
 function openTarget() {
@@ -44,8 +42,8 @@ export function keepHere(scope: Scope) {
 
 /** Runs what the samples of a component do by script: `from` names the component, `place` has the samples. */
 export async function startDemo(from: HTMLElement, place: HTMLElement, scope: Scope) {
-  const demo = await demos[`../../samples/${from.dataset["document"]}.demo.ts`]?.();
-  if (!scope.disposed) demo?.start(place, scope);
+  const demo = await demos[from.dataset["document"] ?? ""]?.();
+  if (!scope.disposed) demo?.start(place, scope, site);
 }
 
 /** Brings the samples of a component page to life. */

@@ -1,0 +1,88 @@
+{
+  "since": "0.4.0",
+  "title": "Stack",
+  "lead": "Puts things in a column, a row or on top of each other, with even space between them.",
+  "tile": {
+    "also": "space gap column row layout",
+    "size": "small"
+  },
+  "sheets": [
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "A column. Each thing is as wide as the stack.",
+      "columns": true,
+      "code": "<div class=\"[[stack]]\">\n  <button class=\"btn\">Photo</button>\n  <button class=\"btn\">Note</button>\n  <button class=\"btn\">File</button>\n</div>"
+    },
+    {
+      "title": "A row",
+      "note": "It wraps when there is no room.",
+      "code": "<div class=\"stack [[stack-horizontal]]\">\n  <button class=\"btn\">Photo</button>\n  <button class=\"btn\">Note</button>\n  <button class=\"btn\">File</button>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The space between things, by the five gaps of Abgin.",
+      "wide": true,
+      "code": "<div class=\"stack stack-horizontal [[stack-xs]]\">\n  <span class=\"badge\">Extra small</span>\n  <span class=\"badge\">Note</span>\n  <span class=\"badge\">File</span>\n</div>\n<div class=\"stack stack-horizontal [[stack-sm]]\">\n  <span class=\"badge\">Small</span>\n  <span class=\"badge\">Note</span>\n  <span class=\"badge\">File</span>\n</div>\n<div class=\"stack stack-horizontal [[stack-md]]\">\n  <span class=\"badge\">Medium</span>\n  <span class=\"badge\">Note</span>\n  <span class=\"badge\">File</span>\n</div>\n<div class=\"stack stack-horizontal [[stack-lg]]\">\n  <span class=\"badge\">Large</span>\n  <span class=\"badge\">Note</span>\n  <span class=\"badge\">File</span>\n</div>\n<div class=\"stack stack-horizontal [[stack-xl]]\">\n  <span class=\"badge\">Extra large</span>\n  <span class=\"badge\">Note</span>\n  <span class=\"badge\">File</span>\n</div>"
+    },
+    {
+      "title": "Push something to the end",
+      "wide": true,
+      "code": "<div class=\"stack stack-horizontal\">\n  <button class=\"btn\">Cancel</button>\n  <span class=\"[[stack-spacer]]\"></span>\n  <button class=\"btn btn-primary\">Save</button>\n</div>"
+    },
+    {
+      "title": "Line things up",
+      "wide": true,
+      "code": "<div class=\"stack [[stack-start]]\">\n  <button class=\"btn\">Photo</button>\n  <button class=\"btn\">A longer note</button>\n</div>\n<div class=\"stack [[stack-center]]\">\n  <button class=\"btn\">Photo</button>\n  <button class=\"btn\">A longer note</button>\n</div>\n<div class=\"stack [[stack-end]]\">\n  <button class=\"btn\">Photo</button>\n  <button class=\"btn\">A longer note</button>\n</div>"
+    },
+    {
+      "title": "Layers",
+      "note": "The last one is on top.",
+      "columns": true,
+      "code": "<div class=\"stack [[stack-layered]] stack-end\">\n  <img src=\"/waves.jpg\" alt=\"A green wave\" style=\"inline-size: 100%\" />\n  <span class=\"badge badge-lg\">Today</span>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Direction",
+      "stack-horizontal stack-layered"
+    ],
+    [
+      "Parts",
+      "stack-spacer"
+    ],
+    [
+      "Line up",
+      "stack-start stack-center stack-end"
+    ],
+    [
+      "Space",
+      "stack-xs stack-sm stack-md stack-lg stack-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-stack-gap",
+          "The space between things"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Screen readers and the Tab key follow the order of the code, so write it in the order people read.",
+        "Text over a picture needs enough contrast."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "A row starts on the right, and what is pushed to the end stands on the left."
+    }
+  ],
+  "icons": {}
+}

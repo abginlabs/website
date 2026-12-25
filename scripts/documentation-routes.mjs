@@ -21,9 +21,12 @@ export function mapDocumentationRoute(route, docsNamespace) {
   return docsNamespace + route.slice(docsRoot.length);
 }
 
+/** Everything people can read in a version: its articles, and the pages that have no document in the framework. */
+const articlesOf = ({ documents, pages = [] }) => [...documents, ...pages];
+
 /**
- * @typedef {{id: string, route: string, title: string, kind: string, category: string}} VersionArticle
- * @typedef {{id: string, label: string, status: string, docsNamespace: string, documents: readonly VersionArticle[]}} NavigationVersion
+ * @typedef {{id: string, route: string, title: string, kind?: string, category: string}} VersionArticle
+ * @typedef {{id: string, label: string, status: string, docsNamespace: string, documents: readonly VersionArticle[], pages?: readonly VersionArticle[]}} NavigationVersion
  * @typedef {{id: string, label: string, status: string, selected: boolean, href: string, unavailableArticle?: string}} DocumentationVersionChoice
  */
 
@@ -37,7 +40,7 @@ export function getDocumentationVersionChoices(contexts, selectedId, pathname) {
   const selected = contexts.find(({ id }) => id === selectedId);
   if (!selected) throw new Error(`Unknown documentation version ${selectedId}.`);
   const path = normalizeDocumentationPath(pathname);
-  const article = selected.documents.find(
+  const article = articlesOf(selected).find(
     (entry) => entry.route === path && entry.kind !== "changelog",
   );
   const index = documentationIndexRoutes.find(
@@ -45,11 +48,10 @@ export function getDocumentationVersionChoices(contexts, selectedId, pathname) {
   );
 
   return contexts.map((context) => {
-    const target = article && context.documents.find(({ id }) => id === article.id);
+    const target = article && articlesOf(context).find(({ id }) => id === article.id);
     const catalog =
       article?.kind === "component" && context.documents.find(({ kind }) => kind === "catalog");
-    const section =
-      article && indexes.find(({ category, guide }) => !guide && category === article.category);
+    const section = article && indexes.find(({ category }) => category === article.category);
     const fallback = catalog
       ? catalog.route
       : section

@@ -1,34 +1,41 @@
 import components from "@abgin/css/components.json";
 
-const componentFiles = import.meta.glob<string>("/node_modules/@abgin/css/dist/components/*.css", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const glassFiles = import.meta.glob<string>("/node_modules/@abgin/styles/dist/glass/*.css", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+/** Files by their own name, wherever the packages of the chosen version are. */
+export const byName = <File>(files: Record<string, File>) =>
+  new Map(
+    Object.entries(files).map(([path, file]) => [
+      path.slice(path.lastIndexOf("/") + 1, path.indexOf(".", path.lastIndexOf("/"))),
+      file,
+    ]),
+  );
 
-/** The stylesheets for text and for what is behind it stand beside those of the components. */
-const wholeFiles = import.meta.glob<string>(
-  "/node_modules/@abgin/css/dist/{type,prose,background}.css",
-  {
+const componentFiles = byName(
+  import.meta.glob<string>("~abgin/css/dist/components/*.css", {
     eager: true,
     query: "?url",
     import: "default",
-  },
+  }),
+);
+const glassFiles = byName(
+  import.meta.glob<string>("~abgin/styles/dist/glass/*.css", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
 );
 
-const wholeFile = (name: string) => wholeFiles[`/node_modules/@abgin/css/dist/${name}.css`];
-const componentFile = (name: string) =>
-  wholeFile(name) ?? componentFiles[`/node_modules/@abgin/css/dist/components/${name}.css`];
-const glassFile = (name: string) =>
-  glassFiles[`/node_modules/@abgin/styles/dist/glass/${name}.css`];
+/** The stylesheets for text and for what is behind it stand beside those of the components. */
+const wholeFiles = byName(
+  import.meta.glob<string>("~abgin/css/dist/{type,prose,background}.css", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+);
 
-const hasGlassFile = (name: string) =>
-  `/node_modules/@abgin/styles/dist/glass/${name}.css` in glassFiles;
+const wholeFile = (name: string) => wholeFiles.get(name);
+const componentFile = (name: string) => wholeFile(name) ?? componentFiles.get(name);
+const glassFile = (name: string) => glassFiles.get(name);
 
 /** Where the browser finds the stylesheets of a page, and those they need besides in the Glass style. */
 export function sheetFiles(names: readonly string[]) {
@@ -51,7 +58,7 @@ export function filesOf(id: string, names: readonly string[]) {
   const others = names.filter((name) => !own.includes(name));
   const styles = (names: readonly string[]) =>
     names.map((name) => `@import "@abgin/css/${wholeFile(name) ? "" : "components/"}${name}.css";`);
-  const glass = names.filter(hasGlassFile);
+  const glass = names.filter((name) => glassFiles.has(name));
   const css = [
     ['@import "@abgin/css";', ...styles(own)],
     others.length > 0 ? ["/* The samples show these too. */", ...styles(others)] : [],

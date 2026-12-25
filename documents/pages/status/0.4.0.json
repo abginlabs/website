@@ -1,0 +1,116 @@
+{
+  "since": "0.4.0",
+  "title": "Status dot",
+  "lead": "A small dot that says whether someone is there, or how something is going.",
+  "tile": {
+    "also": "dot online presence"
+  },
+  "sheets": [
+    "status",
+    "status-motion"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<span class=\"[[status-label]]\">\n  <span class=\"[[status status-online]]\" aria-hidden=\"true\"></span>\n  <span>Online</span>\n</span>"
+    },
+    {
+      "title": "Online, busy, away and offline",
+      "note": "Each has a shape of its own, so it reads without color too.",
+      "code": "<span class=\"status-label\">\n  <span class=\"status [[status-online]]\" aria-hidden=\"true\"></span>\n  <span>Online</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-busy]]\" aria-hidden=\"true\"></span>\n  <span>Busy</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-away]]\" aria-hidden=\"true\"></span>\n  <span>Away</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-offline]]\" aria-hidden=\"true\"></span>\n  <span>Offline</span>\n</span>"
+    },
+    {
+      "title": "Colors",
+      "note": "For anything else that can be good or bad, such as a server.",
+      "code": "<span class=\"status-label\">\n  <span class=\"status [[status-primary]]\" aria-hidden=\"true\"></span>\n  <span>Primary</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-secondary]]\" aria-hidden=\"true\"></span>\n  <span>Secondary</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-accent]]\" aria-hidden=\"true\"></span>\n  <span>Accent</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-neutral]]\" aria-hidden=\"true\"></span>\n  <span>Neutral</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-info]]\" aria-hidden=\"true\"></span>\n  <span>Info</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-success]]\" aria-hidden=\"true\"></span>\n  <span>Success</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-warning]]\" aria-hidden=\"true\"></span>\n  <span>Warning</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-error]]\" aria-hidden=\"true\"></span>\n  <span>Error</span>\n</span>"
+    },
+    {
+      "title": "Sizes",
+      "note": "It follows the size of the text around it.",
+      "code": "<span class=\"status-label\">\n  <span class=\"status [[status-xs]]\" aria-hidden=\"true\"></span>\n  <span>Extra small</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-sm]]\" aria-hidden=\"true\"></span>\n  <span>Small</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-md]]\" aria-hidden=\"true\"></span>\n  <span>Medium</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-lg]]\" aria-hidden=\"true\"></span>\n  <span>Large</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status [[status-xl]]\" aria-hidden=\"true\"></span>\n  <span>Extra large</span>\n</span>"
+    },
+    {
+      "title": "Ping, pulse, bounce and blink",
+      "note": "For what is going on right now.",
+      "code": "<span class=\"status-label\">\n  <span class=\"status status-error [[status-ping]]\" aria-hidden=\"true\"></span>\n  <span>On stage</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status status-success [[status-pulse]]\" aria-hidden=\"true\"></span>\n  <span>In a call</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status status-info [[status-bounce]]\" aria-hidden=\"true\"></span>\n  <span>Writing</span>\n</span>\n<span class=\"status-label\">\n  <span class=\"status status-warning [[status-blink]]\" aria-hidden=\"true\"></span>\n  <span>Waiting</span>\n</span>"
+    },
+    {
+      "title": "Live",
+      "note": "Three bars that rise and fall like a sound.",
+      "code": "<span class=\"status-label\">\n  <span class=\"status status-error [[status-live]]\" aria-hidden=\"true\"></span>\n  <span>On air</span>\n</span>"
+    },
+    {
+      "title": "As a pill",
+      "note": "It can be a link or a button too.",
+      "code": "<span class=\"status-label [[status-pill]]\">\n  <span class=\"status status-success status-pulse\" aria-hidden=\"true\"></span>\n  <span>All systems work</span>\n</span>\n<a class=\"status-label [[status-pill]]\" href=\"/status\">\n  <span class=\"status status-warning\" aria-hidden=\"true\"></span>\n  <span>Two trains are late</span>\n</a>"
+    },
+    {
+      "title": "With a second line",
+      "code": "<span class=\"status-label\">\n  <span class=\"status status-away\" aria-hidden=\"true\"></span>\n  <span class=\"[[status-title]]\">Mina Rahimi</span>\n  <span class=\"[[status-note]]\">Back at three</span>\n</span>"
+    }
+  ],
+  "classes": [
+    [
+      "Status",
+      "status-online status-busy status-away status-offline"
+    ],
+    [
+      "Color",
+      "status-primary status-secondary status-accent status-neutral status-info status-success status-warning status-error"
+    ],
+    [
+      "Motion",
+      "status-ping status-pulse status-bounce status-blink status-live"
+    ],
+    [
+      "Parts",
+      "status-label status-title status-note"
+    ],
+    [
+      "Look",
+      "status-pill"
+    ],
+    [
+      "Size",
+      "status-xs status-sm status-md status-lg status-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "On an avatar",
+      "text": "Put the dot in an indicator, which sets it on the edge of the picture.",
+      "code": "<span class=\"indicator indicator-circle indicator-bottom\">\n  <span class=\"avatar\" role=\"img\" aria-label=\"Arash Karimi, busy\">AK</span>\n  <span class=\"indicator-item status status-busy\" aria-hidden=\"true\"></span>\n</span>"
+    },
+    {
+      "title": "When it changes",
+      "text": "The color flows to the new one. With this script a ring goes out of the dot once, so people see the change.",
+      "code": "import { status } from \"@abgin/ui/status\";\n\nstatus.mount(document);"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-status-color",
+          "The color of the dot"
+        ],
+        [
+          "--ab-status-hole",
+          "What shows through the parts that are cut out. Give it the color behind the dot"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Say the status in words next to the dot, and hide the dot.",
+        "A dot alone needs role=\"img\" and a name, such as “Away”.",
+        "When the status changes, change the words too."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The dot stands to the right of its words, and the crescent of “Away” turns around."
+    }
+  ],
+  "icons": {}
+}

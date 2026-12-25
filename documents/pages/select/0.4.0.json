@@ -1,0 +1,104 @@
+{
+  "since": "0.4.0",
+  "title": "Select",
+  "lead": "One choice from a list that opens, drawn by the device itself.",
+  "tile": {
+    "also": "dropdown options",
+    "html": "<select class=\"select\"><option>Shiraz</option></select>"
+  },
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<select class=\"[[select]]\" aria-label=\"City\">\n  <option>Isfahan</option>\n  <option>Shiraz</option>\n  <option>Tabriz</option>\n</select>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<select class=\"select [[select-primary]]\" aria-label=\"Primary\">\n  <option>Primary</option>\n</select>\n<select class=\"select [[select-secondary]]\" aria-label=\"Secondary\">\n  <option>Secondary</option>\n</select>\n<select class=\"select [[select-accent]]\" aria-label=\"Accent\">\n  <option>Accent</option>\n</select>\n<select class=\"select [[select-neutral]]\" aria-label=\"Neutral\">\n  <option>Neutral</option>\n</select>\n<select class=\"select [[select-info]]\" aria-label=\"Info\">\n  <option>Info</option>\n</select>\n<select class=\"select [[select-success]]\" aria-label=\"Success\">\n  <option>Success</option>\n</select>\n<select class=\"select [[select-warning]]\" aria-label=\"Warning\">\n  <option>Warning</option>\n</select>\n<select class=\"select [[select-error]]\" aria-label=\"Error\">\n  <option>Error</option>\n</select>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<select class=\"select [[select-xs]]\" aria-label=\"Extra small\">\n  <option>Extra small</option>\n</select>\n<select class=\"select [[select-sm]]\" aria-label=\"Small\">\n  <option>Small</option>\n</select>\n<select class=\"select [[select-md]]\" aria-label=\"Medium\">\n  <option>Medium</option>\n</select>\n<select class=\"select [[select-lg]]\" aria-label=\"Large\">\n  <option>Large</option>\n</select>\n<select class=\"select [[select-xl]]\" aria-label=\"Extra large\">\n  <option>Extra large</option>\n</select>"
+    },
+    {
+      "title": "In groups",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"place\">Where to?</label>\n  <select class=\"select\" id=\"place\">\n    <option value=\"\">Choose a place</option>\n    [[<optgroup label=\"By the sea\">]]\n      <option>Hormuz</option>\n      <option>Ramsar</option>\n    </optgroup>\n    [[<optgroup label=\"In the mountains\">]]\n      <option>Masuleh</option>\n      <option>Palangan</option>\n    </optgroup>\n  </select>\n</div>"
+    },
+    {
+      "title": "Disabled",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"region\">Region</label>\n  <select class=\"select\" id=\"region\" [[disabled]]>\n    <option>Choose a country first</option>\n  </select>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "select-primary select-secondary select-accent select-neutral select-info select-success select-warning select-error"
+    ],
+    [
+      "Size",
+      "select-xs select-sm select-md select-lg select-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "text": "It takes the looks of a field, such as field-outline.",
+      "settings": [
+        [
+          "--ab-select-color",
+          "A color for the line"
+        ],
+        [
+          "--ab-select-bg",
+          "The fill"
+        ],
+        [
+          "--ab-select-fg",
+          "The text"
+        ],
+        [
+          "--ab-select-border",
+          "The line around it"
+        ],
+        [
+          "--ab-select-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-select-padding",
+          "The space at each end"
+        ],
+        [
+          "--ab-select-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-select-radius",
+          "The corners"
+        ],
+        [
+          "--ab-select-shadow",
+          "Its depth"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give it a label people can see.",
+        "The list that opens is the one of the device, so it works with every keyboard and screen reader.",
+        "For a long list people want to search, use a combobox around the same select."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The arrow moves to the left and the text starts on the right."
+    }
+  ],
+  "icons": {}
+}

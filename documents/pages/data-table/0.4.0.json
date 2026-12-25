@@ -1,0 +1,178 @@
+{
+  "since": "0.4.0",
+  "title": "Data table",
+  "lead": "A table for rows people work with: they sort it, search it and choose from it. It works on the rows in your HTML.",
+  "tile": {
+    "also": "sort filter grid rows",
+    "size": "tiny"
+  },
+  "sheets": [
+    "data-table",
+    "search",
+    "empty-state",
+    "skeleton"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<section class=\"[[data-table]]\" aria-labelledby=\"orders\">\n  <header class=\"[[data-table-bar]]\">\n    <h3 class=\"[[data-table-title]]\" id=\"orders\">Orders</h3>\n    <div class=\"[[data-table-actions]]\"><button class=\"btn btn-primary btn-sm\">New order</button></div>\n  </header>\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"[[data-table-end]]\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Colors",
+      "note": "On a row or a cell, for something people should see. Say it in words too.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Colors\">\n  <table class=\"table\">\n    <tbody>\n      <tr class=\"[[data-table-primary]]\"><th scope=\"row\">Primary</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-secondary]]\"><th scope=\"row\">Secondary</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-accent]]\"><th scope=\"row\">Accent</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-neutral]]\"><th scope=\"row\">Neutral</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-info]]\"><th scope=\"row\">Info</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-success]]\"><th scope=\"row\">Success</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-warning]]\"><th scope=\"row\">Warning</th><td>A soft wash</td></tr>\n      <tr class=\"[[data-table-error]]\"><th scope=\"row\">Error</th><td>A soft wash</td></tr>\n    </tbody>\n  </table>\n</section>"
+    },
+    {
+      "title": "Sort",
+      "note": "A press sorts up, the next one down. Shift and a press adds a second column.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders to sort\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders to sort\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\" [[data-sort=\"number\"]]><button class=\"[[data-table-sort]]\">Order</button></th>\n          <th scope=\"col\"><button class=\"[[data-table-sort]]\">Customer</button></th>\n          <th scope=\"col\" [[data-sort=\"date\"]]><button class=\"[[data-table-sort]]\">Date</button></th>\n          <th scope=\"col\" class=\"data-table-end\" [[data-sort=\"number\"]]><button class=\"[[data-table-sort]]\">Total</button></th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td><time datetime=\"2026-12-18\">Dec 18</time></td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td><time datetime=\"2026-12-17\">Dec 17</time></td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td><time datetime=\"2026-12-19\">Dec 19</time></td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Choose rows",
+      "note": "The second bar takes the place of the first while rows are chosen.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-labelledby=\"invoices\">\n  <header class=\"data-table-bar\">\n    <h3 class=\"data-table-title\" id=\"invoices\">Invoices</h3>\n  </header>\n  <div class=\"data-table-bar [[data-table-selection]]\" role=\"group\" aria-label=\"Chosen invoices\" hidden>\n    <p class=\"[[data-table-count]]\"><span>0</span> chosen</p>\n    <button class=\"btn btn-ghost btn-sm [[data-table-clear]]\">Clear</button>\n    <div class=\"data-table-actions\"><button class=\"btn btn-primary btn-sm\">Mark paid</button></div>\n  </div>\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Invoices\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <td class=\"[[data-table-select]]\"><input class=\"checkbox\" type=\"checkbox\" aria-label=\"All invoices\" /></td>\n          <th scope=\"col\">Invoice</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td class=\"[[data-table-select]]\"><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Invoice 1042\" /></td>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <td class=\"[[data-table-select]]\"><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Invoice 1043\" /></td>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <td class=\"[[data-table-select]]\"><input class=\"checkbox\" type=\"checkbox\" aria-label=\"Invoice 1044\" /></td>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Search and filters",
+      "note": "A field filters the column with the same data-column.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders to search\">\n  <div class=\"[[data-table-tools]]\" hidden>\n    <form class=\"search search-sm\" role=\"search\">\n      <input class=\"search-input\" type=\"search\" placeholder=\"Search orders\" aria-label=\"Search orders\" />\n    </form>\n    <select class=\"select select-sm\" [[data-column=\"status\"]] aria-label=\"Status\">\n      <option value=\"\">Any status</option>\n      <option>Paid</option>\n      <option>Late</option>\n    </select>\n  </div>\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders to search\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th scope=\"col\" [[data-column=\"status\"]]>Status</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td>Paid</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td>Late</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td>Paid</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"empty-state [[data-table-none]]\" hidden>\n    <h3 class=\"empty-state-title\">No orders found</h3>\n    <button class=\"btn btn-sm [[data-table-reset]]\">Show all orders</button>\n  </div>\n</section>"
+    },
+    {
+      "title": "Pages",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders in pages\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders in pages\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n        <!-- More rows -->\n      </tbody>\n    </table>\n  </div>\n  <div class=\"[[data-table-foot]]\" hidden>\n    <p class=\"[[data-table-range]]\"><span></span> of <span></span></p>\n    <label>Rows <select class=\"select select-sm [[data-table-size]]\"><option>3</option><option>5</option></select></label>\n    <nav class=\"pagination pagination-sm\" aria-label=\"Pages of orders\">\n      <ul>\n        <li><button type=\"button\" [[data-page=\"previous\"]] aria-label=\"Previous page\">{{arrow-left}}</button></li>\n        <li><button type=\"button\" [[data-page=\"next\"]] aria-label=\"Next page\">{{arrow-right}}</button></li>\n      </ul>\n    </nav>\n  </div>\n</section>",
+      "live": "<section class=\"data-table\" aria-label=\"Orders in pages\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders in pages\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1045</th>\n          <td>Navid Karimi</td>\n          <td class=\"data-table-end\">$46.90</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1046</th>\n          <td>Sara Azadi</td>\n          <td class=\"data-table-end\">$31.20</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1047</th>\n          <td>Kaveh Tehrani</td>\n          <td class=\"data-table-end\">$9.80</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1048</th>\n          <td>Roya Farahani</td>\n          <td class=\"data-table-end\">$64.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n  <div class=\"[[data-table-foot]]\" hidden>\n    <p class=\"[[data-table-range]]\"><span></span> of <span></span></p>\n    <label>Rows <select class=\"select select-sm [[data-table-size]]\"><option>3</option><option>5</option></select></label>\n    <nav class=\"pagination pagination-sm\" aria-label=\"Pages of orders\">\n      <ul>\n        <li><button type=\"button\" [[data-page=\"previous\"]] aria-label=\"Previous page\">{{arrow-left}}</button></li>\n        <li><button type=\"button\" [[data-page=\"next\"]] aria-label=\"Next page\">{{arrow-right}}</button></li>\n      </ul>\n    </nav>\n  </div>\n</section>"
+    },
+    {
+      "title": "Rows that open",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders and what is in them\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders and what is in them\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <td class=\"[[data-table-open]]\"></td>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <td class=\"[[data-table-open]]\">\n            <button class=\"btn btn-ghost btn-square btn-xs [[data-table-toggle]]\" aria-expanded=\"false\" aria-controls=\"order-1042\" aria-label=\"What is in order 1042\"></button>\n          </td>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr class=\"[[data-table-details]]\" id=\"order-1042\" hidden>\n          <td colspan=\"4\"><div>Two chairs and a lamp.</div></td>\n        </tr>\n        <tr>\n          <td class=\"[[data-table-open]]\">\n            <button class=\"btn btn-ghost btn-square btn-xs [[data-table-toggle]]\" aria-expanded=\"false\" aria-controls=\"order-1043\" aria-label=\"What is in order 1043\"></button>\n          </td>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr class=\"[[data-table-details]]\" id=\"order-1043\" hidden>\n          <td colspan=\"4\"><div>A table of walnut.</div></td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Groups with a subtotal",
+      "note": "Each group is a tbody of its own. Your app writes the sums.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders in groups\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders in groups\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr class=\"[[data-table-group]]\"><th scope=\"rowgroup\" colspan=\"3\"><span>Paid</span></th></tr>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n        <tr class=\"[[data-table-subtotal]]\"><th scope=\"row\">2 orders</th><td></td><td class=\"data-table-end\">$36.00</td></tr>\n      </tbody>\n      <tbody>\n        <tr class=\"[[data-table-group]]\"><th scope=\"rowgroup\" colspan=\"3\"><span>Late</span></th></tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr class=\"[[data-table-subtotal]]\"><th scope=\"row\">1 order</th><td></td><td class=\"data-table-end\">$80.50</td></tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Pinned columns",
+      "note": "The first and the last column stay while the rest scrolls sideways.",
+      "wide": true,
+      "code": "<section class=\"data-table [[data-table-pin-start data-table-pin-end]]\" aria-label=\"Orders in many columns\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders in many columns\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Customer</th>\n          <th scope=\"col\">Date</th>\n          <th scope=\"col\">Status</th>\n          <th scope=\"col\">City</th>\n          <th scope=\"col\">Sent with</th>\n          <th scope=\"col\">Paid with</th>\n          <th scope=\"col\">Weight</th>\n          <th scope=\"col\">Phone</th>\n          <th scope=\"col\">Comes on</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">Mina Rahimi</th>\n          <td><time datetime=\"2026-12-18\">Dec 18</time></td><td>Paid</td><td>Shiraz</td><td>Post</td><td>Card</td><td>2 kg</td><td>0912 555 0100</td><td>Sunday</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Omid Sadeghi</th>\n          <td><time datetime=\"2026-12-17\">Dec 17</time></td><td>Late</td><td>Tabriz</td><td>Post</td><td>Card</td><td>3 kg</td><td>0912 555 0101</td><td>Sunday</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">Leila Ahmadi</th>\n          <td><time datetime=\"2026-12-19\">Dec 19</time></td><td>Paid</td><td>Rasht</td><td>Post</td><td>Card</td><td>4 kg</td><td>0912 555 0102</td><td>Sunday</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Show and hide columns",
+      "note": "The script fills the menu from the titles.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-labelledby=\"customers\">\n  <header class=\"data-table-bar\">\n    <h3 class=\"data-table-title\" id=\"customers\">Customers</h3>\n    <div class=\"data-table-actions\">\n      <div class=\"dropdown\">\n        <button class=\"btn btn-sm\" popovertarget=\"columns\" aria-haspopup=\"menu\">Columns</button>\n        <div class=\"dropdown-menu [[data-table-columns]]\" popover id=\"columns\" role=\"menu\" aria-label=\"Columns\"></div>\n      </div>\n    </div>\n  </header>\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Customers\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Customer</th>\n          <th scope=\"col\">City</th>\n          <th scope=\"col\" [[data-hidden]]>Since</th>\n          <th scope=\"col\">Orders</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr><th scope=\"row\">Mina Rahimi</th><td>Shiraz</td><td>2024</td><td>12</td></tr>\n        <tr><th scope=\"row\">Omid Sadeghi</th><td>Tabriz</td><td>2025</td><td>3</td></tr>\n        <tr><th scope=\"row\">Leila Ahmadi</th><td>Rasht</td><td>2023</td><td>28</td></tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Drag a column wider",
+      "note": "At the end of each title. A double click fits it to what is in it.",
+      "wide": true,
+      "code": "<section class=\"data-table [[data-table-resize]]\" aria-label=\"Orders with wide columns\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders with wide columns\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\" [[data-width=\"240\"]]>Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>"
+    },
+    {
+      "title": "Loading and empty",
+      "note": "Set aria-busy while rows come. With no rows at all, the empty state shows by itself.",
+      "wide": true,
+      "code": "<section class=\"data-table\" aria-label=\"Orders on their way\" [[aria-busy=\"true\"]]>\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"Orders on their way\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody>\n        <tr>\n          <th scope=\"row\">1042</th>\n          <td>Mina Rahimi</td>\n          <td class=\"data-table-end\">$24.00</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1043</th>\n          <td>Omid Sadeghi</td>\n          <td class=\"data-table-end\">$80.50</td>\n        </tr>\n        <tr>\n          <th scope=\"row\">1044</th>\n          <td>Leila Ahmadi</td>\n          <td class=\"data-table-end\">$12.00</td>\n        </tr>\n      </tbody>\n    </table>\n  </div>\n</section>\n\n<section class=\"data-table\" aria-label=\"No orders\">\n  <div class=\"table-scroll\" role=\"group\" aria-label=\"No orders\" tabindex=\"0\">\n    <table class=\"table\">\n      <thead>\n        <tr>\n          <th scope=\"col\">Order</th>\n          <th scope=\"col\">Customer</th>\n          <th class=\"data-table-end\" scope=\"col\">Total</th>\n        </tr>\n      </thead>\n      <tbody></tbody>\n    </table>\n  </div>\n  <div class=\"empty-state [[data-table-empty]]\" hidden>\n    <h3 class=\"empty-state-title\">No orders yet</h3>\n  </div>\n</section>"
+    }
+  ],
+  "classes": [
+    [
+      "The bar",
+      "data-table-bar data-table-title data-table-actions"
+    ],
+    [
+      "Search and filters",
+      "data-table-tools data-table-reset data-table-none"
+    ],
+    [
+      "Columns",
+      "data-table-sort data-table-end data-table-fit data-table-columns data-table-resize data-table-pin-start data-table-pin-end data-table-pin-foot"
+    ],
+    [
+      "Rows",
+      "data-table-hover data-table-row-link data-table-open data-table-toggle data-table-details data-table-group data-table-subtotal"
+    ],
+    [
+      "Choosing",
+      "data-table-select data-table-selection data-table-count data-table-clear"
+    ],
+    [
+      "Pages",
+      "data-table-foot data-table-range data-table-size"
+    ],
+    [
+      "Color",
+      "data-table-primary data-table-secondary data-table-accent data-table-neutral data-table-info data-table-success data-table-warning data-table-error"
+    ],
+    [
+      "Nothing to show",
+      "data-table-empty"
+    ],
+    [
+      "Made by the script",
+      "data-table-grip data-table-waiting"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Rows that lead somewhere",
+      "text": "A press anywhere on the row follows its link. Buttons and checkboxes in it keep their own press.",
+      "code": "<th scope=\"row\"><a class=\"data-table-row-link\" href=\"/orders/1042\">1042</a></th>"
+    },
+    {
+      "title": "On a phone",
+      "text": "Each row becomes a small block, with the titles of the columns as labels. To leave a column out until the table is wide enough, give its title data-from=\"sm\", \"md\" or \"lg\"."
+    },
+    {
+      "title": "Rows from a server",
+      "text": "For thousands of rows. The table then changes nothing itself: it asks for the rows with one event.",
+      "code": "// <section class=\"data-table\" data-rows=\"server\" data-total=\"4210\">\ntable.addEventListener(\"abgin:rows\", async ({ detail }) => {\n  const { sort, search, filters, page, size } = detail;\n  table.setAttribute(\"aria-busy\", \"true\");\n  table.querySelector(\"tbody\").innerHTML = await rowsFor({ sort, search, filters, page, size });\n  table.removeAttribute(\"aria-busy\");\n});"
+    },
+    {
+      "title": "Which rows are chosen",
+      "code": "import { selectedRows } from \"@abgin/ui/data-table\";\n\ntable.addEventListener(\"abgin:select\", () => {\n  console.log(selectedRows(table));\n});"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-data-table-color",
+          "The wash of a row or a cell"
+        ],
+        [
+          "--ab-data-table-top",
+          "Where the titles stop as the page scrolls, for a bar of yours at the top"
+        ],
+        [
+          "--ab-data-table-height",
+          "How tall the box may get before it scrolls"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the section, with its title or with aria-label.",
+        "Every checkbox and every arrow needs a name of its own, such as “Order 1042”.",
+        "People hear how a column is sorted, how many rows are chosen and how many are left."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first column stands on the right and stays there. A search finds Persian and Arabic forms of the same letter and digit."
+    }
+  ],
+  "icons": {
+    "arrow-left": "<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "arrow-right": "<path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

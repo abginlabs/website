@@ -1,0 +1,99 @@
+{
+  "since": "0.4.0",
+  "title": "Progress",
+  "lead": "Shows how far a task has come, or that it is still going on.",
+  "tile": {
+    "also": "bar loading upload",
+    "html": "<progress class=\"progress progress-primary\" value=\"60\" max=\"100\"></progress>"
+  },
+  "sheets": [
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<progress class=\"[[progress]]\" value=\"40\" max=\"100\" aria-label=\"Upload\"></progress>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<progress class=\"progress [[progress-primary]]\" value=\"60\" max=\"100\" aria-label=\"Primary\"></progress>\n<progress class=\"progress [[progress-secondary]]\" value=\"60\" max=\"100\" aria-label=\"Secondary\"></progress>\n<progress class=\"progress [[progress-accent]]\" value=\"60\" max=\"100\" aria-label=\"Accent\"></progress>\n<progress class=\"progress [[progress-neutral]]\" value=\"60\" max=\"100\" aria-label=\"Neutral\"></progress>\n<progress class=\"progress [[progress-info]]\" value=\"60\" max=\"100\" aria-label=\"Info\"></progress>\n<progress class=\"progress [[progress-success]]\" value=\"60\" max=\"100\" aria-label=\"Success\"></progress>\n<progress class=\"progress [[progress-warning]]\" value=\"60\" max=\"100\" aria-label=\"Warning\"></progress>\n<progress class=\"progress [[progress-error]]\" value=\"60\" max=\"100\" aria-label=\"Error\"></progress>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<progress class=\"progress [[progress-xs]]\" value=\"60\" max=\"100\" aria-label=\"Extra small\"></progress>\n<progress class=\"progress [[progress-sm]]\" value=\"60\" max=\"100\" aria-label=\"Small\"></progress>\n<progress class=\"progress [[progress-md]]\" value=\"60\" max=\"100\" aria-label=\"Medium\"></progress>\n<progress class=\"progress [[progress-lg]]\" value=\"60\" max=\"100\" aria-label=\"Large\"></progress>\n<progress class=\"progress [[progress-xl]]\" value=\"60\" max=\"100\" aria-label=\"Extra large\"></progress>"
+    },
+    {
+      "title": "Unknown time",
+      "note": "Leave the value out.",
+      "columns": true,
+      "code": "<progress class=\"progress\" aria-label=\"Loading\"></progress>"
+    },
+    {
+      "title": "With a number",
+      "columns": true,
+      "code": "<div class=\"stack stack-sm\">\n  <div class=\"stack stack-horizontal\">\n    [[<label for=\"photos\">Uploading 5 photos</label>]]\n    <span class=\"stack-spacer\"></span>\n    [[<span>40%</span>]]\n  </div>\n  <progress class=\"progress\" id=\"photos\" value=\"40\" max=\"100\"></progress>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "progress-primary progress-secondary progress-accent progress-neutral progress-info progress-success progress-warning progress-error"
+    ],
+    [
+      "Size",
+      "progress-xs progress-sm progress-md progress-lg progress-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Move it",
+      "text": "Set the value. The bar slides there by itself.",
+      "code": "photos.value = 60;"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-progress-color",
+          "The color"
+        ],
+        [
+          "--ab-progress-fill",
+          "The filled part"
+        ],
+        [
+          "--ab-progress-text",
+          "The thin edge around the filled part"
+        ],
+        [
+          "--ab-progress-track",
+          "The empty part"
+        ],
+        [
+          "--ab-progress-size",
+          "How thick the bar is"
+        ],
+        [
+          "--ab-progress-radius",
+          "The corners"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give it a label, or a name with aria-label.",
+        "While a part of the page loads, set aria-busy=\"true\" on that part.",
+        "With reduced motion a bar without a value stays in place and only breathes."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The bar fills from the right."
+    }
+  ],
+  "icons": {}
+}

@@ -1,0 +1,143 @@
+{
+  "since": "0.4.0",
+  "title": "Colors",
+  "route": "/docs/styling/colors/",
+  "source": "docs/spec/DESIGN_TOKENS.md",
+  "lead": "Eight colors with a job each. Every component takes the same names, and every theme fills them in.",
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<button class=\"btn btn-[[primary]]\">Pay</button>\n<span class=\"badge badge-[[success]]\">Paid</span>\n<input class=\"toggle toggle-[[accent]]\" type=\"checkbox\" checked aria-label=\"Night mode\" />\n<input class=\"checkbox checkbox-[[error]]\" type=\"checkbox\" checked aria-label=\"Delete it\" />"
+    },
+    {
+      "title": "The eight colors",
+      "note": "Each comes with a color for the text on it.",
+      "wide": true,
+      "plain": true,
+      "code": ".ribbon {\n  background: [[var(--ab-color-primary)]];\n  color: [[var(--ab-color-primary-content)]];\n}",
+      "live": "<div class=\"docs-swatches\"><div class=\"docs-swatch\" style=\"background: var(--ab-color-primary); color: var(--ab-color-primary-content)\">Primary</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-secondary); color: var(--ab-color-secondary-content)\">Secondary</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-accent); color: var(--ab-color-accent-content)\">Accent</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-neutral); color: var(--ab-color-neutral-content)\">Neutral</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-info); color: var(--ab-color-info-content)\">Info</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-success); color: var(--ab-color-success-content)\">Success</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-warning); color: var(--ab-color-warning-content)\">Warning</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-error); color: var(--ab-color-error-content)\">Error</div></div>"
+    },
+    {
+      "title": "The page",
+      "note": "Three steps from the front to the back, and text in two strengths.",
+      "wide": true,
+      "plain": true,
+      "code": ".aside {\n  background: [[var(--ab-color-base-200)]];\n  color: [[var(--ab-color-base-content)]];\n}\n.aside small {\n  color: [[var(--ab-color-muted)]];\n}",
+      "live": "<div class=\"docs-swatches\"><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-100); color: var(--ab-color-base-content); box-shadow: inset 0 0 0 1px var(--ab-color-border)\"><span>Base 100</span><small>Muted</small></div><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-200); color: var(--ab-color-base-content); box-shadow: inset 0 0 0 1px var(--ab-color-border)\"><span>Base 200</span><small>Muted</small></div><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-300); color: var(--ab-color-base-content); box-shadow: inset 0 0 0 1px var(--ab-color-border)\"><span>Base 300</span><small>Muted</small></div></div>"
+    },
+    {
+      "title": "Lines",
+      "note": "A light one between things of a group, one around the group, and a strong one around what people can press.",
+      "wide": true,
+      "plain": true,
+      "code": ".price { border-block-end: 1px solid [[var(--ab-color-separator)]]; }\n.plan { border: 1px solid [[var(--ab-color-border)]]; }\n.choice { border: 1px solid [[var(--ab-color-border-strong)]]; }",
+      "live": "<div class=\"docs-swatches\"><div class=\"docs-swatch\" style=\"border-block-end: 1px solid var(--ab-color-separator); border-radius: 0\">Separator</div><div class=\"docs-swatch\" style=\"border: 1px solid var(--ab-color-border)\">Border</div><div class=\"docs-swatch\" style=\"border: 1px solid var(--ab-color-border-strong)\">Border strong</div></div>"
+    }
+  ],
+  "settings": [
+    [
+      "--ab-color-primary",
+      "The main button, links, and what is chosen."
+    ],
+    [
+      "--ab-color-secondary",
+      "A second color of your brand."
+    ],
+    [
+      "--ab-color-accent",
+      "A third one, for something that may stand out."
+    ],
+    [
+      "--ab-color-neutral",
+      "Plain things, such as a bar or a quiet badge."
+    ],
+    [
+      "--ab-color-info",
+      "Good to know."
+    ],
+    [
+      "--ab-color-success",
+      "It worked."
+    ],
+    [
+      "--ab-color-warning",
+      "Look here before you go on."
+    ],
+    [
+      "--ab-color-error",
+      "It went wrong, or it deletes something."
+    ],
+    [
+      "--ab-color-primary-content",
+      "Text and icons on primary. Each of the eight has its own."
+    ],
+    [
+      "--ab-color-base-100",
+      "The page."
+    ],
+    [
+      "--ab-color-base-200",
+      "A part of the page set back from it."
+    ],
+    [
+      "--ab-color-base-300",
+      "The deepest part, such as the inside of a field."
+    ],
+    [
+      "--ab-color-base-content",
+      "Text on the page."
+    ],
+    [
+      "--ab-color-muted",
+      "Text that matters less."
+    ],
+    [
+      "--ab-color-separator",
+      "The line between the things of a group."
+    ],
+    [
+      "--ab-color-border",
+      "The line around a group."
+    ],
+    [
+      "--ab-color-border-strong",
+      "The edge of a control."
+    ],
+    [
+      "--ab-color-focus",
+      "The ring around what the keyboard is on."
+    ],
+    [
+      "--ab-color-scrim",
+      "The dark layer behind a dialog."
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Your own colors",
+      "text": "Give a theme one color. Abgin works out the others, the dark ones, and the text that reads on them.",
+      "code": "{\n  \"name\": \"ocean\",\n  \"light\": { [[\"primary\": \"oklch(62% 0.21 255)\"]] }\n}"
+    },
+    {
+      "title": "Which one to choose",
+      "points": [
+        "One primary button in a dialog, a card or a form. The others stay plain.",
+        "Red for what can’t be undone, and nothing else.",
+        "The same color for the same job on every page, so people learn it once."
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Text on each of the eight colors, and on the page, has a contrast of 4.5 to 1 or more, in every theme.",
+        "Never let a color say something alone. Put a word or an icon beside it.",
+        "When people choose their own colors in the system, Abgin follows them."
+      ]
+    },
+    {
+      "title": "Why oklch",
+      "text": "All colors are written as oklch(lightness strength hue). Two colors with the same lightness look equally light to the eye, so a yellow and a blue work the same way in a design."
+    }
+  ],
+  "icons": {}
+}

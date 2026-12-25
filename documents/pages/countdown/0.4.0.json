@@ -1,0 +1,77 @@
+{
+  "since": "0.4.0",
+  "title": "Countdown",
+  "lead": "The time left until a moment. The digits roll as they change.",
+  "tile": {
+    "also": "timer clock",
+    "size": "small",
+    "html": "<div class=\"countdown\">\n  <span class=\"countdown-unit\"><span class=\"countdown-value\">12</span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\"><span class=\"countdown-value\">08</span><span class=\"countdown-label\">hours</span></span>\n</div>"
+  },
+  "sheets": [
+    "countdown"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "To a date. Without a zone it is the time on people’s own clock.",
+      "code": "<div class=\"[[countdown]]\" role=\"timer\" aria-label=\"Norouz begins in\" [[data-countdown-to=\"2027-03-21\"]]>\n  <span class=\"[[countdown-unit]]\" [[data-unit=\"days\"]]>\n    <span class=\"[[countdown-value]]\"></span>\n    <span class=\"[[countdown-label]]\">days</span>\n  </span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n  <span class=\"countdown-unit\" data-unit=\"minutes\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">minutes</span></span>\n  <span class=\"countdown-unit\" data-unit=\"seconds\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">seconds</span></span>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<div class=\"countdown [[countdown-xs]]\" role=\"timer\" aria-label=\"Norouz begins in\" data-countdown-to=\"2027-03-21\">\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n</div>\n<div class=\"countdown [[countdown-sm]]\" role=\"timer\" aria-label=\"Norouz begins in\" data-countdown-to=\"2027-03-21\">\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n</div>\n<div class=\"countdown [[countdown-md]]\" role=\"timer\" aria-label=\"Norouz begins in\" data-countdown-to=\"2027-03-21\">\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n</div>\n<div class=\"countdown [[countdown-lg]]\" role=\"timer\" aria-label=\"Norouz begins in\" data-countdown-to=\"2027-03-21\">\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n</div>\n<div class=\"countdown [[countdown-xl]]\" role=\"timer\" aria-label=\"Norouz begins in\" data-countdown-to=\"2027-03-21\">\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n</div>"
+    },
+    {
+      "title": "Fewer units",
+      "note": "Leave out what you don’t need. Without days, the hours count past 24.",
+      "code": "<div class=\"countdown\" role=\"timer\" aria-label=\"The sale ends in\" data-countdown-to=\"2027-01-31T20:00:00Z\">\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n  <span class=\"countdown-unit\" data-unit=\"minutes\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">minutes</span></span>\n</div>"
+    },
+    {
+      "title": "Count up",
+      "code": "<div class=\"countdown\" role=\"timer\" aria-label=\"This year is\" [[data-countdown-from=\"2026-01-01\"]]>\n  <span class=\"countdown-unit\" data-unit=\"days\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">days</span></span>\n  <span class=\"countdown-unit\" data-unit=\"hours\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">hours</span></span>\n  <span class=\"countdown-unit\" data-unit=\"minutes\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">minutes</span></span>\n  <span class=\"countdown-unit\" data-unit=\"seconds\"><span class=\"countdown-value\"></span><span class=\"countdown-label\">seconds</span></span>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "countdown-unit countdown-value countdown-label"
+    ],
+    [
+      "Made by the script",
+      "countdown-digit countdown-text"
+    ],
+    [
+      "Size",
+      "countdown-xs countdown-sm countdown-md countdown-lg countdown-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "When it ends",
+      "text": "It stops at zero and sends an event. With data-countdown-after=\"up\" it goes on and counts the time since.",
+      "code": "clock.addEventListener(\"abgin:countdown-end\", () => {\n  clock.replaceWith(\"The sale has ended.\");\n});"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-countdown-size",
+          "How big the numbers are"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "role=\"timer\" and a name say what it counts to.",
+        "Screen readers read it when people ask, not every second.",
+        "Say in words what happens at the end, such as “The sale has ended”."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Days stand on the right. A number still reads from left to right, and a Persian page gets Persian digits."
+    }
+  ],
+  "icons": {}
+}

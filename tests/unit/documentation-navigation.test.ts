@@ -1,14 +1,15 @@
 import { describe, expect, it } from "vitest";
-import registry from "../../content-snapshot/registry.json";
 import {
   getDocumentationVersionChoices,
   mapDocumentationRoute,
 } from "../../scripts/documentation-routes.mjs";
-import { barLinks, partOf, sidebarFor } from "../../src/lib/docs/map";
-import { buildDocumentationModel, type DocumentationEntry } from "../../src/lib/documentation";
+import { barLinks, sidebarFor } from "../../src/lib/docs/map";
+import { buildDocumentationModel } from "../../src/lib/documentation";
+import { documentationVersions } from "../../src/lib/documentation-context";
 
-const documentationEntries = registry.documents as DocumentationEntry[];
-const documentation = buildDocumentationModel(documentationEntries, "/docs/");
+const { default: newest } = documentationVersions;
+const documentationEntries = newest.documents;
+const documentation = buildDocumentationModel(newest);
 const open = (path: string) =>
   sidebarFor(documentation, path)
     .filter((group) => group.open)
@@ -24,10 +25,10 @@ describe("documentation sidebar", () => {
     const bar = barLinks(documentation).map(([, route]) => route);
     expect(bar).toEqual(["/docs/components/", "/docs/start/", "/changelog/"]);
     const expected = documentationEntries
-      .filter(({ id, route }) => !bar.includes(route) && !partOf[id])
+      .filter(({ id, route }) => !bar.includes(route) && !newest.map.partOf[id])
       .map(({ route }) => route);
-    // The website has a few pages of its own.
-    const own = Object.values(documentation.pages);
+    // A few pages are about something that isn't a component.
+    const own = documentation.pages.map(({ route }) => route);
     expect(own).toContain("/docs/components/input-kinds/");
     expect(routes.toSorted()).toEqual(["/docs/", "/docs/api/", ...own, ...expected].toSorted());
   });
@@ -54,6 +55,11 @@ const context = (id: string, label: string, status: string, docsNamespace: strin
     ...article,
     route: mapDocumentationRoute(article.route, docsNamespace),
   })),
+  pages: newest.pages.map((page) => ({
+    ...page,
+    route: mapDocumentationRoute(page.route, docsNamespace),
+  })),
+  map: newest.map,
 });
 
 describe("version-specific documentation navigation", () => {
@@ -67,14 +73,14 @@ describe("version-specific documentation navigation", () => {
   );
 
   it("keeps the sidebar in the chosen version", () => {
-    const model = buildDocumentationModel(archived.documents, archived.docsNamespace);
+    const model = buildDocumentationModel(archived);
     const links = sidebarFor(model, "/docs/0.1.0/components/button/").flatMap(
       (group) => group.links,
     );
     expect(links.every(({ route }) => route.startsWith(archived.docsNamespace))).toBe(true);
     expect(links.find(({ current }) => current)?.title).toBe("Button");
     expect(model.apiOverview.route).toBe("/docs/0.1.0/api/");
-    expect(() => buildDocumentationModel(active.documents, archived.docsNamespace)).toThrow(
+    expect(() => buildDocumentationModel({ ...archived, documents: active.documents })).toThrow(
       /article outside/,
     );
   });
@@ -99,6 +105,9 @@ describe("version-specific documentation navigation", () => {
     expect(
       getDocumentationVersionChoices(contexts, active.id, "/docs/api/").map(({ href }) => href),
     ).toEqual(["/docs/api/", "/docs/0.1.0/api/", "/docs/next/api/"]);
+    expect(
+      getDocumentationVersionChoices(contexts, active.id, "/docs/styling/colors/")[1]?.href,
+    ).toBe("/docs/0.1.0/styling/colors/");
   });
 
   it("explains a missing document and offers a target version's component catalog", () => {

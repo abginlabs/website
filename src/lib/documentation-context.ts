@@ -2,16 +2,20 @@ import type api from "../../content-snapshot/public-api.json";
 import type lock from "../../framework.lock.json";
 import { getDocumentationVersionChoices } from "../../scripts/documentation-routes.mjs";
 import { readDocumentationVersions } from "../../scripts/documentation-versions.mjs";
+import { readingVersion } from "../../scripts/reading-version.mjs";
 import type { packedMetadata } from "../../scripts/reference-metadata.mjs";
 import type { CanonicalExampleCatalog } from "./canonical-examples";
-import { buildDocumentationModel, type DocumentationEntry } from "./documentation";
+import {
+  buildDocumentationModel,
+  type DocumentationEntry,
+  type DocumentationSource,
+} from "./documentation";
 
-export interface DocumentationContext extends CanonicalExampleCatalog {
+export interface DocumentationContext extends CanonicalExampleCatalog, DocumentationSource {
   id: string;
   label: string;
   status: "development candidate" | "prerelease" | "stable" | "archived";
   configuredRoot: string;
-  docsNamespace: string;
   snapshotRoot: string;
   documents: DocumentationEntry[];
   registry: { documents: { id: string; file: string }[] };
@@ -21,7 +25,12 @@ export interface DocumentationContext extends CanonicalExampleCatalog {
   resolvePackage: (specifier: string) => string;
 }
 
-export const documentationVersions = readDocumentationVersions(process.cwd()) as {
+/** The version of Abgin this website is built with, and where its pages and packages are. */
+export const reading = readingVersion();
+
+export const documentationVersions = readDocumentationVersions(process.cwd(), {
+  documents: reading.documents,
+}) as {
   default: DocumentationContext;
   latestStable?: DocumentationContext;
   development?: DocumentationContext;
@@ -32,7 +41,7 @@ export const documentationVersions = readDocumentationVersions(process.cwd()) as
 export function documentationPage(versionId: string, pathname: string) {
   const context = documentationVersions.contexts.find(({ id }) => id === versionId);
   if (!context) throw new Error(`Unknown documentation version ${versionId}.`);
-  const documentation = buildDocumentationModel(context.documents, context.docsNamespace);
+  const documentation = buildDocumentationModel(context);
   return {
     context,
     documentation,

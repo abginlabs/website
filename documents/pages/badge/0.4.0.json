@@ -1,0 +1,105 @@
+{
+  "since": "0.4.0",
+  "title": "Badge",
+  "lead": "A word or a number beside the thing it is about.",
+  "tile": {
+    "also": "tag label count",
+    "html": "<span class=\"badge badge-primary\">New</span>\n<span class=\"badge badge-accent\">Sale</span>"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<span class=\"[[badge]]\">New</span>"
+    },
+    {
+      "title": "Colors",
+      "code": "<span class=\"badge [[badge-primary]]\">Primary</span>\n<span class=\"badge [[badge-secondary]]\">Secondary</span>\n<span class=\"badge [[badge-accent]]\">Accent</span>\n<span class=\"badge [[badge-neutral]]\">Neutral</span>\n<span class=\"badge [[badge-info]]\">Info</span>\n<span class=\"badge [[badge-success]]\">Success</span>\n<span class=\"badge [[badge-warning]]\">Warning</span>\n<span class=\"badge [[badge-error]]\">Error</span>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<span class=\"badge [[badge-xs]]\">Extra small</span>\n<span class=\"badge [[badge-sm]]\">Small</span>\n<span class=\"badge [[badge-md]]\">Medium</span>\n<span class=\"badge [[badge-lg]]\">Large</span>\n<span class=\"badge [[badge-xl]]\">Extra large</span>"
+    },
+    {
+      "title": "Soft and outline",
+      "code": "<span class=\"badge badge-success [[badge-soft]]\">Paid</span>\n<span class=\"badge badge-warning [[badge-soft]]\">Waiting</span>\n<span class=\"badge badge-success [[badge-outline]]\">Paid</span>\n<span class=\"badge badge-warning [[badge-outline]]\">Waiting</span>"
+    },
+    {
+      "title": "A count on a button",
+      "code": "<button class=\"btn\">\n  Inbox <span class=\"badge badge-error badge-sm\">7<span class=\"visually-hidden\"> unread</span></span>\n</button>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "badge-primary badge-secondary badge-accent badge-neutral badge-info badge-success badge-warning badge-error"
+    ],
+    [
+      "Look",
+      "badge-soft badge-outline"
+    ],
+    [
+      "Size",
+      "badge-xs badge-sm badge-md badge-lg badge-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-badge-color",
+          "A color of your own"
+        ],
+        [
+          "--ab-badge-content",
+          "The text on that color"
+        ],
+        [
+          "--ab-badge-text",
+          "The text of a soft or outline badge"
+        ],
+        [
+          "--ab-badge-bg",
+          "The fill"
+        ],
+        [
+          "--ab-badge-fg",
+          "The color of the text"
+        ],
+        [
+          "--ab-badge-border",
+          "The line around it"
+        ],
+        [
+          "--ab-badge-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-badge-padding",
+          "The space at each end"
+        ],
+        [
+          "--ab-badge-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-badge-radius",
+          "The corners"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Say it in the word. The color only helps.",
+        "A number alone may need a hidden word, such as “unread”.",
+        "A badge is not for pressing. Use a small button or a chip."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "It looks the same. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

@@ -1,0 +1,89 @@
+{
+  "since": "0.4.0",
+  "title": "Page control",
+  "lead": "The dots under pages that people swipe. The bright one is the page they see.",
+  "tile": {
+    "also": "dots carousel pages",
+    "html": "<nav class=\"page-control\">\n  <a class=\"page-control-dot\" href=\"/\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"/\"></a>\n  <a class=\"page-control-dot\" href=\"/\"></a>\n  <a class=\"page-control-dot\" href=\"/\"></a>\n</nav>"
+  },
+  "sheets": [
+    "page-control",
+    "carousel"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Under a carousel. Each dot is a link to the id of its page.",
+      "columns": true,
+      "code": "<div>\n  <section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"Photos\">\n    <ul class=\"carousel-track\" tabindex=\"0\">\n      <li class=\"carousel-item\" [[id=\"photo-1\"]] aria-label=\"1 of 3\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n      <li class=\"carousel-item\" [[id=\"photo-2\"]] aria-label=\"2 of 3\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n      <li class=\"carousel-item\" [[id=\"photo-3\"]] aria-label=\"3 of 3\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    </ul>\n  </section>\n  <nav class=\"[[page-control]]\" aria-label=\"Photos\">\n    <a class=\"[[page-control-dot]]\" [[href=\"#photo-1\"]] aria-label=\"Photo 1 of 3\" [[aria-current=\"true\"]]></a>\n    <a class=\"[[page-control-dot]]\" [[href=\"#photo-2\"]] aria-label=\"Photo 2 of 3\"></a>\n    <a class=\"[[page-control-dot]]\" [[href=\"#photo-3\"]] aria-label=\"Photo 3 of 3\"></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "note": "Without one, the dots have the color of the text.",
+      "columns": true,
+      "code": "<nav class=\"page-control [[page-control-primary]]\" aria-label=\"Primary\">\n  <a class=\"page-control-dot\" href=\"#primary-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#primary-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#primary-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-secondary]]\" aria-label=\"Secondary\">\n  <a class=\"page-control-dot\" href=\"#secondary-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#secondary-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#secondary-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-accent]]\" aria-label=\"Accent\">\n  <a class=\"page-control-dot\" href=\"#accent-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#accent-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#accent-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-neutral]]\" aria-label=\"Neutral\">\n  <a class=\"page-control-dot\" href=\"#neutral-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#neutral-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#neutral-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-info]]\" aria-label=\"Info\">\n  <a class=\"page-control-dot\" href=\"#info-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#info-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#info-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-success]]\" aria-label=\"Success\">\n  <a class=\"page-control-dot\" href=\"#success-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#success-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#success-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-warning]]\" aria-label=\"Warning\">\n  <a class=\"page-control-dot\" href=\"#warning-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#warning-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#warning-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-error]]\" aria-label=\"Error\">\n  <a class=\"page-control-dot\" href=\"#error-1\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#error-2\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#error-3\" aria-label=\"Page 3 of 3\"></a>\n</nav>",
+      "live": "<nav class=\"page-control [[page-control-primary]]\" aria-label=\"Primary\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-secondary]]\" aria-label=\"Secondary\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-accent]]\" aria-label=\"Accent\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-neutral]]\" aria-label=\"Neutral\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-info]]\" aria-label=\"Info\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-success]]\" aria-label=\"Success\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-warning]]\" aria-label=\"Warning\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>\n<nav class=\"page-control [[page-control-error]]\" aria-label=\"Error\">\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 1 of 3\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 2 of 3\"></a>\n  <a class=\"page-control-dot\" href=\"#\" aria-label=\"Page 3 of 3\"></a>\n</nav>"
+    },
+    {
+      "title": "Many pages",
+      "note": "Nine dots show at most. The row slides along, with the bright one in the middle.",
+      "columns": true,
+      "code": "<div>\n  <section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"Views\">\n    <ul class=\"carousel-track\" tabindex=\"0\">\n      <li class=\"carousel-item\" id=\"view-1\" aria-label=\"1 of 1\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n      <!-- 11 more -->\n    </ul>\n  </section>\n  <nav class=\"page-control\" aria-label=\"Views\">\n    <a class=\"page-control-dot\" href=\"#view-1\" aria-label=\"View 1 of 1\" aria-current=\"true\"></a>\n    <!-- 11 more -->\n  </nav>\n</div>",
+      "live": "<div>\n<section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"Views\">\n  <ul class=\"carousel-track\" tabindex=\"0\">\n    <li class=\"carousel-item\" id=\"view-1\" aria-label=\"1 of 12\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" id=\"view-2\" aria-label=\"2 of 12\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" id=\"view-3\" aria-label=\"3 of 12\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    <li class=\"carousel-item\" id=\"view-4\" aria-label=\"4 of 12\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" id=\"view-5\" aria-label=\"5 of 12\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" id=\"view-6\" aria-label=\"6 of 12\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    <li class=\"carousel-item\" id=\"view-7\" aria-label=\"7 of 12\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" id=\"view-8\" aria-label=\"8 of 12\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" id=\"view-9\" aria-label=\"9 of 12\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    <li class=\"carousel-item\" id=\"view-10\" aria-label=\"10 of 12\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" id=\"view-11\" aria-label=\"11 of 12\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" id=\"view-12\" aria-label=\"12 of 12\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n  </ul>\n</section>\n<nav class=\"page-control\" aria-label=\"Views\">\n  <a class=\"page-control-dot\" href=\"#view-1\" aria-label=\"View 1 of 12\" aria-current=\"true\"></a>\n  <a class=\"page-control-dot\" href=\"#view-2\" aria-label=\"View 2 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-3\" aria-label=\"View 3 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-4\" aria-label=\"View 4 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-5\" aria-label=\"View 5 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-6\" aria-label=\"View 6 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-7\" aria-label=\"View 7 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-8\" aria-label=\"View 8 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-9\" aria-label=\"View 9 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-10\" aria-label=\"View 10 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-11\" aria-label=\"View 11 of 12\"></a>\n  <a class=\"page-control-dot\" href=\"#view-12\" aria-label=\"View 12 of 12\"></a>\n</nav>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "page-control-primary page-control-secondary page-control-accent page-control-neutral page-control-info page-control-success page-control-warning page-control-error"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-page-control-color",
+          "A color of your own"
+        ],
+        [
+          "--ab-page-control-dot",
+          "The size of a dot"
+        ],
+        [
+          "--ab-page-control-gap",
+          "The space between dots"
+        ],
+        [
+          "--ab-page-control-target",
+          "How tall the part is that a finger can press"
+        ],
+        [
+          "--ab-page-control-max",
+          "How many dots show at most"
+        ],
+        [
+          "--ab-page-control-dim",
+          "How bright the other dots are"
+        ],
+        [
+          "--ab-page-control-edge",
+          "How small the dots at the ends of a long row get"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the nav, and each dot by where it leads, such as “Photo 2 of 3”.",
+        "The dots are one stop of the Tab key. The arrow keys move along them.",
+        "A mouse can’t swipe. Give people buttons too, or show the pages side by side."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first dot stands on the right, as the first page does."
+    }
+  ],
+  "icons": {}
+}

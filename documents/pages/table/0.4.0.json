@@ -1,0 +1,87 @@
+{
+  "since": "0.4.0",
+  "title": "Table",
+  "lead": "Rows and columns to compare. To sort, search or choose rows, take a data table.",
+  "tile": {
+    "also": "rows columns",
+    "size": "tiny"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<table class=\"[[table]]\">\n  <caption>The weather today</caption>\n  <thead>\n    <tr><th scope=\"col\">City</th><th scope=\"col\">Now</th><th scope=\"col\">Sky</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Shiraz</th><td>24 °C</td><td>Clear</td></tr>\n    <tr><th scope=\"row\">Tabriz</th><td>11 °C</td><td>Rain</td></tr>\n    <tr><th scope=\"row\">Rasht</th><td>16 °C</td><td>Fog</td></tr>\n  </tbody>\n</table>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<table class=\"table [[table-xs]]\">\n  <tbody>\n    <tr><th scope=\"row\">Extra small</th><td>24 °C</td><td>Clear</td></tr>\n  </tbody>\n</table>\n<table class=\"table [[table-sm]]\">\n  <tbody>\n    <tr><th scope=\"row\">Small</th><td>24 °C</td><td>Clear</td></tr>\n  </tbody>\n</table>\n<table class=\"table [[table-md]]\">\n  <tbody>\n    <tr><th scope=\"row\">Medium</th><td>24 °C</td><td>Clear</td></tr>\n  </tbody>\n</table>\n<table class=\"table [[table-lg]]\">\n  <tbody>\n    <tr><th scope=\"row\">Large</th><td>24 °C</td><td>Clear</td></tr>\n  </tbody>\n</table>\n<table class=\"table [[table-xl]]\">\n  <tbody>\n    <tr><th scope=\"row\">Extra large</th><td>24 °C</td><td>Clear</td></tr>\n  </tbody>\n</table>"
+    },
+    {
+      "title": "Striped",
+      "wide": true,
+      "code": "<table class=\"table [[table-zebra]]\">\n  <thead>\n    <tr><th scope=\"col\">City</th><th scope=\"col\">Now</th><th scope=\"col\">Sky</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Shiraz</th><td>24 °C</td><td>Clear</td></tr>\n    <tr><th scope=\"row\">Tabriz</th><td>11 °C</td><td>Rain</td></tr>\n    <tr><th scope=\"row\">Rasht</th><td>16 °C</td><td>Fog</td></tr>\n  </tbody>\n</table>"
+    },
+    {
+      "title": "Wide, with its own scrolling",
+      "note": "The box scrolls sideways, not the page.",
+      "wide": true,
+      "code": "<div class=\"[[table-scroll]]\" role=\"region\" aria-label=\"The weather, hour by hour\" tabindex=\"0\">\n  <table class=\"table\">\n    <thead>\n      <tr><th scope=\"col\">City</th><th scope=\"col\">6:00</th><th scope=\"col\">7:00</th><th scope=\"col\">8:00</th><!-- More hours --></tr>\n    </thead>\n    <tbody>\n      <tr><th scope=\"row\">Shiraz</th><td>12°</td><td>13°</td><td>15°</td><!-- More hours --></tr>\n      <tr><th scope=\"row\">Tabriz</th><td>3°</td><td>4°</td><td>6°</td><!-- More hours --></tr>\n    </tbody>\n  </table>\n</div>",
+      "live": "<div class=\"[[table-scroll]]\" role=\"region\" aria-label=\"The weather, hour by hour\" tabindex=\"0\">\n  <table class=\"table\">\n    <thead>\n      <tr><th scope=\"col\">City</th><th scope=\"col\">6:00</th><th scope=\"col\">7:00</th><th scope=\"col\">8:00</th><th scope=\"col\">9:00</th><th scope=\"col\">10:00</th><th scope=\"col\">11:00</th><th scope=\"col\">12:00</th><th scope=\"col\">13:00</th><th scope=\"col\">14:00</th><th scope=\"col\">15:00</th><th scope=\"col\">16:00</th><th scope=\"col\">17:00</th><th scope=\"col\">18:00</th><th scope=\"col\">19:00</th><th scope=\"col\">20:00</th><th scope=\"col\">21:00</th></tr>\n    </thead>\n    <tbody>\n      <tr><th scope=\"row\">Shiraz</th><td>12°</td><td>13°</td><td>15°</td><td>17°</td><td>19°</td><td>21°</td><td>23°</td><td>24°</td><td>25°</td><td>24°</td><td>23°</td><td>21°</td><td>20°</td><td>18°</td><td>17°</td><td>16°</td></tr>\n      <tr><th scope=\"row\">Tabriz</th><td>3°</td><td>4°</td><td>6°</td><td>8°</td><td>10°</td><td>12°</td><td>14°</td><td>15°</td><td>16°</td><td>15°</td><td>14°</td><td>12°</td><td>11°</td><td>9°</td><td>8°</td><td>7°</td></tr>\n    </tbody>\n  </table>\n</div>"
+    },
+    {
+      "title": "A chosen row",
+      "wide": true,
+      "code": "<table class=\"table\">\n  <thead>\n    <tr><th scope=\"col\">City</th><th scope=\"col\">Now</th><th scope=\"col\">Sky</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">Shiraz</th><td>24 °C</td><td>Clear</td></tr>\n    <tr [[aria-selected=\"true\"]]><th scope=\"row\">Tabriz</th><td>11 °C</td><td>Rain</td></tr>\n  </tbody>\n</table>"
+    }
+  ],
+  "classes": [
+    [
+      "Look",
+      "table-zebra"
+    ],
+    [
+      "Around it",
+      "table-scroll"
+    ],
+    [
+      "Size",
+      "table-xs table-sm table-md table-lg table-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-table-padding-block",
+          "The space above and below the text"
+        ],
+        [
+          "--ab-table-padding-inline",
+          "The space at its sides"
+        ],
+        [
+          "--ab-table-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-table-border",
+          "The lines between rows"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use th with scope for the titles of rows and columns, and a caption for the name.",
+        "The box that scrolls needs a name and tabindex=\"0\", so the keyboard can scroll it."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first column stands on the right. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

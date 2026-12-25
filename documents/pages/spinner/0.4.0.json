@@ -1,0 +1,92 @@
+{
+  "since": "0.4.0",
+  "title": "Spinner",
+  "lead": "Says that something is busy, when nobody knows how long it takes.",
+  "tile": {
+    "also": "loading loader busy",
+    "html": "<span class=\"spinner spinner-primary spinner-xl\"></span>"
+  },
+  "sheets": [
+    "spinner-kinds",
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<span class=\"[[spinner]]\" role=\"img\" aria-label=\"Loading\"></span>"
+    },
+    {
+      "title": "Colors",
+      "note": "Without a color it takes the one of the text around it.",
+      "code": "<span class=\"spinner [[spinner-primary]]\" role=\"img\" aria-label=\"Primary\"></span>\n<span class=\"spinner [[spinner-secondary]]\" role=\"img\" aria-label=\"Secondary\"></span>\n<span class=\"spinner [[spinner-accent]]\" role=\"img\" aria-label=\"Accent\"></span>\n<span class=\"spinner [[spinner-neutral]]\" role=\"img\" aria-label=\"Neutral\"></span>\n<span class=\"spinner [[spinner-info]]\" role=\"img\" aria-label=\"Info\"></span>\n<span class=\"spinner [[spinner-success]]\" role=\"img\" aria-label=\"Success\"></span>\n<span class=\"spinner [[spinner-warning]]\" role=\"img\" aria-label=\"Warning\"></span>\n<span class=\"spinner [[spinner-error]]\" role=\"img\" aria-label=\"Error\"></span>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<span class=\"spinner [[spinner-xs]]\" role=\"img\" aria-label=\"Extra small\"></span>\n<span class=\"spinner [[spinner-sm]]\" role=\"img\" aria-label=\"Small\"></span>\n<span class=\"spinner [[spinner-md]]\" role=\"img\" aria-label=\"Medium\"></span>\n<span class=\"spinner [[spinner-lg]]\" role=\"img\" aria-label=\"Large\"></span>\n<span class=\"spinner [[spinner-xl]]\" role=\"img\" aria-label=\"Extra large\"></span>"
+    },
+    {
+      "title": "All six kinds",
+      "note": "The ring needs no class. All of them come in every color and size.",
+      "code": "<span class=\"spinner spinner-xl\" role=\"img\" aria-label=\"Ring\"></span>\n<span class=\"spinner spinner-xl [[spinner-dots]]\" role=\"img\" aria-label=\"Dots\"></span>\n<span class=\"spinner spinner-xl [[spinner-bars]]\" role=\"img\" aria-label=\"Bars\"></span>\n<span class=\"spinner spinner-xl [[spinner-pulse]]\" role=\"img\" aria-label=\"Pulse\"></span>\n<span class=\"spinner spinner-xl [[spinner-orbit]]\" role=\"img\" aria-label=\"Orbit\"></span>\n<span class=\"spinner spinner-xl [[spinner-morph]]\" role=\"img\" aria-label=\"Morph\"></span>"
+    },
+    {
+      "title": "In a button",
+      "note": "A busy button draws the ring by itself. For another kind, put it in.",
+      "code": "<button class=\"btn btn-primary\" [[aria-busy=\"true\"]]>Saving</button>\n<button class=\"btn\" aria-busy=\"true\">\n  <span class=\"spinner btn-spinner [[spinner-dots]]\" aria-hidden=\"true\"></span>Sending\n</button>"
+    },
+    {
+      "title": "With a message",
+      "code": "<div class=\"stack stack-horizontal\" [[role=\"status\"]]>\n  <span class=\"spinner\" aria-hidden=\"true\"></span>\n  <span>Looking for trains</span>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "spinner-primary spinner-secondary spinner-accent spinner-neutral spinner-info spinner-success spinner-warning spinner-error"
+    ],
+    [
+      "Kind",
+      "spinner-dots spinner-bars spinner-pulse spinner-orbit spinner-morph"
+    ],
+    [
+      "Size",
+      "spinner-xs spinner-sm spinner-md spinner-lg spinner-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Spinner, progress or skeleton?",
+      "points": [
+        "A spinner for a short wait.",
+        "A progress bar when you know how far it is.",
+        "A skeleton when a whole part of the page loads."
+      ]
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-spinner-size",
+          "The size"
+        ],
+        [
+          "--ab-spinner-color",
+          "The color"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Next to words, hide it with aria-hidden=\"true\". Alone, give it a name.",
+        "Set aria-busy=\"true\" on the part of the page that changes.",
+        "With reduced motion nothing turns. It only breathes."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The dots hop from right to left. The others turn clockwise everywhere."
+    }
+  ],
+  "icons": {}
+}

@@ -1,0 +1,121 @@
+{
+  "since": "0.4.0",
+  "title": "Drawer",
+  "lead": "A panel that slides in from an edge of the screen.",
+  "tile": {
+    "also": "side panel offcanvas",
+    "size": "tiny",
+    "html": "<div class=\"drawer docs-tile-open\">Two tickets to Shiraz.</div>"
+  },
+  "sheets": [
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "screen": {
+        "title": "A drawer at the start",
+        "width": 46,
+        "height": 20,
+        "room": true,
+        "opens": "#basket"
+      },
+      "code": "<button class=\"btn\" [[command=\"show-modal\" commandfor=\"basket\"]]>Your basket</button>\n\n<dialog class=\"[[drawer]]\" id=\"basket\" aria-label=\"Your basket\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Two tickets to Shiraz.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "Sizes",
+      "note": "It never covers the whole screen, so people can press beside it.",
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"size-xs\">Extra small</button>\n<dialog class=\"drawer [[drawer-xs]]\" id=\"size-xs\" aria-label=\"Extra small\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Press outside, or press Escape.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-sm\">Small</button>\n<dialog class=\"drawer [[drawer-sm]]\" id=\"size-sm\" aria-label=\"Small\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Press outside, or press Escape.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-md\">Medium</button>\n<dialog class=\"drawer [[drawer-md]]\" id=\"size-md\" aria-label=\"Medium\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Press outside, or press Escape.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-lg\">Large</button>\n<dialog class=\"drawer [[drawer-lg]]\" id=\"size-lg\" aria-label=\"Large\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Press outside, or press Escape.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-xl\">Extra large</button>\n<dialog class=\"drawer [[drawer-xl]]\" id=\"size-xl\" aria-label=\"Extra large\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>Press outside, or press Escape.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "From each side",
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"from-start\">From the start</button>\n<dialog class=\"drawer\" id=\"from-start\" aria-label=\"From the start\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>This is where it comes from by itself.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"from-end\">From the end</button>\n<dialog class=\"drawer [[drawer-end]]\" id=\"from-end\" aria-label=\"From the end\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>A good place for details.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"from-top\">From the top</button>\n<dialog class=\"drawer [[drawer-block-start]]\" id=\"from-top\" aria-label=\"From the top\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>As wide as the screen.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"from-bottom\">From the bottom</button>\n<dialog class=\"drawer [[drawer-block-end]]\" id=\"from-bottom\" aria-label=\"From the bottom\" closedby=\"any\">\n  <form class=\"stack\" method=\"dialog\">\n    <div>As wide as the screen, and close to the thumb.</div>\n    <button class=\"btn\">Close</button>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "With a menu",
+      "screen": {
+        "title": "A menu in a drawer, on a phone",
+        "height": 22,
+        "room": true,
+        "opens": "#main"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"main\">Menu</button>\n\n<dialog class=\"drawer\" id=\"main\" aria-label=\"Menu\" closedby=\"any\">\n  <nav class=\"stack\" aria-label=\"Main\">\n    <ul class=\"[[menu]]\">\n      <li><a class=\"menu-item\" href=\"/\" aria-current=\"page\">Home</a></li>\n      <li><a class=\"menu-item\" href=\"/rooms\">Rooms</a></li>\n      <li><a class=\"menu-item\" href=\"/garden\">Garden</a></li>\n    </ul>\n    <button class=\"btn\" [[command=\"close\" commandfor=\"main\"]]>Close</button>\n  </nav>\n</dialog>"
+    },
+    {
+      "title": "With filters",
+      "note": "As a popover it leaves the page free, so people see the results change.",
+      "screen": {
+        "title": "Filters in a drawer at the end",
+        "width": 46,
+        "height": 22,
+        "tall": true,
+        "room": true,
+        "opens": "#filters"
+      },
+      "code": "<button class=\"btn\" [[popovertarget=\"filters\"]]>Filters</button>\n\n<div class=\"drawer drawer-end\" [[popover]] id=\"filters\" role=\"group\" aria-label=\"Filters\">\n  <form class=\"stack\">\n    <label class=\"field-inline\">\n      <input class=\"checkbox\" type=\"checkbox\" checked />\n      <span class=\"field-label\">With breakfast</span>\n    </label>\n    <label class=\"field-inline\">\n      <input class=\"checkbox\" type=\"checkbox\" />\n      <span class=\"field-label\">With a balcony</span>\n    </label>\n    <label class=\"field-inline\">\n      <input class=\"checkbox\" type=\"checkbox\" />\n      <span class=\"field-label\">Dogs are welcome</span>\n    </label>\n    <button class=\"btn\" type=\"button\" [[popovertarget=\"filters\"]]>Done</button>\n  </form>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Side",
+      "drawer-end drawer-block-start drawer-block-end"
+    ],
+    [
+      "Size",
+      "drawer-xs drawer-sm drawer-md drawer-lg drawer-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Older browsers",
+      "text": "The browser opens and closes a drawer by itself. This script does it where a browser can’t yet.",
+      "code": "import { drawer } from \"@abgin/ui/drawer\";\n\ndrawer.mount(document);"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-drawer-size",
+          "How wide it is"
+        ],
+        [
+          "--ab-drawer-padding",
+          "The space inside"
+        ],
+        [
+          "--ab-drawer-bg",
+          "The fill"
+        ],
+        [
+          "--ab-drawer-border",
+          "The line along its edge"
+        ],
+        [
+          "--ab-drawer-shadow",
+          "The shadow"
+        ],
+        [
+          "--ab-drawer-radius",
+          "The two corners on the page"
+        ],
+        [
+          "--ab-drawer-scrim",
+          "The shade over the page"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Give it a name, and a button that closes it.",
+        "As a dialog it keeps the Tab key inside. As a popover the page stays usable.",
+        "It can’t be opened with a swipe, so there is always a button."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The start is on the right, so a drawer comes from the right. drawer-end comes from the left."
+    }
+  ],
+  "icons": {}
+}

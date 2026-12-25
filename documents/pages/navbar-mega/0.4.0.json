@@ -1,0 +1,61 @@
+{
+  "since": "0.4.0",
+  "title": "Mega menu",
+  "lead": "Many pages in one wide panel, under the bar of a big site.",
+  "tile": {
+    "also": "mega menu dropdown panel",
+    "size": "tiny",
+    "html": "<div class=\"docs-tile-mega\">\n  <section class=\"navbar-mega-group\">\n    <h4 class=\"navbar-mega-title\">Build</h4>\n    <ul class=\"navbar-mega-list\">\n      <li><a class=\"navbar-mega-link\" href=\"/components\">Components</a></li>\n      <li><a class=\"navbar-mega-link\" href=\"/styles\">Styles</a></li>\n    </ul>\n  </section>\n  <section class=\"navbar-mega-group\">\n    <h4 class=\"navbar-mega-title\">Learn</h4>\n    <ul class=\"navbar-mega-list\">\n      <li><a class=\"navbar-mega-link\" href=\"/docs\">Guides</a></li>\n      <li><a class=\"navbar-mega-link\" href=\"/templates\">Templates</a></li>\n    </ul>\n  </section>\n</div>"
+  },
+  "sheets": [
+    "navbar-mega"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Press “Products”. The links stand in groups, side by side where there is room.",
+      "wide": true,
+      "code": "<nav class=\"navbar\" aria-label=\"Main\">\n  <a class=\"navbar-brand\" href=\"/\">Abgin</a>\n  <ul class=\"navbar-items\">\n    <li>\n      <button class=\"navbar-link [[navbar-mega]]\" [[popovertarget=\"products\"]]>Products</button>\n      <div class=\"[[navbar-mega-panel]]\" [[popover id=\"products\"]]>\n        <section class=\"[[navbar-mega-group]]\" aria-labelledby=\"build\">\n          <h3 class=\"[[navbar-mega-title]]\" id=\"build\">Build</h3>\n          <ul class=\"[[navbar-mega-list]]\">\n            <li><a class=\"[[navbar-mega-link]]\" href=\"/components\">Components</a></li>\n            <li><a class=\"navbar-mega-link\" href=\"/styles\">Styles</a></li>\n          </ul>\n        </section>\n        <section class=\"navbar-mega-group\" aria-labelledby=\"learn\">\n          <h3 class=\"navbar-mega-title\" id=\"learn\">Learn</h3>\n          <ul class=\"navbar-mega-list\">\n            <li><a class=\"navbar-mega-link\" href=\"/docs\">Documentation</a></li>\n            <li><a class=\"navbar-mega-link\" href=\"/templates\">Templates</a></li>\n          </ul>\n        </section>\n      </div>\n    </li>\n    <li><a class=\"navbar-link\" href=\"/pricing\">Pricing</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "With a note",
+      "note": "One short line that says what a page is.",
+      "wide": true,
+      "code": "<nav class=\"navbar\" aria-label=\"Shop\">\n  <a class=\"navbar-brand\" href=\"/\">Cove</a>\n  <ul class=\"navbar-items\">\n    <li>\n      <button class=\"navbar-link navbar-mega\" popovertarget=\"shop\">Shop</button>\n      <div class=\"navbar-mega-panel\" popover id=\"shop\">\n        <section class=\"navbar-mega-group\" aria-labelledby=\"home\">\n          <h3 class=\"navbar-mega-title\" id=\"home\">For the home</h3>\n          <ul class=\"navbar-mega-list\">\n            <li><a class=\"navbar-mega-link\" href=\"/lamps\">Lamps <span class=\"[[navbar-mega-note]]\">Soft light for the evening</span></a></li>\n            <li><a class=\"navbar-mega-link\" href=\"/chairs\">Chairs <span class=\"[[navbar-mega-note]]\">Made of walnut</span></a></li>\n          </ul>\n        </section>\n        <section class=\"navbar-mega-group\" aria-labelledby=\"garden\">\n          <h3 class=\"navbar-mega-title\" id=\"garden\">For the garden</h3>\n          <ul class=\"navbar-mega-list\">\n            <li><a class=\"navbar-mega-link\" href=\"/pots\">Pots <span class=\"[[navbar-mega-note]]\">Clay, fired by hand</span></a></li>\n            <li><a class=\"navbar-mega-link\" href=\"/seeds\">Seeds <span class=\"[[navbar-mega-note]]\">Herbs and flowers</span></a></li>\n          </ul>\n        </section>\n      </div>\n    </li>\n    <li><a class=\"navbar-link\" href=\"/about\">About us</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "With a picture",
+      "wide": true,
+      "code": "<nav class=\"navbar\" aria-label=\"Season\">\n  <a class=\"navbar-brand\" href=\"/\">Cove</a>\n  <ul class=\"navbar-items\">\n    <li>\n      <button class=\"navbar-link navbar-mega\" popovertarget=\"season\">Shop</button>\n      <div class=\"navbar-mega-panel\" popover id=\"season\">\n        <section class=\"navbar-mega-group\" aria-labelledby=\"new\">\n          <h3 class=\"navbar-mega-title\" id=\"new\">New</h3>\n          <ul class=\"navbar-mega-list\">\n            <li><a class=\"navbar-mega-link\" href=\"/spring\">Spring</a></li>\n            <li><a class=\"navbar-mega-link\" href=\"/carpets\">Carpets</a></li>\n          </ul>\n        </section>\n        <section class=\"navbar-mega-group\" aria-label=\"This week\">\n          <a class=\"navbar-mega-link\" href=\"/tulips\">\n            [[<img src=\"/field.jpg\" alt=\"\" width=\"240\" />]]\n            Flowers of the week\n          </a>\n        </section>\n      </div>\n    </li>\n    <li><a class=\"navbar-link\" href=\"/about\">About us</a></li>\n  </ul>\n</nav>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "navbar-mega-panel navbar-mega-group navbar-mega-title navbar-mega-list navbar-mega-link navbar-mega-note"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "On a phone",
+      "text": "The panel is one column. In a bar with a menu button it opens over the opened list."
+    },
+    {
+      "title": "Customize",
+      "text": "It takes the settings of the navbar, such as --ab-navbar-current for the page people are on."
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name each group with its title, so people hear the group before its links.",
+        "Tab goes from the button into the panel. Escape closes it, and the focus goes back to the button.",
+        "The browser opens and closes it, so it works without a script."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first group stands on the right. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

@@ -1,5 +1,4 @@
 import { posix } from "node:path";
-import partOf from "../src/lib/docs/part-of.json" with { type: "json" };
 import { documentationIndexRoutes, mapDocumentationRoute } from "./documentation-routes.mjs";
 
 // Compact frames retain the entire named specimen while giving small examples less surrounding space.
@@ -68,7 +67,16 @@ export function pinnedPackageUrl(lock, sourcePath, kind = "blob") {
 }
 
 export function resolveCoreLink(url, sourcePath, context) {
-  const { lock, documents, find, examplePages, docsNamespace, exampleNamespace } = context;
+  const {
+    lock,
+    documents,
+    pages = [],
+    map,
+    find,
+    examplePages,
+    docsNamespace,
+    exampleNamespace,
+  } = context;
   if (typeof url !== "string" || url !== url.trim() || unsafeCharacters(url)) {
     throw new Error(`Invalid documentation link in ${sourcePath}: ${JSON.stringify(url)}.`);
   }
@@ -98,7 +106,7 @@ export function resolveCoreLink(url, sourcePath, context) {
     if (docsNamespace && path.startsWith("/docs/")) {
       const routes = new Set([
         ...documentationIndexRoutes.map((route) => mapDocumentationRoute(route, docsNamespace)),
-        ...documents.map(({ route }) => route),
+        ...[...documents, ...pages].map(({ route }) => route),
       ]);
       const normalized = path.replace(/\/?$/, "/");
       const local = docsNamespace + normalized.slice("/docs/".length);
@@ -136,9 +144,8 @@ export function resolveCoreLink(url, sourcePath, context) {
     );
   }
   const document = documents.find((record) => record.sourcePath === target);
-  // A small page that the website tells on the page of its component. An older version still has it.
-  const bigger =
-    context.configuredRoot === "." && documents.find(({ id }) => id === partOf[document?.id]);
+  // A small document that is told on the page of its component.
+  const bigger = map && documents.find(({ id }) => id === map.partOf[document?.id]);
   if (bigger) return bigger.route;
   return (
     (document?.route ?? examplePages?.get(target) ?? pinnedCoreUrl(lock, target, object.kind)) +

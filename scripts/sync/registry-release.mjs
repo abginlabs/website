@@ -12,6 +12,7 @@ import {
   readDocumentationRegistry,
   readDocumentationVersions,
 } from "../documentation-versions.mjs";
+import { newerStable } from "../documents.mjs";
 import { readFrameworkLock, verifyPackageInstall } from "../framework.mjs";
 import {
   coreGitUrl,
@@ -74,14 +75,6 @@ function publication(path) {
     assert.equal(tarball, `${registry}/${name}/-/${basename}-${version}.tgz`);
   }
   return { receipt, bytes };
-}
-
-export function newerStable(version, base) {
-  assert(stable.test(version) && stable.test(base), "Compare only exact stable versions");
-  const parts = version.split(".").map(BigInt);
-  const current = base.split(".").map(BigInt);
-  const difference = parts.findIndex((value, index) => value !== current[index]);
-  return difference !== -1 && parts[difference] > current[difference];
 }
 
 function documentationSource(core, receipt, revision = receipt.commit) {

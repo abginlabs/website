@@ -1,0 +1,115 @@
+{
+  "since": "0.4.0",
+  "title": "Statistic",
+  "lead": "A few numbers that matter, each with its name.",
+  "tile": {
+    "also": "number metric kpi",
+    "size": "small"
+  },
+  "sheets": [
+    "stat"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<dl class=\"[[stat]]\">\n  <div>\n    <dt>Orders</dt>\n    <dd>412</dd>\n    <dd>This week</dd>\n  </div>\n</dl>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<dl class=\"stat [[stat-xs]]\">\n  <div>\n    <dt>Extra small</dt>\n    <dd>412</dd>\n  </div>\n</dl>\n<dl class=\"stat [[stat-sm]]\">\n  <div>\n    <dt>Small</dt>\n    <dd>412</dd>\n  </div>\n</dl>\n<dl class=\"stat [[stat-md]]\">\n  <div>\n    <dt>Medium</dt>\n    <dd>412</dd>\n  </div>\n</dl>\n<dl class=\"stat [[stat-lg]]\">\n  <div>\n    <dt>Large</dt>\n    <dd>412</dd>\n  </div>\n</dl>\n<dl class=\"stat [[stat-xl]]\">\n  <div>\n    <dt>Extra large</dt>\n    <dd>412</dd>\n  </div>\n</dl>"
+    },
+    {
+      "title": "Three in a row",
+      "note": "They go under each other when there is no room.",
+      "wide": true,
+      "code": "<dl class=\"stat\">\n  <div>\n    <dt>Revenue</dt>\n    <dd>$10,980</dd>\n    <dd>Last week $9,870</dd>\n  </div>\n  <div>\n    <dt>Orders</dt>\n    <dd>412</dd>\n    <dd>Last week 398</dd>\n  </div>\n  <div>\n    <dt>Rating</dt>\n    <dd>4.8<small> / 5</small></dd>\n    <dd>1,204 reviews</dd>\n  </div>\n</dl>"
+    },
+    {
+      "title": "Up or down",
+      "note": "Say it in a word too, not only with a color.",
+      "wide": true,
+      "code": "<dl class=\"stat\">\n  <div>\n    <dt>Visitors</dt>\n    <dd>8,204</dd>\n    <dd><span class=\"badge badge-soft badge-success\">Up 11%</span></dd>\n  </div>\n  <div>\n    <dt>Returns</dt>\n    <dd>23</dd>\n    <dd><span class=\"badge badge-soft badge-error\">Up 4%</span></dd>\n  </div>\n</dl>"
+    },
+    {
+      "title": "Plain",
+      "note": "Without the box, for a card or the page itself.",
+      "wide": true,
+      "code": "<dl class=\"stat [[stat-plain]]\">\n  <div>\n    <dt>Distance</dt>\n    <dd>7.2<small> km</small></dd>\n  </div>\n  <div>\n    <dt>Time</dt>\n    <dd>41<small> min</small></dd>\n  </div>\n  <div>\n    <dt>Heart rate</dt>\n    <dd>128<small> bpm</small></dd>\n  </div>\n</dl>"
+    }
+  ],
+  "classes": [
+    [
+      "Look",
+      "stat-plain"
+    ],
+    [
+      "Size",
+      "stat-xs stat-sm stat-md stat-lg stat-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-stat-min",
+          "The least width of a number before the next one goes under it"
+        ],
+        [
+          "--ab-stat-padding",
+          "The space around each one"
+        ],
+        [
+          "--ab-stat-gap",
+          "The space between the name, the number and the note"
+        ],
+        [
+          "--ab-stat-radius",
+          "The corners of the box"
+        ],
+        [
+          "--ab-stat-bg",
+          "Its fill"
+        ],
+        [
+          "--ab-stat-border",
+          "The line around it"
+        ],
+        [
+          "--ab-stat-line",
+          "The lines between the numbers"
+        ],
+        [
+          "--ab-stat-shadow",
+          "A shadow. There is none at first"
+        ],
+        [
+          "--ab-stat-label-size",
+          "The size of the names"
+        ],
+        [
+          "--ab-stat-value-size",
+          "The size of the numbers"
+        ],
+        [
+          "--ab-stat-note-size",
+          "The size of the notes"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Screen readers read the name first, then the number and the note.",
+        "To name the whole group, put it in a section with aria-label."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first number stands on the right. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

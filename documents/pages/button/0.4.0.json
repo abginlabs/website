@@ -1,0 +1,170 @@
+{
+  "since": "0.4.0",
+  "title": "Button",
+  "lead": "Starts an action, like sending an invoice or saving a change.",
+  "tile": {
+    "also": "action submit press"
+  },
+  "sheets": [
+    "button-extra",
+    "indicator",
+    "kbd"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<button class=\"[[btn btn-primary]]\">Send invoice</button>"
+    },
+    {
+      "title": "Looks",
+      "code": "<button class=\"btn btn-primary\">Save changes</button>\n<button class=\"btn btn-primary [[btn-soft]]\">Preview</button>\n<button class=\"btn btn-primary [[btn-outline]]\">Duplicate</button>\n<button class=\"btn btn-primary [[btn-outline btn-dash]]\">Add a line</button>\n<button class=\"btn btn-primary [[btn-ghost]]\">Cancel</button>\n<button class=\"btn btn-primary [[btn-link]]\">Read more</button>"
+    },
+    {
+      "title": "Colors",
+      "code": "<button class=\"btn [[btn-primary]]\">Send</button>\n<button class=\"btn [[btn-secondary]]\">Schedule</button>\n<button class=\"btn [[btn-accent]]\">Upgrade</button>\n<button class=\"btn [[btn-neutral]]\">Archive</button>\n<button class=\"btn [[btn-info]]\">Details</button>\n<button class=\"btn [[btn-success]]\">Approve</button>\n<button class=\"btn [[btn-warning]]\">Remind</button>\n<button class=\"btn [[btn-error]]\">Delete</button>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<button class=\"btn btn-primary [[btn-xs]]\">Reply</button>\n<button class=\"btn btn-primary [[btn-sm]]\">Reply</button>\n<button class=\"btn btn-primary\">Reply</button>\n<button class=\"btn btn-primary [[btn-lg]]\">Reply</button>\n<button class=\"btn btn-primary [[btn-xl]]\">Reply</button>"
+    },
+    {
+      "title": "Shapes",
+      "code": "<button class=\"btn btn-primary [[btn-pill]]\">Follow</button>\n<button class=\"btn btn-primary [[btn-square]]\" aria-label=\"Add\">{{plus}}</button>\n<button class=\"btn btn-primary [[btn-circle]]\" aria-label=\"Like\">{{like}}</button>\n<button class=\"btn btn-primary [[btn-wide]]\">Continue</button>"
+    },
+    {
+      "title": "Icons",
+      "code": "<button class=\"btn\">[[{{new-file}}]]<span>New file</span></button>\n<button class=\"btn\"><span>Next</span>[[{{forward.mirror-rtl}}]]</button>\n<a class=\"btn btn-primary btn-pill\" href=\"#icons\">\n  <span>Continue lesson</span>\n  <span class=\"[[btn-bead]]\">{{forward.mirror-rtl}}</span>\n</a>"
+    },
+    {
+      "title": "Disabled and pressed",
+      "code": "<button class=\"btn btn-primary\" [[disabled]]>Publish</button>\n<button class=\"btn\" [[aria-pressed=\"true\"]]>Bold</button>"
+    },
+    {
+      "title": "Working, done, failed",
+      "formerly": [
+        "feedback-while-work-runs",
+        "how-it-moves"
+      ],
+      "note": "Give busy() your promise. The button shows the rest and keeps its width.",
+      "code": "<button class=\"btn btn-primary\" id=\"save\">Save invoice</button>\n\n<script type=\"module\">\n  import { busy } from \"@abgin/ui/button\";\n  save.onclick = () => [[busy(save, saveInvoice())]];\n</script>",
+      "live": "<button class=\"btn btn-primary\" data-demo=\"save\">Save invoice</button>\n<button class=\"btn btn-primary\" aria-busy=\"true\" data-feedback=\"busy\">Save invoice</button>\n<button class=\"btn btn-primary\" data-feedback=\"done\">Save invoice</button>\n<button class=\"btn btn-primary\" data-feedback=\"failed\">Save invoice</button>"
+    },
+    {
+      "title": "Count, dot and key",
+      "code": "<button class=\"btn\"><span>Inbox</span><span class=\"[[btn-count]]\">12</span></button>\n<button class=\"btn btn-square\" aria-label=\"Messages, new ones\">\n  {{bell}}<span class=\"[[indicator-item btn-dot]]\"></span>\n</button>\n<button class=\"btn btn-outline\">\n  <span>Search</span><kbd class=\"[[kbd btn-kbd]]\">Ctrl K</kbd>\n</button>"
+    },
+    {
+      "title": "Split button",
+      "code": "<div class=\"dropdown\">\n  <div class=\"[[join btn-split]]\" role=\"group\" aria-label=\"Save\">\n    <button class=\"btn btn-primary [[join-item]]\">Save</button>\n    <button class=\"btn btn-primary [[join-item btn-split-toggle]]\"\n      popovertarget=\"ways\" aria-haspopup=\"menu\" aria-label=\"More ways to save\">\n      {{arrow-down}}\n    </button>\n  </div>\n  <div class=\"dropdown-menu\" id=\"ways\" popover role=\"menu\"\n    aria-label=\"More ways to save\" data-placement=\"block-end end\">\n    <ul class=\"menu\" role=\"none\">\n      <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\">Save as draft</button></li>\n      <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\">Save a copy</button></li>\n    </ul>\n  </div>\n</div>"
+    },
+    {
+      "title": "Hold to confirm",
+      "note": "For actions that are hard to undo.",
+      "code": "<button class=\"btn btn-error [[btn-hold]]\" [[data-hold]]>\n  <span class=\"[[btn-say]]\">\n    <span>Hold to delete</span>\n    <span [[data-say=\"holding\"]] aria-hidden=\"true\">Keep holding…</span>\n    <span [[data-say=\"armed\"]] aria-hidden=\"true\">Press again</span>\n    <span [[data-say=\"done\"]] aria-hidden=\"true\">Deleted</span>\n  </span>\n</button>"
+    },
+    {
+      "title": "Copy",
+      "code": "<code id=\"invite\">abgin.dev/i/7Kq2</code>\n<button class=\"btn btn-outline [[btn-copy]]\" [[data-copy-from=\"invite\"]]>\n  {{copy}}\n  <span class=\"[[btn-say]]\">\n    <span>Copy link</span>\n    <span [[data-say=\"done\"]] aria-hidden=\"true\">Copied</span>\n  </span>\n</button>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "btn-primary btn-secondary btn-accent btn-neutral btn-info btn-success btn-warning btn-error"
+    ],
+    [
+      "Look",
+      "btn-soft btn-outline btn-dash btn-ghost btn-link"
+    ],
+    [
+      "Size",
+      "btn-xs btn-sm btn-md btn-lg btn-xl"
+    ],
+    [
+      "Shape",
+      "btn-pill btn-square btn-circle btn-wide btn-block"
+    ],
+    [
+      "Inside",
+      "btn-label btn-sub btn-fold btn-count btn-dot btn-kbd btn-bead btn-external btn-spinner"
+    ],
+    [
+      "Split",
+      "btn-split btn-split-toggle"
+    ],
+    [
+      "Careful",
+      "btn-hold btn-say btn-copy"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "text": "Set these on a class of your own.",
+      "code": ".checkout .btn {\n  [[--ab-btn-height]]: 3rem;\n  [[--ab-btn-radius]]: var(--ab-radius-pill);\n}",
+      "settings": [
+        [
+          "--ab-btn-color",
+          "The color"
+        ],
+        [
+          "--ab-btn-content",
+          "The text on that color"
+        ],
+        [
+          "--ab-btn-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-btn-padding",
+          "The space at each end"
+        ],
+        [
+          "--ab-btn-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-btn-radius",
+          "The corners"
+        ],
+        [
+          "--ab-btn-border",
+          "The line around it"
+        ],
+        [
+          "--ab-btn-shadow",
+          "The shadow under it"
+        ],
+        [
+          "--ab-btn-hold-time",
+          "How long a hold takes, 1.2s at first"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use a button to do something and a link with the same classes to go somewhere.",
+        "Inside a form, set type=\"button\" on a button that must not send it.",
+        "Give a button that shows only an icon a name with aria-label.",
+        "A busy button keeps its focus. Screen readers hear “Working”, then “Done” or “Failed”.",
+        "On a touch screen every button reacts in an area of at least 44 by 44 pixels.",
+        "Nobody has to hold: a second press confirms too."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Labels, icons and counts change sides by themselves. Only an arrow needs a class, so it points the right way.",
+      "code": "<button class=\"btn\"><span>Next</span><svg class=\"[[mirror-rtl]]\">…</svg></button>"
+    }
+  ],
+  "icons": {
+    "arrow-down": "<path d=\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "copy": "<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "forward": "<path d=\"M18.5 12L4.99997 12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18C13 18 19 13.5811 19 12C19 10.4188 13 6 13 6\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "like": "<path d=\"M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "new-file": "<path d=\"M4 12.0005L4 14.5446C4 17.7896 4 19.4122 4.88607 20.5111C5.06508 20.7331 5.26731 20.9354 5.48933 21.1144C6.58831 22.0005 8.21082 22.0005 11.4558 22.0005C12.1614 22.0005 12.5141 22.0005 12.8372 21.8865C12.9044 21.8627 12.9702 21.8355 13.0345 21.8047C13.3436 21.6569 13.593 21.4075 14.0919 20.9086L18.8284 16.172C19.4065 15.594 19.6955 15.3049 19.8478 14.9374C20 14.5699 20 14.1611 20 13.3436V10.0005C20 6.22922 20 4.34361 18.8284 3.17203C17.7693 2.11287 16.1265 2.01125 13.0345 2.0015M13 21.5005V21.0005C13 18.172 13 16.7578 13.8787 15.8791C14.7574 15.0005 16.1716 15.0005 19 15.0005H19.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12 5.99954H4M8 1.99954V9.99954\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "plus": "<path d=\"M12 4V20M20 12H4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

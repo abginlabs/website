@@ -1,0 +1,104 @@
+{
+  "since": "0.4.0",
+  "title": "Carousel",
+  "lead": "A row of photos or cards that people browse sideways.",
+  "tile": {
+    "also": "slider gallery slideshow",
+    "size": "small"
+  },
+  "sheets": [
+    "carousel",
+    "page-control",
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "One at a time. A finger swipes, a trackpad scrolls, and the arrow keys work too.",
+      "columns": true,
+      "code": "<section class=\"[[carousel]]\" aria-roledescription=\"carousel\" aria-label=\"Photos\">\n  <ul class=\"[[carousel-track]]\" tabindex=\"0\">\n    <li class=\"[[carousel-item]]\" aria-label=\"1 of 3\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"[[carousel-item]]\" aria-label=\"2 of 3\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"[[carousel-item]]\" aria-label=\"3 of 3\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n  </ul>\n</section>"
+    },
+    {
+      "title": "With arrows",
+      "note": "They show while the pointer is over the row. A touch screen gets none, because a finger swipes.",
+      "columns": true,
+      "code": "<section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"Photos\">\n  <ul class=\"carousel-track\" tabindex=\"0\">\n    <li class=\"carousel-item\" aria-label=\"1 of 3\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" aria-label=\"2 of 3\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" aria-label=\"3 of 3\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n  </ul>\n  <button class=\"btn btn-soft btn-circle [[carousel-previous]]\" aria-label=\"Previous photo\"></button>\n  <button class=\"btn btn-soft btn-circle [[carousel-next]]\" aria-label=\"Next photo\"></button>\n</section>"
+    },
+    {
+      "title": "With dots",
+      "columns": true,
+      "code": "<div class=\"stack stack-sm\">\n  <section class=\"carousel\" aria-roledescription=\"carousel\" aria-label=\"Photos\">\n    <ul class=\"carousel-track\" tabindex=\"0\">\n      <li class=\"carousel-item\" id=\"photo-1\" aria-label=\"1 of 4\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n      <li class=\"carousel-item\" id=\"photo-2\" aria-label=\"2 of 4\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n      <li class=\"carousel-item\" id=\"photo-3\" aria-label=\"3 of 4\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n      <li class=\"carousel-item\" id=\"photo-4\" aria-label=\"4 of 4\"><img src=\"/lake.jpg\" alt=\"A lake at night\" /></li>\n    </ul>\n  </section>\n  <nav class=\"[[page-control]]\" aria-label=\"Photos\">\n    <a class=\"page-control-dot\" href=\"#photo-1\" aria-label=\"Photo 1 of 4\" aria-current=\"true\"></a>\n    <a class=\"page-control-dot\" href=\"#photo-2\" aria-label=\"Photo 2 of 4\"></a>\n    <a class=\"page-control-dot\" href=\"#photo-3\" aria-label=\"Photo 3 of 4\"></a>\n    <a class=\"page-control-dot\" href=\"#photo-4\" aria-label=\"Photo 4 of 4\"></a>\n  </nav>\n</div>"
+    },
+    {
+      "title": "A shelf with the next one peeking in",
+      "note": "A part of the next photo tells people there is more.",
+      "wide": true,
+      "code": "<section class=\"carousel\" [[style=\"--ab-carousel-size: 40%\"]] aria-roledescription=\"carousel\" aria-label=\"Photos\">\n  <ul class=\"carousel-track\" tabindex=\"0\">\n    <li class=\"carousel-item\" aria-label=\"1 of 4\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" aria-label=\"2 of 4\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" aria-label=\"3 of 4\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    <li class=\"carousel-item\" aria-label=\"4 of 4\"><img src=\"/lake.jpg\" alt=\"A lake at night\" /></li>\n  </ul>\n  <button class=\"btn btn-soft btn-circle [[carousel-previous]]\" aria-label=\"Previous photo\"></button>\n  <button class=\"btn btn-soft btn-circle [[carousel-next]]\" aria-label=\"Next photo\"></button>\n</section>"
+    },
+    {
+      "title": "In the middle",
+      "note": "Each photo stops in the middle, with a little of its neighbors at the sides.",
+      "columns": true,
+      "code": "<section class=\"carousel [[carousel-center]]\" aria-roledescription=\"carousel\" aria-label=\"Photos\">\n  <ul class=\"carousel-track\" tabindex=\"0\">\n    <li class=\"carousel-item\" aria-label=\"1 of 4\"><img src=\"/field.jpg\" alt=\"Lupines under a wide sky\" /></li>\n    <li class=\"carousel-item\" aria-label=\"2 of 4\"><img src=\"/waves.jpg\" alt=\"A green wave\" /></li>\n    <li class=\"carousel-item\" aria-label=\"3 of 4\"><img src=\"/window.jpg\" alt=\"A window of colored glass\" /></li>\n    <li class=\"carousel-item\" aria-label=\"4 of 4\"><img src=\"/lake.jpg\" alt=\"A lake at night\" /></li>\n  </ul>\n</section>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "carousel-track carousel-item carousel-previous carousel-next"
+    ],
+    [
+      "Where it stops",
+      "carousel-center"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-carousel-size",
+          "The width of one item, as a share of the row or a length"
+        ],
+        [
+          "--ab-carousel-gap",
+          "The space between items"
+        ],
+        [
+          "--ab-carousel-inset",
+          "The space before the first and after the last, for a row that runs to the edges"
+        ],
+        [
+          "--ab-carousel-radius",
+          "The corners of an item"
+        ],
+        [
+          "--ab-carousel-button-size",
+          "The size of the arrows"
+        ],
+        [
+          "--ab-carousel-button-inset",
+          "How far the arrows stand from the sides"
+        ],
+        [
+          "--ab-carousel-shadow",
+          "The shadow under the arrows"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the row, and tell the place of each item, such as “2 of 5”.",
+        "tabindex=\"0\" lets the keyboard reach a row of photos. A row with links in it doesn’t need it.",
+        "Nothing moves by itself, so there is nothing to pause.",
+        "Few things belong here. What people must see goes in a list or a grid."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The row starts on the right and runs to the left, and the arrows trade places."
+    }
+  ],
+  "icons": {}
+}

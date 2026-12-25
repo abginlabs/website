@@ -1,0 +1,139 @@
+{
+  "since": "0.4.0",
+  "title": "Tile",
+  "lead": "A square to press, with a picture or an icon above a short name.",
+  "tile": {
+    "also": "app grid icon"
+  },
+  "sheets": [
+    "tile",
+    "cutout"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<a class=\"[[tile]]\" href=\"/music\">\n  <span class=\"[[tile-media]]\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"[[tile-label]]\">Music</span>\n</a>"
+    },
+    {
+      "title": "Colors",
+      "code": "<button class=\"tile [[tile-primary]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>\n<button class=\"tile [[tile-secondary]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{book}}</span>\n  <span class=\"tile-label\">Reading</span>\n</button>\n<button class=\"tile [[tile-accent]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{sun-rays}}</span>\n  <span class=\"tile-label\">Weather</span>\n</button>\n<button class=\"tile [[tile-neutral]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{gear}}</span>\n  <span class=\"tile-label\">Settings</span>\n</button>\n<button class=\"tile [[tile-info]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{cloud}}</span>\n  <span class=\"tile-label\">Files</span>\n</button>\n<button class=\"tile [[tile-success]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{leaf}}</span>\n  <span class=\"tile-label\">Garden</span>\n</button>\n<button class=\"tile [[tile-warning]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{bell}}</span>\n  <span class=\"tile-label\">Reminders</span>\n</button>\n<button class=\"tile [[tile-error]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{heart}}</span>\n  <span class=\"tile-label\">Health</span>\n</button>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<button class=\"tile [[tile-xs]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>\n<button class=\"tile [[tile-sm]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>\n<button class=\"tile [[tile-md]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>\n<button class=\"tile [[tile-lg]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>\n<button class=\"tile [[tile-xl]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n  <span class=\"tile-label\">Music</span>\n</button>"
+    },
+    {
+      "title": "Soft and outline",
+      "code": "<button class=\"tile tile-primary [[tile-soft]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{calendar}}</span>\n  <span class=\"tile-label\">Calendar</span>\n</button>\n<button class=\"tile tile-accent [[tile-soft]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{camera}}</span>\n  <span class=\"tile-label\">Camera</span>\n</button>\n<button class=\"tile tile-primary [[tile-outline]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{calendar}}</span>\n  <span class=\"tile-label\">Calendar</span>\n</button>\n<button class=\"tile tile-accent [[tile-outline]]\">\n  <span class=\"tile-media\" aria-hidden=\"true\">{{camera}}</span>\n  <span class=\"tile-label\">Camera</span>\n</button>"
+    },
+    {
+      "title": "With a picture",
+      "code": "<nav class=\"[[tile-group]]\" aria-label=\"Flowers\">\n  <a class=\"tile tile-lg\" href=\"/tulips\">\n    <span class=\"[[tile-media]]\"><img class=\"cutout cutout-squircle\" src=\"/tulips.jpg\" alt=\"\" /></span>\n    <span class=\"tile-label\">Tulips</span>\n  </a>\n  <a class=\"tile tile-lg\" href=\"/lupines\">\n    <span class=\"[[tile-media]]\"><img class=\"cutout cutout-squircle\" src=\"/lupines.jpg\" alt=\"\" /></span>\n    <span class=\"tile-label\">Lupines</span>\n  </a>\n  <a class=\"tile tile-lg\" href=\"/magnolia\">\n    <span class=\"[[tile-media]]\"><img class=\"cutout cutout-squircle\" src=\"/magnolia.jpg\" alt=\"\" /></span>\n    <span class=\"tile-label\">Magnolia</span>\n  </a>\n</nav>"
+    },
+    {
+      "title": "Choose one",
+      "formerly": [
+        "a-choice"
+      ],
+      "code": "<fieldset class=\"[[tile-group]]\" aria-label=\"Your sport\">\n  <label class=\"tile\"><input type=\"[[radio]]\" name=\"sport\" checked />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{run}}</span>\n    <span class=\"tile-label\">Running</span>\n  </label>\n  <label class=\"tile\"><input type=\"[[radio]]\" name=\"sport\" />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{bike}}</span>\n    <span class=\"tile-label\">Cycling</span>\n  </label>\n  <label class=\"tile\"><input type=\"[[radio]]\" name=\"sport\" />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{swim}}</span>\n    <span class=\"tile-label\">Swimming</span>\n  </label>\n</fieldset>"
+    },
+    {
+      "title": "Choose several",
+      "code": "<fieldset class=\"[[tile-group]]\" aria-label=\"What you like\">\n  <label class=\"tile\"><input type=\"[[checkbox]]\" name=\"likes\" checked />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{music}}</span>\n    <span class=\"tile-label\">Music</span>\n  </label>\n  <label class=\"tile\"><input type=\"[[checkbox]]\" name=\"likes\" checked />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{book}}</span>\n    <span class=\"tile-label\">Books</span>\n  </label>\n  <label class=\"tile\"><input type=\"[[checkbox]]\" name=\"likes\" />\n    <span class=\"tile-media\" aria-hidden=\"true\">{{plant}}</span>\n    <span class=\"tile-label\">Plants</span>\n  </label>\n</fieldset>"
+    }
+  ],
+  "classes": [
+    [
+      "Inside",
+      "tile-media tile-label"
+    ],
+    [
+      "Color",
+      "tile-primary tile-secondary tile-accent tile-neutral tile-info tile-success tile-warning tile-error"
+    ],
+    [
+      "Look",
+      "tile-soft tile-outline"
+    ],
+    [
+      "Size",
+      "tile-xs tile-sm tile-md tile-lg tile-xl"
+    ],
+    [
+      "Together",
+      "tile-group"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-tile-color",
+          "The color, and the ring when it is chosen"
+        ],
+        [
+          "--ab-tile-content",
+          "The text and the icon on that color"
+        ],
+        [
+          "--ab-tile-size",
+          "The side of the square"
+        ],
+        [
+          "--ab-tile-media-size",
+          "The size of the picture"
+        ],
+        [
+          "--ab-tile-media-color",
+          "The color of the icon"
+        ],
+        [
+          "--ab-tile-radius",
+          "The corners"
+        ],
+        [
+          "--ab-tile-padding",
+          "The space inside"
+        ],
+        [
+          "--ab-tile-gap",
+          "The space between the picture and the name"
+        ],
+        [
+          "--ab-tile-font-size",
+          "The size of the name"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use a link to go somewhere and a button to do something.",
+        "The name of the tile is its label. Hide the picture with aria-hidden=\"true\" or an empty alt.",
+        "A button that stays on takes aria-pressed=\"true\", and the link to this page aria-current=\"page\". Both show the ring.",
+        "Put a choice in a fieldset with a name."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The row starts on the right. A tile itself looks the same both ways."
+    }
+  ],
+  "icons": {
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "bike": "<path d=\"M6 19.9986C8.20914 19.9986 10 18.2112 10 16.0063C10 13.8014 8.20914 12.0139 6 12.0139C3.79086 12.0139 2 13.8014 2 16.0063C2 18.2112 3.79086 19.9986 6 19.9986Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M18 19.9986C20.2091 19.9986 22 18.2112 22 16.0063C22 13.8014 20.2091 12.0139 18 12.0139C15.7909 12.0139 14 13.8014 14 16.0063C14 18.2112 15.7909 19.9986 18 19.9986Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M6 16.0062H10.3706C10.7302 16.0062 11.0622 15.8135 11.2399 15.5014L15.5 8.02148\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12 13.012L7 7.02344M7 7.02344H5M7 7.02344H9\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M18.0531 15.9709L14.8057 4.03097C16.2565 3.96037 19.3585 3.83085 19.9908 6.21002\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "book": "<path d=\"M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "calendar": "<path d=\"M16 2V6M8 2V6\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3 10H21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "camera": "<path d=\"M12.6974 3.5H11.303C10.5884 3.5 10.2311 3.5 9.91067 3.612C9.71499 3.68039 9.53113 3.77879 9.36568 3.90367C9.09474 4.10816 8.89655 4.40544 8.50018 5L8.50017 5.00001C8.29717 5.30453 7.99794 5.75337 7.87867 5.87871C7.58314 6.18927 7.19563 6.39666 6.77329 6.47029C6.60284 6.5 6.41985 6.5 6.05387 6.5C5.07379 6.5 4.58376 6.5 4.18307 6.61342C3.18074 6.89716 2.39734 7.68055 2.1136 8.68289C2.00018 9.08357 2.00018 9.57361 2.00018 10.5537V14.5C2.00018 17.3284 2.00018 18.7426 2.87886 19.6213C3.75754 20.5 5.17176 20.5 8.00018 20.5H16.0002C18.8286 20.5 20.2428 20.5 21.1215 19.6213C22.0002 18.7426 22.0002 17.3284 22.0002 14.5V10.5537C22.0002 9.57361 22.0002 9.08357 21.8868 8.68289C21.603 7.68055 20.8196 6.89716 19.8173 6.61342C19.4166 6.5 18.9266 6.5 17.9465 6.5C17.5805 6.5 17.3975 6.5 17.2271 6.47029C16.8047 6.39666 16.4172 6.18927 16.1217 5.87871C16.0024 5.75336 15.7032 5.30451 15.5002 5C15.1038 4.40544 14.9056 4.10816 14.6347 3.90367C14.4692 3.77879 14.2854 3.68039 14.0897 3.612C13.7693 3.5 13.412 3.5 12.6974 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16.0002 13C16.0002 15.2091 14.2093 17 12.0002 17C9.79104 17 8.00018 15.2091 8.00018 13C8.00018 10.7909 9.79104 9 12.0002 9C14.2093 9 16.0002 10.7909 16.0002 13Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19.1252 9.5H19.0002M19.2502 9.5C19.2502 9.63807 19.1383 9.75 19.0002 9.75C18.8621 9.75 18.7502 9.63807 18.7502 9.5C18.7502 9.36193 18.8621 9.25 19.0002 9.25C19.1383 9.25 19.2502 9.36193 19.2502 9.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "cloud": "<path d=\"M17.4776 10.0001C17.485 10 17.4925 10 17.5 10C19.9853 10 22 12.0147 22 14.5C22 16.9853 19.9853 19 17.5 19H7C4.23858 19 2 16.7614 2 14C2 11.4003 3.98398 9.26407 6.52042 9.0227M17.4776 10.0001C17.4924 9.83536 17.5 9.66856 17.5 9.5C17.5 6.46243 15.0376 4 12 4C9.12324 4 6.76233 6.20862 6.52042 9.0227M17.4776 10.0001C17.3753 11.1345 16.9286 12.1696 16.2428 13M6.52042 9.0227C6.67826 9.00768 6.83823 9 7 9C8.12582 9 9.16474 9.37209 10.0005 10\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "gear": "<path d=\"M20.7906 9.15201C21.5969 10.5418 22 11.2366 22 12C22 12.7634 21.5969 13.4582 20.7906 14.848L18.8669 18.1638C18.0638 19.548 17.6623 20.2402 17.0019 20.6201C16.3416 21 15.5402 21 13.9373 21L10.0627 21C8.45982 21 7.6584 21 6.99807 20.6201C6.33774 20.2402 5.93619 19.548 5.13311 18.1638L3.20942 14.848C2.40314 13.4582 2 12.7634 2 12C2 11.2366 2.40314 10.5418 3.20942 9.152L5.13311 5.83621C5.93619 4.45196 6.33774 3.75984 6.99807 3.37992C7.6584 3 8.45982 3 10.0627 3L13.9373 3C15.5402 3 16.3416 3 17.0019 3.37992C17.6623 3.75984 18.0638 4.45197 18.8669 5.83622L20.7906 9.15201Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M9 8L15 16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "heart": "<path d=\"M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "leaf": "<path d=\"M7.64584 15.7108C7.23279 14.8966 7 13.9755 7 13C7 9.78484 9.5 7.5 13 7C17.0817 6.4169 18.8333 4.16667 20 3C23.5 16 17 19 13 19C11.9071 19 10.8825 18.7078 10 18.1973\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3 21C3.5 18 5.45791 16.1355 10 15C13.2167 14.1958 15.4634 12.1791 17 10.0549\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "music": "<circle cx=\"9.49219\" cy=\"17\" r=\"4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13.4922 17V3C13.4922 5.76142 15.7308 8 18.4922 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "plant": "<path d=\"M18 10C18 10 12 14 12 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M9.34882 11.1825C7.73784 12.3891 5.44323 12.26 3.9785 10.7953C1.55484 8.37164 2.03957 3.03957 2.03957 3.03957C2.03957 3.03957 7.37164 2.55484 9.7953 4.9785C10.7548 5.93803 11.1412 7.25369 10.9543 8.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M14.9638 12.8175C13.644 11.3832 13.6797 9.14983 15.0708 7.75867C17.2252 5.6043 21.9648 6.03517 21.9648 6.03517C21.9648 6.03517 22.3957 10.7748 20.2413 12.9292C19.4877 13.6828 18.487 14.0386 17.5 13.9967\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M6 7C6 7 12 12 12 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "run": "<path d=\"M17 4.5C17 5.32843 16.3284 6 15.5 6C14.6716 6 14 5.32843 14 4.5C14 3.67157 14.6716 3 15.5 3C16.3284 3 17 3.67157 17 4.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M15 21.0008L14.3359 18.3848C14.1161 17.5191 13.6615 16.7284 13.0207 16.0974L11.5 14.5998M20 8.19913C17.9627 10.4921 16.1547 10.1433 15 9.27743C14.8878 9.19326 14.7664 9.06672 14.6482 8.92548C14.2356 8.43256 14.0293 8.18609 13.8282 8.09214C13.6271 7.99818 13.3747 7.99813 12.8698 7.99805C12.5444 7.99799 12.2186 7.99877 12 8.00136C8.53767 8.0423 7 9.18366 6 11.1534M12 8.00136L10.7309 9.95956C10.0332 11.0362 9.68429 11.5745 9.67069 12.1397C9.66463 12.3914 9.70617 12.642 9.79313 12.8784C9.98834 13.409 10.4922 13.8059 11.5 14.5998M15 9.27743L11.5 14.5998\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M4 17.7303L4.67822 17.8916C6.40663 18.3028 8.20324 17.5164 9 16\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "sun-rays": "<path d=\"M17 12C17 14.7614 14.7614 17 12 17C9.23858 17 7 14.7614 7 12C7 9.23858 9.23858 7 12 7C14.7614 7 17 9.23858 17 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M12 2V3.5M12 20.5V22M19.0708 19.0713L18.0101 18.0106M5.98926 5.98926L4.9286 4.9286M22 12H20.5M3.5 12H2M19.0713 4.92871L18.0106 5.98937M5.98975 18.0107L4.92909 19.0714\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "swim": "<path d=\"M10.7184 6.86177L15 16C12.8333 16 12.1739 14.8571 9.91304 13.7143C8.10435 12.8 5.57971 12.9524 4.82609 13.1429L7.85739 10.9998C8.16585 10.7817 8.32008 10.6727 8.36937 10.5067C8.41866 10.3407 8.34893 10.1651 8.20947 9.81406L7.78519 8.74593C7.62654 8.34653 7.54721 8.14683 7.40384 8.00197C7.35388 7.9515 7.2987 7.9065 7.23922 7.86772C7.06848 7.7564 6.8569 7.71887 6.43376 7.64379L3.18315 7.06706C2.4987 6.94562 2 6.35065 2 5.65551C2 4.78222 2.77418 4.11181 3.63851 4.23665L8.0343 4.87152C8.82604 4.98586 9.22191 5.04304 9.5521 5.23177C9.68974 5.31045 9.81754 5.40521 9.93281 5.51407C10.2093 5.7752 10.379 6.13739 10.7184 6.86177Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><circle cx=\"19\" cy=\"10\" r=\"3\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2 18.0843C3.05556 14.5527 7.7685 16.1736 11.5 18.0843C15.2315 19.995 19 21.2108 21 18.0843\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

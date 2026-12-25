@@ -1,0 +1,158 @@
+{
+  "since": "0.4.0",
+  "title": "Modal",
+  "lead": "A box above the page. People answer it before they go on.",
+  "tile": {
+    "also": "dialog popup",
+    "size": "tiny",
+    "html": "<div class=\"modal-box docs-tile-open\">\n  <h3 class=\"modal-title\">House rules</h3>\n  <p>The garden closes at sunset.</p>\n  <div class=\"modal-actions\"><button class=\"btn btn-primary\">Got it</button></div>\n</div>"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "screen": {
+        "title": "A modal above the page",
+        "width": 46,
+        "height": 20,
+        "room": true,
+        "opens": "#rules"
+      },
+      "code": "<button class=\"btn\" [[command=\"show-modal\" commandfor=\"rules\"]]>House rules</button>\n\n<dialog class=\"[[modal]]\" id=\"rules\" aria-labelledby=\"rules-title\" closedby=\"any\">\n  <form class=\"[[modal-box]]\" method=\"dialog\">\n    <h2 class=\"[[modal-title]]\" id=\"rules-title\">House rules</h2>\n    <p>Breakfast is from seven to ten. The garden closes at sunset.</p>\n    <div class=\"[[modal-actions]]\">\n      <button class=\"btn btn-primary\">Got it</button>\n    </div>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"size-xs\">Extra small</button>\n<dialog class=\"modal [[modal-xs]]\" id=\"size-xs\" aria-labelledby=\"title-xs\" closedby=\"any\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"title-xs\">Extra small</h2>\n    <p>The box gets wider, and never wider than the screen.</p>\n    <div class=\"modal-actions\"><button class=\"btn\">Close</button></div>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-sm\">Small</button>\n<dialog class=\"modal [[modal-sm]]\" id=\"size-sm\" aria-labelledby=\"title-sm\" closedby=\"any\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"title-sm\">Small</h2>\n    <p>The box gets wider, and never wider than the screen.</p>\n    <div class=\"modal-actions\"><button class=\"btn\">Close</button></div>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-md\">Medium</button>\n<dialog class=\"modal [[modal-md]]\" id=\"size-md\" aria-labelledby=\"title-md\" closedby=\"any\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"title-md\">Medium</h2>\n    <p>The box gets wider, and never wider than the screen.</p>\n    <div class=\"modal-actions\"><button class=\"btn\">Close</button></div>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-lg\">Large</button>\n<dialog class=\"modal [[modal-lg]]\" id=\"size-lg\" aria-labelledby=\"title-lg\" closedby=\"any\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"title-lg\">Large</h2>\n    <p>The box gets wider, and never wider than the screen.</p>\n    <div class=\"modal-actions\"><button class=\"btn\">Close</button></div>\n  </form>\n</dialog>\n<button class=\"btn\" command=\"show-modal\" commandfor=\"size-xl\">Extra large</button>\n<dialog class=\"modal [[modal-xl]]\" id=\"size-xl\" aria-labelledby=\"title-xl\" closedby=\"any\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"title-xl\">Extra large</h2>\n    <p>The box gets wider, and never wider than the screen.</p>\n    <div class=\"modal-actions\"><button class=\"btn\">Close</button></div>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "A question before deleting",
+      "formerly": [
+        "alerts"
+      ],
+      "note": "Start on the safe answer, so Enter never deletes by accident.",
+      "screen": {
+        "title": "A question on a phone",
+        "height": 22,
+        "room": true,
+        "opens": "#delete"
+      },
+      "code": "<button class=\"btn btn-soft btn-error\" command=\"show-modal\" commandfor=\"delete\">Delete the photo</button>\n\n<dialog class=\"modal [[modal-alert]]\" id=\"delete\" [[role=\"alertdialog\"]] aria-labelledby=\"delete-title\" aria-describedby=\"delete-text\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"delete-title\">Delete this photo?</h2>\n    <p id=\"delete-text\">It goes from all your devices.</p>\n    <div class=\"modal-actions\">\n      <button class=\"btn btn-soft\" value=\"cancel\" [[autofocus]]>Cancel</button>\n      <button class=\"btn btn-soft btn-error\" value=\"delete\">Delete</button>\n    </div>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "A long text",
+      "note": "Only the text scrolls. The title and the buttons stay where they are.",
+      "screen": {
+        "title": "A modal with a long text",
+        "width": 46,
+        "height": 24,
+        "tall": true,
+        "room": true,
+        "opens": "#terms"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"terms\">Read the terms</button>\n\n<dialog class=\"modal\" id=\"terms\" aria-labelledby=\"terms-title\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"terms-title\">Before you book</h2>\n    <div class=\"[[modal-body]]\">\n      <p>Your room is ready from three in the afternoon. If you come earlier, leave your bags with us and see the garden.</p>\n      <p>You can change the day until one week before. After that we keep the price of the first night.</p>\n      <p>Children under six sleep free. Tell us how many beds you need, and we put them in the room.</p>\n      <p>Dogs are welcome in the two rooms next to the garden. They are quiet, and so is the street.</p>\n      <p>Bicycles stand in the yard. Ask at the desk for the key, and for a map of the old town.</p>\n    </div>\n    <div class=\"modal-actions\">\n      <button class=\"btn\">Not now</button>\n      <button class=\"btn btn-primary\">Agree</button>\n    </div>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "With a form",
+      "screen": {
+        "title": "A modal with a form",
+        "width": 46,
+        "height": 24,
+        "tall": true,
+        "room": true,
+        "opens": "#album"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"album\">New album</button>\n\n<dialog class=\"modal modal-sm\" id=\"album\" aria-labelledby=\"album-title\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"album-title\">New album</h2>\n    <div class=\"[[field]]\">\n      <label class=\"field-label\" for=\"name\">Name</label>\n      <input class=\"input\" id=\"name\" required />\n    </div>\n    <div class=\"modal-actions\">\n      <button class=\"btn\" value=\"cancel\" [[formnovalidate]]>Cancel</button>\n      <button class=\"btn btn-primary\" value=\"create\">Create</button>\n    </div>\n  </form>\n</dialog>"
+    },
+    {
+      "title": "Full screen on a phone",
+      "note": "On a wider screen it is a box again.",
+      "screen": {
+        "title": "A modal that fills a phone",
+        "height": 26,
+        "room": true,
+        "opens": "#profile"
+      },
+      "code": "<button class=\"btn\" command=\"show-modal\" commandfor=\"profile\">Your profile</button>\n\n<dialog class=\"modal [[modal-full-phone]]\" id=\"profile\" aria-labelledby=\"profile-title\">\n  <form class=\"modal-box\" method=\"dialog\">\n    <h2 class=\"modal-title\" id=\"profile-title\">Your profile</h2>\n    <div class=\"modal-body\">\n      <div class=\"field\">\n        <label class=\"field-label\" for=\"full-name\">Name</label>\n        <input class=\"input\" id=\"full-name\" value=\"Mina Rahimi\" />\n      </div>\n      <div class=\"field\">\n        <label class=\"field-label\" for=\"city\">City</label>\n        <input class=\"input\" id=\"city\" value=\"Shiraz\" />\n      </div>\n    </div>\n    <div class=\"modal-actions\">\n      <button class=\"btn\">Cancel</button>\n      <button class=\"btn btn-primary\">Save</button>\n    </div>\n  </form>\n</dialog>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "modal-box modal-title modal-body modal-actions"
+    ],
+    [
+      "Kind",
+      "modal-alert"
+    ],
+    [
+      "Whole screen",
+      "modal-full modal-full-phone"
+    ],
+    [
+      "Size",
+      "modal-xs modal-sm modal-md modal-lg modal-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Which button was it?",
+      "text": "The value of the button people press is the answer. Escape leaves it empty.",
+      "code": "const dialog = document.getElementById(\"delete\");\n\ndialog.addEventListener(\"submit\", ({ submitter }) => {\n  if (submitter.value === \"delete\") deletePhoto();\n});"
+    },
+    {
+      "title": "Older browsers",
+      "text": "The browser opens and closes a modal by itself. This script does it where a browser can’t yet, and keeps the page still when its scroll bar goes.",
+      "code": "import { modal } from \"@abgin/ui/modal\";\n\nmodal.mount(document);"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-modal-size",
+          "The width of the box"
+        ],
+        [
+          "--ab-modal-padding",
+          "The space inside"
+        ],
+        [
+          "--ab-modal-radius",
+          "The corners"
+        ],
+        [
+          "--ab-modal-bg",
+          "The fill"
+        ],
+        [
+          "--ab-modal-border",
+          "The line around it"
+        ],
+        [
+          "--ab-modal-shadow",
+          "The shadow"
+        ],
+        [
+          "--ab-modal-scrim",
+          "The shade over the page"
+        ],
+        [
+          "--ab-modal-rise",
+          "How far the box rises as it opens"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name it with aria-labelledby.",
+        "The Tab key stays inside, and Escape closes it. The focus goes back to the button that opened it.",
+        "Give every modal a button that closes it.",
+        "closedby=\"any\" also closes it with a press outside. Leave that out for a question."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The buttons stand on the left, in the same order. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

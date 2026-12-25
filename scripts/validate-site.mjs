@@ -162,7 +162,7 @@ export function inspectSite(
       ...index,
       route: mapDocumentationRoute(index.route, context.docsNamespace),
     }));
-    for (const { route } of [...mappedIndexes, ...context.documents])
+    for (const { route } of [...mappedIndexes, ...context.documents, ...(context.pages ?? [])])
       docsOwners.set(route, context);
     for (const route of context.examplePages?.values() ?? []) exampleOwners.set(route, context);
   }

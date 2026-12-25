@@ -5,9 +5,11 @@ import { createReadStream, mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
+import { abginVersion } from "./scripts/abgin-vite.mjs";
 import { buildExampleDocuments } from "./scripts/build-examples.mjs";
 import { abginMarkdown, coreLinks } from "./scripts/content-markdown.mjs";
 import { readDocumentationVersions } from "./scripts/documentation-versions.mjs";
+import { readingVersion } from "./scripts/reading-version.mjs";
 
 const origin = process.env.ABGIN_SITE_ORIGIN;
 if (origin) {
@@ -61,6 +63,7 @@ export default defineConfig({
   devToolbar: { enabled: false },
   // The example previews are built in `.review`. Windows refuses to move a folder that is being watched.
   vite: {
+    plugins: [abginVersion(readingVersion())],
     server: { watch: { ignored: ["**/.review/**"] } },
     // Prepared in one go, so a behavior that a sample loads later is the same one that mounts by itself.
     optimizeDeps: { include: Object.keys(ui.exports).map((path) => "@abgin/ui" + path.slice(1)) },

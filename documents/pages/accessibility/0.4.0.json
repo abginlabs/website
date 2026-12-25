@@ -1,0 +1,77 @@
+{
+  "since": "0.4.0",
+  "title": "Accessibility",
+  "route": "/docs/accessibility/",
+  "source": "docs/spec/ACCESSIBILITY.md",
+  "lead": "The keyboard, screen readers and people’s own settings work from the start. A few things are yours to add.",
+  "sheets": [
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Keyboard",
+      "note": "Press Tab to get here, then the arrow keys. The ring shows where you are.",
+      "code": "<div class=\"toolbar\" [[role=\"toolbar\"]] aria-label=\"Text\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"true\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Underline\"><u>U</u></button>\n</div>"
+    },
+    {
+      "title": "A name for every icon",
+      "note": "A picture says nothing to a screen reader.",
+      "code": "<button class=\"btn btn-circle\" [[aria-label=\"Delete\"]]>{{trash.icon}}</button>\n<button class=\"btn btn-circle\" [[aria-label=\"Share\"]]>{{share.icon}}</button>"
+    },
+    {
+      "title": "Say what is wrong",
+      "note": "A red line is not enough. Say how to put it right.",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"mail\">Email</label>\n  <input\n    class=\"input\"\n    id=\"mail\"\n    type=\"email\"\n    value=\"sara@\"\n    [[aria-invalid=\"true\"]]\n    [[aria-describedby=\"mail-error\"]]\n  />\n  <p class=\"field-error\" id=\"mail-error\">Add the part after the @.</p>\n</div>"
+    },
+    {
+      "title": "Say what happened",
+      "note": "Something that changes far from the finger is read aloud too.",
+      "codeOnly": true,
+      "code": "<p [[role=\"status\"]]>Saved</p>",
+      "next": [
+        "import { createScope } from \"@abgin/core/lifecycle\";\nimport { [[createAnnouncer]] } from \"@abgin/ui/announce\";\n\ncreateAnnouncer(createScope()).announce(\"Saved\");"
+      ]
+    },
+    {
+      "title": "Less motion",
+      "note": "People who ask their device for it get it by themselves. This is for a switch in your own settings.",
+      "codeOnly": true,
+      "code": "<html [[data-motion=\"reduced\"]]>"
+    },
+    {
+      "title": "Less transparency",
+      "note": "The same for Glass and Jelly, which turn solid.",
+      "codeOnly": true,
+      "code": "<html [[data-transparency=\"reduced\"]]>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "What Abgin looks after",
+      "points": [
+        "Words stand out from what is behind them, at 4.5 to 1 or more.",
+        "What is on, chosen or wrong has a mark, a line or a place, never only a color.",
+        "Everything a finger presses has room: 24 pixels with a mouse, 44 on a touch screen.",
+        "Pages can be made four times bigger without scrolling to the side.",
+        "High contrast settings are followed."
+      ]
+    },
+    {
+      "title": "What is left to you",
+      "points": [
+        "Headings in their order, and one title for each page.",
+        "A label for each field, and words for each picture.",
+        "Your own colors. The theme file checks them for you."
+      ]
+    },
+    {
+      "title": "How it is tested",
+      "text": "The aim is WCAG 2.2, level AA. Every component is checked by itself in Chrome, Edge, Firefox and WebKit, with the keyboard and in both directions. Tests by hand with screen readers are still to come."
+    }
+  ],
+  "icons": {
+    "share": "<path d=\"M21 6.5C21 8.15685 19.6569 9.5 18 9.5C16.3431 9.5 15 8.15685 15 6.5C15 4.84315 16.3431 3.5 18 3.5C19.6569 3.5 21 4.84315 21 6.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M9 12C9 13.6569 7.65685 15 6 15C4.34315 15 3 13.6569 3 12C3 10.3431 4.34315 9 6 9C7.65685 9 9 10.3431 9 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M21 17.5C21 19.1569 19.6569 20.5 18 20.5C16.3431 20.5 15 19.1569 15 17.5C15 15.8431 16.3431 14.5 18 14.5C19.6569 14.5 21 15.8431 21 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M8.72852 10.7495L15.2285 7.75M8.72852 13.25L15.2285 16.2495\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "trash": "<path d=\"M18.8516 16.3743L19.5 6H4.5L5.14839 16.3743C5.315 19.0401 5.39831 20.373 6.26426 21.1865C7.13021 22 8.46571 22 11.1367 22H12.8633C15.5343 22 16.8698 22 17.7357 21.1865C18.6017 20.373 18.685 19.0401 18.8516 16.3743Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16 6H21M16 6L15.3778 4.34082C15.0007 3.33524 14.8122 2.83245 14.4402 2.50292C14.3213 2.39765 14.1904 2.3069 14.0501 2.2326C13.6109 2 13.074 2 12 2C10.926 2 10.3891 2 9.9499 2.2326C9.8096 2.3069 9.67865 2.39765 9.55982 2.50292C9.18783 2.83245 8.99928 3.33524 8.62219 4.34082L8 6M16 6H8M3 6H8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M9.5 11V17M14.5 11V17\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "since": "0.4.0",
+  "title": "Search field",
+  "lead": "A round field to find something, with a button that clears it.",
+  "tile": {
+    "also": "searchbox find",
+    "size": "small"
+  },
+  "sheets": [
+    "search",
+    "list"
+  ],
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<form class=\"[[search]]\" role=\"search\">\n  {{search.search-icon}}\n  <input class=\"[[search-input]]\" type=\"search\" placeholder=\"Search\" aria-label=\"Search\" />\n  <button class=\"[[search-clear]]\" type=\"reset\" aria-label=\"Clear search\"></button>\n</form>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<form class=\"search [[search-xs]]\" role=\"search\" aria-label=\"Extra small\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Extra small\" aria-label=\"Search\" />\n</form>\n<form class=\"search [[search-sm]]\" role=\"search\" aria-label=\"Small\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Small\" aria-label=\"Search\" />\n</form>\n<form class=\"search [[search-md]]\" role=\"search\" aria-label=\"Medium\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Medium\" aria-label=\"Search\" />\n</form>\n<form class=\"search [[search-lg]]\" role=\"search\" aria-label=\"Large\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Large\" aria-label=\"Search\" />\n</form>\n<form class=\"search [[search-xl]]\" role=\"search\" aria-label=\"Extra large\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Extra large\" aria-label=\"Search\" />\n</form>"
+    },
+    {
+      "title": "Search as you type",
+      "formerly": [
+        "search-as-people-type"
+      ],
+      "wide": true,
+      "code": "<form class=\"search\" role=\"search\" aria-label=\"Cities\" id=\"find\">\n  {{search.search-icon}}\n  <input class=\"search-input\" type=\"search\" placeholder=\"Search a city\" aria-label=\"Search a city\" />\n  <button class=\"search-clear\" type=\"reset\" aria-label=\"Clear search\"></button>\n</form>\n<ul class=\"list\" id=\"cities\">\n  <li><div class=\"list-item\"><span class=\"list-title\">Isfahan</span></div></li>\n  <li><div class=\"list-item\"><span class=\"list-title\">Kashan</span></div></li>\n  <li><div class=\"list-item\"><span class=\"list-title\">Shiraz</span></div></li>\n  <li><div class=\"list-item\"><span class=\"list-title\">Tabriz</span></div></li>\n  <li><div class=\"list-item\"><span class=\"list-title\">Yazd</span></div></li>\n</ul>\n\n<script type=\"module\">\n  const show = (text) => {\n    for (const city of cities.children)\n      city.hidden = !city.textContent.toLowerCase().includes(text.toLowerCase());\n  };\n  [[find.oninput]] = ({ target }) => show(target.value);\n  [[find.onreset]] = () => show(\"\");\n</script>"
+    },
+    {
+      "title": "In a navbar",
+      "formerly": [
+        "placement"
+      ],
+      "wide": true,
+      "code": "<nav class=\"navbar\" aria-label=\"Shop\">\n  <a class=\"navbar-brand\" href=\"/\">Tulip</a>\n  <div class=\"[[navbar-end]]\">\n    <form class=\"search\" role=\"search\" aria-label=\"Shop\">\n      {{search.search-icon}}\n      <input class=\"search-input\" type=\"search\" placeholder=\"Search the shop\" aria-label=\"Search the shop\" />\n      <button class=\"search-clear\" type=\"reset\" aria-label=\"Clear search\"></button>\n    </form>\n  </div>\n</nav>"
+    }
+  ],
+  "classes": [
+    [
+      "Inside",
+      "search-icon"
+    ],
+    [
+      "Size",
+      "search-xs search-sm search-md search-lg search-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-search-bg",
+          "The fill"
+        ],
+        [
+          "--ab-search-radius",
+          "The corners"
+        ],
+        [
+          "--ab-search-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-search-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-search-border",
+          "The line around it"
+        ],
+        [
+          "--ab-search-shadow",
+          "A shadow under it"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the input with aria-label. The placeholder is not a name.",
+        "The clear button is a real button, so it needs a name too.",
+        "It is a real form: Enter sends it, also without a script.",
+        "Say how many results there are in a line with role=\"status\" when the list changes."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The magnifying glass moves to the right and the clear button to the left."
+    }
+  ],
+  "icons": {
+    "search": "<path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

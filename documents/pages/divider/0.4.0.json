@@ -1,0 +1,67 @@
+{
+  "since": "0.4.0",
+  "title": "Divider",
+  "lead": "A line between two things.",
+  "tile": {
+    "also": "separator line hr",
+    "html": "<div><p>Breakfast</p><hr class=\"divider\" /><p>Dinner</p></div>"
+  },
+  "sheets": [
+    "stack"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<p>Breakfast from seven to ten</p>\n<hr class=\"[[divider]]\" />\n<p>Dinner from six to nine</p>",
+      "live": "<div><p>Breakfast from seven to ten</p><hr class=\"divider\" /><p>Dinner from six to nine</p></div>"
+    },
+    {
+      "title": "Colors",
+      "wide": true,
+      "code": "<hr class=\"divider [[divider-primary]]\" />\n<hr class=\"divider [[divider-secondary]]\" />\n<hr class=\"divider [[divider-accent]]\" />\n<hr class=\"divider [[divider-neutral]]\" />\n<hr class=\"divider [[divider-info]]\" />\n<hr class=\"divider [[divider-success]]\" />\n<hr class=\"divider [[divider-warning]]\" />\n<hr class=\"divider [[divider-error]]\" />"
+    },
+    {
+      "title": "With a word",
+      "columns": true,
+      "code": "<div class=\"stack\">\n  <button class=\"btn\">Continue with email</button>\n  <div class=\"divider\">[[or]]</div>\n  <button class=\"btn\">Continue with a passkey</button>\n</div>"
+    },
+    {
+      "title": "Between things in a row",
+      "code": "<div class=\"stack stack-horizontal\">\n  <span>Shiraz</span>\n  <div class=\"divider\" role=\"separator\" [[aria-orientation=\"vertical\"]]></div>\n  <span>24 °C</span>\n  <div class=\"divider\" role=\"separator\" [[aria-orientation=\"vertical\"]]></div>\n  <span>Clear sky</span>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "divider-primary divider-secondary divider-accent divider-neutral divider-info divider-success divider-warning divider-error"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-divider-color",
+          "The color of the line"
+        ],
+        [
+          "--ab-divider-space",
+          "The space on each side of it"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use an hr where the topic changes. Screen readers say it.",
+        "For a line that is only for the eye, use a div with aria-hidden=\"true\"."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The line and its word look the same. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

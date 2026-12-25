@@ -24,14 +24,14 @@ import TemplatePicture from "./TemplatePicture.astro";
 import ThemePicks from "./ThemePicks.astro";
 
 interface Props {
-  entry: Pick<DocumentationEntry, "id" | "title" | "category" | "sourcePath">;
+  entry: Pick<DocumentationEntry, "id" | "category" | "sourcePath">;
   guide: ComponentGuide;
   versionId: string;
 }
 
 const { entry, guide, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
-const { name = entry.title, classes = [], settings = [] } = guide;
+const { title: name, classes = [], settings = [] } = guide;
 const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
 // A page where every sample is glass is about the engine, which loads its own files.
 const engine = guide.samples.every(({ photo }) => photo);
@@ -74,7 +74,11 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
     <header data-pagefind-body>
       <div class="docs-title">
         <h1>{name}</h1>
-        {guide.kinds && <KindMenu overview={documentation.pages["input-kinds"] ?? ""} />}
+        {guide.kinds && (
+          <KindMenu
+            overview={documentation.pages.find(({ id }) => id === "input-kinds")?.route ?? ""}
+          />
+        )}
       </div>
       <p class="docs-lead">{guide.lead}</p>
       {files?.lead && (

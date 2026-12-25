@@ -1,19 +1,13 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
-import { readdirSync } from "node:fs";
-import registry from "../../content-snapshot/registry.json" with { type: "json" };
-import indexes from "../../src/lib/documentation-indexes.json" with { type: "json" };
+import { readDocumentationVersions } from "../../scripts/documentation-versions.mjs";
+import { openDocuments } from "../../scripts/documents.mjs";
 
-const written = new Set(
-  readdirSync("src/samples")
-    .filter((name) => name.endsWith(".ts") && !name.endsWith(".demo.ts"))
-    .map((name) => name.slice(0, -".ts".length)),
+const { default: newest } = readDocumentationVersions();
+const { ids = [] } = openDocuments("documents", newest?.lock.frameworkVersion) ?? {};
+const pages = [...(newest?.documents ?? []), ...(newest?.pages ?? [])].filter(({ id }) =>
+  ids.includes(id),
 );
-const pages = [
-  ...registry.documents.filter(({ id }) => written.has(id)),
-  // The website has a few pages of its own.
-  ...indexes.flatMap(({ guide, route }) => (guide ? [{ id: guide, route }] : [])),
-];
 const sample = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const screen = (page: Page, name: string) => sample(page, name).frameLocator("iframe");
 const open = (page: Page, id: string) =>

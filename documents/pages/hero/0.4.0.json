@@ -1,0 +1,148 @@
+{
+  "since": "0.4.0",
+  "title": "Hero",
+  "lead": "The big opening of a page: what this is, and the one thing to do next.",
+  "tile": {
+    "also": "landing header banner",
+    "plain": true,
+    "size": "tiny",
+    "html": "<section class=\"hero hero-center hero-xs\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Notes your team can find</h1>\n    <div class=\"hero-actions\"><span class=\"btn btn-primary btn-lg\">Start free</span></div>\n  </div>\n</section>"
+  },
+  "sheets": [
+    "hero"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<section class=\"[[hero]]\">\n  <div class=\"[[hero-content]]\">\n    <h1 class=\"[[hero-title]]\">Notes your team can find</h1>\n    <p class=\"[[hero-lead]]\">Plans, meetings and decisions in one calm place.</p>\n    <div class=\"[[hero-actions]]\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n      <a class=\"btn btn-lg\" href=\"/tour\">See how it works</a>\n    </div>\n  </div>\n</section>",
+      "live": "<section class=\"[[hero]]\">\n  <div class=\"[[hero-content]]\">\n    <h3 class=\"[[hero-title]]\">Notes your team can find</h3>\n    <p class=\"[[hero-lead]]\">Plans, meetings and decisions in one calm place.</p>\n    <div class=\"[[hero-actions]]\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n      <a class=\"btn btn-lg\" href=\"/tour\">See how it works</a>\n    </div>\n  </div>\n</section>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The smallest and the largest of the five.",
+      "wide": true,
+      "code": "<section class=\"hero [[hero-xs]]\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Notes your team can find</h1>\n    <p class=\"hero-lead\">In one calm place.</p>\n  </div>\n</section>\n<section class=\"hero [[hero-xl]]\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Notes your team can find</h1>\n    <p class=\"hero-lead\">In one calm place.</p>\n  </div>\n</section>",
+      "live": "<section class=\"hero [[hero-xs]]\">\n  <div class=\"hero-content\">\n    <h3 class=\"hero-title\">Notes your team can find</h3>\n    <p class=\"hero-lead\">In one calm place.</p>\n  </div>\n</section>\n<section class=\"hero [[hero-xl]]\">\n  <div class=\"hero-content\">\n    <h3 class=\"hero-title\">Notes your team can find</h3>\n    <p class=\"hero-lead\">In one calm place.</p>\n  </div>\n</section>"
+    },
+    {
+      "title": "Text beside a picture",
+      "note": "On a phone the picture goes under the text.",
+      "wide": true,
+      "code": "<section class=\"hero hero-sm\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">A week by the lake</h1>\n    <p class=\"hero-lead\">Seven days, one small house, no plans.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n  <img class=\"[[hero-media]]\" src=\"/lake.jpg\" alt=\"A lake under the stars\" />\n</section>",
+      "live": "<section class=\"hero hero-sm\">\n  <div class=\"hero-content\">\n    <h3 class=\"hero-title\">A week by the lake</h3>\n    <p class=\"hero-lead\">Seven days, one small house, no plans.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n  <img class=\"[[hero-media]]\" src=\"/lake.jpg\" alt=\"A lake under the stars\" />\n</section>"
+    },
+    {
+      "title": "Centered",
+      "wide": true,
+      "code": "<section class=\"hero [[hero-center]]\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Notes your team can find</h1>\n    <p class=\"hero-lead\">Plans, meetings and decisions in one calm place.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n</section>",
+      "live": "<section class=\"hero [[hero-center]]\">\n  <div class=\"hero-content\">\n    <h3 class=\"hero-title\">Notes your team can find</h3>\n    <p class=\"hero-lead\">Plans, meetings and decisions in one calm place.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n</section>"
+    },
+    {
+      "title": "Over a photo",
+      "note": "The photo moves a little slower than the page while people scroll.",
+      "wide": true,
+      "code": "<section class=\"hero [[hero-cover]]\">\n  <div class=\"hero-content\">\n    <h1 class=\"hero-title\">Come and see the sea</h1>\n    <p class=\"hero-lead\">Rooms with a view of the waves, all year.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n  <img class=\"hero-media\" src=\"/waves.jpg\" alt=\"\" />\n</section>",
+      "live": "<section class=\"hero [[hero-cover]]\">\n  <div class=\"hero-content\">\n    <h3 class=\"hero-title\">Come and see the sea</h3>\n    <p class=\"hero-lead\">Rooms with a view of the waves, all year.</p>\n    <div class=\"hero-actions\">\n      <a class=\"btn btn-primary btn-lg\" href=\"/start\">Start free</a>\n    </div>\n  </div>\n  <img class=\"hero-media\" src=\"/waves.jpg\" alt=\"\" />\n</section>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "hero-content hero-title hero-lead hero-actions hero-media"
+    ],
+    [
+      "Look",
+      "hero-center hero-cover"
+    ],
+    [
+      "Size",
+      "hero-xs hero-sm hero-md hero-lg hero-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-hero-title-size",
+          "The size of the title. It grows with the screen"
+        ],
+        [
+          "--ab-hero-title-tracking",
+          "The space between its letters"
+        ],
+        [
+          "--ab-hero-lead-size",
+          "The size of the text under it"
+        ],
+        [
+          "--ab-hero-measure",
+          "The widest that text gets"
+        ],
+        [
+          "--ab-hero-padding",
+          "The room above and below"
+        ],
+        [
+          "--ab-hero-gap",
+          "The space between the text and the picture"
+        ],
+        [
+          "--ab-hero-content-gap",
+          "The space between the title and the text"
+        ],
+        [
+          "--ab-hero-content-basis",
+          "How wide the text wants to be. It decides when the picture goes under it"
+        ],
+        [
+          "--ab-hero-media-basis",
+          "How wide the picture wants to be"
+        ],
+        [
+          "--ab-hero-center-measure",
+          "The widest a centered text gets"
+        ],
+        [
+          "--ab-hero-radius",
+          "The corners of the picture"
+        ],
+        [
+          "--ab-hero-cover-height",
+          "The least height over a photo"
+        ],
+        [
+          "--ab-hero-cover-padding",
+          "The room at the sides over a photo"
+        ],
+        [
+          "--ab-hero-cover-ink",
+          "The color of the text over a photo"
+        ],
+        [
+          "--ab-hero-scrim",
+          "The shade between the photo and the text"
+        ],
+        [
+          "--ab-hero-drift",
+          "How far the photo stays behind while people scroll"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Use the only h1 of the page for the title, and name the section by it with aria-labelledby.",
+        "Write the text before the picture. Screen readers and the Tab key follow that order.",
+        "A very bright photo may need a darker shade. Check the text on your own photo.",
+        "A video as the picture needs a way to pause it."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The text stands on the right and the picture on the left. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

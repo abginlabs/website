@@ -1,0 +1,114 @@
+{
+  "since": "0.4.0",
+  "title": "Toggle",
+  "lead": "Turns a setting on or off, and it takes effect at once.",
+  "tile": {
+    "also": "switch on off",
+    "html": "<input class=\"toggle toggle-success toggle-xl\" type=\"checkbox\" checked />"
+  },
+  "sheets": [
+    "list"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"[[toggle]]\" type=\"checkbox\" role=\"switch\" switch checked />\n  <span class=\"field-label\">Mail me</span>\n</label>"
+    },
+    {
+      "title": "Colors",
+      "code": "<input class=\"toggle [[toggle-primary]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Primary\" />\n<input class=\"toggle [[toggle-secondary]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Secondary\" />\n<input class=\"toggle [[toggle-accent]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Accent\" />\n<input class=\"toggle [[toggle-neutral]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Neutral\" />\n<input class=\"toggle [[toggle-info]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Info\" />\n<input class=\"toggle [[toggle-success]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Success\" />\n<input class=\"toggle [[toggle-warning]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Warning\" />\n<input class=\"toggle [[toggle-error]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Error\" />"
+    },
+    {
+      "title": "Sizes",
+      "code": "<input class=\"toggle [[toggle-xs]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Extra small\" />\n<input class=\"toggle [[toggle-sm]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Small\" />\n<input class=\"toggle [[toggle-md]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Medium\" />\n<input class=\"toggle [[toggle-lg]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Large\" />\n<input class=\"toggle [[toggle-xl]]\" type=\"checkbox\" role=\"switch\" switch checked aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "With marks inside",
+      "formerly": [
+        "marks-in-the-switch"
+      ],
+      "note": "A cross and a check, or two characters of your own.",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"toggle [[toggle-icons]]\" type=\"checkbox\" role=\"switch\" switch checked />\n  <span class=\"field-label\">Wi-Fi</span>\n</label>\n<label class=\"field-inline\">\n  <input class=\"toggle [[toggle-icons]]\" type=\"checkbox\" role=\"switch\" switch checked style=\"[[--ab-toggle-icon-off]]: '☀'; [[--ab-toggle-icon-on]]: '☾'\" />\n  <span class=\"field-label\">Dark mode</span>\n</label>"
+    },
+    {
+      "title": "In a settings row",
+      "note": "A press anywhere on the row turns it.",
+      "wide": true,
+      "code": "<ul class=\"list\">\n  <li>\n    <label class=\"[[list-item]]\">\n      <span class=\"list-content\"><span class=\"list-title\">Wi-Fi</span></span>\n      <span class=\"[[list-trailing]]\"><input class=\"toggle toggle-success\" type=\"checkbox\" role=\"switch\" switch checked /></span>\n    </label>\n  </li>\n  <li>\n    <label class=\"[[list-item]]\">\n      <span class=\"list-content\"><span class=\"list-title\">Bluetooth</span></span>\n      <span class=\"[[list-trailing]]\"><input class=\"toggle toggle-success\" type=\"checkbox\" role=\"switch\" switch /></span>\n    </label>\n  </li>\n</ul>"
+    },
+    {
+      "title": "Disabled",
+      "wide": true,
+      "code": "<label class=\"field-inline\">\n  <input class=\"toggle\" type=\"checkbox\" role=\"switch\" switch checked [[disabled]] />\n  <span class=\"field-label\">Backup</span>\n</label>\n<label class=\"field-inline\">\n  <input class=\"toggle\" type=\"checkbox\" role=\"switch\" switch [[disabled]] />\n  <span class=\"field-label\">Roaming</span>\n</label>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "toggle-primary toggle-secondary toggle-accent toggle-neutral toggle-info toggle-success toggle-warning toggle-error"
+    ],
+    [
+      "Size",
+      "toggle-xs toggle-sm toggle-md toggle-lg toggle-xl"
+    ],
+    [
+      "Look",
+      "toggle-icons"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-toggle-color",
+          "The color when it is on"
+        ],
+        [
+          "--ab-toggle-content",
+          "The knob when it is on"
+        ],
+        [
+          "--ab-toggle-knob",
+          "The knob when it is off"
+        ],
+        [
+          "--ab-toggle-bg",
+          "The track when it is off"
+        ],
+        [
+          "--ab-toggle-border",
+          "The line around it when it is off"
+        ],
+        [
+          "--ab-toggle-size",
+          "How tall it is"
+        ],
+        [
+          "--ab-toggle-radius",
+          "The corners"
+        ],
+        [
+          "--ab-toggle-stretch",
+          "How much the knob stretches under a finger: 1 turns it off"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "It is a real checkbox, so Space turns it and a form sends it.",
+        "Name the setting, not the state: “Wi-Fi”, not “Turn Wi-Fi on”.",
+        "Use a checkbox when the choice counts only after a form is sent.",
+        "On an iPhone the word switch lets people feel a small tick."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The knob goes to the left when it is on, and dragging follows."
+    }
+  ],
+  "icons": {}
+}

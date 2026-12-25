@@ -4,6 +4,7 @@ dist/
 package-candidates/
 content-snapshot/
 contracts/
+documents/
 node_modules/
 playwright-report/
 test-results/

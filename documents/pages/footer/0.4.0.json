@@ -1,0 +1,114 @@
+{
+  "since": "0.4.0",
+  "title": "Footer",
+  "lead": "The end of a page: who made it, where else to go, and the small print.",
+  "tile": {
+    "also": "bottom links",
+    "size": "tiny"
+  },
+  "sheets": [
+    "footer"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<footer class=\"[[footer]]\">\n  <div class=\"[[footer-brand]]\">\n    <a href=\"/\">Cove</a>\n    <p>Shared notes for small teams.</p>\n  </div>\n  <nav class=\"[[footer-nav]]\" aria-label=\"Footer\">\n    <ul><li><a href=\"/features\">Features</a></li><li><a href=\"/pricing\">Pricing</a></li><li><a href=\"/help\">Help</a></li></ul>\n  </nav>\n  <div class=\"[[footer-bottom]]\">\n    <small>© 2026 Cove</small>\n    <ul><li><a href=\"/privacy\">Privacy</a></li><li><a href=\"/terms\">Terms</a></li></ul>\n  </div>\n</footer>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The smallest and the largest of the five.",
+      "wide": true,
+      "code": "<footer class=\"footer footer-center [[footer-xs]]\">\n  <div class=\"footer-brand\">\n    <a href=\"/\">Cove</a>\n  </div>\n  <nav class=\"footer-nav\" aria-label=\"Footer\">\n    <ul><li><a href=\"/features\">Features</a></li><li><a href=\"/pricing\">Pricing</a></li><li><a href=\"/help\">Help</a></li></ul>\n  </nav>\n  <div class=\"footer-bottom\"><small>© 2026 Cove</small></div>\n</footer>\n<footer class=\"footer footer-center [[footer-xl]]\">\n  <div class=\"footer-brand\">\n    <a href=\"/\">Cove</a>\n  </div>\n  <nav class=\"footer-nav\" aria-label=\"Footer\">\n    <ul><li><a href=\"/features\">Features</a></li><li><a href=\"/pricing\">Pricing</a></li><li><a href=\"/help\">Help</a></li></ul>\n  </nav>\n  <div class=\"footer-bottom\"><small>© 2026 Cove</small></div>\n</footer>"
+    },
+    {
+      "title": "Columns of links",
+      "note": "They stand beside the name, and go under it on a phone.",
+      "wide": true,
+      "code": "<footer class=\"footer\">\n  <div class=\"footer-brand\">\n    <a href=\"/\">Cove</a>\n    <p>Shared notes for small teams.</p>\n  </div>\n  <nav class=\"footer-nav\" aria-label=\"Footer\">\n    <div>\n      <h2 class=\"[[footer-title]]\">Product</h2>\n      <ul><li><a href=\"/features\">Features</a></li><li><a href=\"/pricing\">Pricing</a></li></ul>\n    </div>\n    <div>\n      <h2 class=\"[[footer-title]]\">Company</h2>\n      <ul><li><a href=\"/about\">About</a></li><li><a href=\"/jobs\">Jobs</a></li></ul>\n    </div>\n  </nav>\n  <div class=\"footer-bottom\">\n    <small>© 2026 Cove</small>\n    <ul><li><a href=\"/privacy\">Privacy</a></li><li><a href=\"/terms\">Terms</a></li></ul>\n  </div>\n</footer>"
+    },
+    {
+      "title": "Centered",
+      "wide": true,
+      "code": "<footer class=\"footer [[footer-center]]\">\n  <div class=\"footer-brand\">\n    <a href=\"/\">Cove</a>\n  </div>\n  <nav class=\"footer-nav\" aria-label=\"Footer\">\n    <ul><li><a href=\"/features\">Features</a></li><li><a href=\"/pricing\">Pricing</a></li><li><a href=\"/help\">Help</a></li></ul>\n  </nav>\n  <div class=\"footer-bottom\"><small>© 2026 Cove</small></div>\n</footer>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "footer-brand footer-nav footer-title footer-bottom"
+    ],
+    [
+      "Look",
+      "footer-center"
+    ],
+    [
+      "Size",
+      "footer-xs footer-sm footer-md footer-lg footer-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-footer-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-footer-padding",
+          "The room above. Below it is a quarter more"
+        ],
+        [
+          "--ab-footer-gap",
+          "The space between the parts"
+        ],
+        [
+          "--ab-footer-link-gap",
+          "The space between links"
+        ],
+        [
+          "--ab-footer-column",
+          "The least width of a column"
+        ],
+        [
+          "--ab-footer-brand-basis",
+          "How wide the name and its line want to be"
+        ],
+        [
+          "--ab-footer-brand-measure",
+          "The widest they get"
+        ],
+        [
+          "--ab-footer-bg",
+          "The fill. There is none at first"
+        ],
+        [
+          "--ab-footer-fg",
+          "The color of the text and the links"
+        ],
+        [
+          "--ab-footer-strong",
+          "The color of the name, the headings and a link people point at"
+        ],
+        [
+          "--ab-footer-border",
+          "The line above it. none takes it away"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Keep one such footer on a page, outside of main, so screen readers can jump to it.",
+        "Give the links a name with aria-label, so people can tell them from the main menu.",
+        "Use real headings and lists. Screen readers then say how many links a column has."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The name stands on the right and the columns run to the left. There is nothing to set."
+    }
+  ],
+  "icons": {}
+}

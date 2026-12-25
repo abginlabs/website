@@ -1,9 +1,10 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import registry from "../../content-snapshot/registry.json" with { type: "json" };
-import { partOf } from "../../src/lib/docs/map";
+import { openDocuments } from "../../scripts/documents.mjs";
 
 const button = "/docs/components/button/";
+const { partOf = {} } = openDocuments("documents", registry.frameworkVersion)?.map ?? {};
 const guides = registry.documents.filter(({ kind }) => kind === "component");
 const sidebar = (page: Page) =>
   page.getByRole("navigation", { name: "Documentation", exact: true });

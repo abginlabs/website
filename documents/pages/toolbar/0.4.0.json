@@ -1,0 +1,94 @@
+{
+  "since": "0.4.0",
+  "title": "Toolbar",
+  "lead": "Buttons that work on the same thing, in one bar.",
+  "tile": {
+    "also": "buttons bar actions",
+    "size": "small"
+  },
+  "sheets": [
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "It is one stop for the Tab key, and the arrow keys move in it.",
+      "code": "<div class=\"[[toolbar]]\" [[role=\"toolbar\"]] aria-label=\"Text\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"true\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Underline\"><u>U</u></button>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The buttons take the size of the bar.",
+      "wide": true,
+      "code": "<div class=\"toolbar [[toolbar-xs]]\" role=\"toolbar\" aria-label=\"Extra small\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost\">Extra small</button>\n</div>\n<div class=\"toolbar [[toolbar-sm]]\" role=\"toolbar\" aria-label=\"Small\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost\">Small</button>\n</div>\n<div class=\"toolbar [[toolbar-md]]\" role=\"toolbar\" aria-label=\"Medium\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost\">Medium</button>\n</div>\n<div class=\"toolbar [[toolbar-lg]]\" role=\"toolbar\" aria-label=\"Large\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost\">Large</button>\n</div>\n<div class=\"toolbar [[toolbar-xl]]\" role=\"toolbar\" aria-label=\"Extra large\">\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Bold\"><b>B</b></button>\n  <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  <button class=\"btn btn-ghost\">Extra large</button>\n</div>"
+    },
+    {
+      "title": "Groups of buttons",
+      "code": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Editor\">\n  <div [[role=\"group\"]] aria-label=\"Style\">\n    <button class=\"btn btn-ghost btn-square\" aria-pressed=\"true\" aria-label=\"Bold\"><b>B</b></button>\n    <button class=\"btn btn-ghost btn-square\" aria-pressed=\"false\" aria-label=\"Italic\"><i>I</i></button>\n  </div>\n  <div [[role=\"separator\"]] aria-orientation=\"vertical\"></div>\n  <div [[role=\"group\"]] aria-label=\"Add\">\n    <button class=\"btn btn-ghost btn-square\" aria-label=\"Picture\">{{image}}</button>\n    <button class=\"btn btn-ghost btn-square\" aria-label=\"Music\">{{music}}</button>\n  </div>\n</div>"
+    },
+    {
+      "title": "With a menu",
+      "code": "<div class=\"toolbar\" role=\"toolbar\" aria-label=\"Photo\">\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Like\">{{heart}}</button>\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Share\">{{share}}</button>\n  <div class=\"[[dropdown]]\">\n    <button class=\"btn btn-ghost\" [[popovertarget=\"more\"]] aria-haspopup=\"menu\">More</button>\n    <div class=\"[[dropdown-menu]]\" [[popover id=\"more\"]] role=\"menu\" aria-label=\"More\">\n      <ul class=\"menu\" role=\"none\">\n        <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\">{{copy.icon}}Copy</button></li>\n        <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\">{{trash.icon}}Delete</button></li>\n      </ul>\n    </div>\n  </div>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Size",
+      "toolbar-xs toolbar-sm toolbar-md toolbar-lg toolbar-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "One under the other",
+      "text": "aria-orientation=\"vertical\" makes a column, and the up and down keys move in it."
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-toolbar-gap",
+          "The space between the buttons"
+        ],
+        [
+          "--ab-toolbar-padding",
+          "The space inside"
+        ],
+        [
+          "--ab-toolbar-bg",
+          "The fill"
+        ],
+        [
+          "--ab-toolbar-border",
+          "The line around it"
+        ],
+        [
+          "--ab-toolbar-shadow",
+          "The shadow"
+        ],
+        [
+          "--ab-toolbar-radius",
+          "The corners"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the bar, and each group in it.",
+        "A button that stays on needs aria-pressed.",
+        "Take it for three buttons or more. Fewer don’t need a bar."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first button stands on the right, and the arrow keys follow."
+    }
+  ],
+  "icons": {
+    "copy": "<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "heart": "<path d=\"M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "image": "<circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "music": "<circle cx=\"9.49219\" cy=\"17\" r=\"4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13.4922 17V3C13.4922 5.76142 15.7308 8 18.4922 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "share": "<path d=\"M21 6.5C21 8.15685 19.6569 9.5 18 9.5C16.3431 9.5 15 8.15685 15 6.5C15 4.84315 16.3431 3.5 18 3.5C19.6569 3.5 21 4.84315 21 6.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M9 12C9 13.6569 7.65685 15 6 15C4.34315 15 3 13.6569 3 12C3 10.3431 4.34315 9 6 9C7.65685 9 9 10.3431 9 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M21 17.5C21 19.1569 19.6569 20.5 18 20.5C16.3431 20.5 15 19.1569 15 17.5C15 15.8431 16.3431 14.5 18 14.5C19.6569 14.5 21 15.8431 21 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M8.72852 10.7495L15.2285 7.75M8.72852 13.25L15.2285 16.2495\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "trash": "<path d=\"M18.8516 16.3743L19.5 6H4.5L5.14839 16.3743C5.315 19.0401 5.39831 20.373 6.26426 21.1865C7.13021 22 8.46571 22 11.1367 22H12.8633C15.5343 22 16.8698 22 17.7357 21.1865C18.6017 20.373 18.685 19.0401 18.8516 16.3743Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16 6H21M16 6L15.3778 4.34082C15.0007 3.33524 14.8122 2.83245 14.4402 2.50292C14.3213 2.39765 14.1904 2.3069 14.0501 2.2326C13.6109 2 13.074 2 12 2C10.926 2 10.3891 2 9.9499 2.2326C9.8096 2.3069 9.67865 2.39765 9.55982 2.50292C9.18783 2.83245 8.99928 3.33524 8.62219 4.34082L8 6M16 6H8M3 6H8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M9.5 11V17M14.5 11V17\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

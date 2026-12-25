@@ -1,0 +1,107 @@
+{
+  "since": "0.4.0",
+  "title": "Range",
+  "lead": "A handle to drag along a track, for a rough amount.",
+  "tile": {
+    "also": "slider"
+  },
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<input class=\"[[range]]\" type=\"range\" value=\"60\" aria-label=\"Volume\" />"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<input class=\"range [[range-primary]]\" type=\"range\" value=\"60\" aria-label=\"Primary\" />\n<input class=\"range [[range-secondary]]\" type=\"range\" value=\"60\" aria-label=\"Secondary\" />\n<input class=\"range [[range-accent]]\" type=\"range\" value=\"60\" aria-label=\"Accent\" />\n<input class=\"range [[range-neutral]]\" type=\"range\" value=\"60\" aria-label=\"Neutral\" />\n<input class=\"range [[range-info]]\" type=\"range\" value=\"60\" aria-label=\"Info\" />\n<input class=\"range [[range-success]]\" type=\"range\" value=\"60\" aria-label=\"Success\" />\n<input class=\"range [[range-warning]]\" type=\"range\" value=\"60\" aria-label=\"Warning\" />\n<input class=\"range [[range-error]]\" type=\"range\" value=\"60\" aria-label=\"Error\" />"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<input class=\"range [[range-xs]]\" type=\"range\" value=\"60\" aria-label=\"Extra small\" />\n<input class=\"range [[range-sm]]\" type=\"range\" value=\"60\" aria-label=\"Small\" />\n<input class=\"range [[range-md]]\" type=\"range\" value=\"60\" aria-label=\"Medium\" />\n<input class=\"range [[range-lg]]\" type=\"range\" value=\"60\" aria-label=\"Large\" />\n<input class=\"range [[range-xl]]\" type=\"range\" value=\"60\" aria-label=\"Extra large\" />"
+    },
+    {
+      "title": "From and to",
+      "note": "The script fills the part between the handles and writes the values over them.",
+      "columns": true,
+      "code": "<div class=\"[[range-pair]]\" role=\"group\" aria-label=\"Price\" [[data-label=\"{value} €\"]]>\n  <input class=\"range\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"80\" aria-label=\"Lowest price\" />\n  <input class=\"range\" type=\"range\" min=\"0\" max=\"500\" step=\"10\" value=\"320\" aria-label=\"Highest price\" />\n</div>"
+    },
+    {
+      "title": "With its value",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"light\">Light: <output for=\"light\" id=\"shown\">60</output> %</label>\n  <input class=\"range\" id=\"light\" type=\"range\" value=\"60\" />\n</div>\n\n<script type=\"module\">\n  light.oninput = () => (shown.value = light.value);\n</script>"
+    },
+    {
+      "title": "Vertical",
+      "code": "<input class=\"range [[range-vertical]]\" type=\"range\" value=\"70\" aria-label=\"Bass\" />\n<input class=\"range [[range-vertical]]\" type=\"range\" value=\"45\" aria-label=\"Middle\" />\n<input class=\"range [[range-vertical]]\" type=\"range\" value=\"60\" aria-label=\"Treble\" />"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "range-primary range-secondary range-accent range-neutral range-info range-success range-warning range-error"
+    ],
+    [
+      "Size",
+      "range-xs range-sm range-md range-lg range-xl"
+    ],
+    [
+      "Direction",
+      "range-vertical"
+    ],
+    [
+      "From and to",
+      "range-pair range-bubble"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-range-color",
+          "The filled part and the ring of the handle"
+        ],
+        [
+          "--ab-range-track",
+          "The empty part"
+        ],
+        [
+          "--ab-range-track-size",
+          "How thick the track is"
+        ],
+        [
+          "--ab-range-size",
+          "The size of the handle"
+        ],
+        [
+          "--ab-range-thumb",
+          "The fill of the handle"
+        ],
+        [
+          "--ab-range-band",
+          "The part between two handles"
+        ],
+        [
+          "--ab-range-target",
+          "The height that reacts to a finger"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "The arrow keys, Page Up, Page Down, Home and End change the value.",
+        "Show the number too when the exact value matters.",
+        "Name both handles of a pair, such as “Lowest price” and “Highest price”.",
+        "Use a stepper for a small number that has to be exact."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The value grows from right to left. A vertical one always grows upward."
+    }
+  ],
+  "icons": {}
+}

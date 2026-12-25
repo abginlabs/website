@@ -1,0 +1,115 @@
+{
+  "since": "0.4.0",
+  "title": "Color field",
+  "lead": "Picks an exact color: from the color window of the device, or as a code.",
+  "tile": {
+    "also": "hex color picker code",
+    "plain": true,
+    "size": "tiny",
+    "html": "<div class=\"color-field\">\n  <input class=\"color-field-swatch\" type=\"color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" />\n</div>"
+  },
+  "sheets": [
+    "color-field",
+    "color-well"
+  ],
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Paste a code in oklch, hex or rgb. The field writes every color in oklch.",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"brand\">Brand color</label>\n  <div class=\"[[color-field]]\">\n    <input class=\"[[color-field-swatch]]\" type=\"color\" aria-label=\"Pick a color\" />\n    <input class=\"[[color-field-code]]\" id=\"brand\" value=\"oklch(62% 0.2 255)\" spellcheck=\"false\" autocomplete=\"off\" />\n  </div>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "note": "The color of the line around it, for a field that needs one.",
+      "columns": true,
+      "code": "<div class=\"color-field [[color-field-primary]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(52% 0.2 262)\" aria-label=\"Primary\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-secondary]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(52% 0.2 300)\" aria-label=\"Secondary\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-accent]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(58% 0.12 190)\" aria-label=\"Accent\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-neutral]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(30% 0.02 260)\" aria-label=\"Neutral\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-info]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(60% 0.14 235)\" aria-label=\"Info\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-success]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(58% 0.15 150)\" aria-label=\"Success\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-warning]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(75% 0.15 75)\" aria-label=\"Warning\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-error]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(55% 0.21 25)\" aria-label=\"Error\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<div class=\"color-field [[color-field-xs]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Extra small\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-sm]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Small\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-md]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Medium\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-lg]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Large\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>\n<div class=\"color-field [[color-field-xl]]\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Extra large\" spellcheck=\"false\" autocomplete=\"off\" />\n</div>"
+    },
+    {
+      "title": "With ready colors",
+      "note": "The script keeps the row and the field together.",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"tag\">Tag</label>\n  <div class=\"color-field\">\n    <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n    <input class=\"color-field-code\" id=\"tag\" value=\"oklch(75% 0.2 147)\" spellcheck=\"false\" autocomplete=\"off\" />\n  </div>\n  <fieldset class=\"[[color-well-group]]\" aria-label=\"Ready colors\">\n    <input class=\"color-well color-well-sm\" type=\"radio\" value=\"oklch(62% 0.2 255)\" aria-label=\"Blue\" />\n    <input class=\"color-well color-well-sm\" type=\"radio\" value=\"oklch(75% 0.2 147)\" aria-label=\"Green\" checked />\n    <input class=\"color-well color-well-sm\" type=\"radio\" value=\"oklch(78% 0.17 67)\" aria-label=\"Orange\" />\n    <input class=\"color-well color-well-sm\" type=\"radio\" value=\"oklch(65% 0.22 10)\" aria-label=\"Rose\" />\n  </fieldset>\n</div>"
+    },
+    {
+      "title": "With an error",
+      "note": "A code that is no color becomes an error when people leave the field.",
+      "columns": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"wrong\">Highlight</label>\n  <div class=\"color-field\">\n    <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" />\n    <input class=\"color-field-code\" id=\"wrong\" value=\"light blue\" [[aria-invalid=\"true\"]] aria-describedby=\"wrong-error\" spellcheck=\"false\" autocomplete=\"off\" />\n  </div>\n  <p class=\"field-error\" id=\"wrong-error\">Write a code, such as oklch(62% 0.19 258).</p>\n</div>"
+    },
+    {
+      "title": "Disabled",
+      "columns": true,
+      "code": "<div class=\"color-field\">\n  <input class=\"color-field-swatch\" type=\"color\" aria-label=\"Pick a color\" [[disabled]] />\n  <input class=\"color-field-code\" value=\"oklch(62% 0.2 255)\" aria-label=\"Color\" [[disabled]] />\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "color-field-primary color-field-secondary color-field-accent color-field-neutral color-field-info color-field-success color-field-warning color-field-error"
+    ],
+    [
+      "Size",
+      "color-field-xs color-field-sm color-field-md color-field-lg color-field-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "In a form",
+      "text": "Give the swatch a name, and the form gets its color as #rrggbb. That is the only way a browser sends a color.",
+      "code": "<input class=\"color-field-swatch\" type=\"color\" [[name=\"brand\"]] aria-label=\"Pick a color\" />"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-color-field-color",
+          "The color of the line and the light"
+        ],
+        [
+          "--ab-color-field-bg",
+          "The fill"
+        ],
+        [
+          "--ab-color-field-border",
+          "The line around it"
+        ],
+        [
+          "--ab-color-field-height",
+          "How tall it is"
+        ],
+        [
+          "--ab-color-field-font-size",
+          "The size of the code"
+        ],
+        [
+          "--ab-color-field-radius",
+          "The corners"
+        ],
+        [
+          "--ab-color-field-code-width",
+          "The room for the code"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name both parts: the swatch with aria-label, the code with a label.",
+        "Say in words what a right code looks like.",
+        "Without the script both parts still work, but they don’t follow each other."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The swatch stands on the right. The code is always written from left to right."
+    }
+  ],
+  "icons": {}
+}

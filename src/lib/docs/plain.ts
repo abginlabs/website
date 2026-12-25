@@ -1,6 +1,6 @@
 import { version } from "@abgin/css/package.json";
-import { guideFor } from "../../samples";
 import { documentationPage, documentationVersions } from "../documentation-context";
+import { guideFor } from "./documents";
 import { barLinks, sidebarFor } from "./map";
 import { readCode, type ComponentGuide } from "./sample";
 import { themes } from "./looks";
@@ -25,10 +25,9 @@ interface Page {
 
 function groups(): { title: string; pages: Page[] }[] {
   const { documentation } = documentationPage(documentationVersions.default.id, "/docs/");
-  const ids = new Map([
-    ...documentation.entries.map(({ route, id }) => [route, id] as const),
-    ...Object.entries(documentation.pages).map(([id, route]) => [route, id] as const),
-  ]);
+  const ids = new Map(
+    [...documentation.entries, ...documentation.pages].map(({ route, id }) => [route, id]),
+  );
   const page = (title: string, route: string): Page => ({
     title,
     route,
@@ -60,11 +59,11 @@ function fence(code: string) {
 const facts = (list: readonly (readonly [name: string, meaning: string])[]) =>
   list.map(([name, meaning]) => `- ${name}: ${meaning}`).join("\n");
 
-function plainPage({ title, route, guide }: Page, address: (route: string) => string) {
+function plainPage({ route, guide }: Page, address: (route: string) => string) {
   if (!guide) return [];
-  const { name = title, lead, samples, classes = [], settings = [], rows } = guide;
+  const { title, lead, samples, classes = [], settings = [], rows } = guide;
   return [
-    `## ${name}\n\n${lead}\n\n${address(route)}`,
+    `## ${title}\n\n${lead}\n\n${address(route)}`,
     ...samples.flatMap(({ title, note, code, next = [] }) => {
       const codes = [code, ...next].filter(Boolean).map(fence);
       return codes.length || note
@@ -101,7 +100,7 @@ export function shortText(site: URL | undefined) {
         `## ${title}\n\n${pages
           .map(
             ({ title, route, guide }) =>
-              `- [${guide?.name ?? title}](${address(route)})${guide ? `: ${guide.lead}` : ""}`,
+              `- [${guide?.title ?? title}](${address(route)})${guide ? `: ${guide.lead}` : ""}`,
           )
           .join("\n")}`,
     ),

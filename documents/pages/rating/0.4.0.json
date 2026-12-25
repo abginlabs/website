@@ -1,0 +1,98 @@
+{
+  "since": "0.4.0",
+  "title": "Rating",
+  "lead": "Asks how many stars something deserves, or shows its score.",
+  "tile": {
+    "also": "stars review",
+    "html": "<fieldset class=\"rating\">\n  <input type=\"radio\" name=\"stay\" />\n  <input type=\"radio\" name=\"stay\" />\n  <input type=\"radio\" name=\"stay\" />\n  <input type=\"radio\" name=\"stay\" checked />\n  <input type=\"radio\" name=\"stay\" />\n</fieldset>"
+  },
+  "sheets": [
+    "rating"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<fieldset class=\"[[rating]]\">\n  <legend>How was your stay?</legend>\n  <input type=\"radio\" name=\"stay\" value=\"1\" aria-label=\"1 star\" />\n  <input type=\"radio\" name=\"stay\" value=\"2\" aria-label=\"2 stars\" />\n  <input type=\"radio\" name=\"stay\" value=\"3\" aria-label=\"3 stars\" checked />\n  <input type=\"radio\" name=\"stay\" value=\"4\" aria-label=\"4 stars\" />\n  <input type=\"radio\" name=\"stay\" value=\"5\" aria-label=\"5 stars\" />\n</fieldset>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<meter class=\"rating [[rating-primary]]\" value=\"4\" max=\"5\" aria-label=\"Primary\"></meter>\n<meter class=\"rating [[rating-secondary]]\" value=\"4\" max=\"5\" aria-label=\"Secondary\"></meter>\n<meter class=\"rating [[rating-accent]]\" value=\"4\" max=\"5\" aria-label=\"Accent\"></meter>\n<meter class=\"rating [[rating-neutral]]\" value=\"4\" max=\"5\" aria-label=\"Neutral\"></meter>\n<meter class=\"rating [[rating-info]]\" value=\"4\" max=\"5\" aria-label=\"Info\"></meter>\n<meter class=\"rating [[rating-success]]\" value=\"4\" max=\"5\" aria-label=\"Success\"></meter>\n<meter class=\"rating [[rating-warning]]\" value=\"4\" max=\"5\" aria-label=\"Warning\"></meter>\n<meter class=\"rating [[rating-error]]\" value=\"4\" max=\"5\" aria-label=\"Error\"></meter>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<meter class=\"rating [[rating-xs]]\" value=\"4\" max=\"5\" aria-label=\"Extra small\"></meter>\n<meter class=\"rating [[rating-sm]]\" value=\"4\" max=\"5\" aria-label=\"Small\"></meter>\n<meter class=\"rating [[rating-md]]\" value=\"4\" max=\"5\" aria-label=\"Medium\"></meter>\n<meter class=\"rating [[rating-lg]]\" value=\"4\" max=\"5\" aria-label=\"Large\"></meter>\n<meter class=\"rating [[rating-xl]]\" value=\"4\" max=\"5\" aria-label=\"Extra large\"></meter>"
+    },
+    {
+      "title": "Show a score",
+      "formerly": [
+        "picking-and-showing"
+      ],
+      "note": "A meter fills a part of a star. Write the number beside it, people read that faster.",
+      "code": "[[<meter class=\"rating\" value=\"4.5\" max=\"5\" aria-label=\"Average rating\">]]</meter>\n4.5 from 1,204 reviews"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "rating-primary rating-secondary rating-accent rating-neutral rating-info rating-success rating-warning rating-error"
+    ],
+    [
+      "Size",
+      "rating-xs rating-sm rating-md rating-lg rating-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-rating-color",
+          "The fill of a chosen star"
+        ],
+        [
+          "--ab-rating-rim",
+          "The edge of a chosen star"
+        ],
+        [
+          "--ab-rating-empty",
+          "The outline of an empty star"
+        ],
+        [
+          "--ab-rating-star",
+          "The size of a star"
+        ],
+        [
+          "--ab-rating-gap",
+          "The space between the stars"
+        ],
+        [
+          "--ab-rating-count",
+          "How many stars a meter shows, the same as its max"
+        ],
+        [
+          "--ab-rating-shape",
+          "Another shape, as a picture"
+        ],
+        [
+          "--ab-rating-outline",
+          "The outline of that shape"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "The legend asks the question, and each star says its number.",
+        "The arrow keys move along the stars.",
+        "Give a meter a name with aria-label.",
+        "Leave all stars empty until someone picks one."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first star is on the right, and the stars fill toward the left."
+    }
+  ],
+  "icons": {}
+}

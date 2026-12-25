@@ -1,0 +1,126 @@
+{
+  "since": "0.4.0",
+  "title": "Tabs",
+  "lead": "Several panels in one place. People see one at a time.",
+  "tile": {
+    "also": "panels tablist",
+    "size": "small",
+    "html": "<div class=\"tabs\">\n  <div class=\"tabs-list\">\n    <button class=\"tab\" aria-selected=\"true\">Profile</button>\n    <button class=\"tab\">Billing</button>\n  </div>\n</div>"
+  },
+  "sheets": [
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<div class=\"[[tabs]]\">\n  <div class=\"[[tabs-list]]\" [[role=\"tablist\"]] aria-label=\"Account\">\n    <button class=\"[[tab]]\" [[role=\"tab\"]] id=\"profile\" [[aria-controls=\"profile-panel\" aria-selected=\"true\"]]>Profile</button>\n    <button class=\"[[tab]]\" [[role=\"tab\"]] id=\"billing\" [[aria-controls=\"billing-panel\" aria-selected=\"false\"]]>Billing</button>\n  </div>\n  <div class=\"[[tabs-panel]]\" [[role=\"tabpanel\"]] id=\"profile-panel\" aria-labelledby=\"profile\">Your name and your picture.</div>\n  <div class=\"[[tabs-panel]]\" [[role=\"tabpanel\"]] id=\"billing-panel\" aria-labelledby=\"billing\" [[hidden]]>Your cards and your invoices.</div>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<div class=\"tabs [[tabs-primary]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Primary\">\n    <button class=\"tab\" role=\"tab\" id=\"primary-0\" aria-controls=\"primary-panel-0\" aria-selected=\"true\">Primary</button>\n    <button class=\"tab\" role=\"tab\" id=\"primary-1\" aria-controls=\"primary-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"primary-panel-0\" aria-labelledby=\"primary-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"primary-panel-1\" aria-labelledby=\"primary-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-secondary]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Secondary\">\n    <button class=\"tab\" role=\"tab\" id=\"secondary-0\" aria-controls=\"secondary-panel-0\" aria-selected=\"true\">Secondary</button>\n    <button class=\"tab\" role=\"tab\" id=\"secondary-1\" aria-controls=\"secondary-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"secondary-panel-0\" aria-labelledby=\"secondary-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"secondary-panel-1\" aria-labelledby=\"secondary-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-accent]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Accent\">\n    <button class=\"tab\" role=\"tab\" id=\"accent-0\" aria-controls=\"accent-panel-0\" aria-selected=\"true\">Accent</button>\n    <button class=\"tab\" role=\"tab\" id=\"accent-1\" aria-controls=\"accent-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"accent-panel-0\" aria-labelledby=\"accent-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"accent-panel-1\" aria-labelledby=\"accent-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-neutral]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Neutral\">\n    <button class=\"tab\" role=\"tab\" id=\"neutral-0\" aria-controls=\"neutral-panel-0\" aria-selected=\"true\">Neutral</button>\n    <button class=\"tab\" role=\"tab\" id=\"neutral-1\" aria-controls=\"neutral-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"neutral-panel-0\" aria-labelledby=\"neutral-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"neutral-panel-1\" aria-labelledby=\"neutral-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-info]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Info\">\n    <button class=\"tab\" role=\"tab\" id=\"info-0\" aria-controls=\"info-panel-0\" aria-selected=\"true\">Info</button>\n    <button class=\"tab\" role=\"tab\" id=\"info-1\" aria-controls=\"info-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"info-panel-0\" aria-labelledby=\"info-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"info-panel-1\" aria-labelledby=\"info-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-success]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Success\">\n    <button class=\"tab\" role=\"tab\" id=\"success-0\" aria-controls=\"success-panel-0\" aria-selected=\"true\">Success</button>\n    <button class=\"tab\" role=\"tab\" id=\"success-1\" aria-controls=\"success-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"success-panel-0\" aria-labelledby=\"success-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"success-panel-1\" aria-labelledby=\"success-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-warning]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Warning\">\n    <button class=\"tab\" role=\"tab\" id=\"warning-0\" aria-controls=\"warning-panel-0\" aria-selected=\"true\">Warning</button>\n    <button class=\"tab\" role=\"tab\" id=\"warning-1\" aria-controls=\"warning-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"warning-panel-0\" aria-labelledby=\"warning-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"warning-panel-1\" aria-labelledby=\"warning-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-error]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Error\">\n    <button class=\"tab\" role=\"tab\" id=\"error-0\" aria-controls=\"error-panel-0\" aria-selected=\"true\">Error</button>\n    <button class=\"tab\" role=\"tab\" id=\"error-1\" aria-controls=\"error-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"error-panel-0\" aria-labelledby=\"error-0\">The mark has this color.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"error-panel-1\" aria-labelledby=\"error-1\" hidden>Your cards and your invoices.</div>\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<div class=\"tabs [[tabs-xs]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Extra small\">\n    <button class=\"tab\" role=\"tab\" id=\"xs-0\" aria-controls=\"xs-panel-0\" aria-selected=\"true\">Extra small</button>\n    <button class=\"tab\" role=\"tab\" id=\"xs-1\" aria-controls=\"xs-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"xs-panel-0\" aria-labelledby=\"xs-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"xs-panel-1\" aria-labelledby=\"xs-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-sm]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Small\">\n    <button class=\"tab\" role=\"tab\" id=\"sm-0\" aria-controls=\"sm-panel-0\" aria-selected=\"true\">Small</button>\n    <button class=\"tab\" role=\"tab\" id=\"sm-1\" aria-controls=\"sm-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"sm-panel-0\" aria-labelledby=\"sm-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"sm-panel-1\" aria-labelledby=\"sm-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-md]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Medium\">\n    <button class=\"tab\" role=\"tab\" id=\"md-0\" aria-controls=\"md-panel-0\" aria-selected=\"true\">Medium</button>\n    <button class=\"tab\" role=\"tab\" id=\"md-1\" aria-controls=\"md-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"md-panel-0\" aria-labelledby=\"md-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"md-panel-1\" aria-labelledby=\"md-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-lg]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Large\">\n    <button class=\"tab\" role=\"tab\" id=\"lg-0\" aria-controls=\"lg-panel-0\" aria-selected=\"true\">Large</button>\n    <button class=\"tab\" role=\"tab\" id=\"lg-1\" aria-controls=\"lg-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"lg-panel-0\" aria-labelledby=\"lg-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"lg-panel-1\" aria-labelledby=\"lg-1\" hidden>Your cards and your invoices.</div>\n</div>\n<div class=\"tabs [[tabs-xl]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Extra large\">\n    <button class=\"tab\" role=\"tab\" id=\"xl-0\" aria-controls=\"xl-panel-0\" aria-selected=\"true\">Extra large</button>\n    <button class=\"tab\" role=\"tab\" id=\"xl-1\" aria-controls=\"xl-panel-1\" aria-selected=\"false\">Billing</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"xl-panel-0\" aria-labelledby=\"xl-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"xl-panel-1\" aria-labelledby=\"xl-1\" hidden>Your cards and your invoices.</div>\n</div>"
+    },
+    {
+      "title": "Soft and outline",
+      "wide": true,
+      "code": "<div class=\"tabs [[tabs-soft]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Soft\">\n    <button class=\"tab\" role=\"tab\" id=\"soft-0\" aria-controls=\"soft-panel-0\" aria-selected=\"true\">Profile</button>\n    <button class=\"tab\" role=\"tab\" id=\"soft-1\" aria-controls=\"soft-panel-1\" aria-selected=\"false\">Billing</button>\n    <button class=\"tab\" role=\"tab\" id=\"soft-2\" aria-controls=\"soft-panel-2\" aria-selected=\"false\">Team</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"soft-panel-0\" aria-labelledby=\"soft-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"soft-panel-1\" aria-labelledby=\"soft-1\" hidden>Your cards and your invoices.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"soft-panel-2\" aria-labelledby=\"soft-2\" hidden>The people you work with.</div>\n</div>\n<div class=\"tabs [[tabs-outline]]\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Outline\">\n    <button class=\"tab\" role=\"tab\" id=\"outline-0\" aria-controls=\"outline-panel-0\" aria-selected=\"true\">Profile</button>\n    <button class=\"tab\" role=\"tab\" id=\"outline-1\" aria-controls=\"outline-panel-1\" aria-selected=\"false\">Billing</button>\n    <button class=\"tab\" role=\"tab\" id=\"outline-2\" aria-controls=\"outline-panel-2\" aria-selected=\"false\">Team</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"outline-panel-0\" aria-labelledby=\"outline-0\">Your name and your picture.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"outline-panel-1\" aria-labelledby=\"outline-1\" hidden>Your cards and your invoices.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"outline-panel-2\" aria-labelledby=\"outline-2\" hidden>The people you work with.</div>\n</div>"
+    },
+    {
+      "title": "With icons",
+      "wide": true,
+      "code": "<div class=\"tabs tabs-soft\">\n  <div class=\"tabs-list\" role=\"tablist\" aria-label=\"Media\">\n    <button class=\"tab\" role=\"tab\" id=\"media-0\" aria-controls=\"media-panel-0\" aria-selected=\"true\">{{image.icon}}Photos</button>\n    <button class=\"tab\" role=\"tab\" id=\"media-1\" aria-controls=\"media-panel-1\" aria-selected=\"false\">{{music.icon}}Music</button>\n    <button class=\"tab\" role=\"tab\" id=\"media-2\" aria-controls=\"media-panel-2\" aria-selected=\"false\">{{note.icon}}Notes</button>\n  </div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"media-panel-0\" aria-labelledby=\"media-0\">Forty photos.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"media-panel-1\" aria-labelledby=\"media-1\" hidden>Twelve songs.</div>\n  <div class=\"tabs-panel\" role=\"tabpanel\" id=\"media-panel-2\" aria-labelledby=\"media-2\" hidden>Three notes.</div>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Look",
+      "tabs-soft tabs-outline"
+    ],
+    [
+      "Made by the script",
+      "tabs-indicator"
+    ],
+    [
+      "Color",
+      "tabs-primary tabs-secondary tabs-accent tabs-neutral tabs-info tabs-success tabs-warning tabs-error"
+    ],
+    [
+      "Size",
+      "tabs-xs tabs-sm tabs-md tabs-lg tabs-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "From your own code",
+      "code": "import { select } from \"@abgin/ui/tabs\";\n\nselect(document.getElementById(\"billing\"));\ntabs.addEventListener(\"abgin:select\", ({ detail }) => console.log(detail.tab, detail.panel));"
+    },
+    {
+      "title": "Keys",
+      "points": [
+        "The arrow keys go from tab to tab and show each panel.",
+        "Does a panel take time to load? Then data-activation=\"manual\" waits for Enter or Space.",
+        "Home and End go to the first and the last tab."
+      ]
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-tabs-color",
+          "The mark of the chosen tab"
+        ],
+        [
+          "--ab-tabs-height",
+          "The least height of a tab"
+        ],
+        [
+          "--ab-tabs-padding",
+          "The space at each end of a tab"
+        ],
+        [
+          "--ab-tabs-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-tabs-gap",
+          "The space between the tabs and the panel"
+        ],
+        [
+          "--ab-tabs-bg",
+          "The fill behind the tabs"
+        ],
+        [
+          "--ab-tabs-radius",
+          "The corners of that fill"
+        ],
+        [
+          "--ab-tabs-indicator",
+          "In tabs-soft, the shape behind the chosen tab"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the list of tabs, and connect each tab with its panel by aria-controls.",
+        "For links to other pages, take a navbar or a menu.",
+        "aria-disabled=\"true\" keeps a tab in the list, disabled takes it out for the keyboard."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The first tab stands on the right, and the arrow keys follow."
+    }
+  ],
+  "icons": {
+    "image": "<circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "music": "<circle cx=\"9.49219\" cy=\"17\" r=\"4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13.4922 17V3C13.4922 5.76142 15.7308 8 18.4922 8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "note": "<path d=\"M7 9.5C7 10.8807 5.88071 12 4.5 12C3.11929 12 2 10.8807 2 9.5C2 8.11929 3.11929 7 4.5 7C5.88071 7 7 8.11929 7 9.5ZM7 9.5V2C7.33333 2.5 7.6 4.6 10 5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><circle cx=\"10.5\" cy=\"19.5\" r=\"2.5\" stroke=\"currentColor\" stroke-width=\"1.6\" /><circle cx=\"20\" cy=\"18\" r=\"2\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M13 19.5L13 11C13 10.09 13 9.63502 13.2466 9.35248C13.4932 9.06993 13.9938 9.00163 14.9949 8.86504C18.0085 8.45385 20.2013 7.19797 21.3696 6.42937C21.6498 6.24509 21.7898 6.15295 21.8949 6.20961C22 6.26627 22 6.43179 22 6.76283V17.9259\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 13C17.8 13 21 10.6667 22 10\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

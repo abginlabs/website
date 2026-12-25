@@ -1,0 +1,122 @@
+{
+  "since": "0.4.0",
+  "title": "Code entry",
+  "lead": "A box for each digit of a code from a message or an email.",
+  "tile": {
+    "also": "otp pin one-time code",
+    "size": "small",
+    "html": "<div class=\"code-entry\"><input maxlength=\"4\" value=\"27\" /></div>"
+  },
+  "sheets": [
+    "code-entry"
+  ],
+  "kinds": true,
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "It is one ordinary field, so pasting works, and a phone offers the code from the last message.",
+      "code": "<div class=\"[[code-entry]]\">\n  <input [[maxlength=\"6\"]] inputmode=\"numeric\" autocomplete=\"one-time-code\" aria-label=\"Code\" />\n</div>"
+    },
+    {
+      "title": "Colors",
+      "columns": true,
+      "code": "<div class=\"code-entry [[code-entry-primary]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Primary\" />\n</div>\n<div class=\"code-entry [[code-entry-secondary]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Secondary\" />\n</div>\n<div class=\"code-entry [[code-entry-accent]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Accent\" />\n</div>\n<div class=\"code-entry [[code-entry-neutral]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Neutral\" />\n</div>\n<div class=\"code-entry [[code-entry-info]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Info\" />\n</div>\n<div class=\"code-entry [[code-entry-success]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Success\" />\n</div>\n<div class=\"code-entry [[code-entry-warning]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Warning\" />\n</div>\n<div class=\"code-entry [[code-entry-error]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Error\" />\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<div class=\"code-entry [[code-entry-xs]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Extra small\" />\n</div>\n<div class=\"code-entry [[code-entry-sm]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Small\" />\n</div>\n<div class=\"code-entry [[code-entry-md]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Medium\" />\n</div>\n<div class=\"code-entry [[code-entry-lg]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Large\" />\n</div>\n<div class=\"code-entry [[code-entry-xl]]\">\n  <input maxlength=\"4\" inputmode=\"numeric\" value=\"1404\" aria-label=\"Extra large\" />\n</div>"
+    },
+    {
+      "title": "Four or six digits",
+      "note": "The boxes follow maxlength, from 4 to 8.",
+      "wide": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"pin\">PIN</label>\n  <div class=\"code-entry\">\n    <input id=\"pin\" [[maxlength=\"4\"]] inputmode=\"numeric\" />\n  </div>\n</div>\n<div class=\"field\">\n  <label class=\"field-label\" for=\"code\">Code from the message</label>\n  <div class=\"code-entry\">\n    <input id=\"code\" [[maxlength=\"6\"]] inputmode=\"numeric\" autocomplete=\"one-time-code\" />\n  </div>\n</div>"
+    },
+    {
+      "title": "In two groups",
+      "formerly": [
+        "codes-in-groups"
+      ],
+      "code": "<div class=\"code-entry\" [[data-groups=\"3 3\"]]>\n  <input maxlength=\"6\" inputmode=\"numeric\" value=\"482\" aria-label=\"Code\" />\n</div>"
+    },
+    {
+      "title": "Letters and digits",
+      "note": "Leave inputmode out, and the phone shows its usual keyboard.",
+      "code": "<div class=\"code-entry\">\n  <input maxlength=\"6\" [[autocapitalize=\"characters\"]] value=\"YAZD27\" aria-label=\"Gift card\" />\n</div>"
+    },
+    {
+      "title": "Wrong code",
+      "note": "Type any six digits. The boxes turn red and shake once.",
+      "wide": true,
+      "code": "<div class=\"field\">\n  <label class=\"field-label\" for=\"again\">Code from the message</label>\n  <div class=\"code-entry\">\n    <input id=\"again\" maxlength=\"6\" inputmode=\"numeric\" value=\"112233\" [[aria-invalid=\"true\"]] aria-describedby=\"wrong\" />\n  </div>\n  <p class=\"field-error\" id=\"wrong\" role=\"status\">That isn't the code. Look at the message again.</p>\n</div>\n\n<script type=\"module\">\n  again.oninput = () => {\n    const isWrong = again.value.length === 6 && again.value !== \"482913\";\n    again.ariaInvalid = isWrong;\n    wrong.hidden = !isWrong;\n  };\n</script>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "code-entry-primary code-entry-secondary code-entry-accent code-entry-neutral code-entry-info code-entry-success code-entry-warning code-entry-error"
+    ],
+    [
+      "Size",
+      "code-entry-xs code-entry-sm code-entry-md code-entry-lg code-entry-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-code-entry-color",
+          "The color of the edges and the ring"
+        ],
+        [
+          "--ab-code-entry-box",
+          "How wide a box is"
+        ],
+        [
+          "--ab-code-entry-height",
+          "How tall a box is"
+        ],
+        [
+          "--ab-code-entry-gap",
+          "The space between the boxes"
+        ],
+        [
+          "--ab-code-entry-radius",
+          "The corners"
+        ],
+        [
+          "--ab-code-entry-font-size",
+          "The size of the characters"
+        ],
+        [
+          "--ab-code-entry-bg",
+          "The fill"
+        ],
+        [
+          "--ab-code-entry-border",
+          "The edges"
+        ],
+        [
+          "--ab-code-entry-ring",
+          "The ring around the next box"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "A screen reader finds one text field with one name, not six.",
+        "Say what the code looks like in a hint, such as “Six digits”.",
+        "Red and a shake aren’t enough for everyone, so say in words that the code is wrong.",
+        "With reduced motion nothing shakes."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The boxes always run from left to right, as digits do. The label and the hint stand on the right."
+    }
+  ],
+  "icons": {}
+}

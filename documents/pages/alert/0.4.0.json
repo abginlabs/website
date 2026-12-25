@@ -1,0 +1,128 @@
+{
+  "since": "0.4.0",
+  "title": "Alert",
+  "lead": "Tells people how something went, next to the place where it happened.",
+  "tile": {
+    "also": "message notice banner",
+    "size": "small",
+    "html": "<div class=\"alert alert-success alert-soft\">{{check.icon}}<span>It is paid.</span></div>"
+  },
+  "sheets": [
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "wide": true,
+      "code": "<div class=\"[[alert]]\" role=\"status\">\n  {{bell.icon}}\n  <span>Your trip starts tomorrow.</span>\n</div>"
+    },
+    {
+      "title": "Colors",
+      "wide": true,
+      "code": "<div class=\"alert [[alert-primary]]\" role=\"status\"><span>Primary</span></div>\n<div class=\"alert [[alert-secondary]]\" role=\"status\"><span>Secondary</span></div>\n<div class=\"alert [[alert-accent]]\" role=\"status\"><span>Accent</span></div>\n<div class=\"alert [[alert-neutral]]\" role=\"status\"><span>Neutral</span></div>\n<div class=\"alert [[alert-info]]\" role=\"status\"><span>Info</span></div>\n<div class=\"alert [[alert-success]]\" role=\"status\"><span>Success</span></div>\n<div class=\"alert [[alert-warning]]\" role=\"status\"><span>Warning</span></div>\n<div class=\"alert [[alert-error]]\" role=\"status\"><span>Error</span></div>"
+    },
+    {
+      "title": "Sizes",
+      "wide": true,
+      "code": "<div class=\"alert [[alert-xs]]\" role=\"status\"><span>Extra small</span></div>\n<div class=\"alert [[alert-sm]]\" role=\"status\"><span>Small</span></div>\n<div class=\"alert [[alert-md]]\" role=\"status\"><span>Medium</span></div>\n<div class=\"alert [[alert-lg]]\" role=\"status\"><span>Large</span></div>\n<div class=\"alert [[alert-xl]]\" role=\"status\"><span>Extra large</span></div>"
+    },
+    {
+      "title": "Soft and outline",
+      "wide": true,
+      "code": "<div class=\"alert [[alert-soft]] alert-success\" role=\"status\"><span>Your changes are saved.</span></div>\n<div class=\"alert [[alert-outline]] alert-success\" role=\"status\"><span>Your changes are saved.</span></div>\n<div class=\"alert [[alert-soft]] alert-error\" role=\"status\"><span>The payment didn’t go through.</span></div>\n<div class=\"alert [[alert-outline]] alert-error\" role=\"status\"><span>The payment didn’t go through.</span></div>"
+    },
+    {
+      "title": "With a button",
+      "note": "On a narrow screen the button moves under the text.",
+      "wide": true,
+      "code": "<div class=\"alert alert-soft alert-success\" role=\"status\">\n  {{check.icon}}\n  <span>Your message is in the trash.</span>\n  [[<button class=\"btn btn-sm\">Undo</button>]]\n</div>"
+    },
+    {
+      "title": "With a title",
+      "wide": true,
+      "code": "<div class=\"alert alert-soft alert-warning\" role=\"status\">\n  {{clock.icon}}\n  [[<div>\n    <strong>Two seats left</strong>\n    <p>We hold yours for ten minutes.</p>\n  </div>]]\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "alert-primary alert-secondary alert-accent alert-neutral alert-info alert-success alert-warning alert-error"
+    ],
+    [
+      "Look",
+      "alert-soft alert-outline"
+    ],
+    [
+      "Size",
+      "alert-xs alert-sm alert-md alert-lg alert-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Alert or toast?",
+      "text": "An alert is a part of the page and stays there. A toast floats above the page and goes away by itself."
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-alert-color",
+          "The color"
+        ],
+        [
+          "--ab-alert-content",
+          "The text on that color"
+        ],
+        [
+          "--ab-alert-text",
+          "The text and the line of the soft and the outline alert"
+        ],
+        [
+          "--ab-alert-bg",
+          "The fill"
+        ],
+        [
+          "--ab-alert-fg",
+          "The text"
+        ],
+        [
+          "--ab-alert-border",
+          "The line around it"
+        ],
+        [
+          "--ab-alert-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-alert-padding-block",
+          "The space above and below the text"
+        ],
+        [
+          "--ab-alert-padding-inline",
+          "The space on both sides"
+        ],
+        [
+          "--ab-alert-radius",
+          "The corners"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "With role=\"status\" a screen reader reads it when it has finished its sentence. Take role=\"alert\" only for what can’t wait.",
+        "Say in words what happened. A color alone is not enough.",
+        "An alert that is there from the start needs no role."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The icon stands on the right and the button on the left. There is nothing to set."
+    }
+  ],
+  "icons": {
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "check": "<path d=\"M5 14L8.5 17.5L19 6.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M12 8V12L14 14\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

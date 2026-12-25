@@ -1,0 +1,110 @@
+{
+  "since": "0.4.0",
+  "title": "App bar",
+  "lead": "The top of an app screen: a way back, the name of the screen, and one or two actions.",
+  "tile": {
+    "also": "top bar header title",
+    "plain": true,
+    "size": "tiny",
+    "html": "<header class=\"appbar\">\n  <h3 class=\"appbar-title\">Playlists</h3>\n  <div class=\"appbar-trailing\"><button class=\"btn btn-soft btn-pill\">Edit</button></div>\n</header>"
+  },
+  "sheets": [
+    "appbar",
+    "icon",
+    "list"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "screen": {
+        "title": "An app bar with a title",
+        "height": 8
+      },
+      "code": "<header class=\"[[appbar]]\">\n  <div class=\"[[appbar-leading]]\">\n    <a class=\"btn btn-soft btn-circle\" href=\"/library\" aria-label=\"Back to Library\">{{arrow-left.icon icon-flip}}</a>\n  </div>\n  <h1 class=\"[[appbar-title]]\">Playlists</h1>\n  <div class=\"[[appbar-trailing]]\">\n    <button class=\"btn btn-soft btn-pill\">Edit</button>\n  </div>\n</header>"
+    },
+    {
+      "title": "Buttons in groups",
+      "note": "Buttons that belong together share one shape. Keep it to one group on each side.",
+      "screen": {
+        "title": "An app bar with a group of buttons",
+        "height": 8
+      },
+      "code": "<header class=\"appbar\">\n  <div class=\"appbar-leading\">\n    <a class=\"btn btn-soft btn-circle\" href=\"/library\" aria-label=\"Back to Library\">{{arrow-left.icon icon-flip}}</a>\n  </div>\n  <h1 class=\"appbar-title\">Playlists</h1>\n  <div class=\"appbar-trailing\">\n    <div class=\"[[appbar-group]]\">\n      <button class=\"btn btn-ghost btn-circle\" aria-label=\"Search\">{{search.icon}}</button>\n      <button class=\"btn btn-ghost btn-circle\" aria-label=\"Share\">{{share.icon}}</button>\n    </div>\n  </div>\n</header>"
+    },
+    {
+      "title": "A large title",
+      "note": "Scroll it. The large title goes away, and the small one takes its place.",
+      "screen": {
+        "title": "A list of songs under a large title",
+        "height": 20,
+        "plain": true
+      },
+      "code": "<header class=\"appbar\">\n  <h1 class=\"appbar-title\">Songs</h1>\n</header>\n<main>\n  <h2 class=\"[[appbar-large-title]]\" [[aria-hidden=\"true\"]]>Songs</h2>\n  <ul class=\"list\">\n    <li><a class=\"list-item\" href=\"/song\">Shirin</a></li>\n    <!-- More songs -->\n  </ul>\n</main>",
+      "live": "<header class=\"appbar\">\n  <h1 class=\"appbar-title\">Songs</h1>\n</header>\n<main style=\"padding-inline: var(--ab-gap-group)\">\n  <h2 class=\"[[appbar-large-title]]\" [[aria-hidden=\"true\"]]>Songs</h2>\n  <ul class=\"list\">\n    <li><a class=\"list-item\" href=\"/song\">Shirin</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Morning in Shiraz</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Rain</a></li>\n    <li><a class=\"list-item\" href=\"/song\">The long road</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Saffron</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Home</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Shirin</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Morning in Shiraz</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Rain</a></li>\n    <li><a class=\"list-item\" href=\"/song\">The long road</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Saffron</a></li>\n    <li><a class=\"list-item\" href=\"/song\">Home</a></li>\n  </ul>\n</main>"
+    },
+    {
+      "title": "When the page scrolls",
+      "note": "What goes under the bar fades out, so the buttons stay easy to read.",
+      "screen": {
+        "title": "Photos that scroll under the bar",
+        "height": 20,
+        "plain": true
+      },
+      "code": "<header class=\"appbar\">\n  <h1 class=\"appbar-title\">Photos</h1>\n  <div class=\"appbar-trailing\">\n    <button class=\"btn btn-soft btn-pill\">Select</button>\n  </div>\n</header>\n<main>\n  <img src=\"/window.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n  <img src=\"/field.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n  <img src=\"/waves.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n  <img src=\"/lake.jpg\" alt=\"\" style=\"inline-size: 100%\" />\n</main>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "appbar-leading appbar-title appbar-trailing appbar-group appbar-large-title"
+    ],
+    [
+      "Set by the script",
+      "appbar-scrolled"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-appbar-height",
+          "The least height"
+        ],
+        [
+          "--ab-appbar-inset",
+          "The space between the buttons and the edges of the screen"
+        ],
+        [
+          "--ab-appbar-edge",
+          "The color that fades in under the bar"
+        ],
+        [
+          "--ab-appbar-bg",
+          "The fill of a group"
+        ],
+        [
+          "--ab-appbar-shadow",
+          "A shadow under a group. There is none at first"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Every button with only an icon needs a name, such as “Back to Library”.",
+        "The title is a heading. Hide the large one with aria-hidden, so the name is read once.",
+        "With less transparency or more contrast, the bar gets a solid strip and a line."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The way back stands on the right. Put icon-flip on its arrow, so it turns around."
+    }
+  ],
+  "icons": {
+    "arrow-left": "<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "search": "<path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "share": "<path d=\"M21 6.5C21 8.15685 19.6569 9.5 18 9.5C16.3431 9.5 15 8.15685 15 6.5C15 4.84315 16.3431 3.5 18 3.5C19.6569 3.5 21 4.84315 21 6.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M9 12C9 13.6569 7.65685 15 6 15C4.34315 15 3 13.6569 3 12C3 10.3431 4.34315 9 6 9C7.65685 9 9 10.3431 9 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M21 17.5C21 19.1569 19.6569 20.5 18 20.5C16.3431 20.5 15 19.1569 15 17.5C15 15.8431 16.3431 14.5 18 14.5C19.6569 14.5 21 15.8431 21 17.5Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M8.72852 10.7495L15.2285 7.75M8.72852 13.25L15.2285 16.2495\" stroke=\"currentColor\" stroke-width=\"1.6\" />"
+  }
+}

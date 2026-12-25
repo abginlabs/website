@@ -1,0 +1,152 @@
+{
+  "since": "0.4.0",
+  "title": "Grouped list",
+  "lead": "Rows in one rounded box, as in the settings of a phone.",
+  "tile": {
+    "also": "settings rows inset",
+    "size": "small"
+  },
+  "sheets": [
+    "list",
+    "avatar"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<ul class=\"[[list]]\">\n  <li>\n    <a class=\"[[list-item]]\" href=\"/wifi\">\n      <span class=\"[[list-content]]\"><span class=\"[[list-title]]\">Wi-Fi</span></span>\n      <span class=\"[[list-trailing]]\">Home</span>\n      <span class=\"[[list-chevron]]\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"list-item\" href=\"/sound\">\n      <span class=\"list-content\"><span class=\"list-title\">Sound</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<ul class=\"list [[list-xs]]\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Extra small</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>\n<ul class=\"list [[list-sm]]\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Small</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>\n<ul class=\"list [[list-md]]\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Medium</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>\n<ul class=\"list [[list-lg]]\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Large</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>\n<ul class=\"list [[list-xl]]\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Extra large</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>"
+    },
+    {
+      "title": "With a header and a note",
+      "columns": true,
+      "code": "<section class=\"[[list-section]]\" aria-labelledby=\"connections\">\n  <h3 class=\"[[list-header]]\" id=\"connections\">Connections</h3>\n  <ul class=\"list\">\n  <li>\n    <a class=\"list-item\" href=\"/wifi\">\n      <span class=\"list-content\"><span class=\"list-title\">Wi-Fi</span></span>\n      <span class=\"list-trailing\">Home</span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"list-item\" href=\"/bluetooth\">\n      <span class=\"list-content\"><span class=\"list-title\">Bluetooth</span></span>\n      <span class=\"list-trailing\">Off</span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  </ul>\n  <p class=\"[[list-footer]]\">Turn both off to save the battery.</p>\n</section>"
+    },
+    {
+      "title": "With switches",
+      "note": "A press anywhere on the row turns the switch.",
+      "columns": true,
+      "code": "<ul class=\"list\">\n  <li>\n    <label class=\"list-item\">\n      <span class=\"list-content\"><span class=\"list-title\">Airplane mode</span></span>\n      <span class=\"list-trailing\"><input class=\"toggle toggle-success\" type=\"checkbox\" role=\"switch\" /></span>\n    </label>\n  </li>\n  <li>\n    <label class=\"list-item\">\n      <span class=\"list-content\"><span class=\"list-title\">Wi-Fi</span></span>\n      <span class=\"list-trailing\"><input class=\"toggle toggle-success\" type=\"checkbox\" role=\"switch\" checked /></span>\n    </label>\n  </li>\n</ul>"
+    },
+    {
+      "title": "Pick one",
+      "note": "With checkboxes instead of radio buttons, people pick more than one.",
+      "columns": true,
+      "code": "<section class=\"list-section\" role=\"radiogroup\" aria-labelledby=\"look\">\n  <h3 class=\"list-header\" id=\"look\">Look</h3>\n  <ul class=\"list\">\n    <li>\n      <label class=\"list-item\">\n        <span class=\"list-content\"><span class=\"list-title\">Light</span></span>\n        <input class=\"[[list-check]]\" type=\"radio\" name=\"look\" value=\"light\" />\n      </label>\n    </li>\n    <li>\n      <label class=\"list-item\">\n        <span class=\"list-content\"><span class=\"list-title\">Dark</span></span>\n        <input class=\"[[list-check]]\" type=\"radio\" name=\"look\" value=\"dark\" checked />\n      </label>\n    </li>\n  </ul>\n</section>"
+    },
+    {
+      "title": "Colored icons",
+      "columns": true,
+      "code": "<ul class=\"list\">\n  <li>\n    <a class=\"list-item\" href=\"/notices\">\n      <span class=\"[[list-leading]]\" [[style=\"--ab-list-leading-bg: var(--ab-color-error); --ab-list-leading-color: var(--ab-color-error-content)\"]]>{{bell}}</span>\n      <span class=\"list-content\"><span class=\"list-title\">Notices</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"list-item\" href=\"/sleep\">\n      <span class=\"[[list-leading]]\" [[style=\"--ab-list-leading-bg: var(--ab-color-info); --ab-list-leading-color: var(--ab-color-info-content)\"]]>{{moon}}</span>\n      <span class=\"list-content\"><span class=\"list-title\">Sleep</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"list-item\" href=\"/garden\">\n      <span class=\"[[list-leading]]\" [[style=\"--ab-list-leading-bg: var(--ab-color-success); --ab-list-leading-color: var(--ab-color-success-content)\"]]>{{leaf}}</span>\n      <span class=\"list-content\"><span class=\"list-title\">Garden</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>"
+    },
+    {
+      "title": "With a second line",
+      "columns": true,
+      "code": "<ul class=\"list\">\n  <li>\n    <a class=\"list-item\" href=\"/mina\">\n      <span class=\"list-leading\"><span class=\"avatar\" aria-hidden=\"true\">MR</span></span>\n      <span class=\"list-content\">\n        <span class=\"list-title\">Mina Rahimi</span>\n        <span class=\"[[list-subtitle]]\">See you on Friday</span>\n      </span>\n    </a>\n  </li>\n</ul>"
+    },
+    {
+      "title": "Plain",
+      "note": "Without the box, as a list of messages.",
+      "columns": true,
+      "code": "<ul class=\"list [[list-plain]]\">\n  <li>\n    <a class=\"list-item\" href=\"/inbox\">\n      <span class=\"list-content\"><span class=\"list-title\">Inbox</span></span>\n      <span class=\"list-trailing\">12</span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n  <li>\n    <a class=\"list-item\" href=\"/sent\">\n      <span class=\"list-content\"><span class=\"list-title\">Sent</span></span>\n      <span class=\"list-chevron\" aria-hidden=\"true\"></span>\n    </a>\n  </li>\n</ul>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts of a row",
+      "list-item list-leading list-content list-title list-subtitle list-trailing list-chevron list-check"
+    ],
+    [
+      "Around a list",
+      "list-section list-header list-footer"
+    ],
+    [
+      "Look",
+      "list-plain"
+    ],
+    [
+      "Size",
+      "list-xs list-sm list-md list-lg list-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-list-bg",
+          "The fill of the box"
+        ],
+        [
+          "--ab-list-radius",
+          "Its corners"
+        ],
+        [
+          "--ab-list-row-height",
+          "The least height of a row"
+        ],
+        [
+          "--ab-list-row-padding",
+          "The space above and below the text"
+        ],
+        [
+          "--ab-list-padding",
+          "The space at the sides"
+        ],
+        [
+          "--ab-list-gap",
+          "The space between the icon and the text"
+        ],
+        [
+          "--ab-list-separator",
+          "The lines between rows"
+        ],
+        [
+          "--ab-list-pressed",
+          "The fill of a pressed row"
+        ],
+        [
+          "--ab-list-leading-bg",
+          "The color behind an icon"
+        ],
+        [
+          "--ab-list-leading-color",
+          "The color of the icon"
+        ],
+        [
+          "--ab-list-leading-size",
+          "The size of the icon’s square"
+        ],
+        [
+          "--ab-list-leading-radius",
+          "The corners of that square"
+        ],
+        [
+          "--ab-list-font-size",
+          "The size of the text"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "A row is one link, one button or one label, so the keyboard stops at it once.",
+        "Give the section around a list to pick from role=\"radiogroup\" and the name of its header.",
+        "Turn a row off with disabled on a button, or aria-disabled=\"true\" on a link."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Icons stand on the right, values on the left, and the arrow turns around."
+    }
+  ],
+  "icons": {
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "leaf": "<path d=\"M7.64584 15.7108C7.23279 14.8966 7 13.9755 7 13C7 9.78484 9.5 7.5 13 7C17.0817 6.4169 18.8333 4.16667 20 3C23.5 16 17 19 13 19C11.9071 19 10.8825 18.7078 10 18.1973\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3 21C3.5 18 5.45791 16.1355 10 15C13.2167 14.1958 15.4634 12.1791 17 10.0549\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "moon": "<path d=\"M21.5 14.0784C20.3003 14.7189 18.9301 15.0821 17.4751 15.0821C12.7491 15.0821 8.91792 11.2509 8.91792 6.52485C8.91792 5.06986 9.28105 3.69968 9.92163 2.5C5.66765 3.49698 2.5 7.31513 2.5 11.8731C2.5 17.1899 6.8101 21.5 12.1269 21.5C16.6849 21.5 20.503 18.3324 21.5 14.0784Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

@@ -1,5 +1,8 @@
-import { iconShapes, isIconName } from "../icons";
+import { pictures } from "virtual:abgin/pictures";
+import { drawings } from "./documents";
 import { kindPlace, stylePlace } from "./kinds";
+
+// How a page of the framework's docs/pages becomes a page of this website. The types say what such a page can have.
 
 /**
  * One example on a component page. It is written once, in `code`, and that text becomes the real component, the code
@@ -98,8 +101,16 @@ export interface Tile {
 }
 
 export interface ComponentGuide {
-  /** What the page is called, when the framework's own document has a more technical title. */
-  name?: string;
+  /** The version of Abgin it is written for. */
+  since: string;
+  /** What the page is called. */
+  title: string;
+  /** Its address, when it is not the page of a component. */
+  route?: string;
+  /** The document in the repository of the framework that says everything. */
+  source?: string;
+  /** The drawings of its icons. */
+  icons: Readonly<Record<string, string>>;
   /** One sentence under the name. */
   lead: string;
   /** How it looks on the page of all components. */
@@ -117,20 +128,15 @@ export interface ComponentGuide {
   rows: readonly GuideRow[];
 }
 
-const pictures = import.meta.glob<string>("../../assets/docs/pictures/*.jpg", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-
 const mark = /\[\[([\s\S]*?)\]\]/g;
 const icon = /\{\{([a-z-]+)(?:\.([a-z -]+))?\}\}/g;
 
 const classOf = (names: string | undefined) => (names ? ` class="${names}"` : "");
 
 function drawIcon(name: string, names: string | undefined) {
-  if (!isIconName(name)) throw new Error(`Unknown icon ${name} in a sample.`);
-  return `<svg${classOf(names)} viewBox="0 0 24 24" fill="none" aria-hidden="true">${iconShapes(name)}</svg>`;
+  const shapes = drawings[name];
+  if (!shapes) throw new Error(`Unknown icon ${name} in a sample.`);
+  return `<svg${classOf(names)} viewBox="0 0 24 24" fill="none" aria-hidden="true">${shapes}</svg>`;
 }
 
 const withoutMarks = (code: string) => code.replace(mark, "$1");
@@ -145,7 +151,7 @@ const ours = (html: string) =>
   html
     .replace(/ href="\/[^"]*"/g, ' href="#"')
     .replace(/ src="\/([a-z-]+\.jpg)"/g, (_, name: string) => {
-      const url = pictures[`../../assets/docs/pictures/${name}`];
+      const url = pictures[name];
       if (!url) throw new Error(`There is no picture ${name}.`);
       return ` src="${url}"`;
     });

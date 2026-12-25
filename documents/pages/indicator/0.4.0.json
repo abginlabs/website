@@ -1,0 +1,118 @@
+{
+  "since": "0.4.0",
+  "title": "Indicator",
+  "lead": "A count or a dot on the corner of something, to say that something new is waiting.",
+  "tile": {
+    "also": "count notification badge dot"
+  },
+  "sheets": [
+    "indicator",
+    "avatar",
+    "status"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<span class=\"[[indicator]]\">\n  <button class=\"btn btn-square\" aria-label=\"Inbox, 3 unread\">{{mail}}</button>\n  <span class=\"[[indicator-item]]\" aria-hidden=\"true\">3</span>\n</span>"
+    },
+    {
+      "title": "Colors",
+      "code": "<span class=\"indicator [[indicator-primary]]\">\n  <button class=\"btn btn-square\" aria-label=\"Primary, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-secondary]]\">\n  <button class=\"btn btn-square\" aria-label=\"Secondary, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-accent]]\">\n  <button class=\"btn btn-square\" aria-label=\"Accent, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-neutral]]\">\n  <button class=\"btn btn-square\" aria-label=\"Neutral, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-info]]\">\n  <button class=\"btn btn-square\" aria-label=\"Info, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-success]]\">\n  <button class=\"btn btn-square\" aria-label=\"Success, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-warning]]\">\n  <button class=\"btn btn-square\" aria-label=\"Warning, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-error]]\">\n  <button class=\"btn btn-square\" aria-label=\"Error, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<span class=\"indicator [[indicator-xs]]\">\n  <button class=\"btn btn-square\" aria-label=\"Extra small, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-sm]]\">\n  <button class=\"btn btn-square\" aria-label=\"Small, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-md]]\">\n  <button class=\"btn btn-square\" aria-label=\"Medium, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-lg]]\">\n  <button class=\"btn btn-square\" aria-label=\"Large, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-xl]]\">\n  <button class=\"btn btn-square\" aria-label=\"Extra large, 3 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>"
+    },
+    {
+      "title": "A dot",
+      "note": "Leave it empty, and it is a dot.",
+      "code": "<span class=\"indicator\">\n  <button class=\"btn btn-square\" aria-label=\"Notifications, some are new\">{{bell}}</button>\n  [[<span class=\"indicator-item\" aria-hidden=\"true\"></span>]]\n</span>"
+    },
+    {
+      "title": "A long count",
+      "note": "It grows to the inside. Shorten what is over 99.",
+      "code": "<span class=\"indicator\">\n  <button class=\"btn btn-square\" aria-label=\"Inbox, 128 unread\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">[[99+]]</span>\n</span>"
+    },
+    {
+      "title": "On an avatar",
+      "note": "On something round it moves in from the corner. The dot has a shape for each status.",
+      "code": "<span class=\"indicator [[indicator-circle indicator-bottom]]\">\n  <img class=\"avatar avatar-lg\" src=\"/tulips.jpg\" alt=\"Leila Ahmadi, online\" />\n  <span class=\"indicator-item [[status status-online]]\" aria-hidden=\"true\"></span>\n</span>\n<span class=\"indicator [[indicator-circle indicator-bottom]]\">\n  <span class=\"avatar avatar-lg\" role=\"img\" aria-label=\"Arash Karimi, busy\">AK</span>\n  <span class=\"indicator-item [[status status-busy]]\" aria-hidden=\"true\"></span>\n</span>"
+    },
+    {
+      "title": "In every corner",
+      "code": "<span class=\"indicator\">\n  <button class=\"btn btn-square\" aria-label=\"Top, at the end\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">1</span>\n</span>\n<span class=\"indicator [[indicator-start]]\">\n  <button class=\"btn btn-square\" aria-label=\"Top, at the start\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">2</span>\n</span>\n<span class=\"indicator [[indicator-bottom]]\">\n  <button class=\"btn btn-square\" aria-label=\"Bottom, at the end\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">3</span>\n</span>\n<span class=\"indicator [[indicator-bottom indicator-start]]\">\n  <button class=\"btn btn-square\" aria-label=\"Bottom, at the start\">{{mail}}</button>\n  <span class=\"indicator-item\" aria-hidden=\"true\">4</span>\n</span>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "indicator-item"
+    ],
+    [
+      "Color",
+      "indicator-primary indicator-secondary indicator-accent indicator-neutral indicator-info indicator-success indicator-warning indicator-error"
+    ],
+    [
+      "Place",
+      "indicator-circle indicator-bottom indicator-start"
+    ],
+    [
+      "Size",
+      "indicator-xs indicator-sm indicator-md indicator-lg indicator-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Room around it",
+      "text": "The count stands half outside. Leave space around the button, and don’t put it in a box that cuts off what sticks out."
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-indicator-color",
+          "The fill"
+        ],
+        [
+          "--ab-indicator-content",
+          "The number"
+        ],
+        [
+          "--ab-indicator-size",
+          "How tall a count is"
+        ],
+        [
+          "--ab-indicator-dot",
+          "How big a dot is"
+        ],
+        [
+          "--ab-indicator-inset",
+          "How far in from the corner it stands"
+        ],
+        [
+          "--ab-indicator-ring",
+          "The ring around it. Give it the color behind it"
+        ],
+        [
+          "--ab-indicator-ring-width",
+          "How thick the ring is"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Put the news into the name of the button, such as “Inbox, 3 unread”, and change it with the count.",
+        "Hide the count itself with aria-hidden=\"true\", or it is read twice."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "The end is on the left, so the count stands at the top left."
+    }
+  ],
+  "icons": {
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "mail": "<path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

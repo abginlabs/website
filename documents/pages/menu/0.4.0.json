@@ -1,0 +1,113 @@
+{
+  "since": "0.4.0",
+  "title": "Menu",
+  "lead": "A list of places to go, or of things to do.",
+  "tile": {
+    "also": "navigation list",
+    "size": "small"
+  },
+  "sheets": [
+    "icon"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "columns": true,
+      "code": "<nav aria-label=\"Account\">\n  <ul class=\"[[menu]]\">\n    <li><a class=\"[[menu-item]]\" href=\"/profile\" [[aria-current=\"page\"]]>Profile</a></li>\n    <li><a class=\"menu-item\" href=\"/orders\">Orders</a></li>\n    <li><a class=\"menu-item\" href=\"/settings\">Settings</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Colors",
+      "note": "The color of the page people are on.",
+      "columns": true,
+      "code": "<ul class=\"menu [[menu-primary]]\">\n  <li><a class=\"menu-item\" href=\"/primary\" aria-current=\"page\">Primary</a></li>\n</ul>\n<ul class=\"menu [[menu-secondary]]\">\n  <li><a class=\"menu-item\" href=\"/secondary\" aria-current=\"page\">Secondary</a></li>\n</ul>\n<ul class=\"menu [[menu-accent]]\">\n  <li><a class=\"menu-item\" href=\"/accent\" aria-current=\"page\">Accent</a></li>\n</ul>\n<ul class=\"menu [[menu-neutral]]\">\n  <li><a class=\"menu-item\" href=\"/neutral\" aria-current=\"page\">Neutral</a></li>\n</ul>\n<ul class=\"menu [[menu-info]]\">\n  <li><a class=\"menu-item\" href=\"/info\" aria-current=\"page\">Info</a></li>\n</ul>\n<ul class=\"menu [[menu-success]]\">\n  <li><a class=\"menu-item\" href=\"/success\" aria-current=\"page\">Success</a></li>\n</ul>\n<ul class=\"menu [[menu-warning]]\">\n  <li><a class=\"menu-item\" href=\"/warning\" aria-current=\"page\">Warning</a></li>\n</ul>\n<ul class=\"menu [[menu-error]]\">\n  <li><a class=\"menu-item\" href=\"/error\" aria-current=\"page\">Error</a></li>\n</ul>"
+    },
+    {
+      "title": "Sizes",
+      "columns": true,
+      "code": "<ul class=\"menu [[menu-xs]]\">\n  <li><a class=\"menu-item\" href=\"/one\">Extra small</a></li>\n  <li><a class=\"menu-item\" href=\"/two\">Orders</a></li>\n</ul>\n<ul class=\"menu [[menu-sm]]\">\n  <li><a class=\"menu-item\" href=\"/one\">Small</a></li>\n  <li><a class=\"menu-item\" href=\"/two\">Orders</a></li>\n</ul>\n<ul class=\"menu [[menu-md]]\">\n  <li><a class=\"menu-item\" href=\"/one\">Medium</a></li>\n  <li><a class=\"menu-item\" href=\"/two\">Orders</a></li>\n</ul>\n<ul class=\"menu [[menu-lg]]\">\n  <li><a class=\"menu-item\" href=\"/one\">Large</a></li>\n  <li><a class=\"menu-item\" href=\"/two\">Orders</a></li>\n</ul>\n<ul class=\"menu [[menu-xl]]\">\n  <li><a class=\"menu-item\" href=\"/one\">Extra large</a></li>\n  <li><a class=\"menu-item\" href=\"/two\">Orders</a></li>\n</ul>"
+    },
+    {
+      "title": "With icons",
+      "columns": true,
+      "code": "<nav aria-label=\"Mail\">\n  <ul class=\"menu\">\n    <li><a class=\"menu-item\" href=\"/inbox\" aria-current=\"page\">{{mail.icon}}Inbox</a></li>\n    <li><a class=\"menu-item\" href=\"/calendar\">{{calendar.icon}}Calendar</a></li>\n    <li><a class=\"menu-item\" href=\"/trash\">{{trash.icon}}Trash</a></li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Groups that open",
+      "formerly": [
+        "expandable-navigation"
+      ],
+      "note": "The browser opens and closes them. No script is needed.",
+      "columns": true,
+      "code": "<nav aria-label=\"Documentation\">\n  <ul class=\"menu\">\n    <li><a class=\"menu-item\" href=\"/start\">Get started</a></li>\n    <li>\n      <[[details]] open>\n        <[[summary]] class=\"menu-item\">Components</summary>\n        <ul class=\"menu\">\n          <li><a class=\"menu-item\" href=\"/button\" aria-current=\"page\">Button</a></li>\n          <li><a class=\"menu-item\" href=\"/card\">Card</a></li>\n        </ul>\n      </details>\n    </li>\n  </ul>\n</nav>"
+    },
+    {
+      "title": "Commands of an app",
+      "note": "It is one stop for the Tab key, and the arrow keys move in it.",
+      "columns": true,
+      "code": "<ul class=\"menu\" [[role=\"menu\"]] aria-label=\"View\">\n  <li role=\"none\"><button class=\"menu-item\" [[role=\"menuitem\"]]>Zoom in</button></li>\n  <li role=\"none\"><button class=\"menu-item\" [[role=\"menuitem\"]]>Zoom out</button></li>\n  <li [[role=\"separator\"]]></li>\n  <li role=\"none\"><button class=\"menu-item\" [[role=\"menuitemcheckbox\"]] aria-checked=\"true\">Grid</button></li>\n  <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" aria-disabled=\"true\">Split</button></li>\n</ul>"
+    }
+  ],
+  "classes": [
+    [
+      "Parts",
+      "menu-item"
+    ],
+    [
+      "Color",
+      "menu-primary menu-secondary menu-accent menu-neutral menu-info menu-success menu-warning menu-error"
+    ],
+    [
+      "Size",
+      "menu-xs menu-sm menu-md menu-lg menu-xl"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Keys for commands",
+      "text": "In a dropdown it has them already. For a menu that stands somewhere else, start them yourself.",
+      "code": "import { createScope } from \"@abgin/core/lifecycle\";\nimport { menuNavigation } from \"@abgin/ui/menu\";\n\nmenuNavigation(document.querySelector(\"[role=menu]\"), createScope(), { onLeave() {} });"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-menu-color",
+          "The color of the page people are on"
+        ],
+        [
+          "--ab-menu-height",
+          "The height of an item"
+        ],
+        [
+          "--ab-menu-padding",
+          "The space at each end of an item"
+        ],
+        [
+          "--ab-menu-font-size",
+          "The size of the text"
+        ],
+        [
+          "--ab-menu-inset",
+          "The space between the edge and the items"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Put links in a nav with a name, and mark this page with aria-current=\"page\".",
+        "Take role=\"menu\" only for commands, never for links.",
+        "aria-disabled=\"true\" keeps an item in the list, so people know it exists."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Groups stand in from the right, and the arrow of a closed group points left."
+    }
+  ],
+  "icons": {
+    "calendar": "<path d=\"M16 2V6M8 2V6\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 4H11C7.22876 4 5.34315 4 4.17157 5.17157C3 6.34315 3 8.22876 3 12V14C3 17.7712 3 19.6569 4.17157 20.8284C5.34315 22 7.22876 22 11 22H13C16.7712 22 18.6569 22 19.8284 20.8284C21 19.6569 21 17.7712 21 14V12C21 8.22876 21 6.34315 19.8284 5.17157C18.6569 4 16.7712 4 13 4Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3 10H21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12.1258 14H12.0008M12.1258 18H12.0008M7.625 14H7.5M7.625 18H7.5M16.625 14H16.5M12.2508 14C12.2508 14.1381 12.1389 14.25 12.0008 14.25C11.8628 14.25 11.7508 14.1381 11.7508 14C11.7508 13.8619 11.8628 13.75 12.0008 13.75C12.1389 13.75 12.2508 13.8619 12.2508 14ZM12.2508 18C12.2508 18.1381 12.1389 18.25 12.0008 18.25C11.8628 18.25 11.7508 18.1381 11.7508 18C11.7508 17.8619 11.8628 17.75 12.0008 17.75C12.1389 17.75 12.2508 17.8619 12.2508 18ZM7.75 14C7.75 14.1381 7.63807 14.25 7.5 14.25C7.36193 14.25 7.25 14.1381 7.25 14C7.25 13.8619 7.36193 13.75 7.5 13.75C7.63807 13.75 7.75 13.8619 7.75 14ZM7.75 18C7.75 18.1381 7.63807 18.25 7.5 18.25C7.36193 18.25 7.25 18.1381 7.25 18C7.25 17.8619 7.36193 17.75 7.5 17.75C7.63807 17.75 7.75 17.8619 7.75 18ZM16.75 14C16.75 14.1381 16.6381 14.25 16.5 14.25C16.3619 14.25 16.25 14.1381 16.25 14C16.25 13.8619 16.3619 13.75 16.5 13.75C16.6381 13.75 16.75 13.8619 16.75 14Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "mail": "<path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "trash": "<path d=\"M18.8516 16.3743L19.5 6H4.5L5.14839 16.3743C5.315 19.0401 5.39831 20.373 6.26426 21.1865C7.13021 22 8.46571 22 11.1367 22H12.8633C15.5343 22 16.8698 22 17.7357 21.1865C18.6017 20.373 18.685 19.0401 18.8516 16.3743Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16 6H21M16 6L15.3778 4.34082C15.0007 3.33524 14.8122 2.83245 14.4402 2.50292C14.3213 2.39765 14.1904 2.3069 14.0501 2.2326C13.6109 2 13.074 2 12 2C10.926 2 10.3891 2 9.9499 2.2326C9.8096 2.3069 9.67865 2.39765 9.55982 2.50292C9.18783 2.83245 8.99928 3.33524 8.62219 4.34082L8 6M16 6H8M3 6H8\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M9.5 11V17M14.5 11V17\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

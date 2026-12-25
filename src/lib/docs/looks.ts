@@ -1,5 +1,6 @@
 import tokens from "@abgin/css/tokens.json";
 import catalog from "@abgin/css/themes.json";
+import { byName } from "./files";
 import { kinds } from "./kinds";
 
 /** The six styles, in the order of the menu. Standard is part of the page; the others are fetched when chosen. */
@@ -23,9 +24,11 @@ const inks = ["primary", "accent", "secondary"] as const;
 type Ink = (typeof inks)[number];
 type Colors = Record<Ink, string>;
 
-const files = import.meta.glob<{ light: Colors; dark: Colors }>(
-  "/node_modules/@abgin/css/dist/themes/*.theme.json",
-  { eager: true, import: "default" },
+const files = byName(
+  import.meta.glob<{ light: Colors; dark: Colors }>("~abgin/css/dist/themes/*.theme.json", {
+    eager: true,
+    import: "default",
+  }),
 );
 
 function builtIn(mode: "light" | "dark"): Colors {
@@ -40,7 +43,7 @@ function builtIn(mode: "light" | "dark"): Colors {
 
 function colorsOf(name: string) {
   if (name === ownTheme) return { light: builtIn("light"), dark: builtIn("dark") };
-  const file = files[`/node_modules/@abgin/css/dist/themes/${name}.theme.json`];
+  const file = files.get(name);
   if (!file) throw new Error("Missing theme file for " + name);
   return file;
 }
@@ -59,29 +62,33 @@ export const themes = names.map((name) => {
   return { name, label: labels.get(name) ?? "Abgineh", drop };
 });
 
-const styleFiles = import.meta.glob<string>("/node_modules/@abgin/styles/dist/*.css", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
-const themeFiles = import.meta.glob<string>("/node_modules/@abgin/css/dist/themes/*.css", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
+const styleFiles = byName(
+  import.meta.glob<string>("~abgin/styles/dist/*.css", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+);
+const themeFiles = byName(
+  import.meta.glob<string>("~abgin/css/dist/themes/*.css", {
+    eager: true,
+    query: "?url",
+    import: "default",
+  }),
+);
 
 /** Where the browser finds the file of a style or theme when somebody chooses it. */
 export const lookFiles = {
   kinds: kinds.map(([name]) => name),
   styles: Object.fromEntries(
     styles.flatMap(([name]) => {
-      const url = styleFiles[`/node_modules/@abgin/styles/dist/${name}.css`];
+      const url = styleFiles.get(name);
       return url ? [[name, url]] : [];
     }),
   ),
   themes: Object.fromEntries(
     names.flatMap((name) => {
-      const url = themeFiles[`/node_modules/@abgin/css/dist/themes/${name}.css`];
+      const url = themeFiles.get(name);
       return url ? [[name, url]] : [];
     }),
   ),

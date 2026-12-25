@@ -1,0 +1,89 @@
+{
+  "since": "0.4.0",
+  "title": "Shape and depth",
+  "route": "/docs/styling/shape/",
+  "source": "docs/spec/DESIGN_TOKENS.md",
+  "lead": "How round, how deep, and how strong the lines are. Each style draws them in its own way.",
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "On the page, or on a part of it. Every corner inside follows.",
+      "columns": true,
+      "code": "<div class=\"card\" [[data-shape=\"square\"]]>\n  <div class=\"card-body\">\n    <button class=\"btn\">Square</button>\n  </div>\n</div>\n<div class=\"card\" [[data-shape=\"soft\"]]>\n  <div class=\"card-body\">\n    <button class=\"btn\">Soft</button>\n  </div>\n</div>\n<div class=\"card\" [[data-shape=\"regular\"]]>\n  <div class=\"card-body\">\n    <button class=\"btn\">Regular</button>\n  </div>\n</div>\n<div class=\"card\" [[data-shape=\"round\"]]>\n  <div class=\"card-body\">\n    <button class=\"btn\">Round</button>\n  </div>\n</div>"
+    },
+    {
+      "title": "Three corners",
+      "note": "The bigger the thing, the rounder its corners.",
+      "wide": true,
+      "plain": true,
+      "code": ".photo {\n  border-radius: [[var(--ab-radius-container)]];\n}",
+      "live": "<div class=\"docs-swatches\"><div class=\"docs-swatch docs-shape\" style=\"border-radius: var(--ab-radius-indicator)\"><span>Indicator</span><small>Badges, checkboxes</small></div><div class=\"docs-swatch docs-shape\" style=\"border-radius: var(--ab-radius-control)\"><span>Control</span><small>Buttons, fields</small></div><div class=\"docs-swatch docs-shape\" style=\"border-radius: var(--ab-radius-container)\"><span>Container</span><small>Cards, dialogs</small></div></div>"
+    },
+    {
+      "title": "Four steps of depth",
+      "note": "The higher something floats, the softer and wider its shadow.",
+      "wide": true,
+      "plain": true,
+      "code": ".player {\n  box-shadow: [[var(--ab-elevation-3)]];\n}",
+      "live": "<div class=\"docs-swatches docs-depths\"><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-100); box-shadow: var(--ab-elevation-1)\">1</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-100); box-shadow: var(--ab-elevation-2)\">2</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-100); box-shadow: var(--ab-elevation-3)\">3</div><div class=\"docs-swatch\" style=\"background: var(--ab-color-base-100); box-shadow: var(--ab-elevation-4)\">4</div></div>"
+    }
+  ],
+  "settings": [
+    [
+      "data-shape",
+      "square, soft, regular or round, on any element."
+    ],
+    [
+      "--ab-roundness",
+      "The same as a number: 0 is square, 1 is regular, 2 is round."
+    ],
+    [
+      "--ab-radius-indicator",
+      "The corners of small things, such as a badge or a checkbox."
+    ],
+    [
+      "--ab-radius-control",
+      "The corners of a button and a field."
+    ],
+    [
+      "--ab-radius-container",
+      "The corners of a card, a dialog and a menu."
+    ],
+    [
+      "--ab-radius-pill",
+      "Fully round ends."
+    ],
+    [
+      "--ab-elevation-1",
+      "Just off the page. The other steps are 2, 3 and 4, the highest."
+    ],
+    [
+      "--ab-border-width",
+      "The lines around fields and groups."
+    ],
+    [
+      "--ab-border-width-strong",
+      "A line that has to stand out."
+    ]
+  ],
+  "rows": [
+    {
+      "title": "In a theme",
+      "text": "A theme sets all of it at once, for every style.",
+      "code": "{\n  \"name\": \"ocean\",\n  \"light\": { \"primary\": \"oklch(62% 0.21 255)\" },\n  [[\"radius\": { \"control\": \"0.75rem\", \"box\": \"1.25rem\" },\n  \"border\": { \"width\": \"1px\" },\n  \"depth\": 1.2]]\n}"
+    },
+    {
+      "title": "What gets a shadow",
+      "points": [
+        "Something that floats over the page, such as a menu, a dialog or a player.",
+        "What lies on the page gets a line or a tint. A shadow on everything says nothing.",
+        "One sign for each step is enough: a tint, a line or a shadow."
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "text": "When people ask for more contrast, Abgin draws stronger lines. A shadow alone can’t be seen by everyone, so a menu has a line too."
+    }
+  ],
+  "icons": {}
+}

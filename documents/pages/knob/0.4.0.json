@@ -1,0 +1,102 @@
+{
+  "since": "0.4.0",
+  "title": "Knob",
+  "lead": "A dial to turn, as on a mixing desk.",
+  "tile": {
+    "also": "dial rotary",
+    "html": "<div class=\"knob knob-lg\"><input class=\"knob-input\" type=\"range\" value=\"65\" /></div>"
+  },
+  "sheets": [
+    "knob"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Drag up or down. With Shift it turns five times finer.",
+      "code": "<div class=\"[[knob]]\">\n  <input class=\"[[knob-input]]\" type=\"range\" value=\"40\" aria-label=\"Gain\" />\n</div>"
+    },
+    {
+      "title": "Colors",
+      "code": "<div class=\"knob [[knob-primary]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Primary\" />\n</div>\n<div class=\"knob [[knob-secondary]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Secondary\" />\n</div>\n<div class=\"knob [[knob-accent]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Accent\" />\n</div>\n<div class=\"knob [[knob-neutral]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Neutral\" />\n</div>\n<div class=\"knob [[knob-info]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Info\" />\n</div>\n<div class=\"knob [[knob-success]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Success\" />\n</div>\n<div class=\"knob [[knob-warning]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Warning\" />\n</div>\n<div class=\"knob [[knob-error]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Error\" />\n</div>"
+    },
+    {
+      "title": "Sizes",
+      "code": "<div class=\"knob [[knob-xs]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Extra small\" />\n</div>\n<div class=\"knob [[knob-sm]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Small\" />\n</div>\n<div class=\"knob [[knob-md]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Medium\" />\n</div>\n<div class=\"knob [[knob-lg]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Large\" />\n</div>\n<div class=\"knob [[knob-xl]]\">\n  <input class=\"knob-input\" type=\"range\" value=\"60\" aria-label=\"Extra large\" />\n</div>"
+    },
+    {
+      "title": "With a name and a value",
+      "code": "<div class=\"knob\">\n  <input class=\"knob-input\" type=\"range\" value=\"40\" aria-label=\"Bass\" />\n  <span class=\"[[knob-value]]\" aria-hidden=\"true\">40</span>\n  <span class=\"[[knob-label]]\" aria-hidden=\"true\">Bass</span>\n</div>\n<div class=\"knob\">\n  <input class=\"knob-input\" type=\"range\" value=\"75\" aria-label=\"Treble\" />\n  <span class=\"[[knob-value]]\" aria-hidden=\"true\">75</span>\n  <span class=\"[[knob-label]]\" aria-hidden=\"true\">Treble</span>\n</div>"
+    },
+    {
+      "title": "Smallest and largest number",
+      "code": "<div class=\"knob\">\n  <input class=\"knob-input\" type=\"range\" [[min=\"16\" max=\"28\" step=\"0.5\"]] value=\"21.5\" aria-label=\"Heating\" />\n  <span class=\"knob-value\" aria-hidden=\"true\">21.5</span>\n  <span class=\"knob-label\" aria-hidden=\"true\">Heating</span>\n</div>"
+    }
+  ],
+  "classes": [
+    [
+      "Color",
+      "knob-primary knob-secondary knob-accent knob-neutral knob-info knob-success knob-warning knob-error"
+    ],
+    [
+      "Size",
+      "knob-xs knob-sm knob-md knob-lg knob-xl"
+    ],
+    [
+      "Inside",
+      "knob-value knob-label"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-knob-color",
+          "The arc and the needle"
+        ],
+        [
+          "--ab-knob-size",
+          "The size of the dial"
+        ],
+        [
+          "--ab-knob-arc",
+          "How wide the arc is"
+        ],
+        [
+          "--ab-knob-gap",
+          "The space between the arc and the cap"
+        ],
+        [
+          "--ab-knob-track",
+          "The part of the arc above the value"
+        ],
+        [
+          "--ab-knob-cap",
+          "The cap people turn"
+        ],
+        [
+          "--ab-knob-needle",
+          "The color of the needle"
+        ],
+        [
+          "--ab-knob-needle-width",
+          "How wide the needle is"
+        ]
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Name the input. Keep aria-hidden on the name and the value under it, so nothing is read twice.",
+        "The arrow keys, Page Up, Page Down, Home and End turn it.",
+        "For a value with a unit, set aria-valuetext on the input, such as “40 percent”.",
+        "The wheel of a mouse turns it only while it has the focus."
+      ]
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Clockwise is always more, as on any real knob."
+    }
+  ],
+  "icons": {}
+}

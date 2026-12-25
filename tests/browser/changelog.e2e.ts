@@ -8,7 +8,10 @@ test("every release can be reached from the contents by keyboard", async ({ page
   const headings = page.getByRole("article").getByRole("heading", { level: 2 });
   const contents = page.getByRole("navigation", { name: "On this page" }).getByRole("link");
   expect(await contents.allInnerTexts()).toEqual(await headings.allInnerTexts());
-  await expect(headings.first()).toContainText(framework.frameworkVersion);
+  // What comes next may stand above the newest release.
+  await expect(headings.filter({ hasNotText: "Unreleased" }).first()).toContainText(
+    framework.frameworkVersion,
+  );
 
   await contents.nth(2).press("Enter");
   await expect(headings.nth(2)).toBeInViewport();

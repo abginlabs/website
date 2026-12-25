@@ -151,6 +151,9 @@ test("search results and recovery pass WCAG axe checks at a narrow dark viewport
       "/docs/components/button/#all-classes",
     );
     await audit(auditPage, info, dialogSelector, "narrow-dark-results");
+    // A class leads to its component, and nothing in that result is marked. A word that people read is.
+    await dialog.getByRole("searchbox", { name: "Search terms" }).fill("keyboard");
+    await expect(dialog.locator("[data-search-results] mark").first()).toBeVisible();
     await auditResultContrast(auditPage, info, "narrow-dark-results");
     await auditPage.close();
 

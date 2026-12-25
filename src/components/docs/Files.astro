@@ -1,0 +1,28 @@
+---
+// The files a component needs, written from what Abgin says about it. Only a component that needs more than the main
+// stylesheet has this row.
+import type { filesOf } from "../../lib/docs/files";
+import CodeCard from "./CodeCard.astro";
+
+interface Props {
+  files: ReturnType<typeof filesOf>;
+}
+
+const { css, script } = Astro.props.files;
+const mount = `import { createScope } from "@abgin/core/lifecycle";
+import { autoInit } from "@abgin/ui/auto";
+
+autoInit(createScope());`;
+---
+
+{css && <CodeCard code={css} label="Stylesheets to load" />}
+{script !== "none" && (
+  <>
+    <p>
+      {script === "required"
+        ? "This starts its script. Once on your page is enough for all components."
+        : "It works without a script. This adds what CSS can’t do alone, once for all components on your page."}
+    </p>
+    <CodeCard code={mount} label="Script to load" />
+  </>
+)}

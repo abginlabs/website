@@ -11,6 +11,17 @@
   color: var(--docs-quiet);
   font-size: 1.1875rem;
 }
+.docs-lead-files {
+  margin-block-start: var(--ab-gap-related);
+  color: var(--docs-quiet);
+}
+.docs .docs-lead-files a {
+  color: var(--docs-word);
+  text-underline-offset: 0.25em;
+}
+.docs .docs-lead-files a:hover {
+  color: var(--docs-ink);
+}
 .docs-sample {
   margin-block-start: var(--ab-gap-page);
 }
@@ -86,9 +97,29 @@
     [data-style="skeuo"]
   )
   .docs-pieces {
-  padding: calc(var(--ab-gap-section) * 1.5) var(--ab-gap-section);
+  padding: calc(var(--ab-gap-section) * 1.5) var(--docs-side, var(--ab-gap-section));
 }
-.docs-stage:is([data-style="neumorphism"], [data-style="skeuo"]) {
+/* A full-width bar is made for a wide page, and gets as much of this one as it can. */
+.docs-pieces-wide {
+  --docs-side: var(--ab-gap-group);
+}
+/* A floating bar brings its own distance to the edges. */
+.docs-pieces-wide:has(> .navbar-floating) {
+  --docs-side: 0rem;
+}
+/* A soft row of tabs is white glass, and what it shows is text. It gets a ground in the color of the page inside an app
+   instead of a photo. */
+.docs-stage[data-style="glass"]:has(.tabs-soft) {
+  margin-block: var(--ab-gap-group);
+}
+.docs-stage[data-style="glass"]:has(.tabs-soft) .docs-pieces {
+  padding: var(--ab-gap-section);
+}
+.docs-stage:is(
+  [data-style="neumorphism"],
+  [data-style="skeuo"],
+  [data-style="glass"]:has(.tabs-soft)
+) {
   overflow: clip;
   border-radius: var(--docs-corner-large);
   background: var(--ab-color-base-200);
@@ -109,7 +140,7 @@
 }
 .docs-stage:is([data-style="clay"], [data-style="jelly"]) .docs-pieces {
   padding: calc(var(--ab-gap-section) * (1 + var(--docs-dark, 0) / 2))
-    calc(var(--docs-dark, 0) * var(--ab-gap-section));
+    calc(var(--docs-dark, 0) * var(--docs-side, var(--ab-gap-section)));
 }
 /* The glass engine draws only on a photo with straight corners. A frame in the color of the page rounds them.
    The frame reaches past the photo, so no thin line of it is left on screens with uneven pixels. */

@@ -15,7 +15,8 @@ declare global {
       setMode(mode: "auto" | "light" | "dark"): void;
       match(mode: string, look: Look): Promise<void>;
       restore(): Promise<void>;
-      prepare(): Promise<unknown>;
+      add(style: string, files: readonly string[]): void;
+      prepare(themes?: readonly string[]): Promise<unknown>;
     };
   }
 }

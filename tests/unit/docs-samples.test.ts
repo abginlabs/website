@@ -4,6 +4,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
+import { filesOf } from "../../src/lib/docs/files";
 import { partOf } from "../../src/lib/docs/map";
 import {
   classesIn,
@@ -59,6 +60,35 @@ describe("samples", () => {
 
   it("refuses an icon that doesn't exist", () => {
     expect(() => liveMarkup({ title: "Test", code: "{{unicorn}}" })).toThrow(/unicorn/);
+  });
+});
+
+describe("the files a page names", () => {
+  it("are none for a component of the main stylesheet", () => {
+    expect(filesOf("badge", [])).toEqual({ css: undefined, script: "none", lead: undefined });
+  });
+
+  it("are its own, those of its samples, and those of Glass", () => {
+    const { css, script, lead } = filesOf("tabbar", ["tabbar", "icon"]);
+    expect(css).toBe(`@import "@abgin/css";
+@import "@abgin/css/components/tabbar.css";
+
+/* The samples show these too. */
+@import "@abgin/css/components/icon.css";
+
+/* Only for the Glass style. */
+@import "@abgin/styles/glass/tabbar.css";`);
+    expect(script).toBe("optional");
+    expect(lead).toBe("It needs a stylesheet of its own.");
+  });
+
+  it("are scripts too, and small stylesheets that belong to it", () => {
+    expect(filesOf("stepper", ["stepper"]).lead).toBe(
+      "It needs a stylesheet and a script of its own.",
+    );
+    const button = filesOf("button", ["button-extra"]);
+    expect(button.lead).toBeUndefined();
+    expect(button.css).toContain("button-extra.css");
   });
 });
 

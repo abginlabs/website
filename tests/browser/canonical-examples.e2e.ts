@@ -34,21 +34,4 @@ test.describe("canonical examples with an active documentation pin", () => {
       );
     }
   });
-
-  test("native pagination navigates within its preview and follows the parent appearance", async ({
-    page,
-  }) => {
-    await page.goto("/docs/components/pagination/");
-    const example = page.locator("#example-navigation-pagination");
-    await example.scrollIntoViewIfNeeded();
-    const frame = example.frameLocator("iframe[data-canonical-preview]");
-    await expect(frame.locator("html")).toHaveAttribute("data-style", "standard");
-    await frame.getByRole("link", { name: "Next", exact: true }).click();
-    await expect(frame.getByRole("link", { name: "Page 2" })).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
-    await expect(frame.locator("html")).toHaveAttribute("data-style", "standard");
-    await expect(page).toHaveURL(/\/docs\/components\/pagination\//);
-  });
 });

@@ -28,9 +28,7 @@
   }
 
   const loading = new Map();
-  function load(kind, name) {
-    const href = files[kind][name];
-    if (!href) return Promise.resolve();
+  function loadFile(href) {
     if (!loading.has(href)) {
       const link = document.createElement("link");
       link.rel = "stylesheet";
@@ -43,7 +41,7 @@
           link.onerror = () => {
             loading.delete(href);
             link.remove();
-            reject(new Error("The look " + name + " could not be loaded."));
+            reject(new Error("The file " + href + " of a look could not be loaded."));
           };
         }),
       );
@@ -51,6 +49,8 @@
     }
     return loading.get(href);
   }
+  // Glass keeps the looks of some components in files of their own, so a style can have more than one.
+  const load = (kind, name) => Promise.all([files[kind][name] ?? []].flat().map(loadFile));
 
   let look = saved();
   function dress(stage) {
@@ -105,9 +105,16 @@
       root.dataset.theme = theme === "light" || theme === "dark" ? theme : "auto";
       return wear(saved());
     },
-    /** Fetches every style ahead, for the pictures in the menu. */
-    prepare: () =>
-      Promise.allSettled(Object.keys(files.styles).map((name) => load("styles", name))),
+    /** More files for a style, for a page that learns later what is on it. */
+    add(style, more) {
+      files.styles[style] = [files.styles[style], more].flat();
+    },
+    /** Fetches every style ahead, for the pictures in the menu, and the themes a sample asks for. */
+    prepare: (themes = []) =>
+      Promise.allSettled([
+        ...Object.keys(files.styles).map((name) => load("styles", name)),
+        ...themes.map((name) => load("themes", name)),
+      ]),
   };
 
   const { theme } = read(pageKey);

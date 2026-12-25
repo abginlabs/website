@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readdirSync } from "node:fs";
 import registry from "../../content-snapshot/registry.json" with { type: "json" };
 
@@ -33,13 +33,15 @@ for (const { id, route } of pages) {
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
     // The combobox sets this value itself, on purpose: only a word they don't know keeps browsers from adding a list.
-    // The page of the big letters says that two of the colors are too pale for a light page. And a phone shows no
-    // titles of columns, where the row they stand in keeps its role.
+    // The page of the big letters says that two of the colors are too pale for a light page. A phone shows no
+    // titles of columns, where the row they stand in keeps its role. And the dots under a carousel are narrow on
+    // purpose, because people swipe the pages themselves.
     const known: [rule: string, part: string][] = [
       ["autocomplete-valid", 'autocomplete="abgin-off"'],
       ["color-contrast", "display-text-neutral"],
       ["color-contrast", "display-text-warning"],
       ["aria-required-children", '<tr role="row">'],
+      ["target-size", "page-control-dot"],
     ];
     const own = (rule: string, html: string) =>
       known.some(([name, part]) => rule === name && html.includes(part));
@@ -92,6 +94,28 @@ test("Glass puts a photo only behind what is made of glass", async ({ page }) =>
   await expect(page.locator(".docs-stage [data-stage-photo]").first()).toBeVisible();
   await open(page, "chip");
   await expect(page.locator(".docs-stage [data-stage-photo]")).toHaveCount(0);
+});
+
+test("a component with files of its own gets them all, and its page names them", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "glass", theme: "abgineh" })),
+  );
+  await open(page, "tabbar");
+  const seeThrough = (bar: Locator) =>
+    bar.evaluate((element) => getComputedStyle(element).backdropFilter);
+  expect(await seeThrough(sample(page, "Basic").locator(".tabbar"))).toContain("blur");
+  await sample(page, "At the bottom of the screen").locator("iframe").scrollIntoViewIfNeeded();
+  const small = screen(page, "At the bottom of the screen").locator(".tabbar");
+  await expect(small).toBeVisible();
+  expect(await seeThrough(small)).toContain("blur");
+
+  await page.getByRole("link", { name: "Files to load" }).click();
+  await expect(page.getByRole("region", { name: "Stylesheets to load" })).toContainText(
+    '@import "@abgin/styles/glass/tabbar.css";',
+  );
+  await expect(page.getByRole("region", { name: "Script to load" })).toBeVisible();
 });
 
 test("the samples of the actions work", async ({ page }) => {
@@ -284,6 +308,76 @@ test("the samples of the data display work", async ({ page }) => {
   await open(page, "tree");
   await sample(page, "Basic").getByText("tests", { exact: true }).first().click();
   await expect(sample(page, "Basic").getByText("smoke.ts").first()).toBeVisible();
+});
+
+test("the samples of the navigation work", async ({ page }) => {
+  await open(page, "look-switch");
+  const stage = (name: string) => sample(page, name).locator("docs-stage");
+  await sample(page, "Style and theme").getByText("Clay", { exact: true }).first().click();
+  await sample(page, "Style and theme").getByText("Golab", { exact: true }).first().click();
+  await expect(stage("Style and theme")).toHaveAttribute("data-style", "clay");
+  await expect(stage("Style and theme")).toHaveAttribute("data-theme", /golab/);
+  await expect(stage("Basic")).toHaveAttribute("data-style", "standard");
+  await sample(page, "Light and dark").getByRole("switch").uncheck();
+  await sample(page, "Light and dark").getByRole("button", { name: "Dark" }).click();
+  await expect(stage("Light and dark")).toHaveAttribute("data-theme", /dark/);
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "auto");
+
+  await open(page, "navbar-mega");
+  const mega = sample(page, "Basic");
+  await mega.getByRole("button", { name: "Products" }).click();
+  await expect(mega.getByRole("link", { name: "Templates" })).toBeVisible();
+
+  await open(page, "menu");
+  const commands = sample(page, "Commands of an app");
+  await commands.getByRole("menuitem", { name: "Zoom in" }).focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(commands.getByRole("menuitem", { name: "Zoom out" })).toBeFocused();
+  const grid = commands.getByRole("menuitemcheckbox", { name: "Grid" });
+  await grid.click();
+  await expect(grid).toHaveAttribute("aria-checked", "false");
+
+  await open(page, "page-control");
+  const photos = sample(page, "Basic");
+  await photos.getByRole("link", { name: "Photo 2 of 3" }).click({ force: true });
+  await expect(photos.getByRole("link", { name: "Photo 2 of 3" })).toHaveAttribute(
+    "aria-current",
+    "true",
+  );
+
+  await open(page, "sidebar");
+  await sample(page, "Basic").getByRole("link", { name: "Calendar" }).click();
+  await expect(sample(page, "Basic").getByRole("link", { name: "Calendar" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
+  await expect(sample(page, "Basic").locator("docs-stage [aria-current]")).toHaveCount(1);
+  const rail = sample(page, "As a small rail").getByRole("navigation");
+  const narrow = (await rail.boundingBox())?.width ?? 0;
+  await rail.getByRole("button").click();
+  await expect.poll(async () => (await rail.boundingBox())?.width).toBeGreaterThan(narrow * 2);
+
+  await open(page, "tabs");
+  await sample(page, "Basic").getByRole("tab", { name: "Billing" }).click();
+  await expect(sample(page, "Basic").getByRole("tabpanel")).toHaveText(
+    "Your cards and your invoices.",
+  );
+
+  await open(page, "toolbar");
+  const bold = sample(page, "Basic").getByRole("button", { name: "Bold" });
+  await bold.click();
+  await expect(bold).toHaveAttribute("aria-pressed", "false");
+  await page.keyboard.press("ArrowRight");
+  await expect(sample(page, "Basic").getByRole("button", { name: "Italic" })).toBeFocused();
+  await sample(page, "With a menu").getByRole("button", { name: "More" }).click();
+  await expect(sample(page, "With a menu").getByRole("menuitem", { name: "Delete" })).toBeVisible();
+
+  await open(page, "tabbar");
+  await sample(page, "Basic").getByRole("link", { name: "Library" }).click();
+  await expect(sample(page, "Basic").getByRole("link", { name: "Library" })).toHaveAttribute(
+    "aria-current",
+    "page",
+  );
 });
 
 test("a countdown never counts to a day that has passed", async ({ page }) => {

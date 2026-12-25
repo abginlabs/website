@@ -3,22 +3,18 @@
 // waits in closed rows at the end.
 import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
 import DocsLayout from "../../layouts/DocsLayout.astro";
+import { filesOf, sheetFiles } from "../../lib/docs/files";
 import { classesIn, liveMarkup, slug, type ComponentGuide } from "../../lib/docs/sample";
 import type { DocumentationEntry } from "../../lib/documentation";
 import { documentationPage } from "../../lib/documentation-context";
 import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
+import Files from "./Files.astro";
 import Knobs from "./Knobs.astro";
 import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
 import Stage from "./Stage.astro";
-
-const componentSheets = import.meta.glob<string>("/node_modules/@abgin/css/dist/components/*.css", {
-  eager: true,
-  query: "?url",
-  import: "default",
-});
 
 interface Props {
   entry: DocumentationEntry & { sourcePath?: string };
@@ -29,12 +25,9 @@ interface Props {
 const { entry, guide, versionId } = Astro.props;
 const { context, documentation, versions } = documentationPage(versionId, Astro.url.pathname);
 const source = pinnedCoreUrl(context.lock, entry.sourcePath);
-const sheets = guide.sheets?.map((name) => {
-  const href = componentSheets[`/node_modules/@abgin/css/dist/components/${name}.css`];
-  if (!href) throw new Error(`Abgin has no stylesheet ${name}.`);
-  return href;
-});
 const { name = entry.title, classes = [], settings = [] } = guide;
+const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
+const files = classes.length ? filesOf(entry.id, guide.sheets ?? []) : undefined;
 // The search leads from a class or a setting to the page that explains it.
 const names = classes.length
   ? [
@@ -56,6 +49,7 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
   {documentation}
   {versions}
   {sheets}
+  {glassSheets}
   looks={guide.samples.every(({ photo }) => photo) ? "themes" : "all"}
 >
   <article
@@ -68,6 +62,11 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
     <header data-pagefind-body>
       <h1>{name}</h1>
       <p class="docs-lead">{guide.lead}</p>
+      {files?.lead && (
+        <p class="docs-lead-files" data-pagefind-ignore>
+          {files.lead} <a href="#files-to-load">Files to load</a>
+        </p>
+      )}
     </header>
 
     {guide.samples.map((sample) => (
@@ -80,7 +79,7 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
           {sample.note && <p>{sample.note}</p>}
         </div>
         {sample.screen ? (
-          <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} />
+          <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} {glassSheets} />
         ) : (
           <Stage
             html={liveMarkup(sample)}
@@ -113,6 +112,17 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
     </section>
 
     <div class="docs-rows" data-pagefind-body>
+      {files && (files.css || files.script !== "none") && (
+        <details id="files-to-load" data-pagefind-ignore>
+          <summary>
+            <h2 id="files-to-load-title">Files to load</h2>
+            <Icon name="arrow-right" strokeWidth={2} />
+          </summary>
+          <div class="docs-row-body">
+            <Files {files} />
+          </div>
+        </details>
+      )}
       {guide.rows.map(({ title, text, points, settings, code }) => (
         <details id={slug(title)}>
           <summary>

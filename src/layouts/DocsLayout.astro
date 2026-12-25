@@ -32,14 +32,29 @@ interface Props {
   looks?: "all" | "themes";
   /** Stylesheets for this page alone. */
   sheets?: readonly string[];
+  /** Stylesheets this page needs besides when somebody chooses Glass. */
+  glassSheets?: readonly string[];
 }
 
-const { title, description, documentation, versions, toc = [], looks, sheets = [] } = Astro.props;
+const {
+  title,
+  description,
+  documentation,
+  versions,
+  toc = [],
+  looks,
+  sheets = [],
+  glassSheets = [],
+} = Astro.props;
 const searchContext = documentationVersions.contexts.find(
   ({ id }) => id === versions.find(({ selected }) => selected)?.id,
 );
 if (!searchContext) throw new Error("Missing the selected documentation version.");
 const pageTitle = title === "Abgin documentation" ? title : `${title} | Abgin`;
+const files = {
+  ...lookFiles,
+  styles: { ...lookFiles.styles, glass: [lookFiles.styles["glass"], ...glassSheets] },
+};
 const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefined;
 ---
 
@@ -61,7 +76,7 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <style is:inline set:html={layers}></style>
     <script
       is:inline
-      data-files={JSON.stringify(lookFiles)}
+      data-files={JSON.stringify(files)}
       data-always={looks === "themes" ? "glass" : undefined}
       set:html={firstPaint}
     ></script>

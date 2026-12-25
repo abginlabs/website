@@ -15,6 +15,16 @@ function openTarget() {
   if (row) row.open = true;
 }
 
+/** A press on another page in a menu marks it as the one people are on, as the reader's app would. */
+function moveCurrent(link: Element) {
+  const menu = link.closest("nav, .menu, .tree");
+  if (!menu || menu.matches(".pagination, .breadcrumbs") || link.ariaDisabled === "true") return;
+  const current = menu.querySelector('[aria-current="page"]');
+  if (current?.className !== link.className) return;
+  current.removeAttribute("aria-current");
+  link.setAttribute("aria-current", "page");
+}
+
 /** Links and forms of a sample belong to the reader's app. Here they stay on the page. */
 export function keepHere(scope: Scope) {
   const inSample = (event: Event) => (event.target as Element).closest("docs-stage");
@@ -22,7 +32,10 @@ export function keepHere(scope: Scope) {
     if (inSample(event)) event.preventDefault();
   });
   scope.listen(document, "click", (event) => {
-    if (inSample(event) && (event.target as Element).closest('a[href="#"]')) event.preventDefault();
+    const link = inSample(event) && (event.target as Element).closest('a[href="#"]');
+    if (!link) return;
+    event.preventDefault();
+    moveCurrent(link);
   });
 }
 

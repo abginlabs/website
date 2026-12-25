@@ -7,9 +7,11 @@ interface Props {
   html: string;
   screen: Screen;
   sheets?: readonly string[];
+  /** What these need besides in the Glass style. */
+  glassSheets?: readonly string[];
 }
 
-const { html, screen, sheets = [] } = Astro.props;
+const { html, screen, sheets = [], glassSheets = [] } = Astro.props;
 const { title, width, height, plain } = screen;
 ---
 
@@ -18,6 +20,7 @@ const { title, width, height, plain } = screen;
   data-opens={screen.opens}
   data-plain={plain}
   data-sheets={sheets.join(" ")}
+  data-glass-sheets={glassSheets.join(" ")}
   style={{
     "--docs-device-height": height && `${height}rem`,
     "--docs-device-width": width && `${width}rem`,

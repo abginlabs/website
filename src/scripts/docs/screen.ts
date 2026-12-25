@@ -43,9 +43,11 @@ if (stage && device) {
     window.abginDocs.match(page.dataset["theme"] ?? "auto", outside.abginDocs.look);
   scope.listen(page, "docs:look", () => void follow());
 
-  const { sheets = "", opens, plain } = device.dataset;
+  const { sheets = "", glassSheets = "", opens, plain } = device.dataset;
   if (plain) stage.querySelector("[data-stage-photo]")?.remove();
-  await Promise.all([follow(), ...sheets.split(" ").filter(Boolean).map(stylesheet)]);
+  const names = (list: string) => list.split(" ").filter(Boolean);
+  window.abginDocs.add("glass", names(glassSheets));
+  await Promise.all([follow(), ...names(sheets).map(stylesheet)]);
   fill("around");
   fill("sample");
   stage.hidden = false;

@@ -42,12 +42,12 @@ test("the list of components leads to every guide, and the menu opens the group 
   // A heading reached from the contents stays clear of the bar.
   await page
     .getByRole("navigation", { name: "On this page" })
-    .getByRole("link", { name: "Accessibility", exact: true })
+    .getByRole("link", { name: "With icons", exact: true })
     .click();
-  await expect(page).toHaveURL(/#accessibility$/);
+  await expect(page).toHaveURL(/#with-icons$/);
   const bar = await page.getByRole("banner").boundingBox();
   await expect
-    .poll(async () => (await page.locator("#accessibility").boundingBox())?.y ?? -1)
+    .poll(async () => (await page.locator("#with-icons").boundingBox())?.y ?? -1)
     .toBeGreaterThanOrEqual((bar?.y ?? 0) + (bar?.height ?? 0));
 });
 

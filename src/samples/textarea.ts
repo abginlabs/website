@@ -4,6 +4,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 export const guide: ComponentGuide = {
   lead: "Room for more than one line of text.",
   sheets: ["input-group"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

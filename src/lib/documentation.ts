@@ -21,6 +21,9 @@ export interface DocumentationLink {
 
 export interface DocumentationIndex extends DocumentationLink {
   category: string;
+  /** A page of the website's own: the name of its file in `src/samples`, and the document in the repository behind it. */
+  guide?: string;
+  source?: string;
 }
 
 export const documentationIndexes: readonly DocumentationIndex[] = indexes;
@@ -43,7 +46,11 @@ export function buildDocumentationModel(
     throw new Error(`Documentation navigation contains an article outside ${docsNamespace}.`);
   }
 
-  return { entries, indexes, overview: rootIndex, apiOverview };
+  /** The website's own pages, by the name of their file. */
+  const pages: Readonly<Record<string, string>> = Object.fromEntries(
+    indexes.flatMap(({ guide, route }) => (guide ? [[guide, route]] : [])),
+  );
+  return { entries, indexes, overview: rootIndex, apiOverview, pages };
 }
 
 export type DocumentationModel = ReturnType<typeof buildDocumentationModel>;

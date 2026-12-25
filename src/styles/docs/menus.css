@@ -40,6 +40,59 @@
   display: flex;
 }
 
+/* A text field as small as an icon, in each of its kinds. */
+.docs-kind-mark {
+  flex: none;
+  inline-size: 1.75rem;
+  block-size: 1.125rem;
+  overflow: visible;
+  stroke-linecap: round;
+  stroke-width: 1.5;
+}
+.docs-kind-mark [data-word] {
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.docs-kind-mark:is([data-kind="box"], [data-kind="outline"], [data-kind="underline"]) [data-edge],
+.docs-kind-mark[data-kind="filled"] path[data-edge] {
+  stroke: currentColor;
+}
+.docs-kind-mark:is([data-kind="filled"], [data-kind="solo-filled"]) [data-fill] {
+  fill: color-mix(in oklab, currentColor 20%, transparent);
+}
+.docs-kind-mark[data-kind="ghost"] [data-edge] {
+  stroke: color-mix(in oklab, currentColor 45%, transparent);
+  stroke-dasharray: 0.5 3.2;
+}
+.docs-kind-mark[data-kind="solo"] [data-fill] {
+  fill: var(--docs-page);
+  filter: drop-shadow(0 1px 1.5px color-mix(in oklab, currentColor 55%, transparent));
+}
+.docs-kind-mark[data-kind="solo-inverted"] [data-fill] {
+  fill: currentColor;
+}
+.docs-kind-mark[data-kind="solo-inverted"] [data-word] {
+  stroke: var(--docs-page);
+}
+.docs-kind {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+}
+/* As with the names of the styles, only the chosen one shows. */
+.docs-kind > [data-kind-now] {
+  display: none;
+}
+:root[data-look-kind="box"] [data-kind-now="box"],
+:root[data-look-kind="filled"] [data-kind-now="filled"],
+:root[data-look-kind="outline"] [data-kind-now="outline"],
+:root[data-look-kind="underline"] [data-kind-now="underline"],
+:root[data-look-kind="ghost"] [data-kind-now="ghost"],
+:root[data-look-kind="solo"] [data-kind-now="solo"],
+:root[data-look-kind="solo-filled"] [data-kind-now="solo-filled"],
+:root[data-look-kind="solo-inverted"] [data-kind-now="solo-inverted"] {
+  display: flex;
+}
+
 .docs-panel {
   position: fixed;
   inset: calc(var(--docs-bar) + var(--ab-gap-related)) var(--docs-edge) auto auto;
@@ -123,6 +176,21 @@
   outline-offset: -2px;
 }
 
+.docs-panel-more {
+  display: flex;
+  align-items: center;
+  min-block-size: 2.5rem;
+  margin-block-start: var(--ab-gap-related);
+  padding-inline: calc(var(--ab-gap-tight) * 2);
+  border-radius: 0.875rem;
+  color: var(--docs-quiet);
+  text-decoration: none;
+}
+.docs-panel-more:hover {
+  background: var(--docs-field);
+  color: var(--docs-ink);
+}
+
 /* The six styles, each as the same two pieces. */
 .docs-panel-styles {
   padding: var(--ab-gap-group);
@@ -199,6 +267,9 @@
   [popovertarget="docs-themes"] {
     anchor-name: --docs-themes;
   }
+  [popovertarget="docs-kinds"] {
+    anchor-name: --docs-kinds;
+  }
   .docs-panel {
     inset: auto;
     margin-block-start: var(--ab-gap-related);
@@ -213,6 +284,9 @@
   .docs-panel-themes {
     position-anchor: --docs-themes;
   }
+  .docs-panel-kinds {
+    position-anchor: --docs-kinds;
+  }
 }
 
 @media (max-width: 59.99rem) {
@@ -224,6 +298,17 @@
     inset: calc(var(--docs-bar) + var(--ab-gap-tight)) var(--ab-gap-related) auto;
     inline-size: auto;
     margin: 0;
+  }
+  /* This one belongs to the title, not to the bar. */
+  @supports (position-area: block-end) {
+    .docs-panel-kinds {
+      position-area: block-end span-inline-start;
+      inset: auto;
+      margin-block-start: var(--ab-gap-related);
+    }
+    .docs-panel-kinds .docs-options {
+      inline-size: 14rem;
+    }
   }
   .docs-looks {
     grid-template-columns: 1fr 1fr;

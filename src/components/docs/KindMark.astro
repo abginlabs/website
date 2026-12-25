@@ -1,0 +1,22 @@
+---
+// A text field as small as an icon, drawn the way its kind looks: a word, and what stands around it.
+import type { Kind } from "../../lib/docs/kinds";
+
+interface Props {
+  kind: Kind;
+}
+
+const { kind } = Astro.props;
+---
+
+<svg class="docs-kind-mark" data-kind={kind} viewBox="0 0 28 18" fill="none" aria-hidden="true">
+  {kind === "filled" ? (
+    <path data-fill d="M2 6a4 4 0 0 1 4-4h16a4 4 0 0 1 4 4v10H2z" />
+  ) : kind === "outline" ? (
+    <path data-edge d="M14 2h8a4 4 0 0 1 4 4v6a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V6a4 4 0 0 1 2.6-3.7" />
+  ) : (
+    kind !== "underline" && <rect data-fill data-edge x="2" y="2" width="24" height="14" rx="4" />
+  )}
+  {(kind === "filled" || kind === "underline") && <path data-edge d="M2 16h24" />}
+  <path data-word d={kind === "outline" ? "M7 2h4" : kind === "underline" ? "M2 10h8" : "M7 9h7"} />
+</svg>

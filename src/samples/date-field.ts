@@ -3,6 +3,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 export const guide: ComponentGuide = {
   lead: "A date to type or to pick, from a calendar that opens only when people ask for it.",
   sheets: ["calendar", "date-field"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

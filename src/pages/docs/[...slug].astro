@@ -37,12 +37,19 @@ const { context, documentation, versions } = documentationPage(versionId, Astro.
 const componentId = entry?.componentId;
 // The samples are written for the newest version; an older one keeps its own page.
 const guide = entry && context.configuredRoot === "." ? guideFor(entry.id) : undefined;
+const own = section?.guide && context.configuredRoot === "." ? guideFor(section.guide) : undefined;
 const reference =
   componentId && createReferenceMetadata(context).getComponentReference(componentId);
 const referenceHeadings = [{ text: "Reference details", slug: "component-reference" }];
 ---
 
-{section ? (
+{section?.guide && own ? (
+  <GuidePage
+    entry={{ ...section, id: section.guide, sourcePath: section.source }}
+    guide={own}
+    {versionId}
+  />
+) : section ? (
   section.route === documentation.overview.route ? (
     <DocumentationHome {versionId} />
   ) : section.route === documentation.apiOverview.route ? (

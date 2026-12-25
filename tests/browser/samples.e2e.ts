@@ -2,13 +2,18 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Locator, type Page } from "@playwright/test";
 import { readdirSync } from "node:fs";
 import registry from "../../content-snapshot/registry.json" with { type: "json" };
+import indexes from "../../src/lib/documentation-indexes.json" with { type: "json" };
 
 const written = new Set(
   readdirSync("src/samples")
     .filter((name) => name.endsWith(".ts") && !name.endsWith(".demo.ts"))
     .map((name) => name.slice(0, -".ts".length)),
 );
-const pages = registry.documents.filter(({ id }) => written.has(id));
+const pages = [
+  ...registry.documents.filter(({ id }) => written.has(id)),
+  // The website has a few pages of its own.
+  ...indexes.flatMap(({ guide, route }) => (guide ? [{ id: guide, route }] : [])),
+];
 const sample = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
 const screen = (page: Page, name: string) => sample(page, name).frameLocator("iframe");
 const open = (page: Page, id: string) =>
@@ -116,6 +121,32 @@ test("a component with files of its own gets them all, and its page names them",
     '@import "@abgin/styles/glass/tabbar.css";',
   );
   await expect(page.getByRole("region", { name: "Script to load" })).toBeVisible();
+});
+
+test("a kind of input holds on every page of a text field, and stands in the code", async ({
+  page,
+}) => {
+  await open(page, "input");
+  const code = page.getByRole("region", { name: "Code of Basic" });
+  await expect(code).not.toContainText("field-");
+  await page.getByRole("button", { name: "Kind of input: Box" }).click();
+  await page.getByRole("radio", { name: "Underline" }).check({ force: true });
+  await expect(code).toContainText('class="input field-underline"');
+  await expect(sample(page, "Basic").locator("[data-docs-copy]")).toHaveAttribute(
+    "data-docs-copy",
+    /class="input field-underline"/,
+  );
+  const edge = (field: Locator) =>
+    field.evaluate((element) => getComputedStyle(element).getPropertyValue("--ab-field-line"));
+  expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
+
+  await open(page, "textarea");
+  await expect(page.getByRole("button", { name: "Kind of input: Underline" })).toBeVisible();
+  expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
+  await page.getByRole("button", { name: "Kind of input: Underline" }).click();
+  await page.getByRole("link", { name: "See all kinds" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kinds of input");
+  expect(await edge(sample(page, "Box").getByLabel("Name"))).toBe("0");
 });
 
 test("the samples of the actions work", async ({ page }) => {

@@ -10,9 +10,11 @@ interface Props {
   wide?: boolean;
   columns?: boolean;
   plain?: boolean;
+  /** The fields in it wear the chosen kind. */
+  kinds?: boolean;
 }
 
-const { html, photo, wide, columns, plain } = Astro.props;
+const { html, photo, wide, columns, plain, kinds } = Astro.props;
 const bare = !photo && (plain || !hasGlass(html));
 const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
   eager: true,
@@ -33,6 +35,7 @@ const own = (mode: "light" | "dark") => {
   data-as={photo ? "glass" : undefined}
   data-photo={photo}
   data-bare={bare || undefined}
+  data-kinds={kinds}
 >
   <div class:list={["docs-scene", !photo && !bare && "background background-cover"]}>
     {!bare && (

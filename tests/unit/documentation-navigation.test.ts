@@ -24,7 +24,10 @@ describe("documentation sidebar", () => {
     const expected = documentationEntries
       .filter(({ id, kind }) => kind !== "changelog" && kind !== "catalog" && !partOf[id])
       .map(({ route }) => route);
-    expect(routes.toSorted()).toEqual(["/docs/", "/docs/api/", ...expected].toSorted());
+    // The website has a few pages of its own.
+    const own = Object.values(documentation.pages);
+    expect(own).toContain("/docs/components/input-kinds/");
+    expect(routes.toSorted()).toEqual(["/docs/", "/docs/api/", ...own, ...expected].toSorted());
   });
 
   it("starts with the components closed and opens the group of the page you read", () => {

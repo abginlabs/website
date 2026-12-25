@@ -9,7 +9,7 @@
   const { always } = document.currentScript.dataset;
   const pageKey = "abgin.website.preferences";
   const lookKey = "abgin.docs.look";
-  const first = { style: "standard", theme: "abgineh" };
+  const first = { style: "standard", theme: "abgineh", kind: "box" };
 
   function read(key) {
     try {
@@ -20,10 +20,11 @@
     }
   }
   function saved() {
-    const { style, theme } = read(lookKey);
+    const { style, theme, kind } = read(lookKey);
     return {
       style: Object.hasOwn(files.styles, style) ? style : first.style,
       theme: Object.hasOwn(files.themes, theme) ? theme : first.theme,
+      kind: files.kinds.includes(kind) ? kind : first.kind,
     };
   }
 
@@ -56,12 +57,18 @@
   function dress(stage) {
     const mode = root.dataset.theme;
     stage.dataset.style = stage.dataset.as || look.style;
+    // The kind of the text fields, on the pages about them.
+    if (stage.hasAttribute("data-kinds")) {
+      stage.classList.remove(...files.kinds.map((name) => "field-" + name));
+      if (look.kind !== first.kind) stage.classList.add("field-" + look.kind);
+    }
     if (look.theme === first.theme) stage.dataset.theme = mode;
     else stage.dataset.theme = mode === "auto" ? look.theme : look.theme + "-" + mode;
   }
   function dressAll() {
     root.dataset.lookStyle = look.style;
     root.dataset.lookTheme = look.theme;
+    root.dataset.lookKind = look.kind;
     for (const stage of document.querySelectorAll("docs-stage")) dress(stage);
     root.dispatchEvent(new CustomEvent("docs:look"));
   }
@@ -121,6 +128,7 @@
   if (theme === "light" || theme === "dark") root.dataset.theme = theme;
   root.dataset.lookStyle = look.style;
   root.dataset.lookTheme = look.theme;
+  root.dataset.lookKind = look.kind;
   wear(look).catch(() => wear(first));
   if (always) load("styles", always).catch(() => {});
 

@@ -3,6 +3,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 
 export const guide: ComponentGuide = {
   lead: "One line of text: a name, an email address, a number, a password.",
+  kinds: true,
   samples: [
     {
       title: "Basic",

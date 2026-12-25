@@ -28,5 +28,13 @@
     "title": "API reference",
     "description": "Find package entry points, configuration options, optional stylesheets, tokens, and events.",
     "category": "API reference"
+  },
+  {
+    "route": "/docs/components/input-kinds/",
+    "title": "Kinds of input",
+    "description": "See the eight kinds of text fields side by side, from a quiet line to a raised slab, and choose one for your forms.",
+    "category": "Components",
+    "guide": "input-kinds",
+    "source": "docs/components/field.md"
   }
 ]

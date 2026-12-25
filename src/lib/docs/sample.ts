@@ -1,4 +1,5 @@
 import { iconShapes, isIconName } from "../icons";
+import { kindPlace } from "./kinds";
 
 /**
  * One example on a component page. It is written once, in `code`, and that text becomes the real component, the code
@@ -27,6 +28,8 @@ export interface Sample {
   photo?: string;
   /** Numbers to play with. Each one is a custom property in the `style` of the sample, and its code follows along. */
   knobs?: readonly Knob[];
+  /** A page that says more, after the note. */
+  more?: readonly [text: string, href: string];
   /** Headings of the older page that other articles still link to. They lead here now. */
   formerly?: readonly string[];
 }
@@ -73,6 +76,8 @@ export interface ComponentGuide {
   lead: string;
   /** The component stylesheets the samples need besides `@abgin/css/standard.css`. */
   sheets?: readonly string[];
+  /** A text field, which comes in several kinds. The page gets a button to choose one for all its samples. */
+  kinds?: boolean;
   samples: readonly Sample[];
   classes?: readonly (readonly [group: string, names: string])[];
   /** What can be set, for a page that isn't about a component. */
@@ -125,7 +130,12 @@ export function aroundMarkup({ around = "" }: Screen) {
 
 /** The code people copy: complete, with every icon drawn. */
 export function copiedCode(code: string) {
-  return withIcons(withoutMarks(code));
+  return withIcons(withoutMarks(code)).replaceAll(kindPlace, "");
+}
+
+/** The same, still with the places where the class of the chosen kind goes. */
+export function copiedCodeWithKinds(code: string) {
+  return code.includes(kindPlace) ? withIcons(withoutMarks(code)) : undefined;
 }
 
 /** Words from right to left, which would move the code around them to the other side. */
@@ -143,6 +153,7 @@ export function shownCode(code: string) {
       "$1<i>$2</i>$3",
     )
     .replace(mark, "<b>$1</b>")
+    .replaceAll(kindPlace, "<b data-docs-kind></b>")
     .replace(rightToLeft, "<bdi>$&</bdi>");
 }
 

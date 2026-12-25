@@ -48,7 +48,8 @@ export function getDocumentationVersionChoices(contexts, selectedId, pathname) {
     const target = article && context.documents.find(({ id }) => id === article.id);
     const catalog =
       article?.kind === "component" && context.documents.find(({ kind }) => kind === "catalog");
-    const section = article && indexes.find(({ category }) => category === article.category);
+    const section =
+      article && indexes.find(({ category, guide }) => !guide && category === article.category);
     const fallback = catalog
       ? catalog.route
       : section

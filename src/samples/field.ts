@@ -1,21 +1,11 @@
 import { classesOf, each, sizeNames, sizes } from "../lib/docs/parts";
+import { kinds } from "../lib/docs/kinds";
 import type { ComponentGuide } from "../lib/docs/sample";
-
-const looks = {
-  box: "Box",
-  filled: "Filled",
-  outline: "Outline",
-  underline: "Underline",
-  ghost: "Ghost",
-  solo: "Solo",
-  "solo-filled": "Solo filled",
-  "solo-inverted": "Solo inverted",
-};
-type Look = keyof typeof looks;
-const lookNames = Object.keys(looks) as Look[];
 
 export const guide: ComponentGuide = {
   lead: "Puts a control, its label, a hint and an error together.",
+  sheets: ["stack"],
+  kinds: true,
   samples: [
     {
       title: "Basic",
@@ -47,17 +37,21 @@ export const guide: ComponentGuide = {
 </div>`,
     },
     {
-      title: "The eight looks",
+      title: "One kind for a whole form",
       formerly: ["looks"],
-      note: "A look on a form reaches every field in it. Use one look for a whole form.",
-      columns: true,
-      code: each(
-        lookNames,
-        (look) => `<div class="field [[field-${look}]]">
-  <label class="field-label" for="${look}">${looks[look]}</label>
-  <input class="input" id="${look}" placeholder="Write something" />
-</div>`,
-      ),
+      note: "The class on the form reaches every field in it.",
+      more: ["See all eight kinds", "/docs/components/input-kinds/"],
+      wide: true,
+      code: `<form class="stack [[field-filled]]">
+  <div class="field">
+    <label class="field-label" for="street">Street</label>
+    <input class="input" id="street" autocomplete="street-address" />
+  </div>
+  <div class="field">
+    <label class="field-label" for="town">Town</label>
+    <input class="input" id="town" autocomplete="address-level2" />
+  </div>
+</form>`,
     },
     {
       title: "An error that shows by itself",
@@ -102,7 +96,13 @@ export const guide: ComponentGuide = {
   ],
   classes: [
     ["Inside", "field-hint field-error field-optional"],
-    ["Look", classesOf("field", lookNames)],
+    [
+      "Kind",
+      classesOf(
+        "field",
+        kinds.map(([kind]) => kind),
+      ),
+    ],
     ["Size", classesOf("field", sizes)],
     ["Behavior", "field-inline field-validate"],
   ],

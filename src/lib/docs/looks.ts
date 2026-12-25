@@ -1,5 +1,6 @@
 import tokens from "@abgin/css/tokens.json";
 import catalog from "@abgin/css/themes.json";
+import { kinds } from "./kinds";
 
 /** The six styles, in the order of the menu. Standard is part of the page; the others are fetched when chosen. */
 export const styles = [
@@ -71,6 +72,7 @@ const themeFiles = import.meta.glob<string>("/node_modules/@abgin/css/dist/theme
 
 /** Where the browser finds the file of a style or theme when somebody chooses it. */
 export const lookFiles = {
+  kinds: kinds.map(([name]) => name),
   styles: Object.fromEntries(
     styles.flatMap(([name]) => {
       const url = styleFiles[`/node_modules/@abgin/styles/dist/${name}.css`];

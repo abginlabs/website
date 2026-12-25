@@ -3,6 +3,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 export const guide: ComponentGuide = {
   lead: "A field that suggests what to type, or a select you can search.",
   sheets: ["chip", "avatar", "combobox"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

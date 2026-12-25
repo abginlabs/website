@@ -6,6 +6,13 @@
   letter-spacing: -0.04em;
   line-height: 1;
 }
+/* The title, and across from it what there is to choose for the page. */
+.docs-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+}
 .docs-lead {
   margin-block-start: var(--ab-gap-group);
   color: var(--docs-quiet);
@@ -15,11 +22,11 @@
   margin-block-start: var(--ab-gap-related);
   color: var(--docs-quiet);
 }
-.docs .docs-lead-files a {
+.docs :is(.docs-lead-files, .docs-sample > [data-pagefind-body] > p) a {
   color: var(--docs-word);
   text-underline-offset: 0.25em;
 }
-.docs .docs-lead-files a:hover {
+.docs :is(.docs-lead-files, .docs-sample > [data-pagefind-body] > p) a:hover {
   color: var(--docs-ink);
 }
 .docs-sample {
@@ -76,6 +83,10 @@
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
   gap: var(--ab-gap-group);
   align-items: start;
+}
+/* A label above and a label inside make fields of two heights. They end on one line. */
+.docs-pieces-columns:has(> .field):has(> .input-group) {
+  align-items: end;
 }
 .docs-pieces > code {
   margin-inline-end: var(--ab-gap-related);

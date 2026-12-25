@@ -20,6 +20,7 @@ const field = (extra: string, name: string, value: string) => `<div class="color
 export const guide: ComponentGuide = {
   lead: "Picks an exact color: from the color window of the device, or as a code.",
   sheets: ["color-field", "color-well"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

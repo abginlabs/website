@@ -3,6 +3,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 export const guide: ComponentGuide = {
   lead: "Puts icons, units, buttons and a counter inside a field.",
   sheets: ["input-group"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

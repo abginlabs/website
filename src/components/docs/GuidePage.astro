@@ -4,6 +4,7 @@
 import { isRehearsalSourceReference, pinnedCoreUrl } from "../../../scripts/content-links.mjs";
 import DocsLayout from "../../layouts/DocsLayout.astro";
 import { filesOf, sheetFiles } from "../../lib/docs/files";
+import { withKindPlaces } from "../../lib/docs/kinds";
 import { classesIn, liveMarkup, slug, type ComponentGuide } from "../../lib/docs/sample";
 import type { DocumentationEntry } from "../../lib/documentation";
 import { documentationPage } from "../../lib/documentation-context";
@@ -11,13 +12,14 @@ import { searchMetadata } from "../../lib/search-metadata";
 import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
 import Files from "./Files.astro";
+import KindMenu from "./KindMenu.astro";
 import Knobs from "./Knobs.astro";
 import Screen from "./Screen.astro";
 import Settings from "./Settings.astro";
 import Stage from "./Stage.astro";
 
 interface Props {
-  entry: DocumentationEntry & { sourcePath?: string };
+  entry: Pick<DocumentationEntry, "id" | "title" | "category"> & { sourcePath?: string };
   guide: ComponentGuide;
   versionId: string;
 }
@@ -27,7 +29,7 @@ const { context, documentation, versions } = documentationPage(versionId, Astro.
 const source = pinnedCoreUrl(context.lock, entry.sourcePath);
 const { name = entry.title, classes = [], settings = [] } = guide;
 const { all: sheets, glass: glassSheets } = sheetFiles(guide.sheets ?? []);
-const files = classes.length ? filesOf(entry.id, guide.sheets ?? []) : undefined;
+const files = !settings.length ? filesOf(entry.id, guide.sheets ?? []) : undefined;
 // The search leads from a class or a setting to the page that explains it.
 const names = classes.length
   ? [
@@ -35,8 +37,9 @@ const names = classes.length
       ...classes.flatMap(([, classes]) => classes.split(" ")),
     ]
   : settings.map(([name]) => name);
+const listed = classes.length > 0 || settings.length > 0;
 const last = classes.length ? "All classes" : "All settings";
-const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
+const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [])].map((text) => ({
   text,
   slug: slug(text),
 }));
@@ -60,7 +63,10 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
     {...searchMetadata(name, entry.category, context.id)}
   >
     <header data-pagefind-body>
-      <h1>{name}</h1>
+      <div class="docs-title">
+        <h1>{name}</h1>
+        {guide.kinds && <KindMenu overview={documentation.pages["input-kinds"] ?? ""} />}
+      </div>
       <p class="docs-lead">{guide.lead}</p>
       {files?.lead && (
         <p class="docs-lead-files" data-pagefind-ignore>
@@ -76,7 +82,11 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
             <span {id} />
           ))}
           <h2 id={slug(sample.title)}>{sample.title}</h2>
-          {sample.note && <p>{sample.note}</p>}
+          {(sample.note || sample.more) && (
+            <p>
+              {sample.note} {sample.more && <a href={sample.more[1]}>{sample.more[0]}</a>}
+            </p>
+          )}
         </div>
         {sample.screen ? (
           <Screen html={liveMarkup(sample)} screen={sample.screen} {sheets} {glassSheets} />
@@ -87,29 +97,35 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
             wide={sample.wide}
             columns={sample.columns}
             plain={sample.plain}
+            kinds={guide.kinds}
           />
         )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}
-        <CodeCard code={sample.code} label={"Code of " + sample.title} />
+        <CodeCard
+          code={guide.kinds ? withKindPlaces(sample.code) : sample.code}
+          label={"Code of " + sample.title}
+        />
       </section>
     ))}
 
-    <section class="docs-sample" aria-labelledby={slug(last)} data-pagefind-body>
-      <h2 id={slug(last)}>{last}</h2>
-      {settings.length > 0 && <Settings {settings} />}
-      <dl class="docs-facts" hidden={!classes.length}>
-        {classes.map(([group, names]) => (
-          <div>
-            <dt>{group}</dt>
-            <dd>
-              {names.split(" ").map((one) => (
-                <code>{one}</code>
-              ))}
-            </dd>
-          </div>
-        ))}
-      </dl>
-    </section>
+    {listed && (
+      <section class="docs-sample" aria-labelledby={slug(last)} data-pagefind-body>
+        <h2 id={slug(last)}>{last}</h2>
+        {settings.length > 0 && <Settings {settings} />}
+        <dl class="docs-facts" hidden={!classes.length}>
+          {classes.map(([group, names]) => (
+            <div>
+              <dt>{group}</dt>
+              <dd>
+                {names.split(" ").map((one) => (
+                  <code>{one}</code>
+                ))}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
 
     <div class="docs-rows" data-pagefind-body>
       {files && (files.css || files.script !== "none") && (

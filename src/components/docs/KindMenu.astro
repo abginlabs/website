@@ -1,0 +1,46 @@
+---
+// Beside the title of a page about a text field: a small button that shows the kind the samples have now, and its menu.
+// The choice holds on every such page.
+import { kinds } from "../../lib/docs/kinds";
+import Icon from "../site/Icon.astro";
+import KindMark from "./KindMark.astro";
+
+interface Props {
+  /** The page that shows all kinds one by one. */
+  overview: string;
+}
+
+const { overview } = Astro.props;
+---
+
+<button
+  class="docs-tool docs-kind"
+  type="button"
+  popovertarget="docs-kinds"
+  title="Kind of input"
+  data-pagefind-ignore
+>
+  <span class="docs-hidden">Kind of input:</span>
+  {kinds.map(([kind, label]) => (
+    <span data-kind-now={kind}>
+      <KindMark {kind} />
+      <span class="docs-hidden">{label}</span>
+    </span>
+  ))}
+</button>
+<div class="docs-panel docs-panel-kinds" id="docs-kinds" popover data-pagefind-ignore>
+  <fieldset class="docs-options">
+    <legend class="docs-hidden">Kind of input</legend>
+    {kinds.map(([kind, label], index) => (
+      <label class="docs-option">
+        <input type="radio" name="docs-kind" value={kind} checked={index === 0} />
+        <KindMark {kind} />
+        <span>{label}</span>
+        <Icon name="check" strokeWidth={2.4} />
+      </label>
+    ))}
+  </fieldset>
+  <a class="docs-panel-more" href={overview}>
+    See all kinds
+  </a>
+</div>

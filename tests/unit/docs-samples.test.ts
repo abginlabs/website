@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import { dirname, join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { filesOf } from "../../src/lib/docs/files";
+import { kindPlace, withKindPlaces } from "../../src/lib/docs/kinds";
 import { partOf } from "../../src/lib/docs/map";
 import {
   classesIn,
@@ -60,6 +61,35 @@ describe("samples", () => {
 
   it("refuses an icon that doesn't exist", () => {
     expect(() => liveMarkup({ title: "Test", code: "{{unicorn}}" })).toThrow(/unicorn/);
+  });
+});
+
+describe("the class of a chosen kind", () => {
+  const kind = (code: string) => withKindPlaces(code).replaceAll(kindPlace, " field-solo");
+
+  it("goes on a control that stands alone", () => {
+    expect(kind('<input class="[[input]] input-sm" type="text" />')).toBe(
+      '<input class="[[input]] input-sm field-solo" type="text" />',
+    );
+  });
+
+  it("goes once on the field around its controls, or on the group", () => {
+    expect(
+      kind('<div class="field"><p class="input input-group"><input class="input" /></p></div>'),
+    ).toBe(
+      '<div class="field field-solo"><p class="input input-group"><input class="input" /></p></div>',
+    );
+    expect(kind('<p class="input input-group"><input /></p><input class="input" />')).toBe(
+      '<p class="input input-group field-solo"><input /></p><input class="input field-solo" />',
+    );
+  });
+
+  it("leaves a radio button and a sample of one kind as they are", () => {
+    for (const code of [
+      '<fieldset class="field"><input class="radio" type="radio" /></fieldset>',
+      '<form class="field-ghost"><div class="field"><input class="input" /></div></form>',
+    ])
+      expect(kind(code)).toBe(code);
   });
 });
 
@@ -147,7 +177,7 @@ describe.each(
     // A sample on a screen of its own is a page of its own.
     const page = samples.filter(({ screen }) => !screen).map((sample) => liveMarkup(sample));
     const ids = page.flatMap((html) => [...html.matchAll(/ id="([^"]+)"/g)].map(([, id]) => id));
-    expect(ids).toEqual([...new Set(ids)]);
+    expect([...titles, ...ids]).toEqual([...new Set([...titles, ...ids])]);
     const groups = page.flatMap((html) => [
       ...new Set([...html.matchAll(/type="radio" name="([^"]+)"/g)].map(([, name]) => name)),
     ]);

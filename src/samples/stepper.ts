@@ -15,6 +15,7 @@ const stepper = (
 export const guide: ComponentGuide = {
   lead: "Changes a small number one step at a time.",
   sheets: ["stepper"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

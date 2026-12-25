@@ -201,6 +201,7 @@
 @media (scripting: none) {
   .docs-mode,
   .docs-pick,
+  .docs-kind,
   .docs-copy {
     display: none;
   }

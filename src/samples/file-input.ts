@@ -13,6 +13,7 @@ const zone = (id: string, icon: string, strong: string, extra = "") => `<div>
 export const guide: ComponentGuide = {
   lead: "Picks files from the device, or takes them when people drop them.",
   sheets: ["file-input"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

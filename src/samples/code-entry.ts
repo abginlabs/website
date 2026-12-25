@@ -4,6 +4,7 @@ import type { ComponentGuide } from "../lib/docs/sample";
 export const guide: ComponentGuide = {
   lead: "A box for each digit of a code from a message or an email.",
   sheets: ["code-entry"],
+  kinds: true,
   samples: [
     {
       title: "Basic",

@@ -50,6 +50,7 @@ export const sections: readonly Section[] = [
     title: "Text fields",
     part: "components",
     places: [
+      "input-kinds",
       "input",
       "code-entry",
       "date-field",
@@ -215,6 +216,8 @@ export function sidebarFor(documentation: DocumentationModel, path: string): Sid
   );
   const reading = documentation.entries.find(({ route }) => route === path)?.id;
   const marked = reading && partOf[reading] ? documents.get(partOf[reading])?.route : path;
+  for (const { guide, title, route } of documentation.indexes)
+    if (guide) documents.set(guide, { title, route });
   documents.set(overview, documentation.overview);
   documents.set(api, documentation.apiOverview);
 

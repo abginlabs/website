@@ -8,8 +8,8 @@ category: "Components"
 group: "Actions"
 order: 17
 sourcePath: "docs/components/fab.md"
-sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
-frameworkVersion: "0.4.0"
+sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
+frameworkVersion: "0.4.1"
 releaseStatus: "stable"
 componentId: "fab"
 optional: true

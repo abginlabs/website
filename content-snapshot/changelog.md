@@ -7,11 +7,21 @@ kind: "changelog"
 category: "Updates"
 order: 107
 sourcePath: "CHANGELOG.md"
-sourceRevision: "3a3ff5726976e1062064cdc0509e415a23cd03d4"
-frameworkVersion: "0.4.0"
+sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
+frameworkVersion: "0.4.1"
 releaseStatus: "stable"
 ---
 # Changelog
+
+## [0.4.1] - 2026-12-24
+
+### Fixed
+
+- `npm create @abgin@latest my-app` works again. In 0.4.0 it stopped with "could not determine executable to run":
+  `@abgin/create` had two commands and none named `create`, which npm looks for when a package has more than one.
+  `abgin-theme` and `create-abgin` stay as they were.
+- The release notes say where each style comes from: Standard with `@abgin/css`, the other five with
+  `@abgin/styles`.
 
 ## [0.4.0] - 2026-12-24
 

@@ -7,7 +7,7 @@
     "build": "vite build"
   },
   "dependencies": {
-    "@abgin/css": "0.4.0"
+    "@abgin/css": "0.4.1"
   },
   "devDependencies": {
     "vite": "8.3.8"

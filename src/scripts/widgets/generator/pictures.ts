@@ -1,18 +1,11 @@
 // The pictures people bring. They never leave the browser: the code gets only the name of the file.
 
-import { pictures } from "virtual:abgin/pictures";
+import { SAMPLES, pictureOf } from "../../../lib/widgets/pictures";
 import { luminance, mean, srgbToOklch, type Oklch, type Rgb } from "./color";
 import { S } from "./store";
 
-/** The photos people can try. A widget's own sample names three more, which are some of the same. */
-export const SAMPLES: Readonly<Record<string, string>> = pictures;
-const STAND_INS: Readonly<Record<string, string>> = {
-  "photo.jpg": "lake.jpg",
-  "cover.jpg": "tulips.jpg",
-  "story.jpg": "field.jpg",
-};
-export const urlOf = (name: string): string =>
-  S.pictures[name] ?? SAMPLES[STAND_INS[name] ?? name] ?? name;
+export const urlOf = (name: string): string => S.pictures[name] ?? pictureOf(name);
+export { SAMPLES };
 /** In the preview the name of a file becomes the picture itself. */
 export const resolve = (value: string): string =>
   urlOf(value) !== value

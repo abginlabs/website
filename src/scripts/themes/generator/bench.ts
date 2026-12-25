@@ -36,13 +36,7 @@ export interface Start {
   label: string;
   draft: Draft;
 }
-/**
- * Abgin 0.5 also lets the style of the page around a theme choose how its fields look. The desk is Skeuo, and the
- * monitor has a style of its own, so that style alone may choose.
- */
-const nested = /(\[data-style="[\w-]+"\] \[data-theme="[\w-]+"\])(?=[,\s{])/g;
-const css = (theme: ThemeFile) =>
-  themeFileCss(theme, data, { themes: ready }).replace(nested, "$1:not([data-style])");
+const css = (theme: ThemeFile) => themeFileCss(theme, data, { themes: ready });
 
 /**
  * Writes changed CSS into a sheet rule by rule, so a browser works out again only what those rules touch and a wheel

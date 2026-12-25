@@ -39,7 +39,7 @@ test("every widget comes to the screen, and nothing on the bench changes", async
   page.on("pageerror", (error) => problems.push(error.message));
   await open(page);
   const before = await bench(page);
-  const names = await page.locator(".shelf-place > button").allTextContents();
+  const names = await page.locator("#shelf .shelf-place:visible > button").allTextContents();
   expect(names.length).toBeGreaterThanOrEqual(33);
   for (const name of names) {
     await take(page, name);
@@ -158,13 +158,55 @@ test("among others the widget has neighbors, and they fit on the screen", async 
   ] as const) {
     await key(page, "Size of the widget", size).click();
     await expect(page.locator(".scene-neighbor")).toHaveCount(count);
-    const inside = await page.evaluate(() => {
-      const room = document.querySelector("#scene")?.getBoundingClientRect();
-      const set = document.querySelector("#set")?.getBoundingClientRect();
-      return room && set && set.width <= room.width && set.height <= room.height;
-    });
-    expect(inside).toBe(true);
+    const inside = () =>
+      page.evaluate(() => {
+        const room = document.querySelector("#scene")?.getBoundingClientRect();
+        const set = document.querySelector("#set")?.getBoundingClientRect();
+        return room && set && set.width <= room.width && set.height <= room.height;
+      });
+    await expect.poll(inside).toBe(true);
   }
+});
+
+test("a widget has more designs, and its words go along", async ({ page }) => {
+  const problems: string[] = [];
+  page.on("pageerror", (error) => problems.push(error.message));
+  await open(page);
+  const designs = page.getByRole("list", { name: "Designs of this widget" });
+  await page.getByRole("textbox", { name: "Title", exact: true }).fill("Tickets sold");
+  await designs.getByRole("button", { name: "Big" }).click();
+  await expect(widget(page)).toHaveClass(/widget-number-big/);
+  await expect(widget(page).locator(".widget-title")).toHaveText("Tickets sold");
+  await expect(designs.getByRole("button", { name: "Big" })).toHaveAttribute(
+    "aria-pressed",
+    "true",
+  );
+  // The shelf keeps one of each kind.
+  await expect(
+    page.locator("#shelf").getByRole("button", { name: "Number", exact: true }),
+  ).toHaveAttribute("aria-pressed", "true");
+  for (const kind of [
+    "Gauge",
+    "Goal",
+    "Levels",
+    "Rings",
+    "Trend",
+    "Bars",
+    "Breakdown",
+    "Ranking",
+  ]) {
+    await take(page, kind);
+    const count = await designs.getByRole("button").count();
+    expect(count).toBeGreaterThan(1);
+    for (let i = 0; i < count; i++) {
+      await designs.getByRole("button").nth(i).click();
+      await expect(designs.getByRole("button").nth(i)).toHaveAttribute("aria-pressed", "true");
+      await expect(page.locator("#panel .g-field").first()).toBeVisible();
+    }
+  }
+  await take(page, "Player");
+  await expect(designs).toBeHidden();
+  expect(problems).toEqual([]);
 });
 
 test("a widget goes out as HTML and comes back in", async ({ page }) => {
@@ -190,10 +232,12 @@ test("the shelf finds a widget by another word for it", async ({ page }) => {
   await open(page);
   const find = page.getByRole("searchbox");
   await find.fill("battery");
-  await expect(page.locator(".shelf-place:visible")).not.toHaveCount(0);
-  await expect(page.locator(".shelf-place:visible", { hasText: "Levels" })).toBeVisible();
+  const found = page.locator("#shelf .shelf-place:visible > button");
+  await expect(found.filter({ hasText: "Levels" })).toBeVisible();
+  // The other designs of a widget are found too.
+  await expect(found.filter({ hasText: "Batteries" })).toBeVisible();
   await find.fill("nothing like this");
-  await expect(page.locator(".shelf-place:visible")).toHaveCount(0);
+  await expect(found).toHaveCount(0);
   await expect(page.locator("#shelf-none")).toBeVisible();
 });
 

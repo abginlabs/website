@@ -13,15 +13,11 @@ import TopBar from "../components/themes/generator/TopBar.astro";
 import DeskLayout from "../layouts/DeskLayout.astro";
 import { sheetFiles } from "../lib/docs/files";
 import { lookFiles, styles } from "../lib/docs/looks";
-import skeuo from "~abgin/styles/dist/skeuo/base.css?url";
 
 const known = new Set<string>(styles.map(([name]) => name));
-/**
- * What Glass takes besides its main file: two parts of the preview, and Skeuo once more. Glass mixes quiet text for the
- * whole page, and with Skeuo after it, as in Abgin's own order, the desk keeps its own.
- */
+/** What Glass takes besides its main file: two parts of the preview. */
 const extra: Readonly<Record<string, readonly string[]>> = {
-  glass: [...sheetFiles(["calendar", "segmented"]).glass, skeuo],
+  glass: sheetFiles(["calendar", "segmented"]).glass,
 };
 const files = Object.fromEntries(
   Object.entries(lookFiles.styles)

@@ -1,7 +1,7 @@
 // The state: the widget's HTML, what the page around it looks like, and the way back.
 
-import { ABOUTS, type WidgetName } from "../../../lib/widgets/about";
-import type { About } from "../../../lib/widgets/about/types";
+import { ABOUTS, type About, type WidgetName } from "@abgin/widgets/about";
+import { num } from "./color";
 import { find, getStyle, parse, print, setAttr, setStyle, styles, swapClass } from "./html";
 import { LOOK, LOOK_ATTRIBUTES, LOOK_CLASSES, SIZES } from "./parts";
 
@@ -9,6 +9,15 @@ export type { About, WidgetName };
 export const WIDGETS = Object.keys(ABOUTS) as WidgetName[];
 export const aboutOf = (name: WidgetName): About => ABOUTS[name];
 export const about = (): About => ABOUTS[S.name];
+/** The widget that a design belongs to. */
+export const kindOf = (name: WidgetName): WidgetName =>
+  (aboutOf(name).design?.of as WidgetName | undefined) ?? name;
+/** All designs of a widget, its first one included. */
+export const designsOf = (name: WidgetName): readonly WidgetName[] =>
+  WIDGETS.filter((other) => kindOf(other) === kindOf(name));
+/** The name that the file of the widget gives a part. */
+export const ownName = (part: Element): string | undefined =>
+  Object.entries(about().names ?? {}).find(([match]) => part.matches(match))?.[1];
 
 export interface PageLook {
   style: string;
@@ -91,8 +100,60 @@ function ownLook(name: WidgetName): Element {
   return widget;
 }
 /** How a widget would look if people chose it now. */
-export const dressed = (name: WidgetName): Element =>
-  S.mine ? takeLook(S.widget, sample(name)) : ownLook(name);
+export function dressed(name: WidgetName): Element {
+  const widget = S.mine ? takeLook(S.widget, sample(name)) : ownLook(name);
+  if (name !== S.name && kindOf(name) === kindOf(S.name)) takeWords(S.widget, widget, name);
+  return widget;
+}
+
+/* ---- The words of a widget go along to its other designs ---- */
+
+const HEAD = [".widget-title", ".widget-value", ".widget-note"];
+const NUMBERS = ["data-values", "data-labels", "data-format"];
+const rowsOf = (widget: Element): Element[] => [...widget.querySelectorAll(".widget-rows > li")];
+/** The name and the number of a row, wherever a design has them. */
+const wordsIn = (row: Element | undefined): (Element | null)[] =>
+  ["span:not(.avatar, .widget-ring)", "b"].map(
+    (part) => row?.querySelector(`:scope > ${part}`) ?? null,
+  );
+const nameIn = (row: Element | undefined): string =>
+  wordsIn(row)[0]?.textContent.trim().split(/\s/)[0] ?? "";
+/** What people changed in a widget goes to where another design of it says the same. */
+function takeWords(from: Element, to: Element, name: WidgetName): void {
+  const [was, own] = [sample(S.name), sample(name)];
+  let took = false;
+  const take = (
+    now: Element | null | undefined,
+    before: Element | null | undefined,
+    there?: Element | null,
+  ): void => {
+    if (!now || !there || now.innerHTML === before?.innerHTML) return;
+    there.replaceChildren(...[...now.childNodes].map((node) => node.cloneNode(true)));
+    took = true;
+  };
+  for (const part of HEAD)
+    take(from.querySelector(part), was.querySelector(part), to.querySelector(part));
+  const [now, before, there] = [from, was, to].map((widget) =>
+    widget.querySelector(".chart[data-values]"),
+  );
+  if (now && there && !now.matches(".chart-heat"))
+    for (const part of NUMBERS)
+      if (now.getAttribute(part) !== before?.getAttribute(part)) {
+        setAttr(there, part, now.getAttribute(part));
+        took = true;
+      }
+  // Rows go along only between designs whose samples tell of the same things.
+  if (nameIn(rowsOf(was)[0]) === nameIn(rowsOf(own)[0])) {
+    const [rows, first] = [rowsOf(from), rowsOf(was)];
+    rowsOf(to).forEach((row, i) => {
+      const [mine, sampled] = [wordsIn(rows[i]), wordsIn(first[i])];
+      wordsIn(row).forEach((part, at) => {
+        take(mine[at], sampled[at], part);
+      });
+    });
+  }
+  if (took) follow(to, name);
+}
 
 /* ---- Every change goes through here ---- */
 
@@ -167,6 +228,7 @@ export function choose(name: WidgetName): void {
   const before = S.widget;
   const kept = S.kept[name];
   S.widget = kept ? parse(kept) : S.mine ? sample(name) : ownLook(name);
+  if (kindOf(name) === kindOf(S.name)) takeWords(before, S.widget, name);
   if (S.mine) takeLook(before, S.widget);
   else {
     // The size stays, also when nothing else does.
@@ -217,10 +279,10 @@ export function numberIn(text: string): number | null {
 const share = (value: number): string =>
   String(Math.round(Math.min(1, Math.max(0, value)) * 100) / 100);
 /** The thing that belongs to a row, such as its ring: it stands at the same place in a list of its own. */
-export function twinOf(row: Element): Element | null {
-  const { twins } = about();
+export function twinOf(row: Element, widget = S.widget, name = S.name): Element | null {
+  const { twins } = aboutOf(name);
   const at = [...(row.parentElement?.children ?? [])].indexOf(row);
-  return twins ? (S.widget.querySelectorAll(twins)[at] ?? null) : null;
+  return twins ? (widget.querySelectorAll(twins)[at] ?? null) : null;
 }
 function fill(target: Element | null, to: string, value: string): void {
   if (!target) return;
@@ -231,9 +293,9 @@ function fill(target: Element | null, to: string, value: string): void {
   target.setAttribute("value", value);
   if (getStyle(target, "--ab-meter-value")) setStyle(target, "--ab-meter-value", value);
 }
-function follow(): void {
-  for (const rule of about().follow ?? []) {
-    const rows = rule.in ? [...S.widget.querySelectorAll(rule.in)] : [S.widget];
+function follow(widget = S.widget, name = S.name): void {
+  for (const rule of aboutOf(name).follow ?? []) {
+    const rows = rule.in ? [...widget.querySelectorAll(rule.in)] : [widget];
     const read = (row: Element, selector: string): number => {
       const value = numberIn(row.querySelector(selector)?.textContent ?? "");
       return value ?? Number.NaN;
@@ -250,21 +312,39 @@ function follow(): void {
       });
       continue;
     }
-    const all = rows.map((row) => read(row, rule.read));
-    const whole =
-      rule.by === "percent"
-        ? 100
-        : rule.by === "sum"
-          ? all.reduce((a, b) => a + b, 0)
-          : (all[0] ?? 0);
-    if (!(whole > 0) || all.some(Number.isNaN)) continue;
-    const { to } = rule;
+    const { to, by, set = to } = rule;
+    const letters = (row: Element): number =>
+      (row.querySelector(rule.read)?.textContent ?? "").trim().length;
+    const all = rows.map((row) => (by === "letters" ? letters(row) : read(row, rule.read)));
+    if (all.some(Number.isNaN)) continue;
+    const put = (row: Element, i: number, value: string): void => {
+      if (to.includes("#")) fill(row.parentElement, to.replace("#", String(i + 1)), value);
+      else
+        fill(
+          to === "twin"
+            ? twinOf(row, widget, name)
+            : to.startsWith("--")
+              ? row
+              : row.querySelector(to),
+          set,
+          value,
+        );
+    };
+    if (by === "number" || by === "letters") {
+      rows.forEach((row, i) => {
+        put(row, i, num(all[i] ?? 0, 2));
+      });
+      continue;
+    }
+    const whole = {
+      percent: 100,
+      sum: all.reduce((a, b) => a + b, 0),
+      first: all[0] ?? 0,
+      most: Math.max(...all),
+    }[by];
+    if (!(whole > 0)) continue;
     rows.forEach((row, i) => {
-      fill(
-        to === "twin" ? twinOf(row) : to.startsWith("--") ? row : row.querySelector(to),
-        to,
-        share((all[i] ?? 0) / whole),
-      );
+      put(row, i, share((all[i] ?? 0) / whole));
     });
   }
 }

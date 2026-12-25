@@ -13,16 +13,11 @@ import Shelf from "../components/widgets/generator/Shelf.astro";
 import TopBar from "../components/widgets/generator/TopBar.astro";
 import DeskLayout from "../layouts/DeskLayout.astro";
 import { lookFiles } from "../lib/docs/looks";
-import skeuo from "~abgin/styles/dist/skeuo/base.css?url";
 
 const files = {
   themes: lookFiles.themes,
-  // With Skeuo after it, as in Abgin's own order, the bench keeps the colors of its quiet words.
-  styles: Object.fromEntries(
-    Object.entries(lookFiles.styles)
-      .filter(([name]) => name !== "skeuo")
-      .map(([name, file]) => [name, name === "glass" ? [file, skeuo] : [file]]),
-  ),
+  // Skeuo is part of the page.
+  styles: Object.fromEntries(Object.entries(lookFiles.styles).filter(([name]) => name !== "skeuo")),
 };
 ---
 

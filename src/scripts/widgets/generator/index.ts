@@ -4,8 +4,9 @@ import { createScope } from "@abgin/core/lifecycle";
 import { createAnnouncer } from "@abgin/ui/announce";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
-import { start, type Widget } from "@abgin/widgets";
+import { start } from "@abgin/widgets";
 import { all, chosen, find, isTyping, press } from "../../themes/generator/dom";
+import { SCRIPTS } from "../scripts";
 import { content, fields, rowOf } from "./content";
 import { color, ground, holdMaterial, setMaterial, setSize, style, surprise } from "./dress";
 import { clean, find as findIn, parse } from "./html";
@@ -21,6 +22,7 @@ import {
   about,
   canRedo,
   canUndo,
+  choose,
   code,
   load,
   onChange,
@@ -163,6 +165,7 @@ function draw({ panel: others, look, name: another, page }: Change) {
   paint.show();
   shape.show();
   if (look || page) shelf.dressLater();
+  else shelf.dressDesignsLater();
   if (others) drawPanel();
   else for (const again of watching) again();
   for (const [name, can] of [
@@ -266,6 +269,14 @@ const isDark =
   deskTheme === "simin-dark" ||
   (deskTheme === "simin" && matchMedia("(prefers-color-scheme: dark)").matches);
 load();
+// The widgets page sends people here with a widget, and maybe a style: ?widget=weather&style=clay
+const address = new URLSearchParams(location.search);
+const asked = address.get("widget");
+const material = address.get("style");
+const wanted = WIDGETS.find((name) => name === asked);
+if (wanted) choose(wanted);
+if (wanted && material && all(`input[name="material"][value="${CSS.escape(material)}"]`).length)
+  S.page.style = material;
 S.page.mode ||= isDark ? "dark" : "light";
 draw({ panel: true, name: true, look: true });
 shelf.dress();
@@ -275,10 +286,4 @@ desk.dataset["ready"] = "";
 mountClipboard(document, scope, {});
 void autoInit(scope);
 
-const files = import.meta.glob<Record<string, unknown>>(
-  ["~abgin/widgets/dist/*.js", "!~abgin/widgets/dist/index.js"],
-  { eager: true },
-);
-const isWidget = (value: unknown): value is Widget =>
-  typeof value === "object" && value !== null && "setup" in value;
-start(...Object.values(files).flatMap((file) => Object.values(file).filter(isWidget)));
+start(...SCRIPTS);

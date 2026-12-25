@@ -120,7 +120,52 @@
   inline-size: 8.5rem;
 }
 .bench-glass {
-  grid-template-rows: minmax(0, 1fr) auto;
+  grid-template: minmax(0, 1fr) auto / auto minmax(0, 1fr);
+}
+.bench-glass > .scene {
+  grid-column: 2;
+}
+.bench-glass > .bench-foot {
+  grid-column: 1 / -1;
+}
+/* The designs of the widget, in the frame of the screen like the pictures of a film. */
+.designs {
+  grid-area: 1 / 1;
+  display: grid;
+  grid-auto-rows: max-content;
+  align-content: safe center;
+  gap: var(--ab-gap-related);
+  margin: 0;
+  padding: 0.375rem 0.75rem 0.375rem 0.375rem;
+  overflow: auto;
+  scrollbar-width: none;
+  list-style: none;
+}
+.designs[hidden] {
+  display: none;
+}
+.designs .shelf-small {
+  --share: 0.35;
+  border-radius: 0.625rem;
+}
+/* The display above and the line below say the name of the one that is on. */
+.designs .shelf-place > button {
+  position: absolute;
+  inset: 0;
+}
+.designs .shelf-place > button > span {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.designs .shelf-place > button::after {
+  inset: -0.1875rem;
+  border-radius: 0.75rem;
+}
+.designs .shelf-place > button[aria-pressed="true"]::after {
+  outline-color: var(--desk-lamp);
 }
 .scene {
   position: relative;
@@ -716,6 +761,22 @@
   }
   .bench-foot > p:first-child {
     display: none;
+  }
+  .bench-glass {
+    grid-template: minmax(0, 1fr) auto auto / minmax(0, 1fr);
+  }
+  .bench-glass > .scene {
+    grid-column: 1;
+  }
+  .designs {
+    grid-area: 2 / 1;
+    grid-auto-flow: column;
+    grid-auto-columns: max-content;
+    justify-content: safe center;
+    padding: 0.625rem 0.25rem 0.25rem;
+  }
+  .designs .shelf-small {
+    --share: 0.28;
   }
   .shelf-group > ul {
     grid-template-columns: repeat(3, minmax(0, 1fr));

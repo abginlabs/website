@@ -1,7 +1,7 @@
 // The words, numbers, icons, pictures and rows of a widget, found in its HTML. No widget is named here: what one of them
-// has of its own is in its file in src/lib/widgets/about.
+// has of its own is in its file of @abgin/widgets/about.
 
-import type { Setting } from "../../../lib/widgets/about/types";
+import type { Setting } from "@abgin/widgets/about";
 import { actions, button, field, h, nodes, segmented, select, type Child } from "./dom";
 import { pictureChooser } from "./fields";
 import { isElement, isText, parse, setAttr } from "./html";
@@ -9,7 +9,7 @@ import { iconField } from "./icon-field";
 import { iconOf } from "./icons";
 import { LISTS, NAMES, PARTS, SHOW, type List } from "./parts";
 import { fits, settingField } from "./settings";
-import { about, bodyOf, edit, S, sample } from "./store";
+import { about, bodyOf, edit, ownName, S, sample } from "./store";
 
 /** The field that changes a piece of the widget: a press on the piece in the preview leads to it. */
 export const fields = new WeakMap<Node, HTMLElement>();
@@ -24,9 +24,9 @@ export const rowOf = new WeakMap<Node, Row>();
 const written = (element: Element): boolean =>
   (about().written ?? []).some((what) => !what.startsWith("--") && element.matches(what));
 const nameOf = (element: Element): string =>
-  [...Object.entries(about().names ?? {}), ...Object.entries(NAMES)].find(([match]) =>
-    element.matches(match),
-  )?.[1] ?? "Words";
+  ownName(element) ??
+  Object.entries(NAMES).find(([match]) => element.matches(match))?.[1] ??
+  "Words";
 /** Where a piece is in the widget, such as 0.1.2: it names its field while the panel is drawn again. */
 function keyOf(node: Node): string {
   const path: number[] = [];
@@ -176,7 +176,9 @@ const settingsOf = (
       return target && settingField(setting, target, `${key}:${setting.label}`, row);
     });
 
-const SKIPPED = ".widget-message, .widget-stamp, .visually-hidden, .widget-art:not(img)";
+/** The marks of a chart have a table of their own. */
+const SKIPPED =
+  ".widget-message, .widget-stamp, .visually-hidden, .widget-art:not(img), .chart > i";
 /** Every field of a part of the widget, in the order it is read. */
 function walk(element: Element, row?: Element): Child[] {
   if (element.matches(SKIPPED) || written(element)) return [];
@@ -202,9 +204,15 @@ function walk(element: Element, row?: Element): Child[] {
     !element.closest(".avatar-group")
   )
     out.push(photoField(element));
+  const { without = [] } = about();
   const own = nodes(
-    PARTS.filter(({ match }) => element.matches(match)).flatMap((part) =>
-      settingsOf(element, part.options, key, row),
+    PARTS.filter(({ match }) => element.matches(match)).flatMap(({ options }) =>
+      settingsOf(
+        element,
+        options.filter(({ label }) => !without.includes(label)),
+        key,
+        row,
+      ),
     ),
   );
   const [first] = own;
@@ -236,10 +244,10 @@ function wordsOf(row: Element): string[] {
   const initials = row.querySelector(".avatar") && texts.length > 1 && (texts[0]?.length ?? 0) < 4;
   return initials ? texts.slice(1) : texts;
 }
-function rowsField(list: Element, { match, one, many }: List): HTMLElement {
+function rowsField(list: Element, { one, many, own = false, fixed = false }: List): HTMLElement {
   const rows = [...list.children];
   const at = keyOf(list);
-  const { twins: twin, rows: settings, show = {} } = about();
+  const { twins: twin, rows: settings, most = Infinity, show = {} } = about();
   const twins = twin && list.matches(".widget-rows") ? [...S.widget.querySelectorAll(twin)] : [];
   const change = (run: () => void): void => {
     edit(run, { panel: true, numbers: true });
@@ -266,23 +274,21 @@ function rowsField(list: Element, { match, one, many }: List): HTMLElement {
       inside.append(
         ...nodes([
           walk(row, row),
-          settingsOf(
-            row,
-            match === "ul, ol" && list.matches(".widget-rows, .steps") ? settings : [],
-            key,
-            row,
-          ),
+          settingsOf(row, own ? settings : [], key, row),
           mine && walk(mine, row),
           actions(
-            i > 0 &&
+            !fixed &&
+              i > 0 &&
               button("Up", "arrow-up-02", () => {
                 move(i, -1);
               }),
-            i < rows.length - 1 &&
+            !fixed &&
+              i < rows.length - 1 &&
               button("Down", "arrow-down-02", () => {
                 move(i, 1);
               }),
-            rows.length > 1 &&
+            !fixed &&
+              rows.length > 1 &&
               button("Remove", "delete-02", () => {
                 change(() => {
                   row.remove();
@@ -341,7 +347,9 @@ function rowsField(list: Element, { match, one, many }: List): HTMLElement {
       h("span", { class: "g-state" }, String(rows.length)),
     ),
     h("div", { class: "g-rows" }, boxes),
-    actions(button(`Add a ${one}`, "plus-sign", add, { look: "btn-soft" })),
+    !fixed &&
+      !(own && rows.length >= most) &&
+      actions(button(`Add a ${one}`, "plus-sign", add, { look: "btn-soft" })),
   );
 }
 

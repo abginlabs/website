@@ -9,7 +9,7 @@ import { getStyle, isText, setStyle } from "./html";
 import { mirror } from "./mirror";
 import { resolve } from "./pictures";
 import { reading } from "./reading";
-import { aboutOf, edit, S, sample, WIDGETS } from "./store";
+import { aboutOf, edit, kindOf, S, sample, WIDGETS } from "./store";
 
 /** Runs once things have been quiet for a moment. */
 export function later(run: () => void, wait: number): () => void {
@@ -117,7 +117,7 @@ export function mountScreen(reveal: (piece: Node) => void) {
     const beside = wide === 4 ? "" : wide === 3 ? "s" : wide === 2 ? "m" : "ms";
     const sizes = [...beside.repeat(high), ...(high < 2 ? "ssm" : "")];
     const { group } = aboutOf(S.name);
-    const others = WIDGETS.filter((name) => name !== S.name);
+    const others = WIDGETS.filter((name) => !aboutOf(name).design && name !== kindOf(S.name));
     const near = [
       ...others.filter((name) => aboutOf(name).group === group),
       ...others.filter((name) => aboutOf(name).group !== group),

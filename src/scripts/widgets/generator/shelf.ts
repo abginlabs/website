@@ -1,91 +1,86 @@
-// The shelf: every widget as the real thing, small, in the look it would have if somebody took it now.
+// The shelf has one of each kind of widget. The designs of the one on the screen stand beside it there.
 import { find } from "../../themes/generator/dom";
 import { h } from "./dom";
-import { setStyle } from "./html";
-import { mirror, type Mirror } from "./mirror";
-import { resolve } from "./pictures";
-import { later, themeName } from "./screen";
-import { aboutOf, choose, dressed, S, WIDGETS, type WidgetName } from "./store";
+import { later } from "./screen";
+import { small, type Small } from "./small";
+import { aboutOf, designsOf, kindOf, S, WIDGETS, type WidgetName } from "./store";
 
-interface Place {
-  readonly name: WidgetName;
-  readonly box: HTMLElement;
-  readonly press: HTMLButtonElement;
-  readonly small: HTMLElement;
-  readonly copy: Mirror;
-}
+const titleOf = (name: WidgetName) => aboutOf(name).design?.name ?? "First";
 
 export function mountShelf() {
   const list = find("#shelf");
   const search = find<HTMLInputElement>("#find");
   const none = find("#shelf-none");
+  const strip = find("#designs");
 
-  const places: readonly Place[] = WIDGETS.map((name) => {
-    const small = h("div", { class: "shelf-small", inert: true, "aria-hidden": "true" });
-    const { title, text } = aboutOf(name);
-    const press = h(
-      "button",
-      {
-        type: "button",
-        title: text,
-        on: {
-          click: () => {
-            choose(name);
-          },
-        },
-      },
-      title,
-    );
-    return {
-      name,
-      press,
-      small,
-      box: h("li", { class: "shelf-place" }, small, press),
-      copy: mirror(small, resolve),
-    };
-  });
+  // ---- The shelf ----
+  const places = WIDGETS.map((name) => small(name, aboutOf(name).title));
   const groups = [...new Set(WIDGETS.map((name) => aboutOf(name).group))].map((title) => {
     const own = places.filter(({ name }) => aboutOf(name).group === title);
-    const box = h(
-      "section",
-      { class: "shelf-group" },
-      h("h3", {}, title),
-      h(
-        "ul",
-        {},
-        own.map((place) => place.box),
-      ),
+    const row = h(
+      "ul",
+      {},
+      own.map((place) => place.box),
     );
-    return { own, box };
+    return { own, box: h("section", { class: "shelf-group" }, h("h3", {}, title), row) };
   });
   list.append(...groups.map(({ box }) => box));
 
-  search.addEventListener("input", () => {
+  /** A search finds the other designs too. */
+  function show() {
     const asked = search.value.trim().toLowerCase();
     for (const { name, box } of places) {
-      const { title, group, text, find: words } = aboutOf(name);
-      box.hidden = !`${title} ${group} ${text} ${words}`.toLowerCase().includes(asked);
+      const { title, group, text, find: words, design } = aboutOf(name);
+      box.hidden = asked
+        ? !`${title} ${group} ${text} ${words}`.toLowerCase().includes(asked)
+        : Boolean(design);
     }
     for (const { own, box } of groups) box.hidden = own.every((place) => place.box.hidden);
     none.hidden = places.some(({ box }) => !box.hidden);
+  }
+  /** While nobody searches, the first design on the shelf stands for the one on the screen. */
+  function markPlaces() {
+    const now = search.value.trim() ? S.name : kindOf(S.name);
+    for (const { name, mark } of places) mark(name === now);
+  }
+  function dressPlaces() {
+    for (const { box, dress } of places) if (!box.hidden) dress();
+  }
+  search.addEventListener("input", () => {
+    show();
+    markPlaces();
+    dressPlaces();
   });
+  show();
 
-  function dress() {
-    for (const { name, copy, small } of places) {
-      const widget = dressed(name);
-      widget.classList.remove("widget-m", "widget-l");
-      widget.classList.add("widget-s");
-      for (const side of ["inline-size", "block-size"]) setStyle(widget, side, null);
-      small.dataset["style"] = S.page.style;
-      small.dataset["theme"] = themeName();
-      copy.sync(widget);
-    }
+  // ---- The designs ----
+  let designs: readonly Small[] = [];
+  function drawDesigns() {
+    if (designs[0] && kindOf(S.name) === kindOf(designs[0].name)) return;
+    const names = designsOf(S.name);
+    designs = names.map((name) => small(name, titleOf(name), titleOf(name)));
+    strip.replaceChildren(...designs.map(({ box }) => box));
+    strip.hidden = names.length < 2;
+    for (const { dress } of designs) dress();
   }
-  function mark() {
-    for (const { name, box, press } of places) {
-      box.toggleAttribute("data-on", name === S.name);
-      press.setAttribute("aria-pressed", String(name === S.name));
-    }
+  function dressDesigns() {
+    if (!strip.hidden) for (const { dress } of designs) dress();
   }
-  return { dress, dressLater: later(dress, 260), mark };
+
+  return {
+    dress: () => {
+      dressPlaces();
+      dressDesigns();
+    },
+    dressLater: later(() => {
+      dressPlaces();
+      dressDesigns();
+    }, 260),
+    dressDesignsLater: later(dressDesigns, 260),
+    mark: () => {
+      markPlaces();
+      drawDesigns();
+      for (const { name, mark } of designs) mark(name === S.name);
+    },
+  };
 }

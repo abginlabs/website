@@ -1,12 +1,12 @@
 // One setting of a widget or of a part of it: a field that shows a value of the widget's HTML and writes it back.
 
-import type { Setting } from "../../../lib/widgets/about/types";
+import type { Setting } from "@abgin/widgets/about";
 import { num } from "./color";
 import { actions, button, field, glyph, h, select, toggle, type Child } from "./dom";
 import { colorField, focusPad, paintField, slider } from "./fields";
 import { getStyle, isText, parse, setAttr, setStyle, swapClass } from "./html";
 import { redraw } from "./icon-field";
-import { edit, numberIn, S, twinOf, type EditOptions } from "./store";
+import { about, edit, numberIn, ownName, S, twinOf, type EditOptions } from "./store";
 
 /* ---- Where a value is kept ---- */
 
@@ -48,7 +48,9 @@ const listOf = (text: string | null): string[] => {
 };
 const listText = (all: readonly string[]): string =>
   all.some((item) => /[,"]/.test(item)) ? JSON.stringify(all) : all.join(", ");
-const plain = (all: readonly string[]): string => all.map((text) => numberIn(text) ?? 0).join(", ");
+/** A place without a number stays one in a heat grid, such as the days before the first of a month. */
+const plain = (all: readonly string[], gaps = false): string =>
+  all.map((text) => (gaps && !text.trim() ? "" : (numberIn(text) ?? 0))).join(", ");
 
 /* ---- The settings ---- */
 
@@ -228,9 +230,11 @@ export function settingField(
       ];
     }
     case "series":
-      return seriesField(element, key);
+      return seriesField(ownName(element) ?? label, element, key);
     case "grid":
       return gridField(element, key);
+    case "marks":
+      return marksField(setting, element, key);
   }
 }
 
@@ -413,16 +417,39 @@ const cell = (
   return input;
 };
 
-function seriesField(chart: Element, key: string): Child {
+/** More numbers than this are one text: nobody fills in a box for each day of half a year. */
+const MANY = 40;
+function seriesField(title: string, chart: Element, key: string): Child {
   const values = listOf(chart.getAttribute("data-values"));
   const names = listOf(chart.getAttribute("data-labels"));
+  const { most = Infinity } = about();
+  if (values.length > MANY && !names.length) {
+    const input = h("textarea", {
+      class: "textarea textarea-sm",
+      rows: 4,
+      value: values.join(", "),
+      on: {
+        input: () => {
+          edit(
+            () => {
+              chart.setAttribute("data-values", plain(input.value.split(/[,\s]+/).filter(Boolean)));
+            },
+            { key: `${key}:series` },
+          );
+        },
+      },
+    });
+    return field("Numbers", input, {
+      help: "All of them, the oldest first, with a comma between two.",
+    });
+  }
   const colors = listOf(chart.getAttribute("data-colors"));
   const save = (panel = false): void => {
     edit(
       () => {
         const labels = values.map((_, i) => names[i] ?? "");
         const paints = values.map((_, i) => colors[i] ?? "");
-        chart.setAttribute("data-values", plain(values));
+        chart.setAttribute("data-values", plain(values, chart.matches(".chart-heat")));
         setAttr(chart, "data-labels", labels.some(Boolean) ? listText(labels) : null);
         setAttr(chart, "data-colors", paints.some(Boolean) ? paints.join(", ") : null);
       },
@@ -491,24 +518,28 @@ function seriesField(chart: Element, key: string): Child {
   return h(
     "div",
     { class: "g-field" },
-    h("span", { class: "field-label" }, "Names and numbers"),
+    h("span", { class: "field-label" }, title),
     h("ol", { class: "g-series" }, rows),
-    actions(button("Add a number", "plus-sign", add, { look: "btn-soft" })),
-    !chart.matches(".chart-line") && each,
+    values.length < most && actions(button("Add a number", "plus-sign", add, { look: "btn-soft" })),
+    !chart.matches(".chart-line, .chart-heat") && each,
   );
 }
 
 function gridField(chart: Element, key: string): Child {
   const columns = listOf(chart.getAttribute("data-columns"));
-  const rows = listOf(chart.getAttribute("data-rows"));
   const values = listOf(chart.getAttribute("data-values"));
   const width = columns.length;
+  const named = chart.hasAttribute("data-rows");
+  // A month has no names beside its weeks, and it has as many days as it has.
+  const rows = named
+    ? listOf(chart.getAttribute("data-rows"))
+    : Array.from({ length: Math.ceil(values.length / width) }, () => "");
   const save = (panel = false): void => {
     edit(
       () => {
-        chart.setAttribute("data-values", plain(values));
+        chart.setAttribute("data-values", plain(values, !named));
         chart.setAttribute("data-columns", listText(columns));
-        chart.setAttribute("data-rows", listText(rows));
+        if (named) chart.setAttribute("data-rows", listText(rows));
       },
       { key: panel ? "" : `${key}:grid`, panel },
     );
@@ -541,7 +572,7 @@ function gridField(chart: Element, key: string): Child {
       h(
         "tr",
         {},
-        h("td"),
+        named && h("td"),
         columns.map((_, i) => h("th", {}, typed(columns, i, `Name of column ${i + 1}`))),
       ),
     ),
@@ -552,10 +583,15 @@ function gridField(chart: Element, key: string): Child {
         h(
           "tr",
           {},
-          h("th", {}, typed(rows, y, `Name of row ${y + 1}`)),
-          columns.map((column, x) =>
-            h("td", {}, typed(values, y * width + x, `${row}, ${column}`)),
-          ),
+          named && h("th", {}, typed(rows, y, `Name of row ${y + 1}`)),
+          columns.map((column, x) => {
+            const at = y * width + x;
+            return h(
+              "td",
+              {},
+              at < values.length && typed(values, at, `${row || `Row ${y + 1}`}, ${column}`),
+            );
+          }),
         ),
       ),
     ),
@@ -569,24 +605,143 @@ function gridField(chart: Element, key: string): Child {
       { class: "g-grid", tabindex: 0, role: "region", "aria-label": "Numbers by row and column" },
       table,
     ),
-    actions(
-      change("Add a column", "plus-sign", () => {
-        eachRow((end) => values.splice(end, 0, "0"));
-        columns.push(String((Number(columns.at(-1)) || width) + 1));
-      }),
-      change("Add a row", "plus-sign", () => {
-        rows.push(`Row ${rows.length + 1}`);
-        values.push(...columns.map(() => "0"));
-      }),
-      width > 2 &&
-        change("Remove the last column", null, () => {
-          eachRow((end) => values.splice(end - 1, 1));
-          columns.pop();
+    named &&
+      actions(
+        change("Add a column", "plus-sign", () => {
+          eachRow((end) => values.splice(end, 0, "0"));
+          columns.push(String((Number(columns.at(-1)) || width) + 1));
         }),
-      rows.length > 1 &&
-        change("Remove the last row", null, () => {
-          values.splice(-width);
-          rows.pop();
+        change("Add a row", "plus-sign", () => {
+          rows.push(`Row ${rows.length + 1}`);
+          values.push(...columns.map(() => "0"));
+        }),
+        width > 2 &&
+          change("Remove the last column", null, () => {
+            eachRow((end) => values.splice(end - 1, 1));
+            columns.pop();
+          }),
+        rows.length > 1 &&
+          change("Remove the last row", null, () => {
+            values.splice(-width);
+            rows.pop();
+          }),
+      ),
+  );
+}
+
+/** The ends of a scale that holds these numbers: the numbers of a mark are one row. */
+function endsOf(
+  rows: readonly (readonly number[])[],
+  ends: Setting["ends"],
+): [least: number | null, most: number] {
+  const all = rows.flat();
+  const [least, most] = [Math.min(...all), Math.max(...all)];
+  if (ends === "sum") return [null, Math.max(...rows.map((row) => row.reduce((a, b) => a + b, 0)))];
+  if (ends === "sides")
+    return [
+      -Math.max(0, ...rows.map(([, out = 0]) => out)),
+      Math.max(0, ...rows.map(([up = 0]) => up)),
+    ];
+  if (ends !== "span") return [null, most];
+  const air = (most - least || 1) * 0.06;
+  // Whole numbers, unless the whole picture is smaller than a few of them.
+  const digits = most - least > 8 ? 0 : 2;
+  return [Number((least - air).toFixed(digits)), Number((most + air).toFixed(digits))];
+}
+/** The numbers of a chart whose marks are written by the page: a table with a line for each mark. */
+function marksField({ label, marks = {}, ends }: Setting, chart: Element, key: string): Child {
+  const all = [...chart.querySelectorAll(":scope > i")];
+  const [heads, names] = [Object.keys(marks), Object.values(marks)];
+  const named = chart.querySelector(":scope > i > span") !== null;
+  const read = (mark: Element, name: string): number => Number(getStyle(mark, name)) || 0;
+  const change = (run: () => void, panel = false): void => {
+    edit(
+      () => {
+        run();
+        const rows = [...chart.querySelectorAll(":scope > i")].map((mark) =>
+          names.map((name) => read(mark, name)),
+        );
+        const [least, most] = endsOf(rows, ends);
+        if (least !== null) setStyle(chart, "--ab-chart-min", num(least, 2));
+        setStyle(chart, "--ab-chart-max", num(most, 2));
+      },
+      { key: panel ? "" : `${key}:marks`, panel },
+    );
+  };
+  const nameOf = (mark: Element, i: number): string => mark.textContent.trim() || `Number ${i + 1}`;
+  const body = all.map((mark, i) => {
+    const text = mark.querySelector("span");
+    return h(
+      "tr",
+      {},
+      named &&
+        h(
+          "th",
+          {},
+          cell(text?.textContent ?? "", `Name ${i + 1}`, (value) => {
+            edit(
+              () => {
+                text?.replaceChildren(value);
+              },
+              { key: `${key}:marks` },
+            );
+          }),
+        ),
+      names.map((name, at) =>
+        h(
+          "td",
+          {},
+          cell(num(read(mark, name), 2), `${nameOf(mark, i)}, ${heads[at] ?? ""}`, (value) => {
+            change(() => {
+              setStyle(mark, name, num(numberIn(value) ?? 0, 2));
+            });
+          }),
+        ),
+      ),
+    );
+  });
+  const [last] = all.slice(-1);
+  return h(
+    "div",
+    { class: "g-field" },
+    h("span", { class: "field-label" }, label),
+    h(
+      "div",
+      { class: "g-grid g-marks", tabindex: 0, role: "region", "aria-label": label },
+      h(
+        "table",
+        {},
+        h(
+          "thead",
+          {},
+          h(
+            "tr",
+            {},
+            named && h("td"),
+            heads.map((head) => h("th", { scope: "col" }, head)),
+          ),
+        ),
+        h("tbody", {}, body),
+      ),
+    ),
+    actions(
+      button(
+        "Add one",
+        "plus-sign",
+        () => {
+          change(() => {
+            const mark = last?.cloneNode(true) as Element | undefined;
+            mark?.querySelector("span")?.replaceChildren(`New ${all.length + 1}`);
+            last?.after(mark ?? "");
+          }, true);
+        },
+        { look: "btn-soft" },
+      ),
+      all.length > 2 &&
+        button("Remove the last", null, () => {
+          change(() => {
+            last?.remove();
+          }, true);
         }),
     ),
   );

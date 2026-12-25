@@ -37,7 +37,7 @@
 @import "@abgin/css/components/toggle.css";
 @import "@abgin/css/components/tooltip.css";
 @import "@abgin/css/utilities.css";
-@import "../../lib/widgets/about/all.css";
+@import "@abgin/widgets/about/all.css";
 @import "@abgin/widgets/materials/clay.css";
 @import "@abgin/widgets/materials/glass.css";
 @import "@abgin/widgets/materials/jelly.css";

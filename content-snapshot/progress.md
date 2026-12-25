@@ -6,10 +6,10 @@ description: "Use a progress bar to show a task’s completion, with or without 
 kind: "component"
 category: "Components"
 group: "Feedback"
-order: 85
+order: 86
 sourcePath: "docs/components/progress.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "progress"
 optional: false

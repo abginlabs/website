@@ -1,0 +1,108 @@
+{
+  "since": "0.5.0",
+  "title": "Analog clock widget",
+  "route": "/docs/widgets/analog-clock/",
+  "source": "docs/widgets/analog-clock.md",
+  "lead": "A clock with hands, for the time here or in another city.",
+  "tile": {
+    "also": "widget time watch hands dial",
+    "html": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/analog-clock"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-analog-clock]]\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>",
+      "next": [
+        "import { start } from \"@abgin/widgets\";\nimport { analogClock } from \"@abgin/widgets/analog-clock\";\n\nstart(analogClock);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-analog-clock\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-analog-clock\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-analog-clock\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 20)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.17 250)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.16 160)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 20)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.17 250)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.16 160)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n    <p class=\"widget-value widget-from-m\"></p>\n    <p class=\"widget-note widget-from-m\"></p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Faces",
+      "code": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Europe/Berlin\" [[data-face=\"dots\"]]>…</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tokyo\" [[data-face=\"numbers\"]]>…</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Europe/Rome\" [[data-face=\"roman\"]]>…</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"America/New_York\" [[data-face=\"none\"]]>…</article>",
+      "live": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Europe/Berlin\" data-face=\"dots\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Berlin</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tokyo\" data-face=\"numbers\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tokyo</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Europe/Rome\" data-face=\"roman\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Rome</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"America/New_York\" data-face=\"none\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">New York</h3>\n    <div class=\"widget-dial\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "A full dial",
+      "note": "It has the color of the words.",
+      "code": "<div class=\"widget-dial [[widget-dial-solid]]\" role=\"img\" aria-label=\"Clock\">…</div>",
+      "live": "<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-time-zone=\"Australia/Sydney\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Sydney</h3>\n    <div class=\"widget-dial widget-dial-solid\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-analog-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(62% 0.17 60)\" data-time-zone=\"Africa/Cairo\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Cairo</h3>\n    <div class=\"widget-dial widget-dial-solid\" role=\"img\" aria-label=\"Clock\">\n      <i class=\"widget-hand widget-hand-hour\"></i>\n      <i class=\"widget-hand widget-hand-minute\"></i>\n      <i class=\"widget-hand widget-hand-second\"></i>\n    </div>\n  </div>\n</article>"
+    }
+  ],
+  "classes": [
+    [
+      "Extra",
+      "widget-dial-solid"
+    ],
+    [
+      "Written by the script",
+      "widget-dial-numbers"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "The time",
+      "points": [
+        "Leave out the second hand, and the clock moves once a minute.",
+        "The numbers, the time and the day follow the language of the page.",
+        "From 18:00 to 6:00 there, the widget has data-night, for a dark color of your own."
+      ],
+      "settings": [
+        [
+          "data-time-zone",
+          "The zone by its IANA name, such as Europe/Berlin. Without it, the reader’s own time"
+        ],
+        [
+          "data-face",
+          "dots, numbers, roman or none. Without it, twelve bars"
+        ]
+      ],
+      "code": "/* The time of your server. */\nstart({ ...analogClock, now: (date) => new Date(date.getTime() + serverOffset) });"
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-clock-face",
+          "The dial"
+        ],
+        [
+          "--ab-clock-mark",
+          "The marks and the numbers"
+        ],
+        [
+          "--ab-clock-hand",
+          "The hour and the minute hand"
+        ],
+        [
+          "--ab-clock-second",
+          "The second hand and the cap in the middle"
+        ],
+        [
+          "--ab-clock-width",
+          "How thick the hands are: 1 is normal, 1.5 is bold"
+        ],
+        [
+          "--ab-clock-time",
+          "The time they show, in seconds of the day, when you don’t load the script"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

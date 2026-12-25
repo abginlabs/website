@@ -6,10 +6,10 @@ description: "Use a statistic to show a few key figures at a glance, such as rev
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 62
+order: 63
 sourcePath: "docs/components/stat.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "stat"
 optional: true
@@ -78,7 +78,7 @@ There are no classes inside. The parts come from the elements:
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-stat-min` | `9.5rem` | The narrowest a figure gets before the next one wraps onto a new row |
-| `--ab-stat-padding` | `--ab-space` × 5 | The space around each figure |
+| `--ab-stat-padding` | `--ab-space` × 5 | The space around each figure. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-stat-gap` | `--ab-gap-tight` (6px) | The space between the name, the number, and the notes |
 | `--ab-stat-radius` | `--ab-radius-container` | The corners of the surface |
 | `--ab-stat-bg` | `--ab-color-base-100` | The surface |

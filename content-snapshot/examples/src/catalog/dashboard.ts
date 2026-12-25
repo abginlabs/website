@@ -5,6 +5,7 @@
 
 import { createScope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
+import { setChart } from "@abgin/ui/chart";
 import { createToaster } from "@abgin/ui/toast";
 import { drawIcons } from "./icons.ts";
 
@@ -167,29 +168,13 @@ function renderFigures(): void {
   renderChart(figures.bars);
 }
 
-// One bar for each day, week or month. Every bar is a list item with its value written out, so the chart reads as a
-// list too. The highest bar shows its value; the others show it on hover.
+// One bar for each day, week or month. Abgin's chart draws them, with a scale and the average.
 function renderChart(bars: Figures["bars"]): void {
   $("sales-note").textContent = NOTE[period];
-  const highest = Math.max(...bars.map(([, value]) => value));
-  const chart = $("chart");
-  chart.style.setProperty("--dash-bars", String(bars.length));
-  chart.toggleAttribute("data-many", bars.length > 8);
-  chart.replaceChildren(
-    ...bars.map(([label, value]) => {
-      const item = el("li", "dash-bar");
-      if (value === highest) item.classList.add("dash-bar-top");
-      item.style.setProperty("--dash-value", (value / highest).toFixed(3));
-      const fill = el("span", "dash-bar-fill");
-      fill.setAttribute("aria-hidden", "true");
-      item.append(
-        fill,
-        el("span", "dash-bar-label", label),
-        el("span", "visually-hidden", ": "),
-        el("span", "dash-bar-value", money.format(value)),
-      );
-      return item;
-    }),
+  setChart(
+    $("chart"),
+    bars.map(([, value]) => value),
+    bars.map(([label]) => label),
   );
 }
 

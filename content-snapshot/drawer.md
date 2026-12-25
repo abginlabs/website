@@ -6,10 +6,10 @@ description: "Use a drawer for navigation, filters, or details that open from th
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 95
+order: 96
 sourcePath: "docs/components/drawer.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "drawer"
 optional: false
@@ -97,7 +97,7 @@ and Escape dismisses it.
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-drawer-size` | `20rem` | How wide it is. It always leaves 48 px of the page in sight |
-| `--ab-drawer-padding` | `20px`, or the safe area | The space inside |
+| `--ab-drawer-padding` | `20px`, or the safe area | The space inside. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-drawer-bg` | the page color | The fill. Glass makes it see-through |
 | `--ab-drawer-border` | the border color | The line along its edge |
 | `--ab-drawer-shadow` | `--ab-elevation-4` | The shadow |

@@ -1,0 +1,45 @@
+{
+  "since": "0.5.0",
+  "title": "Alert widget",
+  "route": "/docs/widgets/alert/",
+  "source": "docs/widgets/alert.md",
+  "lead": "The one thing that needs people now, and what they can do about it.",
+  "tile": {
+    "also": "widget warning error notice problem",
+    "html": "<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-note widget-from-m\">New files stop uploading in about two days.</p>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Used</span><b>460 of 500 GB</b></li>\n      <li><span>Biggest</span><b>Videos, 210 GB</b></li>\n    </ul>\n    <p class=\"widget-actions\">\n      <button class=\"btn btn-primary btn-sm\">Make room</button>\n      <button class=\"btn btn-ghost btn-sm\">Later</button>\n    </p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/alert"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-alert]]\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-note widget-from-m\">New files stop uploading in about two days.</p>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Used</span><b>460 of 500 GB</b></li>\n      <li><span>Biggest</span><b>Videos, 210 GB</b></li>\n    </ul>\n    <p class=\"widget-actions\">\n      <button class=\"btn btn-primary btn-sm\">Make room</button>\n      <button class=\"btn btn-ghost btn-sm\">Later</button>\n    </p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-alert\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-alert\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-alert\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-note widget-from-m\">New files stop uploading in about two days.</p>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Used</span><b>460 of 500 GB</b></li>\n      <li><span>Biggest</span><b>Videos, 210 GB</b></li>\n    </ul>\n    <p class=\"widget-actions\">\n      <button class=\"btn btn-primary btn-sm\">Make room</button>\n      <button class=\"btn btn-ghost btn-sm\">Later</button>\n    </p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-alert\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-note widget-from-m\">New files stop uploading in about two days.</p>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Used</span><b>460 of 500 GB</b></li>\n      <li><span>Biggest</span><b>Videos, 210 GB</b></li>\n    </ul>\n    <p class=\"widget-actions\">\n      <button class=\"btn btn-primary btn-sm\">Make room</button>\n      <button class=\"btn btn-ghost btn-sm\">Later</button>\n    </p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-alert\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-note widget-from-m\">New files stop uploading in about two days.</p>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Used</span><b>460 of 500 GB</b></li>\n      <li><span>Biggest</span><b>Videos, 210 GB</b></li>\n    </ul>\n    <p class=\"widget-actions\">\n      <button class=\"btn btn-primary btn-sm\">Make room</button>\n      <button class=\"btn btn-ghost btn-sm\">Later</button>\n    </p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Levels",
+      "note": "The color repeats what the words say, so write a title that is clear without it.",
+      "code": "<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" [[data-level=\"info\"]]>…</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" [[data-level=\"success\"]]>…</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" [[data-level=\"warning\"]]>…</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" [[data-level=\"error\"]]>…</article>",
+      "live": "<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"info\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{bell}}</span>\n    <h3 class=\"widget-title\">A new version is ready</h3>\n    <p class=\"widget-actions\"><button class=\"btn btn-primary btn-sm\">Update</button></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"success\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{check}}</span>\n    <h3 class=\"widget-title\">The backup is done</h3>\n    <p class=\"widget-actions\"><button class=\"btn btn-primary btn-sm\">Open</button></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"warning\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{alert}}</span>\n    <h3 class=\"widget-title\">Storage is almost full</h3>\n    <p class=\"widget-actions\"><button class=\"btn btn-primary btn-sm\">Make room</button></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-alert\" data-surface=\"bar\" data-level=\"error\">\n  <div class=\"widget-body\">\n    <span class=\"widget-sign\">{{close}}</span>\n    <h3 class=\"widget-title\">Payments are down</h3>\n    <p class=\"widget-actions\"><button class=\"btn btn-primary btn-sm\">See why</button></p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Accessibility",
+      "text": "If it comes while people are on the page, add role=\"status\" to the widget, or role=\"alert\" if it can’t wait. A screen reader then says it."
+    }
+  ],
+  "icons": {
+    "alert": "<path d=\"M13.9248 21H10.0752C5.44476 21 3.12955 21 2.27636 19.4939C1.42317 17.9879 2.60736 15.9914 4.97574 11.9985L6.90057 8.75333C9.17559 4.91778 10.3131 3 12 3C13.6869 3 14.8244 4.91777 17.0994 8.75332L19.0243 11.9985C21.3926 15.9914 22.5768 17.9879 21.7236 19.4939C20.8704 21 18.5552 21 13.9248 21Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12 9V13\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M12.125 16.75H12M12.25 16.75C12.25 16.8881 12.1381 17 12 17C11.8619 17 11.75 16.8881 11.75 16.75C11.75 16.6119 11.8619 16.5 12 16.5C12.1381 16.5 12.25 16.6119 12.25 16.75Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "bell": "<path d=\"M20 18.5011L18.349 7.93407C17.8603 4.80601 15.166 2.5 12 2.5C8.83398 2.5 6.13971 4.80601 5.65098 7.93407L4 18.5011\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M20 18.5C20 16.8431 16.4183 15.5 12 15.5C7.58172 15.5 4 16.8431 4 18.5C4 20.1569 7.58172 21.5 12 21.5C16.4183 21.5 20 20.1569 20 18.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 18.5H11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "check": "<path d=\"M5 14L8.5 17.5L19 6.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "close": "<path d=\"M18.9991 19L5 5.00098\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 5L5.00092 18.999\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

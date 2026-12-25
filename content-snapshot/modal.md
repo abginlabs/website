@@ -6,10 +6,10 @@ description: "Use a modal when a decision or task needs the user’s attention b
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 97
+order: 98
 sourcePath: "docs/components/modal.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "modal"
 optional: false
@@ -141,8 +141,8 @@ With reduced motion it appears and disappears at once.
 | `--ab-modal-size` | `512px`, `300px` for an alert | The width of the box. The size classes set it. |
 | `--ab-modal-scrim` | the theme's scrim | The dimmed page behind. It is lighter in Glass. |
 | `--ab-modal-rise` | `16px`, none for an alert | How far the box rises into place as it opens. |
-| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. |
-| `--ab-modal-radius` | `16px`, `32px` for an alert | The corners of the box. |
+| `--ab-modal-padding` | `24px`, `20px` for an alert | The space inside the box. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)). |
+| `--ab-modal-radius` | `16px`, `32px` for an alert, at most `40px` | The corners of the box. |
 | `--ab-modal-bg`, `--ab-modal-border`, `--ab-modal-shadow` | `base-100`, the border color, a high shadow | The box itself. |
 
 ## JavaScript

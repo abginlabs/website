@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "componentCount": 89,
+  "componentCount": 90,
   "examples": [
     {
       "id": "reading",
@@ -736,6 +736,7 @@
         "@abgin/css/components/button-extra.css",
         "@abgin/css/components/calendar.css",
         "@abgin/css/components/carousel.css",
+        "@abgin/css/components/chart.css",
         "@abgin/css/components/chat.css",
         "@abgin/css/components/chip.css",
         "@abgin/css/components/code-entry.css",
@@ -815,6 +816,10 @@
         "src/catalog/icons.ts"
       ],
       "components": {
+        "chart": {
+          "anchor": "chart",
+          "interaction": "enhanced"
+        },
         "fab": {
           "anchor": "fab",
           "interaction": "native"
@@ -827,6 +832,7 @@
       "imports": [
         "@abgin/core/lifecycle",
         "@abgin/css/components/avatar.css",
+        "@abgin/css/components/chart.css",
         "@abgin/css/components/fab.css",
         "@abgin/css/components/icon.css",
         "@abgin/css/components/meter.css",
@@ -841,6 +847,7 @@
         "@abgin/styles/glass/segmented.css",
         "@abgin/styles/glass/sidebar.css",
         "@abgin/ui/auto",
+        "@abgin/ui/chart",
         "@abgin/ui/toast"
       ]
     },
@@ -967,9 +974,9 @@
     },
     {
       "path": "examples/documentation/dashboard.html",
-      "gitObject": "41f71d7f4dc6dea72c11c9f81d7fcc388fc8eef3",
-      "sha256": "6b22292bdab0bee83dddcd9269d26b174a725021b2628cd640c52c9b2c663407",
-      "bytes": 10532
+      "gitObject": "e486ea4b4b92037cf28ae48dec7991966f0396ec",
+      "sha256": "71c5392a07a3364f4f15d7d307bc529c4ce682ab364737e970eb2f928835e11b",
+      "bytes": 10762
     },
     {
       "path": "examples/documentation/data-entry.html",
@@ -979,9 +986,9 @@
     },
     {
       "path": "examples/documentation/examples.json",
-      "gitObject": "f0c7048c5e30a9c59eb810aed3cccd3236b64d3c",
-      "sha256": "e81c5741df8a73a1dd88e747955a88b6d6d929e386384eb8411308dc431980f9",
-      "bytes": 13108
+      "gitObject": "92381ae2f5779c81fc308426533bc0bf7e2f6eca",
+      "sha256": "b1b1c3c0dd7948100c9d64c69e52ab9b3ff65fba52f3c3a0429f0096b66f66d4",
+      "bytes": 13203
     },
     {
       "path": "examples/documentation/feedback.html",
@@ -1033,9 +1040,9 @@
     },
     {
       "path": "examples/documentation/playground-stage.html",
-      "gitObject": "3d0f5bc40335116251899593bbe37fa9eb5e10f9",
-      "sha256": "5ed7a88447d79914e5715c77f21b4c28a0f5e174a7fc180fe5dd1f2eaf6f277f",
-      "bytes": 5415
+      "gitObject": "337d74953689397bfdd4a2bfa365ac8ba9635e09",
+      "sha256": "74c1286248fd0e9e4c8932dcdca68203a9ec6cebe7699738b5c541b86a6c9fb0",
+      "bytes": 5484
     },
     {
       "path": "examples/documentation/playground.html",
@@ -1063,8 +1070,8 @@
     },
     {
       "path": "examples/documentation/quick-start/package.json",
-      "gitObject": "bd3066f11d0aec84fa9934bfa75f2ea28336e25f",
-      "sha256": "c4a81ea2bb57ed946583aa460e535a2deb1b5449f40d535137846a2d9d812e0c",
+      "gitObject": "23f90292e9d06ec19f4f10e874ff649f7b061071",
+      "sha256": "850b4a49125f179cfcf0f3301e8d7675dd79c5fbb17a87e0dd219415ee00e588",
       "bytes": 279
     },
     {
@@ -1117,15 +1124,15 @@
     },
     {
       "path": "examples/documentation/src/catalog/dashboard.css",
-      "gitObject": "5e5136fd9e31078d6be58088fdb9384dea398789",
-      "sha256": "34be5758a987faee2d54e44e7bd7f575982536c7f04989e451c8d1feb84fd4c7",
-      "bytes": 6502
+      "gitObject": "f004391e1df09df1777da66a271fe5fbb438ff3e",
+      "sha256": "4d725a7e447c200087dcc67035339ea178fc4818b5858bd7ee0103c0103fc315",
+      "bytes": 3735
     },
     {
       "path": "examples/documentation/src/catalog/dashboard.ts",
-      "gitObject": "78560320977076dac6640e2257342f8f7157518c",
-      "sha256": "53f566c66ecdd4517682d5986e0bf2ca0d77c9918c55d74921ca923615d409cf",
-      "bytes": 17277
+      "gitObject": "1d730b7f3b40d647e176446cb8d50f1ca233b70a",
+      "sha256": "08620b662096acea5a4615fd18010e1e239687c31373abce0cbe5fed8175e844",
+      "bytes": 16555
     },
     {
       "path": "examples/documentation/src/catalog/data-entry.ts",
@@ -1201,9 +1208,9 @@
     },
     {
       "path": "examples/documentation/src/catalog/playground-specimens.ts",
-      "gitObject": "77b4ca4c40c1c4e4a3b91019b8fa5ea1070d0a86",
-      "sha256": "09da9d762681dd6241dcca0902b4173e25363715deadaada5749cf1f92dcfe7b",
-      "bytes": 133731
+      "gitObject": "325a7e47fd39b1899477236e737387fa5ebf7f63",
+      "sha256": "26327a3efaef129d03de2156ab691cda49484d406e58e6348cd7331ce5ecaf69",
+      "bytes": 135771
     },
     {
       "path": "examples/documentation/src/catalog/playground-stage.css",

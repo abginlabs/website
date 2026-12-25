@@ -1,0 +1,49 @@
+{
+  "since": "0.5.0",
+  "title": "Ranking widget",
+  "route": "/docs/widgets/ranking/",
+  "source": "docs/widgets/ranking.md",
+  "lead": "The first ones of something, each on a bar.",
+  "tile": {
+    "also": "widget top best leaderboard pages countries",
+    "html": "<article class=\"card widget widget-s widget-ranking\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/ranking"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-ranking]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "Give every size the same rows. Each one shows as many as fit.",
+      "code": "<article class=\"card widget [[widget-s]] widget-ranking\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-ranking\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-ranking\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-ranking\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-ranking\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-ranking\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-ranking\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.17 250)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-ranking\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.17 140)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-ranking\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 340)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-ranking\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.17 250)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-ranking\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.17 140)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-ranking\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 340)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Top pages</h3>\n    <ol class=\"widget-rows\">\n      <li style=\"--ab-ranking-share: 1\"><i></i><span>Home</span><b>8,120</b></li>\n      <li style=\"--ab-ranking-share: 0.66\"><i></i><span>Pricing</span><b>5,340</b></li>\n      <li style=\"--ab-ranking-share: 0.54\"><i></i><span>Docs</span><b>4,410</b></li>\n      <li style=\"--ab-ranking-share: 0.37\"><i></i><span>Blog</span><b>2,980</b></li>\n      <li style=\"--ab-ranking-share: 0.2\"><i></i><span>About us</span><b>1,620</b></li>\n      <li style=\"--ab-ranking-share: 0.11\"><i></i><span>Jobs</span><b>890</b></li>\n      <li style=\"--ab-ranking-share: 0.07\"><i></i><span>Contact</span><b>540</b></li>\n    </ol>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-ranking-share",
+          "On a row: its number divided by the first one, from 0 to 1"
+        ],
+        [
+          "--ab-ranking-color",
+          "The color of the bars. Keep it quiet, because the names stand on them"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

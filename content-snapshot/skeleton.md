@@ -6,10 +6,10 @@ description: "Use a skeleton to hold the place of content that is still loading,
 kind: "component"
 category: "Components"
 group: "Feedback"
-order: 87
+order: 88
 sourcePath: "docs/components/skeleton.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "skeleton"
 optional: true

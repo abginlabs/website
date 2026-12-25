@@ -1,0 +1,15 @@
+{
+  "name": "abgin-docs-v0-4-1",
+  "private": true,
+  "dependencies": {
+    "@abgin/abgin": "0.4.1",
+    "@abgin/core": "0.4.1",
+    "@abgin/create": "0.4.1",
+    "@abgin/css": "0.4.1",
+    "@abgin/glass": "0.4.1",
+    "@abgin/icons": "0.4.1",
+    "@abgin/styles": "0.4.1",
+    "@abgin/tailwind": "0.4.1",
+    "@abgin/ui": "0.4.1"
+  }
+}

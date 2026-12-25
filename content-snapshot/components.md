@@ -7,13 +7,13 @@ kind: "catalog"
 category: "Components"
 order: 11
 sourcePath: "docs/components/README.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 ---
 # Components
 
-Abgin includes 31 required components and 55 optional components. The catalog lists the base classes, modifiers,
+Abgin includes 31 required components and 56 optional components. The catalog lists the base classes, modifiers,
 behavior requirements, and surface roles.
 Each component page shows recommended markup and explains its keyboard behavior, accessibility, direction, and
 appearance. It opens with where the component fits: **Any screen**, or **Best on phones**, with what to use on a desktop
@@ -106,6 +106,7 @@ is `@abgin/css/components.json`.
 | [Button extras](button-extra.md) | `btn-label`, `btn-sub`, `btn-fold`, `btn-count`, `btn-dot`, `btn-kbd`, `btn-external`, `btn-dash` | `@abgin/css/components/button-extra.css`, and `@abgin/ui/tooltip` for the name of a folded button |
 | [Calendar](calendar.md) | `calendar` | `@abgin/css/components/calendar.css`, and `@abgin/ui/calendar`, which draws the month |
 | [Carousel](carousel.md) | `carousel` | `@abgin/css/components/carousel.css`, and `@abgin/ui/carousel` for the previous and next buttons, which are [buttons](button.md) |
+| [Chart](chart.md) | `chart` | `@abgin/css/components/chart.css`, and `@abgin/ui/chart`, which draws the numbers; with `@abgin/ui/tooltip` they show under the mouse |
 | [Chat](chat.md) | `chat` | `@abgin/css/components/chat.css`, with [avatars](avatar.md) for the pictures |
 | [Chip](chip.md) | `chip`, `chip-group` | `@abgin/css/components/chip.css`, and `@abgin/ui/chip-filter` for a row of filters |
 | [Code](code.md) | `code-block`, `code-inline` | `@abgin/css/components/code.css` |

@@ -1,0 +1,59 @@
+{
+  "since": "0.5.0",
+  "title": "Month widget",
+  "route": "/docs/widgets/month/",
+  "source": "docs/widgets/month.md",
+  "lead": "This month, with a dot under the days that have something.",
+  "tile": {
+    "also": "widget calendar date events",
+    "html": "<article class=\"card widget widget-s widget-month\" data-surface=\"bar\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">This month</h3>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/month",
+    "calendar"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "The script writes today’s date and puts the dots.",
+      "code": "<article class=\"card widget widget-l [[widget-month]]\" data-surface=\"bar\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>",
+      "next": [
+        "import { start } from \"@abgin/widgets\";\nimport { month } from \"@abgin/widgets/month\";\n\nstart(month);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-month\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-month\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-month\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-month\" data-surface=\"bar\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-month\" data-surface=\"bar\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-month\" data-surface=\"bar\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-month\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 25)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-month\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.16 275)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-month\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.13 185)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-month\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 25)\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-month\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.16 275)\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-month\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.13 185)\" data-marks=\"2026-12-24 2026-12-28\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\"></h3>\n    <p class=\"widget-value\"></p>\n    <p class=\"widget-note\"></p>\n    <div class=\"widget-detail calendar\"><input type=\"date\" aria-label=\"Day\" /></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The days",
+      "points": [
+        "Leave the title, the value or the note empty, and the script writes the month, the day and the day of the week. Words of your own stay.",
+        "In the large size people can choose a day. Listen for change on the input to show its events.",
+        "The calendar is Abgin’s own, so its languages and its other calendars, such as the Persian one, work here too."
+      ],
+      "settings": [
+        [
+          "data-marks",
+          "The days with a dot, as yyyy-mm-dd, with a space between them"
+        ],
+        [
+          "--ab-month-mark",
+          "The color of the dots"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

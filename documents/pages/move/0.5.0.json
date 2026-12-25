@@ -1,0 +1,180 @@
+{
+  "since": "0.5.0",
+  "title": "Move",
+  "route": "/docs/move/",
+  "source": "docs/move/README.md",
+  "lead": "Things people drag to where they want them, such as notes on a board or windows on a desk.",
+  "sheets": [
+    "move/move"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Drag a card, or go to it with Tab and use the arrow keys. The area needs a height. The thin line around it is only here.",
+      "wide": true,
+      "code": "<div class=\"[[move-area]]\" id=\"desk\" aria-label=\"Desk\" style=\"block-size: 18rem\">\n  <article class=\"card card-sm\" [[data-move=\"notes\"]] aria-label=\"Notes\"\n    style=\"[[--ab-move-x: 1rem; --ab-move-y: 1rem]]; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Notes</h3>\n      <p>Call the printer.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"photo\" aria-label=\"Photo\"\n    style=\"--ab-move-x: 11rem; --ab-move-y: 3rem; inline-size: 9rem\">\n    <img class=\"card-media\" src=\"/lake.jpg\" alt=\"A lake between mountains\" />\n    <div class=\"card-body\">Lake Tekapo</div>\n  </article>\n</div>",
+      "next": [
+        "import { moveArea } from \"@abgin/move\";\n\nmoveArea.mount(document.getElementById(\"desk\"));"
+      ]
+    },
+    {
+      "title": "Load it",
+      "codeOnly": true,
+      "code": "npm install @abgin/css @abgin/core @abgin/ui @abgin/move",
+      "next": [
+        "@import \"@abgin/css\";\n@import \"@abgin/move/move.css\";\n@import \"@abgin/move/window.css\"; /* Only for windows. */"
+      ]
+    },
+    {
+      "title": "A handle",
+      "note": "Only this part moves the card. The rest is there to read, to select and to press.",
+      "wide": true,
+      "code": "<div class=\"move-area\" aria-label=\"Plan\" style=\"block-size: 14rem\">\n  <article class=\"card card-sm\" data-move=\"today\" aria-label=\"Today\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 14rem\">\n    <header class=\"card-body\" [[data-move-handle]]>\n      <h3 class=\"card-title\">Today</h3>\n    </header>\n    <div class=\"card-body\">\n      <p>Lunch with Omar at one.</p>\n      <a class=\"link\" href=\"/plan\">Open the plan</a>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "Locked",
+      "note": "It stays where it is. In every rule but overlap, the others stop at it.",
+      "wide": true,
+      "more": [
+        "See the rules",
+        "/docs/move/areas/"
+      ],
+      "code": "<div class=\"move-area\" data-move-overlap=\"block\" aria-label=\"Board\" style=\"block-size: 14rem\">\n  <article class=\"card card-sm\" data-move=\"rules\" [[data-move-locked]] aria-label=\"Rules\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Rules</h3>\n      <p>This one stays.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"ideas\" aria-label=\"Ideas\"\n    style=\"--ab-move-x: 11rem; --ab-move-y: 5rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Ideas</h3>\n      <p>This one moves.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "Always on top",
+      "note": "The last one people press comes to the front. This one stays above them all.",
+      "wide": true,
+      "code": "<div class=\"move-area\" aria-label=\"Wall\" style=\"block-size: 14rem\">\n  <article class=\"card card-sm\" data-move=\"pinned\" [[data-move-top]] aria-label=\"Pinned\"\n    style=\"--ab-move-x: 5rem; --ab-move-y: 4rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Pinned</h3>\n      <p>Never covered.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"first\" aria-label=\"First\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">First</h3>\n      <p>Goes under it.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"second\" aria-label=\"Second\"\n    style=\"--ab-move-x: 10rem; --ab-move-y: 6rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Second</h3>\n      <p>Goes under it too.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "Without dragging",
+      "note": "Not everyone can drag. These buttons move the picked cards.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"shelf\" aria-label=\"Shelf\" style=\"block-size: 12rem\">\n  <article class=\"card card-sm\" data-move=\"box\" aria-label=\"Box\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Box</h3>\n      <p>Pick it, then press.</p>\n    </div>\n  </article>\n</div>\n<div class=\"join\" role=\"group\" aria-label=\"Move the picked cards\">\n  <button class=\"btn btn-square join-item\" [[data-move-by=\"left\" data-move-for=\"shelf\"]] aria-label=\"Move left\">\n    {{arrow-left}}\n  </button>\n  <button class=\"btn btn-square join-item\" [[data-move-by=\"up\" data-move-for=\"shelf\"]] aria-label=\"Move up\">\n    {{arrow-up}}\n  </button>\n  <button class=\"btn btn-square join-item\" [[data-move-by=\"down\" data-move-for=\"shelf\"]] aria-label=\"Move down\">\n    {{arrow-down}}\n  </button>\n  <button class=\"btn btn-square join-item\" [[data-move-by=\"right\" data-move-for=\"shelf\"]] aria-label=\"Move right\">\n    {{arrow-right}}\n  </button>\n</div>"
+    },
+    {
+      "title": "Know what moved",
+      "codeOnly": true,
+      "code": "import { MOVE_EVENT } from \"@abgin/move\";\n\ndesk.addEventListener([[MOVE_EVENT]], ({ detail }) => {\n  for (const { name, x, y } of detail.moved) console.log(name, x, y);\n});"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Parts",
+      "text": "The engine moves, picks and locks. Each part below is mounted on the same area, and you load only those you use.",
+      "settings": [
+        [
+          "@abgin/move/resize",
+          "Sides and corners to pull."
+        ],
+        [
+          "@abgin/move/snap",
+          "Lines and steps to snap to."
+        ],
+        [
+          "@abgin/move/menu",
+          "Your menu, on a right click or a long press."
+        ],
+        [
+          "@abgin/move/arrange",
+          "Front, back, lock, line up, space evenly, tidy up."
+        ],
+        [
+          "@abgin/move/drop",
+          "Into folders and other areas."
+        ],
+        [
+          "@abgin/move/history",
+          "Undo and redo."
+        ],
+        [
+          "@abgin/move/layout",
+          "All places as JSON, and back."
+        ],
+        [
+          "@abgin/move/window",
+          "Windows with a title bar and a dock."
+        ]
+      ]
+    },
+    {
+      "title": "Attributes",
+      "settings": [
+        [
+          "data-move",
+          "Makes it an object. Its name comes back in the events, so each one needs its own."
+        ],
+        [
+          "--ab-move-x",
+          "Where it stands, from the start of the area."
+        ],
+        [
+          "--ab-move-y",
+          "Where it stands, from the top."
+        ],
+        [
+          "data-move-handle",
+          "Only this part drags the object."
+        ],
+        [
+          "data-move-ignore",
+          "This part never starts a drag. Links, buttons and fields don’t need it."
+        ],
+        [
+          "data-move-locked",
+          "It stays."
+        ],
+        [
+          "data-move-top",
+          "Above all others."
+        ],
+        [
+          "data-move-label",
+          "What a screen reader calls it, when it has no aria-label."
+        ],
+        [
+          "data-move-step",
+          "How far a button moves, in pixels. 40 without it."
+        ]
+      ]
+    },
+    {
+      "title": "Pick several",
+      "points": [
+        "Ctrl, Cmd or Shift with a click adds one.",
+        "A box drawn on the empty area picks what it touches.",
+        "Ctrl or Cmd with A picks all, and Escape none.",
+        "Picked objects move together."
+      ]
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Tab goes from object to object, and Space picks one.",
+        "The arrow keys move it by 8 pixels, with Shift by 40.",
+        "Each move is said: “Notes moved to 24, 16.”",
+        "With reduced motion, nothing glides or grows."
+      ]
+    },
+    {
+      "title": "Your words",
+      "text": "Everything Move says can be yours, for another language too.",
+      "code": "import { setMoveWords } from \"@abgin/move\";\n\nsetMoveWords(document, { pickFirst: \"Choose a card first.\" });"
+    },
+    {
+      "title": "Right-to-left",
+      "text": "Places count from the right. The arrow keys go where they point."
+    },
+    {
+      "title": "On a phone",
+      "text": "A desk wider than the screen is hard to use. Unmount Move and take the class away, and the objects are a plain list again."
+    }
+  ],
+  "icons": {
+    "arrow-down": "<path d=\"M18 9.00005C18 9.00005 13.5811 15 12 15C10.4188 15 6 9 6 9\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "arrow-left": "<path d=\"M15 6C15 6 9.00001 10.4189 9 12C8.99999 13.5812 15 18 15 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "arrow-right": "<path d=\"M9.00005 6C9.00005 6 15 10.4189 15 12C15 13.5812 9 18 9 18\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "arrow-up": "<path d=\"M17.9998 15C17.9998 15 13.5809 9.00001 11.9998 9C10.4187 8.99999 5.99985 15 5.99985 15\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

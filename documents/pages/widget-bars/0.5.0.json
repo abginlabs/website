@@ -1,0 +1,55 @@
+{
+  "since": "0.5.0",
+  "title": "Bars widget",
+  "route": "/docs/widgets/bars/",
+  "source": "docs/widgets/bars.md",
+  "lead": "One number, and the days that made it.",
+  "tile": {
+    "also": "widget bar chart graph week orders",
+    "html": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/bars",
+    "chart"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-bars]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-bars\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-bars\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-bars\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-bars\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 45)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 290)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.13 200)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.19 45)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.18 290)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-bars\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.13 200)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">1,970</p>\n    <p class=\"widget-note widget-from-m\"><span class=\"badge badge-sm badge-soft badge-success\">+12%</span> this week</p>\n    <div class=\"widget-detail chart chart-bars\" data-values=\"240, 310, 180, 420, 390, 150, 280\"\n      data-labels=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" data-current=\"last\" aria-label=\"Orders this week\"></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The bars",
+      "text": "Abgin’s chart draws them. Up to a dozen read well at a glance.",
+      "settings": [
+        [
+          "data-values",
+          "The numbers, with commas between them"
+        ],
+        [
+          "data-labels",
+          "Their names, in the same order"
+        ],
+        [
+          "data-current",
+          "The strong bar: its name, or last. Without it, all are the same"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

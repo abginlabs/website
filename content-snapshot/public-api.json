@@ -546,6 +546,140 @@
       }
     },
     {
+      "name": "@abgin/move",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./arrange": {
+          "types": "./dist/arrange.d.ts",
+          "default": "./dist/arrange.js"
+        },
+        "./drop": {
+          "types": "./dist/drop.d.ts",
+          "default": "./dist/drop.js"
+        },
+        "./history": {
+          "types": "./dist/history.d.ts",
+          "default": "./dist/history.js"
+        },
+        "./layout": {
+          "types": "./dist/layout.d.ts",
+          "default": "./dist/layout.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./move.css": "./dist/move.css",
+        "./package.json": "./package.json",
+        "./resize": {
+          "types": "./dist/resize.d.ts",
+          "default": "./dist/resize.js"
+        },
+        "./snap": {
+          "types": "./dist/snap.d.ts",
+          "default": "./dist/snap.js"
+        },
+        "./window": {
+          "types": "./dist/window.d.ts",
+          "default": "./dist/window.js"
+        },
+        "./window.css": "./dist/window.css"
+      },
+      "declarations": {
+        ".": [
+          "Bounds",
+          "Box",
+          "CHANGE_EVENT",
+          "ChangeDetail",
+          "LineEdge",
+          "MOVE_EVENT",
+          "MoveAreaControl",
+          "MoveDetail",
+          "MovePlace",
+          "MoveWords",
+          "MovedBy",
+          "Overlap",
+          "WindowChange",
+          "WindowPlace",
+          "areaAround",
+          "moveArea",
+          "moveAreaOf",
+          "setMoveWords"
+        ],
+        "./arrange": [
+          "Edge",
+          "align",
+          "bringToFront",
+          "pickAll",
+          "sendToBack",
+          "setLocked",
+          "spaceEvenly",
+          "tidy"
+        ],
+        "./drop": [
+          "DROPPED_EVENT",
+          "DROP_EVENT",
+          "DropDetail",
+          "OPEN_EVENT",
+          "OpenDetail",
+          "accepts",
+          "dropInto",
+          "moveDrop",
+          "moveOut",
+          "outerAreaOf",
+          "targetLabel",
+          "targetsFor"
+        ],
+        "./history": [
+          "HISTORY_EVENT",
+          "HistoryDetail",
+          "HistoryStep",
+          "MoveHistory",
+          "moveHistory"
+        ],
+        "./layout": [
+          "LoadOptions",
+          "SavedArea",
+          "SavedLayout",
+          "SavedObject",
+          "loadLayout",
+          "sameLayout",
+          "saveLayout"
+        ],
+        "./menu": [
+          "MENU_EVENT",
+          "MENU_OPEN_EVENT",
+          "MenuDetail",
+          "MenuKind",
+          "MenuOpenDetail",
+          "moveMenu"
+        ],
+        "./resize": [
+          "RESIZE_EVENT",
+          "ResizeDetail",
+          "moveResize"
+        ],
+        "./snap": [
+          "moveSnap"
+        ],
+        "./window": [
+          "CLOSED_EVENT",
+          "CLOSE_EVENT",
+          "CloseDetail",
+          "WINDOW_EVENT",
+          "WindowDetail",
+          "Zone",
+          "closeWindow",
+          "moveWindows",
+          "openWindow",
+          "setZone"
+        ]
+      }
+    },
+    {
       "name": "@abgin/styles",
       "exports": {
         "./*.css": "./dist/*.css",
@@ -643,6 +777,10 @@
         "./carousel": {
           "types": "./dist/carousel.d.ts",
           "default": "./dist/carousel.js"
+        },
+        "./chart": {
+          "types": "./dist/chart.d.ts",
+          "default": "./dist/chart.js"
         },
         "./chip-filter": {
           "types": "./dist/chip-filter.d.ts",
@@ -871,6 +1009,11 @@
           "Track",
           "carousel",
           "pageTo"
+        ],
+        "./chart": [
+          "chart",
+          "linePath",
+          "setChart"
         ],
         "./chip-filter": [
           "chipFilter"
@@ -1163,6 +1306,64 @@
           "typeAhead"
         ]
       }
+    },
+    {
+      "name": "@abgin/widgets",
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./*.css": "./dist/*.css",
+        "./analog-clock": {
+          "types": "./dist/analog-clock.d.ts",
+          "default": "./dist/analog-clock.js"
+        },
+        "./digital-clock": {
+          "types": "./dist/digital-clock.d.ts",
+          "default": "./dist/digital-clock.js"
+        },
+        "./month": {
+          "types": "./dist/month.d.ts",
+          "default": "./dist/month.js"
+        },
+        "./package.json": "./package.json",
+        "./sun-moon": {
+          "types": "./dist/sun-moon.d.ts",
+          "default": "./dist/sun-moon.js"
+        },
+        "./world-clocks": {
+          "types": "./dist/world-clocks.d.ts",
+          "default": "./dist/world-clocks.js"
+        }
+      },
+      "declarations": {
+        ".": [
+          "Widget",
+          "WidgetBeat",
+          "WidgetTools",
+          "start"
+        ],
+        "./analog-clock": [
+          "AnalogClock",
+          "analogClock"
+        ],
+        "./digital-clock": [
+          "DigitalClock",
+          "digitalClock"
+        ],
+        "./month": [
+          "month"
+        ],
+        "./sun-moon": [
+          "SunMoon",
+          "sunMoon"
+        ],
+        "./world-clocks": [
+          "WorldClocks",
+          "worldClocks"
+        ]
+      }
     }
   ],
   "classes": {
@@ -1340,6 +1541,34 @@
       "carousel-next",
       "carousel-previous",
       "carousel-track"
+    ],
+    "chart": [
+      "chart",
+      "chart-accent",
+      "chart-average",
+      "chart-bars",
+      "chart-days",
+      "chart-error",
+      "chart-heat",
+      "chart-info",
+      "chart-legend",
+      "chart-lg",
+      "chart-line",
+      "chart-md",
+      "chart-name",
+      "chart-name-row",
+      "chart-neutral",
+      "chart-plain",
+      "chart-primary",
+      "chart-scale",
+      "chart-secondary",
+      "chart-sm",
+      "chart-split",
+      "chart-success",
+      "chart-values",
+      "chart-warning",
+      "chart-xl",
+      "chart-xs"
     ],
     "chat": [
       "chat",
@@ -2750,6 +2979,26 @@
     "--ab-carousel-radius",
     "--ab-carousel-shadow",
     "--ab-carousel-size",
+    "--ab-chart-bar",
+    "--ab-chart-color",
+    "--ab-chart-columns",
+    "--ab-chart-depth",
+    "--ab-chart-duration",
+    "--ab-chart-ease",
+    "--ab-chart-face",
+    "--ab-chart-glow",
+    "--ab-chart-height",
+    "--ab-chart-line",
+    "--ab-chart-max",
+    "--ab-chart-min",
+    "--ab-chart-names",
+    "--ab-chart-radius",
+    "--ab-chart-scale",
+    "--ab-chart-square",
+    "--ab-chart-thickness",
+    "--ab-chart-track",
+    "--ab-chart-track-depth",
+    "--ab-chart-value",
     "--ab-chat-bubble-depth",
     "--ab-chat-bubble-edge",
     "--ab-chat-bubble-fill",
@@ -2983,6 +3232,8 @@
     "--ab-control-tracking",
     "--ab-control-weight",
     "--ab-control-wrap",
+    "--ab-corner-max",
+    "--ab-corner-room",
     "--ab-count-bounce",
     "--ab-count-jiggle",
     "--ab-countdown-depth",
@@ -3773,6 +4024,8 @@
     "--ab-steps-step-before-edge",
     "--ab-steps-step-before-face",
     "--ab-steps-track",
+    "--ab-style-corner-max",
+    "--ab-style-corner-room",
     "--ab-style-glow",
     "--ab-style-radius-floor",
     "--ab-style-type-body-leading-scale",
@@ -3905,6 +4158,7 @@
     "--ab-target-coarse",
     "--ab-target-min",
     "--ab-text-2xl",
+    "--ab-text-bare",
     "--ab-text-bare-muted",
     "--ab-text-halo",
     "--ab-text-lg",

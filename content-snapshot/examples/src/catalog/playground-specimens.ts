@@ -455,6 +455,58 @@ ${SCROLL}`,
 <span class="code-line">pnpm dev</span></code></pre>
 </figure>`,
   },
+  chart: {
+    layout: "fill",
+    options: ["values", "plain"],
+    hint: "Point at a bar, or press Tab and the arrow keys, to read its number.",
+    html: `<div class="chart chart-bars" data-average="Avg"
+  data-values="240, 310, 180, 420, 390, 150, 280"
+  data-labels="Mon, Tue, Wed, Thu, Fri, Sat, Sun"
+  aria-label="Orders this week"></div>`,
+    kinds: {
+      line: {
+        title: "Line",
+        about: "A value over time, with a wash of its color under it.",
+        layout: "fill",
+        options: ["values", "plain"],
+        html: `<div class="chart chart-line" data-format="currency:USD"
+  data-values="21000, 24500, 23800, 29000, 33500, 31800, 36200, 39900, 38400, 43100, 45600, 48200"
+  data-labels="Jan, Feb, Mar, Apr, May, Jun, Jul, Aug, Sep, Oct, Nov, Dec"
+  aria-label="Revenue this year"></div>`,
+      },
+      split: {
+        title: "Split bar",
+        about:
+          "The parts of a whole on one bar. The second one fills a part of its 128 gigabytes, each thing in its color.",
+        layout: "fill",
+        options: ["values"],
+        html: `<div class="chart chart-split chart-values" data-format="percent"
+  data-values="0.52, 0.26, 0.14, 0.08"
+  data-labels="Card, Cash, Wallet, Other"
+  aria-label="How people pay"></div>
+
+<div class="chart chart-split" data-max="128"
+  data-values="46, 22, 14"
+  data-labels="Photos, Apps, Music"
+  data-colors="var(--ab-color-info), var(--ab-color-success), var(--ab-color-warning)"
+  aria-label="Storage in gigabytes, of 128"></div>`,
+        css: `.chart + .chart {
+  margin-block-start: var(--ab-gap-section);
+}`,
+      },
+      heat: {
+        title: "Heat grid",
+        about: "Busy and quiet: the more, the stronger the color.",
+        layout: "fill",
+        options: [],
+        html: `<div class="chart chart-heat"
+  data-values="8, 14, 22, 30, 26, 12, 10, 18, 27, 38, 31, 16, 6, 12, 20, 28, 24, 9"
+  data-columns="9:00, 10:00, 11:00, 12:00, 13:00, 14:00"
+  data-rows="Mon, Tue, Wed"
+  aria-label="Customers by day and hour"></div>`,
+      },
+    },
+  },
   chat: {
     hint: "Messages from one person sit close as one shape; your own are on the other side, in the main color. The Persian conversation shows the sides following the text direction.",
     height: 640,

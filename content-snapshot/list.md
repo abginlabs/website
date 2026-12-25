@@ -6,10 +6,10 @@ description: "A grouped list is the screen you know from iPhone Settings: rows i
 kind: "component"
 category: "Components"
 group: "Data display and layout"
-order: 56
+order: 57
 sourcePath: "docs/components/list.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "list"
 optional: true
@@ -166,9 +166,9 @@ A switch or a check in a row moves the way the [toggle](toggle.md) and the [chec
 | Token | Default | What it changes |
 |---|---|---|
 | `--ab-list-bg` | a soft gray from the text color | The fill of the card |
-| `--ab-list-radius` | `1.625rem`, times the shape dial | The corners of the card |
+| `--ab-list-radius` | `--ab-radius-container` × 1.625, at most `40px` | The corners of the card. They follow the theme and the shape dial, and small lists are less round |
 | `--ab-list-row-height` | `3.25rem` | The least height of a row |
-| `--ab-list-padding` | `1rem` | The space at the start and end of a row |
+| `--ab-list-padding` | `1rem` | The space at the start and end of a row. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-list-separator` | `--ab-color-separator` | The separators |
 | `--ab-list-pressed` | a faint shade from the text color | The fill of a pressed row |
 | `--ab-list-leading-bg`, `--ab-list-leading-color` | primary | The tile and its icon |

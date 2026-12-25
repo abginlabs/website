@@ -6,10 +6,10 @@ description: "Use a popover to reveal supplementary content or controls beside a
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 98
+order: 99
 sourcePath: "docs/components/popover.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "popover"
 optional: false
@@ -77,7 +77,7 @@ Enter and Space on the button; Tab goes from the button into the panel; Escape c
 | `--ab-popover-border` | the border color | The line around it |
 | `--ab-popover-shadow` | `--ab-elevation-3` | The shadow |
 | `--ab-popover-radius` | `--ab-radius-container` | The corners |
-| `--ab-popover-padding` | `16px` | The space inside |
+| `--ab-popover-padding` | `16px` | The space inside. It grows with very round corners ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-popover-max-size` | `20rem` | The widest it gets |
 | `--ab-popover-offset` | `--ab-gap-tight` (6px) | The space between the button and the popover |
 

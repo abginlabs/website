@@ -7,6 +7,7 @@
     <link rel="stylesheet" href="@abgin/css/standard.css" />
     <link rel="stylesheet" href="@abgin/styles/glass.css" />
     <link rel="stylesheet" href="@abgin/css/components/avatar.css" />
+    <link rel="stylesheet" href="@abgin/css/components/chart.css" />
     <link rel="stylesheet" href="@abgin/css/components/fab.css" />
     <link rel="stylesheet" href="@abgin/css/components/icon.css" />
     <link rel="stylesheet" href="@abgin/css/components/meter.css" />
@@ -159,7 +160,13 @@
               <div class="card-body">
                 <h2 class="card-title" id="sales-title">Sales</h2>
                 <p class="dash-muted" id="sales-note"></p>
-                <ol class="dash-chart" id="chart" aria-labelledby="sales-title sales-note"></ol>
+                <div
+                  class="chart chart-bars"
+                  id="chart"
+                  data-format="currency:USD"
+                  data-average="Avg"
+                  aria-labelledby="sales-title sales-note"
+                ></div>
               </div>
             </article>
 

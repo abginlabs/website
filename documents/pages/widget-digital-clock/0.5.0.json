@@ -1,0 +1,56 @@
+{
+  "since": "0.5.0",
+  "title": "Digital clock widget",
+  "route": "/docs/widgets/digital-clock/",
+  "source": "docs/widgets/digital-clock.md",
+  "lead": "The time in big type, here or in another city.",
+  "tile": {
+    "also": "widget time hours minutes city",
+    "html": "<article class=\"card widget widget-s widget-digital-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"><b>10</b><i>:</i><b>10</b></time>\n    <p class=\"widget-note\">Fri, 25 Dec</p>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/digital-clock"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-digital-clock]]\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>",
+      "next": [
+        "import { start } from \"@abgin/widgets\";\nimport { digitalClock } from \"@abgin/widgets/digital-clock\";\n\nstart(digitalClock);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-digital-clock\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-digital-clock\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-digital-clock\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-digital-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-digital-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-digital-clock\" data-surface=\"bar\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-digital-clock\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(30% 0.08 270)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-digital-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.18 35)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-digital-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.17 300)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-digital-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(30% 0.08 270)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-digital-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.18 35)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-digital-clock\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.17 300)\" data-time-zone=\"Asia/Tehran\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Tehran</h3>\n    <time class=\"widget-value\"></time>\n    <p class=\"widget-note\"></p>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The time",
+      "points": [
+        "The numbers, the date and 12 or 24 hours follow the language of the page. lang=\"en-u-hc-h23\" counts to 23.",
+        "From 18:00 to 6:00 there, the widget has data-night, for a dark color of your own."
+      ],
+      "settings": [
+        [
+          "data-time-zone",
+          "The zone by its IANA name, such as Europe/Berlin. Without it, the reader’s own time"
+        ],
+        [
+          "--ab-clock-minute",
+          "The color of the minutes"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

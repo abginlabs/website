@@ -6,10 +6,10 @@ description: "Use a dropdown to open a nearby panel of commands, links, or form 
 kind: "component"
 category: "Components"
 group: "Overlays"
-order: 96
+order: 97
 sourcePath: "docs/components/dropdown.md"
-sourceRevision: "177b916381e245169c10cfa0721effcf646af819"
-frameworkVersion: "0.4.1"
+sourceRevision: "e62ee81f59eb0713dc1db9c462a1bb31a2dee409"
+frameworkVersion: "0.5.0"
 releaseStatus: "stable"
 componentId: "dropdown"
 optional: false
@@ -119,7 +119,7 @@ Selecting an item closes the menu. Handle its native `click` event for the actio
 | `--ab-dropdown-fg` | the text color | The text |
 | `--ab-dropdown-border` | the border color | The line around it |
 | `--ab-dropdown-shadow` | `--ab-elevation-3` | The shadow |
-| `--ab-dropdown-radius` | `--ab-radius-container` | The corners |
+| `--ab-dropdown-radius` | `--ab-radius-container` | The corners, as round as its rows leave room for ([room at the corners](../spec/DESIGN_TOKENS.md#room-at-the-corners)) |
 | `--ab-dropdown-min-size` | `10rem` | The narrowest the menu gets. It is never narrower than its button |
 | `--ab-dropdown-max-size` | `24rem` | The widest the menu gets |
 | `--ab-dropdown-offset` | `--ab-gap-tight` (6px) | The space between the button and the menu |

@@ -1,0 +1,58 @@
+{
+  "since": "0.5.0",
+  "title": "Breakdown widget",
+  "route": "/docs/widgets/breakdown/",
+  "source": "docs/widgets/breakdown.md",
+  "lead": "The parts of a whole, on one bar.",
+  "tile": {
+    "also": "widget share split percent pie parts",
+    "html": "<article class=\"card widget widget-s widget-breakdown\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/breakdown",
+    "chart"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-breakdown]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-breakdown\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-breakdown\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-breakdown\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-breakdown\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-breakdown\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-breakdown\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-breakdown\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.16 255)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-breakdown\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.18 350)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-breakdown\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.14 170)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-breakdown\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.16 255)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-breakdown\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.18 350)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-breakdown\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.14 170)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Payments</h3>\n    <p class=\"widget-value\">52%</p>\n    <p class=\"widget-note\">by card</p>\n    <div class=\"widget-detail chart chart-split chart-values\" data-values=\"0.52, 0.26, 0.14, 0.08\"\n      data-labels=\"Card, Cash, Wallet, Other\" data-format=\"percent\" aria-label=\"How people pay\"></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The parts",
+      "points": [
+        "Put the biggest first, and keep to four or five. Join the small ones to “Other”.",
+        "They are steps of one color. data-colors gives each one its own."
+      ],
+      "settings": [
+        [
+          "data-values",
+          "The parts, with commas between them"
+        ],
+        [
+          "data-labels",
+          "Their names, in the same order"
+        ],
+        [
+          "data-colors",
+          "Their colors, in the same order"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

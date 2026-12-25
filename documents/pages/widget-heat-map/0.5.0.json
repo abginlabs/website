@@ -1,0 +1,55 @@
+{
+  "since": "0.5.0",
+  "title": "Heat map widget",
+  "route": "/docs/widgets/heat-map/",
+  "source": "docs/widgets/heat-map.md",
+  "lead": "When something happens most, by day and hour.",
+  "tile": {
+    "also": "widget busy hours activity grid",
+    "html": "<article class=\"card widget widget-s widget-heat-map\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/heat-map",
+    "chart"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-heat-map]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-heat-map\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-heat-map\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-heat-map\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-heat-map\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-heat-map\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-heat-map\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-heat-map\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.15 160)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-heat-map\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.17 275)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-heat-map\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 20)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-heat-map\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(50% 0.15 160)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-heat-map\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.17 275)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-heat-map\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.19 20)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Busy hours</h3>\n    <p class=\"widget-value\">Wed, 14:00</p>\n    <p class=\"widget-note\">is the busiest</p>\n    <div class=\"widget-detail chart chart-heat\" data-columns=\"9, 10, 11, 12, 13, 14, 15, 16\"\n      data-rows=\"Mon, Tue, Wed, Thu, Fri, Sat, Sun\" aria-label=\"Customers by day and hour\"\n      data-values=\"0, 0, 7, 11, 20, 24, 19, 14, 0, 4, 8, 17, 26, 30, 25, 15, 1, 10, 14, 23, 27, 36, 31, 21, 0, 1, 10, 19, 23, 32, 22, 17, 0, 0, 6, 10, 19, 28, 18, 13, 0, 0, 2, 6, 15, 19, 14, 9, 0, 0, 0, 2, 11, 15, 10, 0\"></div>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The numbers",
+      "text": "They go row by row: all hours of Monday first, then Tuesday. Say the answer in words too, because nobody should have to compare shades.",
+      "settings": [
+        [
+          "data-values",
+          "One number for each square"
+        ],
+        [
+          "data-columns",
+          "The names over the squares, up to twelve"
+        ],
+        [
+          "data-rows",
+          "The names beside them"
+        ]
+      ]
+    }
+  ],
+  "icons": {}
+}

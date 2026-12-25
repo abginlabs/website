@@ -1,0 +1,147 @@
+{
+  "since": "0.5.0",
+  "title": "Widgets",
+  "route": "/docs/widgets/",
+  "source": "docs/widgets/README.md",
+  "lead": "Small tiles that show one thing at a glance, for dashboards and web apps.",
+  "tile": {
+    "also": "dashboard home screen tiles admin",
+    "html": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/number",
+    "widgets/goal",
+    "widgets/agenda",
+    "meter"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "A card, the parent widget, and the widget itself. data-surface makes it real glass in the Glass style.",
+      "code": "<article class=\"card [[widget widget-s widget-goal]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">…</div>\n</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-agenda\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Friday</h3>\n    <p class=\"widget-value\">25</p>\n    <ul class=\"widget-detail widget-rows\">\n      <li><time>9:30</time> <span>Plan the week</span></li>\n      <li><time>13:00</time> <span>Lunch with Omar</span></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Visitors</h3>\n    <p class=\"widget-value\">8,214</p>\n    <p class=\"widget-note\">640 more than yesterday</p>\n    <ul class=\"widget-detail widget-rows\">\n      <li><span>Search</span><meter class=\"meter meter-sm\" value=\"0.5\" aria-label=\"Search\"></meter><b>4,120</b></li>\n      <li><span>Links</span><meter class=\"meter meter-sm\" value=\"0.28\" aria-label=\"Links\"></meter><b>2,310</b></li>\n      <li><span>Mail</span><meter class=\"meter meter-sm\" value=\"0.13\" aria-label=\"Mail\"></meter><b>1,090</b></li>\n      <li><span>Others</span><meter class=\"meter meter-sm\" value=\"0.08\" aria-label=\"Others\"></meter><b>694</b></li>\n    </ul>\n  </div>\n</article>"
+    },
+    {
+      "title": "Load it",
+      "note": "Load the parent once, and one file for each widget you use.",
+      "codeOnly": true,
+      "code": "npm install @abgin/css @abgin/core @abgin/widgets",
+      "next": [
+        "@import \"@abgin/css\";\n@import \"@abgin/widgets/base.css\";\n@import \"@abgin/widgets/goal.css\";\n@import \"@abgin/widgets/analog-clock.css\";",
+        "/* Only for widgets that live, such as a clock. Call it once, in the browser. */\nimport { start } from \"@abgin/widgets\";\nimport { analogClock } from \"@abgin/widgets/analog-clock\";\n\nstart(analogClock);"
+      ]
+    },
+    {
+      "title": "Sizes",
+      "note": "Send the same content to every size. A widget measures its own room and shows as much as fits.",
+      "code": "<article class=\"card widget [[widget-s]] widget-number\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-number\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-number\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-number\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Visitors</h3>\n    <p class=\"widget-value\">8,214</p>\n    <p class=\"widget-note\">640 more than yesterday</p>\n    <ul class=\"widget-detail widget-rows\">\n      <li><span>Search</span><meter class=\"meter meter-sm\" value=\"0.5\" aria-label=\"Search\"></meter><b>4,120</b></li>\n      <li><span>Links</span><meter class=\"meter meter-sm\" value=\"0.28\" aria-label=\"Links\"></meter><b>2,310</b></li>\n      <li><span>Mail</span><meter class=\"meter meter-sm\" value=\"0.13\" aria-label=\"Mail\"></meter><b>1,090</b></li>\n      <li><span>Others</span><meter class=\"meter meter-sm\" value=\"0.08\" aria-label=\"Others\"></meter><b>694</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-number\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Visitors</h3>\n    <p class=\"widget-value\">8,214</p>\n    <p class=\"widget-note\">640 more than yesterday</p>\n    <ul class=\"widget-detail widget-rows\">\n      <li><span>Search</span><meter class=\"meter meter-sm\" value=\"0.5\" aria-label=\"Search\"></meter><b>4,120</b></li>\n      <li><span>Links</span><meter class=\"meter meter-sm\" value=\"0.28\" aria-label=\"Links\"></meter><b>2,310</b></li>\n      <li><span>Mail</span><meter class=\"meter meter-sm\" value=\"0.13\" aria-label=\"Mail\"></meter><b>1,090</b></li>\n      <li><span>Others</span><meter class=\"meter meter-sm\" value=\"0.08\" aria-label=\"Others\"></meter><b>694</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-number\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Visitors</h3>\n    <p class=\"widget-value\">8,214</p>\n    <p class=\"widget-note\">640 more than yesterday</p>\n    <ul class=\"widget-detail widget-rows\">\n      <li><span>Search</span><meter class=\"meter meter-sm\" value=\"0.5\" aria-label=\"Search\"></meter><b>4,120</b></li>\n      <li><span>Links</span><meter class=\"meter meter-sm\" value=\"0.28\" aria-label=\"Links\"></meter><b>2,310</b></li>\n      <li><span>Mail</span><meter class=\"meter meter-sm\" value=\"0.13\" aria-label=\"Mail\"></meter><b>1,090</b></li>\n      <li><span>Others</span><meter class=\"meter meter-sm\" value=\"0.08\" aria-label=\"Others\"></meter><b>694</b></li>\n    </ul>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. It makes a small theme for everything inside, and the words always read.",
+      "code": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 20)\"]]>…</article>\n<article class=\"card widget widget-s [[widget-sweep]] widget-goal\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.19 265)\"]]>…</article>\n<article class=\"card widget widget-s [[widget-glow]] widget-goal\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.17 160)\"]]>…</article>",
+      "live": "<article class=\"card widget widget-s widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(60% 0.2 20)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(55% 0.19 265)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-goal\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(58% 0.17 160)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Monthly goal</h3>\n    <div class=\"widget-ring\">\n      <meter class=\"meter meter-circle\" value=\"0.72\" style=\"--ab-meter-value: 0.72\" aria-label=\"Monthly goal\"></meter>\n      <p class=\"widget-value\">72%</p>\n    </div>\n  </div>\n</article>"
+    },
+    {
+      "title": "States",
+      "note": "Put the words for each state in the widget. It shows the right ones.",
+      "code": "<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" [[data-state=\"loading\" aria-busy=\"true\"]]>…</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" [[data-state=\"empty\"]]>…</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" [[data-state=\"error\"]]>…</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" [[data-state=\"old\"]]>…</article>",
+      "live": "<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" data-state=\"loading\" aria-busy=\"true\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">128</p>\n    <p class=\"widget-note\">12 more than yesterday</p>\n    <p class=\"widget-note widget-stamp\">Updated 2 hours ago</p>\n    <div class=\"widget-message\" data-for=\"empty\">No orders yet.</div>\n    <div class=\"widget-message\" data-for=\"error\">The orders can’t be shown right now.</div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" data-state=\"empty\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">128</p>\n    <p class=\"widget-note\">12 more than yesterday</p>\n    <p class=\"widget-note widget-stamp\">Updated 2 hours ago</p>\n    <div class=\"widget-message\" data-for=\"empty\">No orders yet.</div>\n    <div class=\"widget-message\" data-for=\"error\">The orders can’t be shown right now.</div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" data-state=\"error\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">128</p>\n    <p class=\"widget-note\">12 more than yesterday</p>\n    <p class=\"widget-note widget-stamp\">Updated 2 hours ago</p>\n    <div class=\"widget-message\" data-for=\"empty\">No orders yet.</div>\n    <div class=\"widget-message\" data-for=\"error\">The orders can’t be shown right now.</div>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-number\" data-surface=\"bar\" data-state=\"old\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Orders</h3>\n    <p class=\"widget-value\">128</p>\n    <p class=\"widget-note\">12 more than yesterday</p>\n    <p class=\"widget-note widget-stamp\">Updated 2 hours ago</p>\n    <div class=\"widget-message\" data-for=\"empty\">No orders yet.</div>\n    <div class=\"widget-message\" data-for=\"error\">The orders can’t be shown right now.</div>\n  </div>\n</article>",
+      "next": [
+        "<p class=\"widget-note widget-stamp\">Updated 2 hours ago</p>\n<div class=\"widget-message\" data-for=\"empty\">No orders yet.</div>\n<div class=\"widget-message\" data-for=\"error\">The orders can’t be shown right now.</div>"
+      ]
+    },
+    {
+      "title": "Make your own",
+      "note": "The parent brings the frame, the sizes, the colors and the states.",
+      "codeOnly": true,
+      "code": ".widget-seconds .widget-value {\n  font-size: 40cqmin;\n}",
+      "next": [
+        "const seconds = {\n  name: \"seconds\", // runs on .widget-seconds\n  setup(element, { every }) {\n    every(\"second\", (date) => {\n      element.querySelector(\".widget-value\").textContent = date.getSeconds();\n    });\n  },\n};\nstart(seconds);"
+      ]
+    }
+  ],
+  "classes": [
+    [
+      "Size",
+      "widget-s widget-m widget-l"
+    ],
+    [
+      "Color",
+      "widget-sweep widget-glow"
+    ],
+    [
+      "Parts",
+      "widget-body widget-title widget-value widget-note widget-detail widget-rows widget-art"
+    ],
+    [
+      "Only with room",
+      "widget-from-m widget-from-l"
+    ],
+    [
+      "States",
+      "widget-message widget-stamp"
+    ]
+  ],
+  "rows": [
+    {
+      "title": "What each size shows",
+      "points": [
+        "widget-from-m shows from 17rem wide, and widget-from-l from 17rem wide and high.",
+        "widget-detail is more about the value. Small hides it, medium puts it beside the value, large below it.",
+        "widget-rows shows whole rows only, as many as fit. Put the most important first.",
+        "Without a size class, a widget fills the place you give it."
+      ]
+    },
+    {
+      "title": "Customize",
+      "settings": [
+        [
+          "--ab-widget-color",
+          "The one color, together with data-theme=\"tint\""
+        ],
+        [
+          "--ab-widget-turn",
+          "How far the colors of widget-sweep are from the first, in degrees: 50, or -70"
+        ],
+        [
+          "--ab-widget-bg",
+          "A gradient or a picture of your own behind the words"
+        ],
+        [
+          "--ab-widget-plate",
+          "On a colored widget, the color behind a badge or initials"
+        ],
+        [
+          "--ab-widget-gloss",
+          "Light and shade over the color"
+        ],
+        [
+          "--ab-widget-rim",
+          "The edge"
+        ],
+        [
+          "--ab-widget-depth",
+          "The shadow"
+        ],
+        [
+          "--ab-widget-well",
+          "A sunken place inside, such as a dial"
+        ]
+      ]
+    },
+    {
+      "title": "Colored widgets in a style",
+      "text": "In a style, a colored widget is made of its material, such as jelly or clay. Load the file of each style you use.",
+      "code": "@import \"@abgin/styles/jelly.css\";\n@import \"@abgin/widgets/materials/jelly.css\";"
+    },
+    {
+      "title": "Change its script",
+      "text": "Copy a widget with the part you change. The last one you give to start wins.",
+      "code": "start(analogClock, { ...analogClock, match: \"#server-time\", now: () => new Date(Date.now() + serverOffset) });"
+    }
+  ],
+  "icons": {}
+}

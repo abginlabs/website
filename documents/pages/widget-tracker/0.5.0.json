@@ -1,0 +1,41 @@
+{
+  "since": "0.5.0",
+  "title": "Tracker widget",
+  "route": "/docs/widgets/tracker/",
+  "source": "docs/widgets/tracker.md",
+  "lead": "Where an order or a deploy is on its way.",
+  "tile": {
+    "also": "widget delivery shipping order parcel steps",
+    "html": "<article class=\"card widget widget-s widget-tracker\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>",
+    "size": "small"
+  },
+  "sheets": [
+    "widgets/tracker",
+    "steps"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "code": "<article class=\"card widget widget-m [[widget-tracker]]\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>"
+    },
+    {
+      "title": "Sizes",
+      "note": "The same content in every size.",
+      "code": "<article class=\"card widget [[widget-s]] widget-tracker\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-m]] widget-tracker\" data-surface=\"bar\">…</article>\n<article class=\"card widget [[widget-l]] widget-tracker\" data-surface=\"bar\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-tracker\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-m widget-tracker\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-l widget-tracker\" data-surface=\"bar\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>"
+    },
+    {
+      "title": "Colors",
+      "note": "One color is enough. The words and the lines follow it.",
+      "code": "<article class=\"card widget widget-s widget-tracker\" data-surface=\"bar\"\n  [[data-theme=\"tint\" style=\"--ab-widget-color: oklch(54% 0.15 225)\"]]>…</article>\n<article class=\"card widget [[widget-sweep]] widget-s widget-tracker\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.18 45)\">…</article>\n<article class=\"card widget [[widget-glow]] widget-s widget-tracker\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.15 160)\">…</article>",
+      "live": "<article class=\"card widget widget-s widget-tracker\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(54% 0.15 225)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-sweep widget-tracker\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(56% 0.18 45)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>\n<article class=\"card widget widget-s widget-glow widget-tracker\" data-surface=\"bar\" data-theme=\"tint\" style=\"--ab-widget-color: oklch(52% 0.15 160)\">\n  <div class=\"widget-body\">\n    <h3 class=\"widget-title\">Order 2841</h3>\n    <p class=\"widget-value\">On its way</p>\n    <p class=\"widget-note\">Today, 14:00 to 16:00</p>\n    <ol class=\"steps\" aria-label=\"Order 2841\">\n      <li>Packed</li>\n      <li>Sent</li>\n      <li aria-current=\"step\">On its way</li>\n      <li>Delivered</li>\n    </ol>\n    <ul class=\"widget-rows widget-from-l\">\n      <li><span>Driver</span><b>Paul Vidal</b></li>\n      <li><span>To</span><b>12 Garden Street</b></li>\n      <li><span>Parcels</span><b>2, one is heavy</b></li>\n    </ul>\n  </div>\n</article>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "The steps",
+      "text": "aria-current=\"step\" stands on the one it has reached, and those before it are done. Three to five steps with short names fit best."
+    }
+  ],
+  "icons": {}
+}

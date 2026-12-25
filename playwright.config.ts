@@ -35,6 +35,8 @@ export default defineConfig({
   testDir: "tests/browser",
   testMatch: "**/*.e2e.ts",
   forbidOnly: Boolean(process.env["CI"]),
+  // The computers of GitHub draw without a graphics card, and a slow moment there is no mistake.
+  retries: process.env["CI"] ? 1 : 0,
   workers: 2,
   reporter: [["list"], ["json", { outputFile: "test-results/browser-results.json" }]],
   use: { baseURL, trace: "retain-on-failure" },

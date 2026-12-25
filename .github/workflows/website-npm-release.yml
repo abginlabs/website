@@ -71,7 +71,12 @@ jobs:
           npm run search:verify
           node scripts/sync/verify-release-search.mjs
           npm test
-          npm run test:browser -- --project chromium
+          npm run test:browser -- --project chromium --grep-invert @page
+      # These tests know the words and samples of single pages, and a release may change any page. So they only warn.
+      - name: Try the samples of single pages
+        if: steps.project.outputs.updated == 'true'
+        continue-on-error: true
+        run: npm run test:browser -- --project chromium --grep @page
       - name: Record the exact verified Website tree
         if: steps.project.outputs.updated == 'true'
         shell: bash

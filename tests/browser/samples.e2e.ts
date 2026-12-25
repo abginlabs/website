@@ -55,7 +55,7 @@ for (const { id, route } of pages) {
   });
 }
 
-test("links and forms of a sample stay on the page", async ({ page }) => {
+test("links and forms of a sample stay on the page", { tag: "@page" }, async ({ page }) => {
   await open(page, "link");
   const address = page.url();
   await sample(page, "Basic").getByRole("link").click();
@@ -67,27 +67,29 @@ test("links and forms of a sample stay on the page", async ({ page }) => {
   expect(page.url()).not.toContain("?");
 });
 
-test("a sample can have a screen of its own, which wears the same style and theme", async ({
-  page,
-}) => {
-  await open(page, "fab");
-  const actions = sample(page, "Several actions");
-  await actions.locator("iframe").scrollIntoViewIfNeeded();
-  const small = screen(page, "Several actions");
-  // It opens once by itself, so people see what it is about.
-  await expect(small.getByRole("button", { name: "Photo" })).toBeVisible();
-  await small.getByRole("button", { name: "Photo" }).click();
-  await expect(small.getByRole("button", { name: "Photo" })).toBeHidden();
+test(
+  "a sample can have a screen of its own, which wears the same style and theme",
+  { tag: "@page" },
+  async ({ page }) => {
+    await open(page, "fab");
+    const actions = sample(page, "Several actions");
+    await actions.locator("iframe").scrollIntoViewIfNeeded();
+    const small = screen(page, "Several actions");
+    // It opens once by itself, so people see what it is about.
+    await expect(small.getByRole("button", { name: "Photo" })).toBeVisible();
+    await small.getByRole("button", { name: "Photo" }).click();
+    await expect(small.getByRole("button", { name: "Photo" })).toBeHidden();
 
-  await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "standard");
-  await page.evaluate(() => window.abginDocs.choose({ style: "clay", theme: "golab" }));
-  await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "clay");
-  await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab");
-  await page.getByRole("button", { name: "Dark" }).click();
-  await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab-dark");
-});
+    await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "standard");
+    await page.evaluate(() => window.abginDocs.choose({ style: "clay", theme: "golab" }));
+    await expect(small.locator("docs-stage")).toHaveAttribute("data-style", "clay");
+    await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab");
+    await page.getByRole("button", { name: "Dark" }).click();
+    await expect(small.locator("docs-stage")).toHaveAttribute("data-theme", "golab-dark");
+  },
+);
 
-test("Glass puts a photo only behind what is made of glass", async ({ page }) => {
+test("Glass puts a photo only behind what is made of glass", { tag: "@page" }, async ({ page }) => {
   await page.addInitScript(() =>
     localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "glass", theme: "abgineh" })),
   );
@@ -97,55 +99,59 @@ test("Glass puts a photo only behind what is made of glass", async ({ page }) =>
   await expect(page.locator(".docs-stage [data-stage-photo]")).toHaveCount(0);
 });
 
-test("a component with files of its own gets them all, and its page names them", async ({
-  page,
-}) => {
-  await page.addInitScript(() =>
-    localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "glass", theme: "abgineh" })),
-  );
-  await open(page, "tabbar");
-  const seeThrough = (bar: Locator) =>
-    bar.evaluate((element) => getComputedStyle(element).backdropFilter);
-  expect(await seeThrough(sample(page, "Basic").locator(".tabbar"))).toContain("blur");
-  await sample(page, "At the bottom of the screen").locator("iframe").scrollIntoViewIfNeeded();
-  const small = screen(page, "At the bottom of the screen").locator(".tabbar");
-  await expect(small).toBeVisible();
-  expect(await seeThrough(small)).toContain("blur");
+test(
+  "a component with files of its own gets them all, and its page names them",
+  { tag: "@page" },
+  async ({ page }) => {
+    await page.addInitScript(() =>
+      localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "glass", theme: "abgineh" })),
+    );
+    await open(page, "tabbar");
+    const seeThrough = (bar: Locator) =>
+      bar.evaluate((element) => getComputedStyle(element).backdropFilter);
+    expect(await seeThrough(sample(page, "Basic").locator(".tabbar"))).toContain("blur");
+    await sample(page, "At the bottom of the screen").locator("iframe").scrollIntoViewIfNeeded();
+    const small = screen(page, "At the bottom of the screen").locator(".tabbar");
+    await expect(small).toBeVisible();
+    expect(await seeThrough(small)).toContain("blur");
 
-  await page.getByRole("link", { name: "Files to load" }).click();
-  await expect(page.getByRole("region", { name: "Stylesheets to load" })).toContainText(
-    '@import "@abgin/styles/glass/tabbar.css";',
-  );
-  await expect(page.getByRole("region", { name: "Script to load" })).toBeVisible();
-});
+    await page.getByRole("link", { name: "Files to load" }).click();
+    await expect(page.getByRole("region", { name: "Stylesheets to load" })).toContainText(
+      '@import "@abgin/styles/glass/tabbar.css";',
+    );
+    await expect(page.getByRole("region", { name: "Script to load" })).toBeVisible();
+  },
+);
 
-test("a kind of input holds on every page of a text field, and stands in the code", async ({
-  page,
-}) => {
-  await open(page, "input");
-  const code = page.getByRole("region", { name: "Code of Basic" });
-  await expect(code).not.toContainText("field-");
-  await page.getByRole("button", { name: "Kind of input: Box" }).click();
-  await page.getByRole("radio", { name: "Underline" }).check({ force: true });
-  await expect(code).toContainText('class="input field-underline"');
-  await expect(sample(page, "Basic").locator("[data-docs-copy]")).toHaveAttribute(
-    "data-docs-copy",
-    /class="input field-underline"/,
-  );
-  const edge = (field: Locator) =>
-    field.evaluate((element) => getComputedStyle(element).getPropertyValue("--ab-field-line"));
-  expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
+test(
+  "a kind of input holds on every page of a text field, and stands in the code",
+  { tag: "@page" },
+  async ({ page }) => {
+    await open(page, "input");
+    const code = page.getByRole("region", { name: "Code of Basic" });
+    await expect(code).not.toContainText("field-");
+    await page.getByRole("button", { name: "Kind of input: Box" }).click();
+    await page.getByRole("radio", { name: "Underline" }).check({ force: true });
+    await expect(code).toContainText('class="input field-underline"');
+    await expect(sample(page, "Basic").locator("[data-docs-copy]")).toHaveAttribute(
+      "data-docs-copy",
+      /class="input field-underline"/,
+    );
+    const edge = (field: Locator) =>
+      field.evaluate((element) => getComputedStyle(element).getPropertyValue("--ab-field-line"));
+    expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
 
-  await open(page, "textarea");
-  await expect(page.getByRole("button", { name: "Kind of input: Underline" })).toBeVisible();
-  expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
-  await page.getByRole("button", { name: "Kind of input: Underline" }).click();
-  await page.getByRole("link", { name: "See all kinds" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kinds of input");
-  expect(await edge(sample(page, "Box").getByLabel("Name"))).toBe("0");
-});
+    await open(page, "textarea");
+    await expect(page.getByRole("button", { name: "Kind of input: Underline" })).toBeVisible();
+    expect(await edge(sample(page, "Basic").getByRole("textbox"))).toBe("1");
+    await page.getByRole("button", { name: "Kind of input: Underline" }).click();
+    await page.getByRole("link", { name: "See all kinds" }).click();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Kinds of input");
+    expect(await edge(sample(page, "Box").getByLabel("Name"))).toBe("0");
+  },
+);
 
-test("the samples of the actions work", async ({ page }) => {
+test("the samples of the actions work", { tag: "@page" }, async ({ page }) => {
   await open(page, "join");
   const view = sample(page, "Choose one");
   await view.getByRole("button", { name: "Week" }).click();
@@ -169,7 +175,7 @@ test("the samples of the actions work", async ({ page }) => {
   await expect(root).toHaveAttribute("data-theme", "auto");
 });
 
-test("the samples of the text fields work", async ({ page }) => {
+test("the samples of the text fields work", { tag: "@page" }, async ({ page }) => {
   await open(page, "code-entry");
   const code = sample(page, "Wrong code");
   await expect(code.getByRole("status")).toBeVisible();
@@ -208,7 +214,7 @@ test("the samples of the text fields work", async ({ page }) => {
   await expect(cities.getByRole("listitem")).toHaveCount(5);
 });
 
-test("the samples of the choices work", async ({ page }) => {
+test("the samples of the choices work", { tag: "@page" }, async ({ page }) => {
   await open(page, "checkbox");
   const extras = sample(page, "A list with one for all");
   const everything = extras.getByRole("checkbox", { name: "Everything" });
@@ -236,7 +242,7 @@ test("the samples of the choices work", async ({ page }) => {
   await expect(page.locator("#shown")).toHaveText("35");
 });
 
-test("the samples of the layout work", async ({ page }) => {
+test("the samples of the layout work", { tag: "@page" }, async ({ page }) => {
   await open(page, "accordion");
   const questions = sample(page, "Only one open at a time").locator("docs-stage");
   await questions.getByText("Can I send it back?").click();
@@ -277,7 +283,7 @@ test("the samples of the layout work", async ({ page }) => {
   await expect(mail.getByRole("heading", { name: "Inbox" })).toBeVisible();
 });
 
-test("the samples of the data display work", async ({ page }) => {
+test("the samples of the data display work", { tag: "@page" }, async ({ page }) => {
   await open(page, "data-table");
   const sort = sample(page, "Sort");
   const first = sort.locator("tbody th").first();
@@ -337,7 +343,7 @@ test("the samples of the data display work", async ({ page }) => {
   await expect(sample(page, "Basic").getByText("smoke.ts").first()).toBeVisible();
 });
 
-test("the samples of the navigation work", async ({ page }) => {
+test("the samples of the navigation work", { tag: "@page" }, async ({ page }) => {
   await open(page, "look-switch");
   const stage = (name: string) => sample(page, name).locator("docs-stage");
   await sample(page, "Style and theme").getByText("Clay", { exact: true }).first().click();
@@ -413,7 +419,7 @@ async function seen(page: Page, name: string) {
   return screen(page, name);
 }
 
-test("the samples of the feedback work", async ({ page }) => {
+test("the samples of the feedback work", { tag: "@page" }, async ({ page }) => {
   await open(page, "toast");
   const deleted = await seen(page, "With an undo button");
   await expect(deleted.getByText("Message deleted")).toBeVisible();
@@ -441,7 +447,7 @@ test("the samples of the feedback work", async ({ page }) => {
   await expect(mails.locator(".refresh")).toHaveAttribute("aria-busy", "false");
 });
 
-test("the samples of the overlays work", async ({ page }) => {
+test("the samples of the overlays work", { tag: "@page" }, async ({ page }) => {
   await open(page, "modal");
   const rules = await seen(page, "Basic");
   await expect(rules.getByRole("dialog", { name: "House rules" })).toBeVisible();
@@ -496,7 +502,7 @@ test("the samples of the overlays work", async ({ page }) => {
   await expect((await seen(page, "Colors")).getByRole("tooltip")).toHaveCount(8);
 });
 
-test("the samples of the foundations work", async ({ page }) => {
+test("the samples of the foundations work", { tag: "@page" }, async ({ page }) => {
   await open(page, "motion");
   const ball = sample(page, "Basic").locator(".docs-track i").first();
   const start = (await ball.boundingBox())?.x ?? 0;

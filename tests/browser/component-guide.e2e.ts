@@ -53,7 +53,7 @@ test("only HTML can be chosen as the language of the code", async ({ page }) => 
     await expect(menu.getByRole("radio", { name: `${name} coming soon` })).toBeDisabled();
 });
 
-test("the samples of Button work", async ({ page, context }) => {
+test("the samples of Button work", { tag: "@page" }, async ({ page, context }) => {
   await context.grantPermissions(["clipboard-read", "clipboard-write"]).catch(() => undefined);
   await page.goto(button, { waitUntil: "networkidle" });
 

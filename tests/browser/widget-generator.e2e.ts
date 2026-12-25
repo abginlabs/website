@@ -265,3 +265,37 @@ test("everything has a name and enough contrast, and a phone shows one part at a
     ).toBe(true);
   }
 });
+
+test("nothing overlaps or leaves the window between a phone and a wide desk", async ({ page }) => {
+  await open(page);
+  for (const width of [768, 959, 1024, 1151, 1152, 1279, 1280]) {
+    await page.setViewportSize({ width, height: 768 });
+    const wrong = await page.evaluate(() => {
+      const boxes = [
+        ...document.querySelectorAll(
+          ".desk-top :is(.btn, .bench-name), .monitor-bar :is(.segmented-item, .btn), .desk-tabs .segmented-item, .module-head :is(.segmented-item, .desk-lock, .desk-lamp)",
+        ),
+      ]
+        .filter((part) => part.checkVisibility())
+        .map((part) => ({ part, box: part.getBoundingClientRect() }));
+      const name = (part: Element) => part.getAttribute("aria-label") ?? part.textContent?.trim();
+      const out = boxes.filter(({ box }) => box.left < 0 || box.right > innerWidth);
+      const over = boxes.flatMap(({ part, box }, index) =>
+        boxes
+          .slice(index + 1)
+          .filter(
+            ({ box: other }) =>
+              Math.min(box.right, other.right) - Math.max(box.left, other.left) > 3 &&
+              Math.min(box.bottom, other.bottom) - Math.max(box.top, other.top) > 3,
+          )
+          .map((other) => `${name(part)} over ${name(other.part)}`),
+      );
+      return [...out.map(({ part }) => `${name(part)} is outside`), ...over];
+    });
+    expect(wrong, `${width} px`).toEqual([]);
+  }
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await key(page, "Show", "Shape").click();
+  await expect(page.locator(".module-shape")).toBeInViewport();
+  await expect(page.locator(".shelf")).toBeHidden();
+});

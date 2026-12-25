@@ -1,0 +1,123 @@
+/* The bench in windows between a phone and a wide desk. */
+
+/* A small desk: the same places, a little closer together. */
+@media (min-width: 72rem) and (max-width: 79.99rem) {
+  .bench:not([data-full]) {
+    grid-template-columns: 15rem minmax(0, 1fr) 17rem;
+  }
+  .bench :is(.monitor-bar, .monitor-side) {
+    gap: var(--ab-gap-related);
+  }
+  .bench .shelf-list .shelf-small {
+    --share: 0.57;
+  }
+  .bench .module-material {
+    inline-size: 18rem;
+  }
+}
+
+/* A tablet or half a screen: the screen on the left, one tool at a time on the right with its tabs above it. */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
+  .bench {
+    grid-template: auto auto minmax(0, 1fr) / minmax(0, 1fr) 22rem;
+    grid-template-areas: "top top" "monitor tabs" "monitor tool";
+  }
+  .bench .desk-top {
+    gap: var(--ab-gap-group);
+  }
+  .bench-name {
+    min-inline-size: 10rem;
+  }
+  .bench-name span {
+    display: none;
+  }
+  .bench .monitor-bar {
+    flex-wrap: wrap;
+    gap: var(--ab-gap-related);
+  }
+  .bench .monitor-sizes {
+    flex: 1 1 17.5rem;
+  }
+  .bench .monitor-side {
+    gap: var(--ab-gap-related);
+  }
+
+  .bench .desk-tabs {
+    display: grid;
+    align-self: center;
+  }
+  .bench[data-full] .desk-tabs {
+    display: none;
+  }
+  .bench :is(.desk-tabs, .module-paint) .segmented-item {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+    padding-inline: 0;
+    font-size: 0.6875rem;
+    letter-spacing: 0;
+  }
+  .bench .module-paint .module-head .segmented-item {
+    font-size: 0.625rem;
+    font-stretch: 78%;
+  }
+  .bench .module-paint .module-head .segmented {
+    flex: 1;
+  }
+  /* The tab above says it already. */
+  .bench :is(#rack-title, #paint-title) {
+    position: absolute;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .bench :is(.shelf, .bench-panel, .bench-deck) {
+    grid-area: tool;
+  }
+  .bench:not([data-tab="widgets"]) .shelf,
+  .bench:not([data-tab="content"]) .bench-panel,
+  .bench:is([data-tab="widgets"], [data-tab="content"]) .bench-deck,
+  .bench:not([data-tab="color"]) .module-paint,
+  .bench:not([data-tab="material"]) .module-material,
+  .bench:not([data-tab="shape"]) .module-shape {
+    display: none;
+  }
+  .bench-deck {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    block-size: auto;
+    min-block-size: 0;
+    overflow: auto;
+    scrollbar-width: none;
+  }
+  .bench .desk-module {
+    align-content: start;
+    inline-size: auto;
+    box-shadow: none;
+  }
+  .paint {
+    grid-template: auto auto / minmax(0, 1fr);
+    align-content: start;
+  }
+  .paint .wheel {
+    --size: clamp(8.5rem, 28vh, 14rem);
+    justify-self: center;
+  }
+  .bench .module-shape > [data-shape] {
+    align-content: start;
+    gap: var(--ab-gap-section) var(--ab-gap-group);
+  }
+  .pads {
+    grid-template-rows: repeat(2, 8rem);
+    align-content: start;
+  }
+}
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .bench .monitor-side {
+    flex: 1 0 100%;
+  }
+  .bench-word {
+    position: absolute;
+    inline-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}

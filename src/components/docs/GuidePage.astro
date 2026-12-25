@@ -87,6 +87,7 @@ const toc = [...guide.samples.map(({ title }) => title), last].map((text) => ({
             photo={sample.photo}
             wide={sample.wide}
             columns={sample.columns}
+            plain={sample.plain}
           />
         )}
         {sample.knobs && <Knobs knobs={sample.knobs} />}

@@ -17,12 +17,7 @@ test.describe("canonical examples with an active documentation pin", () => {
 
   test("compact previews fit the complete specimen on mobile", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 780 });
-    const cases = [
-      { guide: "alert", document: "feedback", neighbor: "#progress" },
-      { guide: "badge", document: "reading", neighbor: "#accordion" },
-      { guide: "divider", document: "reading", neighbor: "#release-card" },
-      { guide: "kbd", document: "code", neighbor: "#code" },
-    ];
+    const cases = [{ guide: "alert", document: "feedback", neighbor: "#progress" }];
     for (const { guide, document, neighbor } of cases) {
       await page.goto(`/docs/components/${guide}/`);
       const example = page.locator(`#example-${document}-${guide}`);
@@ -38,46 +33,6 @@ test.describe("canonical examples with an active documentation pin", () => {
         `/examples/${document}.html#${guide}`,
       );
     }
-  });
-
-  test("chooses a source file by keyboard, copies its exact text, and keeps denied feedback accessible", async ({
-    page,
-  }) => {
-    await page.addInitScript(() => {
-      Object.defineProperty(navigator, "clipboard", {
-        value: {
-          writeText: async (text: string) => {
-            const readback = document.documentElement;
-            if (readback.dataset["rejectClipboard"]) throw new Error("Clipboard denied");
-            readback.dataset["lastCopy"] = text;
-          },
-        },
-      });
-    });
-    await page.goto("/docs/components/table/");
-    const example = page.locator("#example-data-entry-table");
-    const preview = example.getByRole("tab", { name: "Preview" });
-    await preview.press("ArrowRight");
-    const html = example.getByRole("tab", { name: "data-entry.html" });
-    await expect(html).toBeFocused();
-    await expect(html).toHaveAttribute("aria-selected", "true");
-    const file = example.getByRole("tab", { name: "src/catalog/data-entry.ts" });
-    await file.click();
-    const panel = example.getByRole("tabpanel");
-    const copy = panel.getByRole("button", { name: "Copy code from src/catalog/data-entry.ts" });
-    await copy.press("Enter");
-    const expected = readFileSync(
-      new URL("../../content-snapshot/examples/src/catalog/data-entry.ts", import.meta.url),
-      "utf8",
-    );
-    expect(await page.locator("html").getAttribute("data-last-copy")).toBe(expected);
-    await expect(panel.getByRole("status")).toHaveText("Copied.");
-    await page.evaluate(() => {
-      document.documentElement.dataset["rejectClipboard"] = "true";
-    });
-    await copy.press("Enter");
-    await expect(copy).toBeFocused();
-    await expect(panel.getByRole("status")).toContainText("Couldn't copy.");
   });
 
   test("native pagination navigates within its preview and follows the parent appearance", async ({

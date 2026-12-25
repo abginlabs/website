@@ -9,10 +9,11 @@ interface Props {
   photo?: string;
   wide?: boolean;
   columns?: boolean;
+  plain?: boolean;
 }
 
-const { html, photo, wide, columns } = Astro.props;
-const bare = !photo && !hasGlass(html);
+const { html, photo, wide, columns, plain } = Astro.props;
+const bare = !photo && (plain || !hasGlass(html));
 const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
   eager: true,
   query: "?url",

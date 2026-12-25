@@ -7,8 +7,11 @@ const glass = new Set(
     .map(({ selector }) => selector.slice(1)),
 );
 
-/** Labels, hints and errors stand on the page itself, and nobody reads small text on a photo. A card is solid. */
-const calm = / class="(?:field|card)[" ]/;
+/**
+ * Labels, hints and the words of a timeline stand on the page itself, and nobody reads small text on a photo. A card, a
+ * list and a data table are solid.
+ */
+const calm = / class="(?:field|card|list|data-table|timeline)[" ]/;
 
 /** A sample that is about standing on a photo brings one along. */
 const own = / data-backdrop-source/;

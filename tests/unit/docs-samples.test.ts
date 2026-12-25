@@ -29,8 +29,9 @@ const guides = import.meta.glob<ComponentGuide>(
   ["../../src/samples/*.ts", "!../../src/samples/index.ts", "!../../src/samples/*.demo.ts"],
   { eager: true, import: "guide" },
 );
-const stylesheet = (name: string) =>
-  readFileSync(createRequire(import.meta.url).resolve(`@abgin/css/components/${name}.css`), "utf8");
+const read = (path: string) => readFileSync(createRequire(import.meta.url).resolve(path), "utf8");
+const stylesheet = (name: string) => read(`@abgin/css/components/${name}.css`);
+const standard = read("@abgin/css/standard.css");
 
 /** Every word in the scripts of Abgin, which read `data-choose-date` as `chooseDate`. */
 const folder = dirname(createRequire(import.meta.url).resolve("@abgin/ui/auto"));
@@ -65,7 +66,7 @@ describe.each(
   Object.entries(guides).flatMap(([file, guide]) =>
     guide.classes ? [[file.slice("../../src/samples/".length, -".ts".length), guide] as const] : [],
   ),
-)("the page of %s", (id, { classes = [], samples, rows }) => {
+)("the page of %s", (id, { classes = [], samples, rows, sheets = [] }) => {
   const parts = [id, ...Object.keys(partOf).filter((small) => partOf[small] === id)];
   const own = new Set(parts.flatMap((part) => shipped[part]?.classes ?? []));
   const code = samples.map(({ code, live = "" }) => code + live).join("\n");
@@ -80,6 +81,18 @@ describe.each(
 
   it("uses only classes that Abgin ships", () => {
     expect([...classesIn(code)].filter((name) => !everyClass.has(name))).toEqual([]);
+  });
+
+  it("loads the stylesheet of everything it shows", () => {
+    // The small ones are in the stylesheet that every page has.
+    const extra = Object.entries(shipped).filter(([, { classes }]) =>
+      classes.every((name) => !standard.includes(`.${name}`)),
+    );
+    const used = [...classesIn(code)];
+    const needed = extra
+      .filter(([, { classes }]) => used.some((name) => classes.includes(name)))
+      .map(([component]) => component);
+    expect(needed.filter((component) => !sheets.includes(component))).toEqual([]);
   });
 
   it("names only settings that Abgin has", () => {

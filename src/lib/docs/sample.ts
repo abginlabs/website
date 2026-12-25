@@ -19,6 +19,8 @@ export interface Sample {
   wide?: boolean;
   /** Two beside each other where there is room, such as form fields and cards. */
   columns?: boolean;
+  /** No photo in the Glass style, where a photo would hide what the sample shows, such as colors. */
+  plain?: boolean;
   /** A small app around the sample, for a component that belongs to a whole screen, such as a button in its corner. */
   screen?: Screen;
   /** A pair of photos in `src/assets/docs`, `-light` and `-dark`, for a sample that is always glass. */

@@ -120,19 +120,21 @@ export async function verifyPublication({ receipt, receiptJson }, fetcher = fetc
     "The receipt does not match the official stable GitHub Release",
   );
   assert(
-    ref.ref === `refs/tags/${tag}` && ref.object?.type === "tag" && oid.test(ref.object.sha),
-    "A signed annotated release tag is required",
+    ref.ref === `refs/tags/${tag}` && ["tag", "commit"].includes(ref.object?.type),
+    "The release needs its own tag",
   );
-  const signedTag = await readPublic(`${coreApi}/git/tags/${ref.object.sha}`, fetcher);
+  // The owner decided on 2026-12-25 that a tag needs no signature. One that has a signature must have a valid one.
+  const { object, verification } =
+    ref.object.type === "tag"
+      ? await readPublic(`${coreApi}/git/tags/${ref.object.sha}`, fetcher)
+      : ref;
   assert(
-    signedTag.sha === ref.object.sha &&
-      signedTag.tag === tag &&
-      signedTag.object?.sha === commit &&
-      signedTag.object.type === "commit" &&
-      signedTag.verification?.verified === true &&
-      signedTag.verification.reason === "valid" &&
-      signedTag.verification.payload?.startsWith(`object ${commit}\ntype commit\ntag ${tag}\n`),
-    "GitHub could not verify the signed tag for the release commit",
+    object?.type === "commit" && object.sha === commit,
+    "The release tag names a different commit",
+  );
+  assert(
+    !verification || verification.verified === true || verification.reason === "unsigned",
+    "The signature of the release tag is not valid",
   );
   assert(
     gitCommit.sha === commit && gitCommit.tree?.sha === tree,

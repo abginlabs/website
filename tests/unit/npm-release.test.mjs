@@ -142,7 +142,7 @@ function fetchReads(read) {
     new Response(JSON.stringify(read.get(url)), { status: read.has(url) ? 200 : 404 });
 }
 
-test("the signed release and successful exact publish job bind every npm package", async () => {
+test("the tagged release and successful exact publish job bind every npm package", async () => {
   const authenticated = await verifyPublication(
     readPublicationEvent(dispatch()),
     fetchReads(observations()),
@@ -225,18 +225,41 @@ test("a release may bring new packages", () => {
     expect(add(name), name).toThrow(/every Abgin package/);
 });
 
-test("failing publication, lightweight tag and different registry bytes stop preparation", async () => {
+test("failing publication, another tag and different registry bytes stop preparation", async () => {
   const failed = observations();
   failed.get(attempt + "/jobs?per_page=100").jobs[0].conclusion = "failure";
   await expect(
     verifyPublication(readPublicationEvent(dispatch()), fetchReads(failed)),
   ).rejects.toThrow(/has not succeeded/);
 
-  const lightweight = observations();
-  lightweight.get(`${coreApi}/git/ref/tags/${tag}`).object.type = "commit";
+  const tagged = (change) => {
+    const read = observations();
+    change(
+      read.get(`${coreApi}/git/ref/tags/${tag}`),
+      read.get(`${coreApi}/git/tags/${tagObject}`),
+    );
+    return verifyPublication(readPublicationEvent(dispatch()), fetchReads(read));
+  };
   await expect(
-    verifyPublication(readPublicationEvent(dispatch()), fetchReads(lightweight)),
-  ).rejects.toThrow(/annotated/);
+    tagged((_, named) => {
+      named.verification = { verified: false, reason: "unsigned" };
+    }),
+  ).resolves.toBeTruthy();
+  await expect(
+    tagged((ref) => {
+      ref.object = { type: "commit", sha: commit };
+    }),
+  ).resolves.toBeTruthy();
+  await expect(
+    tagged((_, named) => {
+      named.verification = { verified: false, reason: "bad_email" };
+    }),
+  ).rejects.toThrow(/signature/);
+  await expect(
+    tagged((ref) => {
+      ref.object = { type: "commit", sha: tree };
+    }),
+  ).rejects.toThrow(/different commit/);
 
   const different = observations();
   different.get(`https://registry.npmjs.org/@abgin%2fcore/${version}`).dist.integrity =

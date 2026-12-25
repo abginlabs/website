@@ -71,12 +71,13 @@ After Core publishes a stable version, its npm workflow checks the coordinated p
 day, and at once when somebody starts "Update Website to a release of Abgin" by hand on the Actions page. A release that
 is found goes through the same checks as one that is sent.
 
-The Website verifies the successful publishing job, the annotated signed Core tag, and the registry identities. It pins
-every public package of that release, new ones included, and generates the documentation from the same commit. It takes
-only the pages that are new or changed (see [Pages](../README.md#pages)), then builds the Website and runs its unit and
-browser tests. When they pass, the Website Bot opens one pull request per version with exactly the tested files, and
-merges it. Required checks of the repository are waited for. If GitHub refuses the merge, the run fails and the pull
-request stays open, so somebody can look at it.
+The Website verifies the successful publishing job, the Core tag and its commit, and the registry identities. A tag
+needs no signature, but one that is there has to be valid. The Website pins every public package of that release, new
+ones included, and generates the documentation from the same commit. It takes only the pages that are new or changed
+(see [Pages](../README.md#pages)), then builds the Website and runs its unit and browser tests. When they pass, the
+Website Bot opens one pull request per version with exactly the tested files, and merges it. Required checks of the
+repository are waited for. If GitHub refuses the merge, the run fails and the pull request stays open, so somebody can
+look at it.
 
 Initial GitHub setup uses the existing Dispatcher and Website Bot Apps. Create the Core
 `website-release-notification` environment with `ABGIN_DISPATCHER_PRIVATE_KEY` and restrict it to

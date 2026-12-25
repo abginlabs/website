@@ -1,7 +1,7 @@
 ---
 // The widget generator: a workbench with a shelf of widgets, a screen, and the tools below and beside it. The bench never
 // changes; the widget being made shows only on the shelf and on the screen.
-import "../styles/widgets/framework.css";
+import "../styles/widgets/page.css";
 import Keys from "../components/themes/generator/Keys.astro";
 import GetWidget from "../components/widgets/generator/GetWidget.astro";
 import MaterialModule from "../components/widgets/generator/MaterialModule.astro";
@@ -14,9 +14,6 @@ import TopBar from "../components/widgets/generator/TopBar.astro";
 import DeskLayout from "../layouts/DeskLayout.astro";
 import { lookFiles } from "../lib/docs/looks";
 import skeuo from "~abgin/styles/dist/skeuo/base.css?url";
-import "../styles/themes/generator.css";
-import "../styles/widgets/bench.css";
-import "../styles/widgets/fields.css";
 
 const files = {
   themes: lookFiles.themes,

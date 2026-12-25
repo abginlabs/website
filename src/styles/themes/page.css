@@ -1,0 +1,6 @@
+/* The theme generator in one file. In the finished build, files that two pages share are loaded in an order of their
+   own; together they keep this one. */
+@import "./framework.css";
+@import "./desk.css";
+@import "./generator.css";
+@import "./board.css";

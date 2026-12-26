@@ -40,17 +40,25 @@
   --l: 0.88;
   --p: oklch(from var(--ab-color-primary) var(--l) calc(min(c, 0.17) * (1.12 - var(--l) * 0.62)) h);
   background: var(--p);
-  /* A layer of its own: when the ring passes, only the tiles that change are painted. */
+  transition: scale 0.3s var(--home-ease);
+}
+/* Once somebody plays with the wall, each tile gets a layer of its own, and only those that change are painted. Before
+   that the wall is one picture, so it scrolls in at once and not tile by tile. */
+.looks-wall[data-awake] .looks-tile {
   will-change: opacity;
-  transition:
-    background-color 0.55s,
-    scale 0.3s var(--home-ease),
-    box-shadow 0.3s;
 }
 .looks-tile .toggle {
   zoom: 1.3;
   pointer-events: none;
   margin: 0;
+}
+/* 120 switches move at the same time here. The knob slides on the graphics card, and the colors come with the tile, which
+   fades in (see looks.ts). Fading every color of every switch took more than twice the work. */
+.looks-tile .toggle {
+  transition: none;
+}
+.looks-tile .toggle::before {
+  transition: translate 0.35s var(--home-ease);
 }
 /* Behind these small switches is one flat color, so there is nothing for 40 blurs to show. */
 .looks-tile .toggle,

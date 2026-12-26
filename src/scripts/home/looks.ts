@@ -1,10 +1,10 @@
-// One switch in every style and every theme. Turning one goes around the whole wall like a ring in water.
-import { all, calm, find, onSeen } from "./page";
+// One switch in every style and every theme. The wall rests until somebody turns one. That goes around the whole wall like a ring in water.
+import { all, calm, find } from "./page";
 
 const ROWS = 6;
 /** How long the ring takes from one switch to the next, and how many switches change in one frame at most. */
 const RING = 62;
-const AT_ONCE = 8;
+const AT_ONCE = 4;
 
 export function looks(section: HTMLElement) {
   const wall = find(section, "[data-wall]");
@@ -20,7 +20,6 @@ export function looks(section: HTMLElement) {
   type Tile = (typeof tiles)[number];
 
   let turn = 0;
-  let played = false;
   let shown: Tile | undefined;
 
   const tileAt = (column: number, row: number) => tiles[column * ROWS + row];
@@ -40,6 +39,8 @@ export function looks(section: HTMLElement) {
     const mode = on ? "light" : "dark";
     input.checked = on;
     element.dataset["theme"] = base ? `${base}-${mode}` : mode;
+    if (!calm.matches)
+      element.animate({ opacity: [0.65, 1] }, { duration: 320, easing: "ease-out" });
   }
 
   /** Turns every switch, ring by ring, starting at one. */
@@ -74,12 +75,13 @@ export function looks(section: HTMLElement) {
     step();
   }
 
+  const wake = () => wall.toggleAttribute("data-awake", true);
+  wall.addEventListener("pointerenter", wake, { once: true });
   wall.addEventListener("click", (event) => {
     const tile = tileOf(event.target);
     if (!tile) return;
     // The ring turns the switch, not the browser, so it starts at the one that was pressed.
     event.preventDefault();
-    played = true;
     const on = !tile.input.checked;
     setTimeout(() => spread(tile, on));
   });
@@ -90,9 +92,4 @@ export function looks(section: HTMLElement) {
 
   const first = tileAt(0, 2);
   if (first) show(first);
-  onSeen(find(section, ".looks-how"), (seen) => {
-    if (!seen || played || calm.matches) return;
-    played = true;
-    setTimeout(() => spread(tileAt(4, 2), false), 500);
-  });
 }

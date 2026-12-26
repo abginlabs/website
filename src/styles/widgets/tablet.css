@@ -127,3 +127,13 @@
     min-inline-size: 6.5rem;
   }
 }
+
+/* A small laptop: the ways out stay in the bar, so the bar draws a little closer together. */
+@media (min-width: 84rem) and (max-width: 89.99rem) {
+  .bench .desk-top {
+    gap: var(--ab-gap-group);
+  }
+  .bench .desk-ways {
+    gap: 0;
+  }
+}

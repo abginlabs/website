@@ -6,9 +6,10 @@ import { docsLink } from "../../../lib/site/docs-links";
 import Ways from "./Ways.astro";
 
 const ways = [
-  { name: "Themes", href: "/themes/" },
-  { name: "Docs", href: docsLink("themes") },
-];
+  { name: "Home", href: "/", icon: "home" },
+  { name: "Themes", href: "/themes/", icon: "brush" },
+  { name: "Docs", href: docsLink("themes"), icon: "book" },
+] as const;
 ---
 
 <header class="desk-plate desk-top">
@@ -94,10 +95,10 @@ const ways = [
           </li>
         ))}
         <li role="separator" />
-        {ways.map(({ name, href }) => (
+        {ways.map(({ name, href, icon }) => (
           <li role="none">
             <a class="menu-item" role="menuitem" {href}>
-              <Icon name={name === "Docs" ? "book" : "brush"} />
+              <Icon name={icon} />
               {name}
             </a>
           </li>

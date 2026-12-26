@@ -6,7 +6,7 @@ import { stage } from "./stage";
 
 const find = (name: string) => document.querySelector<HTMLElement>(`[data-${name}]`);
 const first = find("stage");
-if (first) stage(first, find("top"));
+if (first) stage(first);
 const names = find("finder");
 if (names) finder(names);
 const all = find("rooms");

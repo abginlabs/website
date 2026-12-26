@@ -1,6 +1,6 @@
 ---
-// The bar of the home page and of the pages that show a whole collection. It lies on the first picture. On the home page
-// it leaves with it and comes back on the way up; on the others it comes along. Below the picture it has its own ground.
+// The bar of the home page and of the pages that show a whole collection. It lies on the first
+// picture, leaves on the way down and comes back on the way up, then with a ground of its own.
 import "../../styles/home/site-bar.css";
 import { links } from "../../lib/home/content";
 import Icon from "./Icon.astro";
@@ -10,7 +10,7 @@ import MainMenu from "./MainMenu.astro";
 const home = Astro.url.pathname === "/";
 ---
 
-<header class:list={["top", home && "top-still"]} data-top>
+<header class="top" data-top>
   <a
     class="top-brand"
     href="/"

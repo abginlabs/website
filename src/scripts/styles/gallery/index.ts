@@ -7,7 +7,7 @@ import { flip } from "./switch";
 
 const find = (name: string) => document.querySelector<HTMLElement>(`[data-${name}]`);
 const first = find("switch");
-if (first) flip(first, find("top"));
+if (first) flip(first);
 const plans = find("chooser");
 if (plans) chooser(plans);
 pieces(document);

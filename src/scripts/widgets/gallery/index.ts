@@ -6,15 +6,8 @@ import { dial } from "./dial";
 import { trays } from "./trays";
 
 const find = (name: string) => document.querySelector<HTMLElement>(`[data-${name}]`);
-const top = find("top");
 const first = find("dial");
-if (first) {
-  dial(first);
-  if (top)
-    new IntersectionObserver(([seen]) =>
-      top.toggleAttribute("data-past", !seen?.isIntersecting),
-    ).observe(first.querySelector(".dial-words")!);
-}
+if (first) dial(first);
 const gallery = find("gallery");
 if (gallery) trays(gallery);
 start(...SCRIPTS);

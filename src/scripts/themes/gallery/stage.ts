@@ -1,12 +1,8 @@
 import { ownerOf } from "./today";
 
 /** The first screen: the light of the hour, the theme of the day, and the color of the glass somebody points at. */
-export function stage(section: HTMLElement, bar: HTMLElement | null) {
+export function stage(section: HTMLElement) {
   document.body.dataset["light"] = section.dataset["light"];
-  if (bar)
-    new IntersectionObserver(([seen]) =>
-      bar.toggleAttribute("data-past", !seen?.isIntersecting),
-    ).observe(section.querySelector(".stage-words")!);
 
   const glasses = [...section.querySelectorAll<HTMLAnchorElement>("[data-glass]")];
   const colorOf = (name: string) => {

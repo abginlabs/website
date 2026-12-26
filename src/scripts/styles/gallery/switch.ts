@@ -1,5 +1,5 @@
 /** The big switch: on or off, made of one style or another. The next photograph is loaded before the last one goes. */
-export function flip(section: HTMLElement, bar: HTMLElement | null) {
+export function flip(section: HTMLElement) {
   const scene = section.querySelector<HTMLElement>("[data-picture]")?.parentElement;
   const hand = section.querySelector<HTMLButtonElement>("[role=switch]");
   if (!scene || !hand) return;
@@ -72,8 +72,4 @@ export function flip(section: HTMLElement, bar: HTMLElement | null) {
     tell();
     void show();
   }
-  if (bar)
-    new IntersectionObserver(([seen]) =>
-      bar.toggleAttribute("data-past", !seen?.isIntersecting),
-    ).observe(section.querySelector(".switch-words")!);
 }

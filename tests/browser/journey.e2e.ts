@@ -128,7 +128,11 @@ for (const [route, thing, reading] of [
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto(route);
     const parent = route.replace("generator/", "");
-    await expect(page.locator(".desk-ways").getByRole("link")).toHaveCount(2);
+    await expect(page.locator(".desk-ways").getByRole("link")).toHaveText([
+      "Home",
+      /^(Themes|Widgets)$/,
+      "Docs",
+    ]);
     await expect(page.locator(`.desk-ways a[href="${parent}"]`)).toBeVisible();
 
     await page.getByRole("button", { name: `Get the ${thing}` }).click();
@@ -151,6 +155,7 @@ for (const [route, thing, reading] of [
     await page.getByRole("button", { name: "More" }).click();
     const more = page.getByRole("menu", { name: "More" });
     await expect(more.getByRole("menuitem", { name: "Docs" })).toBeVisible();
+    await expect(more.getByRole("menuitem", { name: "Home" })).toHaveAttribute("href", "/");
     await more.locator(`a[href="${parent}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${parent}$`));
   });
@@ -213,23 +218,27 @@ test("nothing leads to a page that isn't ready", async ({ page, request }) => {
   expect(empty.flat()).toEqual([]);
 });
 
-test("the bar of the home page comes back on the way up", async ({ page }) => {
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/");
-  const bar = page.locator("[data-top]");
-  const find = bar.getByRole("button", { name: "Search" });
-  await expect(find).toBeVisible();
-  await expect(bar).toHaveAttribute("data-returns");
-  await page.mouse.move(700, 450);
-  await page.mouse.wheel(0, 2400);
-  await expect(find).toBeHidden();
-  await page.mouse.wheel(0, -120);
-  await expect(find).toBeInViewport({ ratio: 1 });
-  await expect(bar).toHaveAttribute("data-past");
-  // The keyboard brings it back too.
-  await page.mouse.wheel(0, 600);
-  await expect(find).toBeHidden();
-  await page.keyboard.press("Home");
-  await expect(find).toBeInViewport({ ratio: 1 });
-  await expect(bar).not.toHaveAttribute("data-past");
-});
+for (const path of ["/", "/styles/", "/themes/", "/widgets/"])
+  test(`the bar of ${path} has its ground at once and comes back on the way up`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(path);
+    const bar = page.locator("[data-top]");
+    const find = bar.getByRole("button", { name: "Search" });
+    await expect(find).toBeVisible();
+    await expect(bar).toHaveAttribute("data-returns");
+    await page.mouse.move(700, 450);
+    await page.mouse.wheel(0, 240);
+    await expect(find).toBeHidden();
+    // Still on the first picture, where its words would run through the bar.
+    await page.mouse.wheel(0, -120);
+    await expect(find).toBeInViewport({ ratio: 1 });
+    await expect(bar).toHaveAttribute("data-past");
+    // The keyboard brings it back too.
+    await page.mouse.wheel(0, 600);
+    await expect(find).toBeHidden();
+    await page.keyboard.press("Home");
+    await expect(find).toBeInViewport({ ratio: 1 });
+    await expect(bar).not.toHaveAttribute("data-past");
+  });

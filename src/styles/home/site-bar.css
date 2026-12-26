@@ -1,61 +1,49 @@
-/* The bar of the home page, the styles, the themes and the widgets: on the first picture first, on the page once that is
-   gone. Each page gives it its colors: --tone-ink and --tone-page. */
+/* The bar of the home page, the styles, the themes and the widgets. It lies on the first picture. Each page gives it its
+   colors: --tone-ink and --tone-page. */
 .top {
-  position: sticky;
-  inset-block-start: 0;
+  position: absolute;
+  inset: 0 0 auto;
   z-index: 20;
   display: flex;
   align-items: center;
   gap: var(--ab-gap-section);
   box-sizing: border-box;
   block-size: 4.5rem;
-  margin-block-end: -4.5rem;
   padding-inline: var(--ab-gap-section);
   color: var(--tone-ink, var(--home-ink));
   font-size: 16px;
   font-weight: 540;
-  transition:
-    background-color 0.4s,
-    color 0.4s;
 }
-.top-still {
-  position: absolute;
-  inset-inline: 0;
-}
-/* The page is long and full of pictures, so the bar steps aside on the way down, and slides back in on the way up. */
-.top-still[data-returns] {
+/* The pages are long and full of pictures, so the bar steps aside on the way down, and slides back in on the way up. */
+.top[data-returns] {
   position: fixed;
   transition:
-    background-color 0.4s,
-    color 0.4s,
-    box-shadow 0.4s,
+    background-color 0.2s,
+    color 0.2s,
+    box-shadow 0.2s,
     translate 0.5s var(--home-ease),
     visibility 0s;
 }
-.top-still[data-away]:not(:focus-within) {
+.top[data-away]:not(:focus-within) {
   visibility: hidden;
   translate: 0 -100%;
   transition:
     translate 0.35s ease-in,
     visibility 0s 0.35s;
 }
-.top-still[data-past] {
-  --tone-page: var(--home-clear);
-
+.top[data-past] {
+  background: color-mix(in oklab, var(--tone-page, var(--home-clear)) 90%, transparent);
   box-shadow: 0 1px color-mix(in oklab, currentcolor 9%, transparent);
+  backdrop-filter: blur(18px);
 }
 @media (prefers-reduced-motion: reduce) {
-  .top-still[data-returns] {
+  .top[data-returns] {
     transition: none;
   }
 }
 /* The evening in the picture behind it. */
-.home[data-sky="night"] .top-still:not([data-past]) {
+.home[data-sky="night"] .top:not([data-past]) {
   color: var(--home-clear);
-}
-.top[data-past] {
-  background: color-mix(in oklab, var(--tone-page) 90%, transparent);
-  backdrop-filter: blur(18px);
 }
 .top :is(a, button) {
   display: inline-flex;

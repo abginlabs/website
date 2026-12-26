@@ -27,7 +27,12 @@ const { docsNamespace: docs } = documentationVersions.default;
   </div>
   <Chooser />
   <Next {docs} />
-  <HomeFooter {docs} home={false} slot="footer" />
+  <HomeFooter
+    {docs}
+    home={false}
+    next={{ lead: "Now give it a color", title: "Themes", href: "/themes/" }}
+    slot="footer"
+  />
 </HomeLayout>
 
 <script>

@@ -96,3 +96,26 @@ test("the home page starts on its first screen: to the installation, or with one
     await expect(page.getByRole("heading", { name: "Installation", level: 1 })).toBeVisible();
   }
 });
+
+test("every page ends with a next step", async ({ page }) => {
+  test.setTimeout(60_000);
+  for (const [route] of pages) {
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const onward = page.locator("[data-onward]");
+    await expect(onward, route).toHaveCount(1);
+    const ways = await onward.evaluate((end) =>
+      [end, ...end.querySelectorAll("a")].flatMap((link) =>
+        link instanceof HTMLAnchorElement ? [new URL(link.href).pathname] : [],
+      ),
+    );
+    expect(ways.length, route).toBeGreaterThan(0);
+    expect(ways, route).not.toContain(route);
+  }
+  // From the installation to the first component, and on from there.
+  await page.goto("/docs/installation/");
+  const end = page.getByRole("navigation", { name: "Where to next" });
+  await end.getByRole("link", { name: "Button" }).click();
+  await expect(page.getByRole("heading", { name: "Button", level: 1 })).toBeVisible();
+  await expect(end.getByRole("link")).toHaveCount(3);
+  await expect(end).toContainText("Next in Actions");
+});

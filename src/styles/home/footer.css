@@ -2,6 +2,43 @@
   background: var(--home-ink);
   padding-block: var(--ab-gap-page) var(--ab-gap-section);
 }
+/* The way on, as large as a title. */
+.home-onward {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+  margin-block-end: var(--ab-gap-page);
+  padding-block-end: var(--ab-gap-section);
+  border-block-end: 1px solid color-mix(in oklab, var(--home-crystal) 30%, transparent);
+  color: var(--home-clear);
+  text-decoration: none;
+}
+.home-onward span {
+  grid-column: 1 / -1;
+  color: var(--home-crystal);
+  font-size: clamp(1.0625rem, 1.5vw, 1.375rem);
+}
+.home-onward strong {
+  font-size: clamp(2.25rem, 6vw, 5.6rem);
+  font-weight: 640;
+  font-stretch: 112%;
+  letter-spacing: -0.045em;
+  line-height: 1;
+}
+.home-onward .icon {
+  inline-size: clamp(2rem, 5.4vw, 5rem);
+  block-size: auto;
+  transition: translate 0.45s var(--home-ease);
+}
+.home-onward:hover .icon {
+  translate: 0.18em 0;
+}
+.home-onward:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 0.04em;
+  text-underline-offset: 0.12em;
+}
 .home-footer-top {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);

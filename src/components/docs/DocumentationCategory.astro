@@ -17,7 +17,7 @@ const version = versions.find(({ selected }) => selected);
 if (!version) throw new Error("Missing selected documentation context for " + section.route);
 ---
 
-<DocsLayout title={section.title} description={section.description} {documentation} {versions}>
+<DocsLayout title={section.title} description={section.description} {documentation} {versions} ways>
   <article
     class="docs-guide"
     data-category={section.category}
@@ -27,7 +27,7 @@ if (!version) throw new Error("Missing selected documentation context for " + se
       <h1>{section.title}</h1>
       <p class="docs-lead">{section.description}</p>
     </header>
-    <ul class="docs-next" data-pagefind-body data-pagefind-weight="0.25">
+    <ul class="docs-next" data-onward data-pagefind-body data-pagefind-weight="0.25">
       {articles.map(({ title, route, description }) => (
         <li>
           <a href={route}>

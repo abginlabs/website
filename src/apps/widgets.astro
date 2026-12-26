@@ -23,7 +23,12 @@ const { docsNamespace: docs } = documentationVersions.default;
     <Trays {docs} />
   </div>
   <Last />
-  <HomeFooter {docs} home={false} slot="footer" />
+  <HomeFooter
+    {docs}
+    home={false}
+    next={{ lead: "Now build the rest", title: "Components", href: docs + "components/" }}
+    slot="footer"
+  />
 </HomeLayout>
 
 <script>

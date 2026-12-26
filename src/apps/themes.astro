@@ -38,7 +38,12 @@ const { docsNamespace: docs } = documentationVersions.default;
     <p class="visually-hidden" role="status" data-said></p>
   </div>
   <Last />
-  <HomeFooter {docs} home={false} slot="footer" />
+  <HomeFooter
+    {docs}
+    home={false}
+    next={{ lead: "Now fill the page", title: "Widgets", href: "/widgets/" }}
+    slot="footer"
+  />
 </HomeLayout>
 
 <script>

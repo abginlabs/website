@@ -473,6 +473,19 @@
   color: var(--docs-ink);
 }
 
+/* The end of the page. */
+.docs-onward {
+  margin-block-start: var(--ab-gap-page);
+}
+.docs-onward h2 {
+  font-size: 1.125rem;
+  font-weight: 620;
+  line-height: 1.4;
+}
+.docs-onward .docs-next {
+  margin-block-start: var(--ab-gap-group);
+}
+
 /* Where to go next: a list of pages. */
 .docs-next {
   margin-block-start: var(--ab-gap-page);

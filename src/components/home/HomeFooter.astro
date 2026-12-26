@@ -1,15 +1,18 @@
 ---
 import "../../styles/home/footer.css";
 import { links } from "../../lib/home/content";
+import Icon from "../site/Icon.astro";
 import Logo from "../site/Logo.astro";
 
 interface Props {
   docs: string;
   /** Not the home page itself, so its sections are a page away. */
   home?: boolean;
+  /** The next step after this page. */
+  next: { lead: string; title: string; href: string };
 }
 
-const { docs, home = true } = Astro.props;
+const { docs, home = true, next } = Astro.props;
 const at = home ? "" : "/";
 const columns = [
   {
@@ -42,6 +45,11 @@ const columns = [
 ---
 
 <footer class="home-section home-footer home-night">
+  <a class="home-onward" href={next.href} data-onward>
+    <span>{next.lead}</span>
+    <strong>{next.title}</strong>
+    <Icon name="arrow-right" strokeWidth={1.2} />
+  </a>
   <div class="home-footer-top">
     <p class="home-footer-brand">
       <Logo />

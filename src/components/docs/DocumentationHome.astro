@@ -44,6 +44,7 @@ const next = [
   {documentation}
   {versions}
   looks="all"
+  ways
 >
   <article
     class="docs-guide"
@@ -65,7 +66,7 @@ const next = [
       <Stage html={liveMarkup(sample)} />
       <CodeCard code={sample.code} label={"Code of " + sample.title} />
     </section>
-    <ul class="docs-next">
+    <ul class="docs-next" data-onward>
       {next.map(({ title, text, route }) => (
         <li>
           <a href={route}>

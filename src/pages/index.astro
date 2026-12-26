@@ -45,7 +45,11 @@ const { docsNamespace: docs, lock } = documentationVersions.default;
   <Details />
   <Sponsors />
   <Abgineh />
-  <HomeFooter {docs} slot="footer" />
+  <HomeFooter
+    {docs}
+    next={{ lead: "Your turn", title: "Install Abgin", href: docs + "installation/" }}
+    slot="footer"
+  />
 </HomeLayout>
 
 <script>

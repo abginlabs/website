@@ -1,0 +1,27 @@
+---
+// The end of a page: where to go from here.
+import { onwardFrom } from "../../../lib/docs/onward";
+import type { DocumentationModel } from "../../../lib/documentation";
+import Icon from "../../site/Icon.astro";
+
+interface Props {
+  documentation: DocumentationModel;
+}
+
+const ways = onwardFrom(Astro.props.documentation)(Astro.url.pathname.replace(/\/?$/, "/"));
+---
+
+<nav class="docs-onward" aria-labelledby="docs-onward" data-onward data-pagefind-ignore>
+  <h2 id="docs-onward">Where to next</h2>
+  <ul class="docs-next">
+    {ways.map(({ title, text, href }) => (
+      <li>
+        <a {href}>
+          <strong>{title}</strong>
+          <span>{text}</span>
+          <Icon name="arrow-right" strokeWidth={2} />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

@@ -16,6 +16,7 @@
   min-height: 480px;
   overflow: clip;
   isolation: isolate;
+  background: oklch(96% 0.02 20);
   color: var(--home-ink);
 }
 .hall-still,
@@ -30,7 +31,6 @@
 /* The still picture is what you see before the scene is drawn, and all you see without WebGL. Then there is nothing to
    walk through, so the hall is one screen and the wall of switches simply follows it. */
 .hall-still {
-  background: oklch(96% 0.02 20);
   overflow: visible;
 }
 .home-hall[data-still] {
@@ -153,9 +153,12 @@
   color: var(--home-ink);
 }
 @media (max-width: 900px) {
+  /* The arches stand below the words. */
   .hall-still {
+    top: 21.5rem;
     left: -50%;
     width: 200%;
+    height: calc(100% - 21.5rem);
   }
   .hall-wall {
     --u: min(43vw, 30vh);
@@ -178,9 +181,9 @@
     max-width: 24em;
   }
   .hall-actions {
-    flex-direction: row;
+    flex-flow: row wrap;
     align-items: center;
-    gap: var(--ab-gap-group);
+    gap: var(--ab-gap-related) var(--ab-gap-group);
     padding-top: var(--ab-gap-group);
     white-space: nowrap;
   }
@@ -195,8 +198,27 @@
     font-size: 16px;
   }
 }
+.hall-actions .copy-line {
+  gap: var(--ab-gap-related);
+  padding-inline: calc(var(--ab-gap-tight) * 2.5);
+  font-size: clamp(12.5px, 1.3vw, 16px);
+}
+@media (max-width: 1200px) {
+  .hall-actions .copy-line {
+    padding-inline: var(--ab-gap-related);
+  }
+  .hall-actions .copy-line code {
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 900px) {
+  .hall-actions .copy-line {
+    font-size: 16px;
+  }
+}
 /* On the smallest phones the button gives some of its room to the link beside it. */
-@media (max-width: 380px) {
+@media (max-width: 420px) {
   .hall-actions .home-action {
     padding-inline: var(--ab-gap-group);
   }

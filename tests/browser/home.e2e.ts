@@ -6,6 +6,7 @@ const sections = [
   /^More than/,
   /^One page, 240 looks$/,
   /^The six styles$/,
+  /^One line and you are in$/,
   /^Twenty windows/,
   /^Drop in one color/,
   /^Six ways to turn off the light$/,
@@ -17,7 +18,6 @@ const sections = [
   /^Made with Abgin$/,
   /^Pour it into any project$/,
   /^The quiet/,
-  /^One line and you are in$/,
   /^Free to use/,
   /^What is abgineh/,
 ];

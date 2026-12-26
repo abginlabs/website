@@ -70,3 +70,29 @@ test("the search opens from the home page with the keyboard and leads to a compo
   await page.keyboard.press("Enter");
   await expect(page).toHaveURL(/\/docs\/components\/button\/$/);
 });
+
+test("the home page starts on its first screen: to the installation, or with one line", async ({
+  page,
+  context,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  for (const [width, height] of [
+    [1440, 900],
+    [360, 640],
+  ] as const) {
+    await page.setViewportSize({ width, height });
+    await page.goto("/");
+    const first = page.getByRole("region", { name: /^More than/ });
+    const line = first.getByRole("button", { name: /npm create @abgin@latest$/ });
+    await expect(line).toBeInViewport({ ratio: 1 });
+    await line.click();
+    await expect(first.getByRole("status").filter({ hasText: "Copied" })).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+      "npm create @abgin@latest",
+    );
+    const start = first.getByRole("link", { name: "Get started" });
+    await expect(start).toBeInViewport({ ratio: 1 });
+    await start.click();
+    await expect(page.getByRole("heading", { name: "Installation", level: 1 })).toBeVisible();
+  }
+});

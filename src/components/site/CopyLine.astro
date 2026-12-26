@@ -1,0 +1,22 @@
+---
+// One line of code. A click anywhere on it copies it.
+import "../../styles/home/copy-line.css";
+import Icon from "./Icon.astro";
+
+interface Props {
+  line: string;
+  /** What it is for, for people who don't see the page. */
+  label: string;
+}
+
+const { line, label } = Astro.props;
+---
+
+<button class="copy-line" type="button" aria-label={`${label}: ${line}`} data-copy-line={line}>
+  <code>{line}</code>
+  <span class="copy-line-mark" aria-hidden="true">
+    <Icon name="copy" />
+    <Icon name="check" strokeWidth={2.4} />
+  </span>
+  <span class="copy-line-said" role="status"></span>
+</button>

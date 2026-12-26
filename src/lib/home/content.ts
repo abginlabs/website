@@ -95,13 +95,16 @@ export const links = {
   changelog: "/changelog/",
 } as const;
 
+/** The shortest way to a new app. It asks for the rest. */
+export const createLine = "npm create @abgin@latest";
+
 /** The ways to begin, as the keyboard types them. `short` is the label on a narrow screen. */
 export function installs(version: string) {
   return [
     {
       label: "New app",
       short: "New",
-      command: "npm create @abgin@latest my-app -- --style clay",
+      command: `${createLine} my-app -- --style clay`,
       note: "You get a small working app. Change the last word to open it in another style.",
     },
     {

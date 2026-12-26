@@ -3,8 +3,16 @@
 // `scripts/home/hall.ts` draws it and walks through it as the page scrolls. The picture here is for browsers that
 // cannot draw it, and for the moment before it is drawn.
 import "../../styles/home/hall.css";
+import { createLine } from "../../lib/home/content";
+import CopyLine from "../site/CopyLine.astro";
 import Icon from "../site/Icon.astro";
 import Range from "./parts/Range.astro";
+
+interface Props {
+  docs: string;
+}
+
+const { docs } = Astro.props;
 
 function arch(half: number, top: number, ground: number, fill: string) {
   const [left, right] = [700 - half, 700 + half];
@@ -65,14 +73,15 @@ const arches = [
       <p class="home-lead hall-lead">
         Abgin is an open source UI kit. You write a page once and choose what it is made of.
       </p>
-      <p class="hall-actions">
-        <a class="home-action" href="#install">
+      <div class="hall-actions">
+        <a class="home-action" href={`${docs}installation/`}>
           Get started
         </a>
         <a class="home-link" href="#styles" data-walk>
           Walk through the styles
         </a>
-      </p>
+        <CopyLine line={createLine} label="Copy the line that makes a new app" />
+      </div>
     </div>
     <div
       class="hall-dock card"

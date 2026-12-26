@@ -28,9 +28,10 @@ const { docsNamespace: docs, lock } = documentationVersions.default;
   title="Abgin, one UI in endless styles"
   description="Abgin is a free and open source UI kit. Write a page once, then choose what it is made of: six styles, twenty color themes, day and night."
 >
-  <Hall />
+  <Hall {docs} />
   <Looks />
   <Styles />
+  <Install version={lock.frameworkVersion} />
   <Themes {docs} />
   <OneColor />
   <LightSwitches />
@@ -42,7 +43,6 @@ const { docsNamespace: docs, lock } = documentationVersions.default;
   <Showcase />
   <Pour />
   <Details />
-  <Install version={lock.frameworkVersion} />
   <Sponsors />
   <Abgineh />
   <HomeFooter {docs} slot="footer" />

@@ -14,14 +14,27 @@ interface Props {
 const path = Astro.url.pathname.replace(/\/?$/, "/");
 const { documentation, versions } = Astro.props;
 const groups = sidebarFor(documentation, path);
+/** A page with a line of its own is marked there. */
+const marked = groups.some(({ links }) => links.some(({ current }) => current));
 const parts = ["guides", "components", "more"] as const;
 ---
 
 <nav class="docs-side" id="docs-menu" aria-label="Documentation" popover>
   <div class="docs-side-head">
-    {barLinks(documentation).map(([title, href]) => (
-      <a {href}>{title}</a>
-    ))}
+    <ul>
+      {barLinks(documentation).map(([title, href]) => (
+        <li>
+          <a
+            {href}
+            aria-current={
+              path === href ? "page" : path.startsWith(href) && !marked ? "location" : undefined
+            }
+          >
+            {title}
+          </a>
+        </li>
+      ))}
+    </ul>
     <button
       class="docs-tool"
       type="button"

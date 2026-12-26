@@ -25,7 +25,7 @@ test("the home page leads to the documentation, the installation and the changel
   await expect(page.getByRole("main")).toContainText("npm install @abgin/css");
 
   await page
-    .getByRole("navigation", { name: "Main", exact: true })
+    .getByRole("navigation", { name: "Documentation", exact: true })
     .getByRole("link", { name: "Changelog", exact: true })
     .click();
   await expect(page.getByRole("heading", { name: "Changelog", level: 1 })).toBeVisible();

@@ -6,7 +6,6 @@ import Details from "../components/home/Details.astro";
 import GlassLens from "../components/home/GlassLens.astro";
 import Hall from "../components/home/Hall.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
-import HomeNav from "../components/home/HomeNav.astro";
 import Install from "../components/home/Install.astro";
 import LightSwitches from "../components/home/LightSwitches.astro";
 import Looks from "../components/home/Looks.astro";
@@ -29,7 +28,6 @@ const { docsNamespace: docs, lock } = documentationVersions.default;
   title="Abgin, one UI in endless styles"
   description="Abgin is a free and open source UI kit. Write a page once, then choose what it is made of: six styles, twenty color themes, day and night."
 >
-  <HomeNav {docs} slot="header" />
   <Hall />
   <Looks />
   <Styles />

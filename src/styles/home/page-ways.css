@@ -1,0 +1,27 @@
+.page-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+  pointer-events: auto;
+}
+.page-ways .home-action {
+  min-block-size: 48px;
+  background: var(--tone-ink);
+  color: var(--tone-page);
+}
+.page-ways .home-action:hover {
+  background: color-mix(in oklab, var(--tone-ink) 82%, var(--tone-metal));
+}
+/* Three don't fit in one line of a phone: the main one gets a line of its own. */
+@media (max-width: 30rem) {
+  .page-ways {
+    column-gap: var(--ab-gap-group);
+    font-size: 15px;
+  }
+  .page-ways:has(> :nth-child(3)) .home-action {
+    flex: 1 0 100%;
+    justify-content: center;
+  }
+}

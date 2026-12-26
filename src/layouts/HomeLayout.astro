@@ -5,6 +5,9 @@ import "../styles/home/framework.css";
 import "@fontsource-variable/mona-sans/wdth.css";
 import "@fontsource-variable/martian-mono/wdth.css";
 import "../styles/home/base.css";
+import DocumentationSearchDialog from "../components/site/DocumentationSearchDialog.astro";
+import SiteBar from "../components/site/SiteBar.astro";
+import { documentationVersions } from "../lib/documentation-context";
 import letters from "@fontsource-variable/mona-sans/files/mona-sans-latin-wdth-normal.woff2?url";
 
 interface Props {
@@ -32,10 +35,15 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : undefin
     <a class="home-skip" href="#main-content">
       Skip to content
     </a>
-    <slot name="header" />
+    <SiteBar />
     <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <slot name="footer" />
+    <DocumentationSearchDialog context={documentationVersions.default} />
   </body>
 </html>
+
+<script>
+  import "../scripts/search";
+</script>

@@ -1,0 +1,116 @@
+/* The bar of the home page, the styles, the themes and the widgets: on the first picture first, on the page once that is
+   gone. Each page gives it its colors: --tone-ink and --tone-page. */
+.top {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-section);
+  box-sizing: border-box;
+  block-size: 4.5rem;
+  margin-block-end: -4.5rem;
+  padding-inline: var(--ab-gap-section);
+  color: var(--tone-ink, var(--home-ink));
+  font-size: 16px;
+  font-weight: 540;
+  transition:
+    background-color 0.4s,
+    color 0.4s;
+}
+.top-still {
+  position: absolute;
+  inset-inline: 0;
+}
+/* The evening in the picture behind it. */
+.home[data-sky="night"] .top-still {
+  color: var(--home-clear);
+}
+.top[data-past] {
+  background: color-mix(in oklab, var(--tone-page) 90%, transparent);
+  backdrop-filter: blur(18px);
+}
+.top :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ab-gap-related);
+  min-block-size: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+.top button[hidden] {
+  display: none;
+}
+.top .icon {
+  inline-size: 21px;
+  block-size: 21px;
+}
+.top .top-brand {
+  --logo-size: 27px;
+
+  font-size: 21px;
+  font-stretch: 110%;
+  font-weight: 680;
+  letter-spacing: -0.03em;
+}
+.top-ways,
+.top-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--ab-gap-section);
+}
+.top-tools {
+  margin-inline-start: auto;
+}
+.top-ways a:hover,
+.top-tools :is(a, button):hover span {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+}
+.top-ways a[aria-current] {
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+@media (max-width: 47.99rem) {
+  .top,
+  .top-ways {
+    gap: var(--ab-gap-group);
+  }
+  .top {
+    padding-inline: var(--ab-gap-group);
+  }
+  .top-brand > span,
+  .top-tools span {
+    position: absolute;
+    inline-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+}
+/* On a phone the four pages and the search stay in reach. GitHub waits in the footer. */
+@media (max-width: 30rem) {
+  .top {
+    gap: var(--ab-gap-related);
+    font-size: 15px;
+  }
+  .top-ways {
+    flex: 1;
+    justify-content: space-evenly;
+    gap: var(--ab-gap-related);
+  }
+  .top .top-code {
+    display: none;
+  }
+  .top .top-find {
+    justify-content: flex-end;
+    min-inline-size: 36px;
+  }
+}

@@ -130,7 +130,10 @@
   color: var(--docs-ink);
 }
 .docs-links a[aria-current] {
-  font-weight: 620;
+  font-weight: 660;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
 }
 .docs-find {
   display: flex;
@@ -250,9 +253,17 @@
 .docs-side:is(:hover, :focus-within) {
   scrollbar-color: var(--docs-line) transparent;
 }
-.docs-side-head,
+.docs-side-head button,
 .docs-menu-button {
   display: none;
+}
+.docs-side-head {
+  margin-block-end: var(--ab-gap-section);
+}
+.docs-side .docs-side-head a {
+  min-block-size: 2.125rem;
+  color: inherit;
+  font-weight: 620;
 }
 .docs-side-part + .docs-side-part {
   margin-block-start: var(--ab-gap-section);
@@ -379,15 +390,50 @@
   :root {
     --docs-edge: var(--ab-gap-group);
     --docs-bar: 3.5rem;
+    --docs-ways: 2.75rem;
   }
+  /* Two lines: the menu of the website, which goes away with the page, and the tools of the documentation, which stay. */
   .docs-bar {
-    gap: var(--ab-gap-tight);
+    display: grid;
+    grid-template: var(--docs-ways) var(--docs-bar) / auto minmax(0, 1fr) auto;
+    inset-block-start: calc(var(--docs-ways) * -1);
+    gap: 0 var(--ab-gap-related);
+    block-size: auto;
+  }
+  .docs-links {
+    grid-column: 2 / -1;
+    justify-content: space-evenly;
+    max-inline-size: 24rem;
+  }
+  .docs-links a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--docs-ways);
   }
   .docs-menu-button {
     display: inline-flex;
+    justify-self: start;
     margin-inline-start: calc(var(--ab-gap-related) * -1);
   }
-  .docs-links,
+  /* The search takes the room between the two. */
+  .docs-bar .docs-find {
+    inline-size: 100%;
+    min-inline-size: 0;
+    justify-content: start;
+    margin: 0;
+    padding-inline: calc(var(--ab-gap-tight) * 2);
+    overflow: hidden;
+    background: var(--docs-field);
+    color: var(--docs-quiet);
+    font-size: 1rem;
+  }
+  .docs-bar .docs-find > span {
+    position: static;
+    clip-path: none;
+  }
+  .docs-tools {
+    grid-column: 3;
+  }
   .docs-github {
     display: none;
   }
@@ -420,20 +466,19 @@
   }
   .docs-side-head {
     display: flex;
-    align-items: center;
+    align-items: start;
     gap: var(--ab-gap-group);
-    margin-block-end: var(--ab-gap-group);
   }
-  .docs-side-head a {
-    color: inherit;
-    font-weight: 620;
-    text-decoration: none;
+  .docs-side-head ul {
+    flex: 1;
   }
   .docs-side-head button {
-    margin-inline: auto calc(var(--ab-gap-related) * -1);
+    display: inline-flex;
+    margin-inline-end: calc(var(--ab-gap-related) * -1);
   }
   .docs-side summary,
-  .docs-side li a {
+  .docs-side li a,
+  .docs-side .docs-side-head a {
     min-block-size: 2.75rem;
   }
 }

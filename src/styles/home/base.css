@@ -24,6 +24,11 @@
   --home-font: "Mona Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --home-font-code: "Martian Mono Variable", ui-monospace, monospace;
   --home-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* The search is shared with the documentation and knows its colors by these names. */
+  --site-ink: var(--home-ink);
+  --site-muted: oklch(47% 0.012 300);
+  --site-paper: oklch(100% 0 0);
+  --site-rule: oklch(90% 0.006 300);
   --ab-font-sans: var(--home-font);
   --ab-font-field: var(--home-font);
 }

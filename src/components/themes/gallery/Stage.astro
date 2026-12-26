@@ -1,5 +1,6 @@
 ---
 // The first screen: all twenty glasses on three steps, in the light of the visitor's own hour. Each one is a link.
+import PageWays from "../../site/PageWays.astro";
 import wide from "../../../lib/themes/stage-wide.json";
 import tall from "../../../lib/themes/stage-tall.json";
 import { characters } from "../../../lib/themes/gallery";
@@ -35,6 +36,7 @@ const pictures = (["wide", "tall"] as const)
       People feel your colors before they read a word. Each of our themes has a character, a story,
       and someone it was made for.
     </p>
+    <PageWays things="themes" />
   </div>
   <div class="stage-picture">
     <div class="stage-glow" aria-hidden="true"></div>

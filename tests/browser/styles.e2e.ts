@@ -25,7 +25,8 @@ test("the switch and its materials work from the keyboard", async ({ page }) => 
   await hand.focus();
   await page.keyboard.press("Space");
   await expect(hand).toHaveAttribute("aria-checked", "false");
-  await page.keyboard.press("Tab");
+  // Past the two links of the first screen.
+  for (let i = 0; i < 3; i++) await page.keyboard.press("Tab");
   await expect(page.getByRole("radio", { name: "Glass" })).toBeFocused();
   await page.keyboard.press("ArrowDown");
   await expect(page.getByRole("radio", { name: "Neumorphism" })).toBeChecked();

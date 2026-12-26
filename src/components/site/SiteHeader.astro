@@ -2,15 +2,9 @@
 import AppearanceSettings from "../docs/AppearanceSettings.astro";
 import Icon from "./Icon.astro";
 import Logo from "./Logo.astro";
+import MainMenu from "./MainMenu.astro";
 
-interface Props {
-  documentationPath: string;
-}
-
-const { documentationPath } = Astro.props;
 const path = Astro.url.pathname.replace(/\/?$/, "/");
-const documentation =
-  path === documentationPath ? "page" : path.startsWith(documentationPath) ? "location" : undefined;
 ---
 
 <header class="appbar site-appbar site-appbar-site" data-site-appbar>
@@ -20,22 +14,10 @@ const documentation =
       <span class="site-brand-name">Abgin</span>
     </a>
   </div>
-  <nav class="appbar-group site-sections" aria-label="Main">
-    <a
-      class="btn btn-ghost btn-pill site-bar-button site-section"
-      href={documentationPath}
-      aria-current={documentation}
-    >
-      Documentation
-    </a>
-    <a
-      class="btn btn-ghost btn-pill site-bar-button site-section"
-      href="/changelog/"
-      aria-current={path === "/changelog/" ? "page" : undefined}
-    >
-      Changelog
-    </a>
-  </nav>
+  <MainMenu
+    class="appbar-group site-sections"
+    link="btn btn-ghost btn-pill site-bar-button site-section"
+  />
   <div class="appbar-trailing">
     <div class="appbar-group site-tools" id="site-navbar" data-glass-motion="none">
       <button

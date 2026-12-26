@@ -1,9 +1,9 @@
 ---
 import Icon from "../../site/Icon.astro";
 import Logo from "../../site/Logo.astro";
+import MainMenu from "../../site/MainMenu.astro";
 import LookMenus from "./LookMenus.astro";
 
-import { barLinks } from "../../../lib/docs/map";
 import type { DocumentationModel } from "../../../lib/documentation";
 
 interface Props {
@@ -12,14 +12,16 @@ interface Props {
 }
 
 const { documentation, looks } = Astro.props;
-const path = Astro.url.pathname.replace(/\/?$/, "/");
 const themesPath = documentation.entries.find(({ id }) => id === "themes")?.route;
 const repository = "https://github.com/abginlabs/abgin";
-const current = (href: string) =>
-  path === href ? "page" : path.startsWith(href) ? "location" : undefined;
 ---
 
 <header class="docs-bar">
+  <a class="docs-brand" href="/" aria-label="Abgin, home page">
+    <Logo />
+    <span>Abgin</span>
+  </a>
+  <MainMenu class="docs-links" />
   <button
     class="docs-tool docs-menu-button"
     type="button"
@@ -28,17 +30,6 @@ const current = (href: string) =>
   >
     <Icon name="menu" />
   </button>
-  <a class="docs-brand" href="/" aria-label="Abgin, home">
-    <Logo />
-    <span>Abgin</span>
-  </a>
-  <nav class="docs-links" aria-label="Main">
-    {barLinks(documentation).map(([title, href]) => (
-      <a {href} aria-current={current(href)}>
-        {title}
-      </a>
-    ))}
-  </nav>
   <button
     class="docs-find"
     id="documentation-search-trigger"

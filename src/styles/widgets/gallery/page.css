@@ -1,7 +1,6 @@
 /* The widgets page in one file, so that its parts keep this order in the finished build. */
 @import "./framework.css";
 @import "./tones.css";
-@import "../../home/page-bar.css";
 @import "./dial.css";
 @import "./sizes.css";
 @import "./trays.css";

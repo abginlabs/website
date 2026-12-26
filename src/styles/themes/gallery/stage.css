@@ -1,13 +1,13 @@
 /* Twenty glasses on three steps. The picture is wider than most windows and stands on the lower edge. */
 .stage {
   --stage-image: var(--wide-day);
-  --stage-width: max(100%, min(max(198svh, 1268px), 160vw));
+  --stage-width: max(100%, min(max(186svh, 1268px), 160vw));
 
   position: relative;
   display: grid;
   grid-template-rows: auto 1fr;
   justify-items: center;
-  min-block-size: max(100svh, 50.5vw + 7rem);
+  min-block-size: max(100svh, 50.5vw + 3rem);
   overflow: hidden;
   background: oklch(89% 0.02 308);
   color: oklch(21% 0.03 300);
@@ -45,15 +45,15 @@
   display: grid;
   gap: var(--ab-gap-group);
   justify-items: center;
-  padding: 6rem var(--home-edge) 0;
+  padding: 5rem var(--home-edge) 0;
   text-align: center;
   pointer-events: none;
 }
 .stage .home-title {
-  font-size: clamp(2.5rem, min(5.6vw, 9.4svh), 6.4rem);
+  font-size: clamp(2.5rem, min(5.4vw, 8.4svh), 6.4rem);
 }
 .stage .home-lead {
-  max-inline-size: 42em;
+  max-inline-size: 64em;
   color: inherit;
   font-size: clamp(1rem, 1.25vw, 1.2rem);
   text-wrap: balance;
@@ -141,7 +141,7 @@
   .stage {
     --stage-width: max(100%, min(1268px, 160vw));
 
-    min-block-size: max(100svh, 50.5vw + 7rem, 44rem);
+    min-block-size: max(100svh, 50.5vw + 6rem, 44rem);
   }
 }
 @media (max-aspect-ratio: 1/1) {
@@ -155,7 +155,7 @@
     --stage-image: var(--tall-day);
     --stage-width: 100%;
 
-    min-block-size: max(100svh, 200vw + 5rem);
+    min-block-size: max(100svh, 200vw + 11rem);
   }
   .stage[data-light="night"] {
     --stage-image: var(--tall-night);

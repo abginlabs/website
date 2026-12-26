@@ -295,9 +295,15 @@
   }
   .docs-panel {
     position-area: none;
-    inset: calc(var(--docs-bar) + var(--ab-gap-tight)) var(--ab-gap-related) auto;
+    inset: calc(var(--docs-ways) + var(--docs-bar) + var(--ab-gap-tight)) var(--ab-gap-related) auto;
     inline-size: auto;
     margin: 0;
+  }
+  /* The menu of the website above them goes away with the page, so they hang on their own button. */
+  @supports (top: anchor(bottom)) {
+    .docs-panel {
+      inset-block-start: calc(anchor(bottom) + var(--ab-gap-related));
+    }
   }
   /* This one belongs to the title, not to the bar. */
   @supports (position-area: block-end) {

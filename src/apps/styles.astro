@@ -2,7 +2,6 @@
 // The styles page: one switch in six materials, what each style believes and is good at, and the next one under a cloth.
 import HomeLayout from "../layouts/HomeLayout.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
-import PageBar from "../components/site/PageBar.astro";
 import Chapter from "../components/styles/gallery/Chapter.astro";
 import Chooser from "../components/styles/gallery/Chooser.astro";
 import Difference from "../components/styles/gallery/Difference.astro";
@@ -19,7 +18,6 @@ const { docsNamespace: docs } = documentationVersions.default;
   title="Styles | Abgin"
   description="Six styles, six ideas of what a page is made of. What each one believes, where it is at its best, and when to choose another."
 >
-  <PageBar slot="header" things="styles" docs={`${docs}styling/styles/`} />
   <Switch />
   <Difference />
   <div id="styles">

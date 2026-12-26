@@ -1,0 +1,29 @@
+---
+// What a page of a whole collection offers on its first screen: down to the collection, to its generator if there is one,
+// and to its documentation.
+import "../../styles/home/page-ways.css";
+import { documentationVersions } from "../../lib/documentation-context";
+
+interface Props {
+  /** What the page shows. */
+  things: "widgets" | "themes" | "styles";
+}
+
+const { things } = Astro.props;
+const { docsNamespace } = documentationVersions.default;
+const docs = docsNamespace + (things === "widgets" ? "widgets/" : `styling/${things}/`);
+---
+
+<p class="page-ways">
+  <a class="home-action" href={`#${things}`}>
+    See the {things}
+  </a>
+  {things !== "styles" && (
+    <a class="home-link" href={`/${things}/generator/`}>
+      Make your own
+    </a>
+  )}
+  <a class="home-link" href={docs}>
+    Read the docs
+  </a>
+</p>

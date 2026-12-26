@@ -143,25 +143,6 @@ test("below the names of the themes, two buttons lead to their page and to the g
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Twenty ways to be remembered");
 });
 
-test("the menu leads to the four main pages and to GitHub, on a phone too", async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 });
-  await page.goto("/");
-  const bar = page.getByRole("banner");
-  for (const [name, address] of [
-    ["Docs", /^\/docs\//],
-    ["Styles", "/styles/"],
-    ["Themes", "/themes/"],
-    ["Widgets", "/widgets/"],
-    ["GitHub", /^https:\/\/github\.com\//],
-  ] as const) {
-    const link = bar.getByRole("link", { name, exact: true });
-    await expect(link).toHaveAttribute("href", address);
-    await expect(link).toBeInViewport({ ratio: 1 });
-  }
-  const last = await bar.getByRole("link", { name: "GitHub", exact: true }).boundingBox();
-  expect(last!.x + last!.width).toBeLessThanOrEqual(360 - 12);
-});
-
 test("without a graphics card the page keeps its still pictures and answers at once", async ({
   page,
 }) => {

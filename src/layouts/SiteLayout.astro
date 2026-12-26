@@ -86,7 +86,7 @@ const artworkSizes = "(max-width: 45rem) 100vw, (max-width: 64rem) 1440px, 1440p
         </picture>
       </noscript>
     </div>
-    <SiteHeader {documentationPath} />
+    <SiteHeader />
     <main class="site-main" id="main-content" tabindex="-1">
       <slot />
     </main>
@@ -106,7 +106,7 @@ const artworkSizes = "(max-width: 45rem) 100vw, (max-width: 64rem) 1440px, 1440p
         </nav>
       </div>
     </footer>
-    <SiteTabBar {documentationPath} />
+    <SiteTabBar />
     <DocumentationSearchDialog context={searchContext} />
   </body>
 </html>

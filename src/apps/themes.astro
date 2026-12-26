@@ -2,7 +2,6 @@
 // The themes page: twenty glasses on one stage, a way to find yours, and a room for each of them.
 import HomeLayout from "../layouts/HomeLayout.astro";
 import HomeFooter from "../components/home/HomeFooter.astro";
-import PageBar from "../components/site/PageBar.astro";
 import Finder from "../components/themes/gallery/Finder.astro";
 import Last from "../components/themes/gallery/Last.astro";
 import Room from "../components/themes/gallery/Room.astro";
@@ -18,7 +17,6 @@ const { docsNamespace: docs } = documentationVersions.default;
   title="Themes | Abgin"
   description="Twenty themes with a character, a story and someone they were made for. Find the one that sounds like you, or make it yours in the generator."
 >
-  <PageBar slot="header" things="themes" docs={`${docs}styling/themes/`} />
   <Stage />
   <Finder />
   <div data-rooms>

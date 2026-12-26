@@ -58,18 +58,20 @@ test.describe("in New York", () => {
   });
 });
 
-test("the bar leads to the generator and down to the widgets", async ({ page }) => {
+test("the first screen leads down to the widgets, to the generator and to the docs", async ({
+  page,
+}) => {
   await open(page);
-  const bar = page.getByRole("navigation", { name: "Widgets" });
-  await expect(bar.getByRole("link", { name: "Widget generator" })).toHaveAttribute(
+  const first = page.getByRole("region", { name: "Widgets that keep your time" });
+  await expect(first.getByRole("link", { name: "Make your own" })).toHaveAttribute(
     "href",
     "/widgets/generator/",
   );
-  await expect(bar.getByRole("link", { name: "Docs of the widgets" })).toHaveAttribute(
+  await expect(first.getByRole("link", { name: "Read the docs" })).toHaveAttribute(
     "href",
     "/docs/widgets/",
   );
-  await bar.getByRole("link", { name: "See the widgets" }).click();
+  await first.getByRole("link", { name: "See the widgets" }).click();
   await expect(page.locator("#sizes-title")).toBeInViewport();
 });
 

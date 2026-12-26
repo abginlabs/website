@@ -10,7 +10,7 @@
   block-size: 100svh;
   min-block-size: 38rem;
   max-block-size: 72rem;
-  padding: calc(4.5rem + var(--ab-gap-section)) var(--home-edge) var(--ab-gap-page);
+  padding: calc(4.5rem + var(--ab-gap-group)) var(--home-edge) var(--ab-gap-page);
   overflow: hidden;
   background: var(--sky, var(--sky-glass-on));
   color: var(--switch-ink);
@@ -81,10 +81,10 @@
   pointer-events: none;
 }
 .switch-words .home-title {
-  font-size: clamp(2.6rem, 5.6vw, 6rem);
+  font-size: clamp(2.6rem, min(5.6vw, 9svh), 6rem);
 }
 .switch-words .home-lead {
-  max-inline-size: 30em;
+  max-inline-size: 48em;
   color: inherit;
 }
 
@@ -181,6 +181,13 @@
   .switch {
     grid-template: auto auto 1fr / minmax(0, 1fr);
     align-items: start;
+  }
+  /* The switch steps back, so that the words and the names stay above it. */
+  .switch-scene {
+    inline-size: max(100cqw, 150cqh);
+  }
+  .switch-scene img {
+    mask-image: linear-gradient(transparent, black 26%);
   }
   .switch-made {
     display: flex;

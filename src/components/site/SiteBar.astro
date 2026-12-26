@@ -1,0 +1,44 @@
+---
+// The bar of the home page and of the pages that show a whole collection. It lies on the first picture. On the home page
+// it stays there; on the others it comes along and gets a ground of its own.
+import "../../styles/home/site-bar.css";
+import { links } from "../../lib/home/content";
+import Icon from "./Icon.astro";
+import Logo from "./Logo.astro";
+import MainMenu from "./MainMenu.astro";
+
+const home = Astro.url.pathname === "/";
+---
+
+<header class:list={["top", home && "top-still"]} data-top>
+  <a
+    class="top-brand"
+    href="/"
+    aria-label={home ? "Abgin" : "Abgin, home page"}
+    aria-current={home ? "page" : undefined}
+  >
+    <Logo />
+    <span>Abgin</span>
+  </a>
+  <MainMenu class="top-ways" />
+  <div class="top-tools">
+    <button
+      class="top-find"
+      id="documentation-search-trigger"
+      type="button"
+      aria-label="Search"
+      aria-haspopup="dialog"
+      aria-controls="site-search"
+      aria-keyshortcuts="Control+K Meta+K"
+      data-search-trigger
+      hidden
+    >
+      <Icon name="search" />
+      <span>Search</span>
+    </button>
+    <a class="top-code" href={links.code} aria-label="GitHub">
+      <Icon name="github" />
+      <span>GitHub</span>
+    </a>
+  </div>
+</header>

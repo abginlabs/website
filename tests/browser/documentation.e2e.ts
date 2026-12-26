@@ -24,8 +24,8 @@ test("the list of components leads to every guide, and the menu opens the group 
   expect(await openGroups(page)).toEqual(["Get started"]);
 
   await page
-    .getByRole("navigation", { name: "Main" })
-    .getByRole("link", { name: "Components" })
+    .getByRole("navigation", { name: "Documentation" })
+    .getByRole("link", { name: "Components", exact: true })
     .click();
   const article = page.locator("article[data-document=components]");
   await expect(article).toBeVisible();
@@ -115,7 +115,9 @@ test("the phone menu works right to left and gives the focus back", async ({ pag
   await expect(menu).toBeHidden();
 });
 
-test("the bar keeps its tools on one row inside the screen at every width", async ({ page }) => {
+test("the bar keeps its menu and its tools on a row each inside the screen at every width", async ({
+  page,
+}) => {
   // The style with the longest name.
   await page.addInitScript(() => {
     localStorage.setItem("abgin.docs.look", JSON.stringify({ style: "neumorphism" }));
@@ -123,18 +125,25 @@ test("the bar keeps its tools on one row inside the screen at every width", asyn
   await page.goto(button);
   for (const width of [320, 375, 430, 640, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 844 });
-    const boxes = await page
-      .getByRole("banner")
-      .evaluate((bar) =>
-        [...bar.querySelectorAll("a, button")]
-          .filter((node) => node.checkVisibility())
-          .map((node) => node.getBoundingClientRect().toJSON() as DOMRect),
-      );
-    expect(boxes.length, `tools at ${width}px`).toBeGreaterThanOrEqual(5);
-    expect(Math.min(...boxes.map(({ left }) => left)), `${width}px`).toBeGreaterThanOrEqual(0);
-    expect(Math.max(...boxes.map(({ right }) => right)), `${width}px`).toBeLessThanOrEqual(width);
-    const middles = boxes.map(({ top, height }) => top + height / 2);
-    expect(Math.max(...middles) - Math.min(...middles), `${width}px`).toBeLessThanOrEqual(2);
+    // Next to each other on a computer, below each other on a phone.
+    for (const [row, least] of [
+      [".docs-brand, .docs-links a", 5],
+      [":is(.docs-menu-button, .docs-find, .docs-tools > *):not([popover])", 4],
+    ] as const) {
+      const boxes = await page
+        .getByRole("banner")
+        .locator(row)
+        .evaluateAll((all) =>
+          all
+            .filter((node) => node.checkVisibility())
+            .map((node) => node.getBoundingClientRect().toJSON() as DOMRect),
+        );
+      expect(boxes.length, `${row} at ${width}px`).toBeGreaterThanOrEqual(least);
+      expect(Math.min(...boxes.map(({ left }) => left)), `${width}px`).toBeGreaterThanOrEqual(0);
+      expect(Math.max(...boxes.map(({ right }) => right)), `${width}px`).toBeLessThanOrEqual(width);
+      const middles = boxes.map(({ top, height }) => top + height / 2);
+      expect(Math.max(...middles) - Math.min(...middles), `${width}px`).toBeLessThanOrEqual(2);
+    }
     await expectNoSideScroll(page);
   }
 });

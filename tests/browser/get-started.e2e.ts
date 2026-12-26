@@ -6,13 +6,13 @@ const copied = (page: Page, name: string) => sample(page, name).locator("[data-d
 test.use({ colorScheme: "light" });
 
 test(
-  "the templates are in the top bar, and their pictures and commands wear the chosen style",
+  "the templates stand on top of the menu, and their pictures and commands wear the chosen style",
   { tag: "@page" },
   async ({ page }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto("/docs/");
-    const bar = page.getByRole("navigation", { name: "Main" });
-    await bar.getByRole("link", { name: "Templates" }).click();
+    const menu = page.getByRole("navigation", { name: "Documentation" });
+    await menu.getByRole("link", { name: "Templates" }).click();
     await expect(page.getByRole("heading", { name: "Templates", level: 1 })).toBeVisible();
     // A picture can't change its theme, so there is nothing to choose.
     await expect(page.getByRole("button", { name: "Theme" })).toHaveCount(0);

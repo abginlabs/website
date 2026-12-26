@@ -1,6 +1,7 @@
 ---
 // The first screen is the dial of a watch. Its frame follows the shape of the window, its color follows the hour, and
 // its hands and the widgets on it follow the clock of the visitor.
+import PageWays from "../../site/PageWays.astro";
 import { shownHtml, widgetNames, type WidgetSize } from "../../../lib/widgets/gallery";
 import type { WidgetName } from "@abgin/widgets/about";
 
@@ -58,6 +59,7 @@ const hands = [
       {widgetNames.length} widgets, already built. Copy one, and keep the hours you would have spent
       making it.
     </p>
+    <PageWays things="widgets" />
   </div>
   <div class="dial-hands" aria-hidden="true" data-dial-hands>
     {["shade", "metal"].map((kind) => (

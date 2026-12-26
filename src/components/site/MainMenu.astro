@@ -1,0 +1,20 @@
+---
+// The links of the one menu. The bar around them gives them their look.
+import { menuFor } from "../../lib/site/menu";
+
+interface Props {
+  class: string;
+  /** The class of each link, where the framework's own buttons are used. */
+  link?: string;
+}
+
+const { class: name, link } = Astro.props;
+---
+
+<nav class={name} aria-label="Main">
+  {menuFor(Astro.url.pathname).map((place) => (
+    <a class={link} href={place.href} aria-current={place.current}>
+      {place.name}
+    </a>
+  ))}
+</nav>

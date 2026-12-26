@@ -22,13 +22,13 @@ export interface DocumentationMap {
 const overview = "overview";
 const api = "api";
 
-/** Pages that people reach from the top bar on every page, so the sidebar leaves them out. */
+/** Pages that stand above the groups of the sidebar on every page, so the groups leave them out. */
 export const inBar: readonly (readonly [title: string, id: string])[] = [
   ["Components", "components"],
   ["Templates", "start"],
 ];
 
-/** The links of the top bar. A version without one of the pages leaves its link out. */
+/** The links above the groups. A version without one of the pages leaves its link out. */
 export const barLinks = ({ entries }: DocumentationModel) => [
   ...inBar.flatMap(([title, id]) => {
     const route = entries.find((entry) => entry.id === id)?.route;

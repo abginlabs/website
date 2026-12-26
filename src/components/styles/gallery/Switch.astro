@@ -1,6 +1,7 @@
 ---
 // The first screen: one switch as large as the window. It can be flipped, which puts out the light in the room, and it
 // can be made of something else.
+import PageWays from "../../site/PageWays.astro";
 import { materials } from "../../../lib/styles/gallery";
 import { photo } from "../../../lib/styles/photos";
 
@@ -52,6 +53,7 @@ const pictures = Object.fromEntries(
     <p class="home-lead">
       A style is what your page is made of. Press the switch, then make it of something else.
     </p>
+    <PageWays things="styles" />
   </div>
   <fieldset class="switch-made">
     <legend class="visually-hidden">Make the switch of</legend>

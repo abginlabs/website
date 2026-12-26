@@ -28,7 +28,9 @@ export function mountPhotos(scope: Scope) {
   let engine: Scope | undefined;
   const update = () => {
     let needed = false;
-    for (const image of document.querySelectorAll<HTMLImageElement>("[data-stage-photo]")) {
+    for (const image of document.querySelectorAll<HTMLImageElement | HTMLVideoElement>(
+      "[data-stage-photo]",
+    )) {
       const stage = image.closest("docs-stage");
       const glass = stage?.getAttribute("data-style") === "glass";
       const small = image.dataset["stagePhoto"] === "small";
@@ -39,6 +41,8 @@ export function mountPhotos(scope: Scope) {
           ? (dark ?? (small ? lakeSmall : lake))
           : (light ?? (small ? magnoliaSmall : magnolia));
         if (image.getAttribute("src") !== source) image.src = source;
+        const still = isDark() ? image.dataset["stillDark"] : image.dataset["stillLight"];
+        if (still) image.setAttribute("poster", still);
       }
       const pieces = stage?.querySelector<HTMLElement>(".docs-pieces");
       if (!pieces) continue;

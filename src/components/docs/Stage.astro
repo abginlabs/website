@@ -3,9 +3,11 @@
 // is. The photo is there for Glass, and is fetched only then; what has no glass of its own needs none. A sample with
 // photos of its own is always glass, in a plain box, where the pieces can stretch and move.
 import { hasGlass } from "../../lib/docs/glass";
+import Icon from "../site/Icon.astro";
 
 interface Props {
   html: string;
+  /** The name of a photo, or of a short film, in src/assets/docs. */
   photo?: string;
   wide?: boolean;
   columns?: boolean;
@@ -16,17 +18,18 @@ interface Props {
 
 const { html, photo, wide, columns, plain, kinds } = Astro.props;
 const bare = !photo && (plain || !hasGlass(html));
-const photos = import.meta.glob<string>("../../assets/docs/*.jpg", {
+const files = import.meta.glob<string>("../../assets/docs/*.{jpg,mp4}", {
   eager: true,
   query: "?url",
   import: "default",
 });
-const own = (mode: "light" | "dark") => {
-  if (!photo) return undefined;
-  const url = photos[`../../assets/docs/${photo}-${mode}.jpg`];
-  if (!url) throw new Error(`There is no photo ${photo}-${mode}.`);
-  return url;
+const own = (mode: "light" | "dark", kind: "jpg" | "mp4" = "jpg") =>
+  photo && files[`../../assets/docs/${photo}-${mode}.${kind}`];
+const film = own("light", "mp4") && {
+  light: own("light", "mp4"),
+  dark: own("dark", "mp4"),
 };
+if (photo && !(own("light") && own("dark"))) throw new Error(`There is no photo ${photo}.`);
 ---
 
 <docs-stage
@@ -38,17 +41,36 @@ const own = (mode: "light" | "dark") => {
   data-kinds={kinds}
 >
   <div class:list={["docs-scene", !photo && !bare && "background background-cover"]}>
-    {!bare && (
-      <img
-        class={photo ? "docs-photo" : "background-media"}
+    {film ? (
+      <video
+        class="docs-photo"
         data-stage-photo
-        data-light={own("light")}
-        data-dark={own("dark")}
+        data-light={film.light}
+        data-dark={film.dark}
+        data-still-light={own("light")}
+        data-still-dark={own("dark")}
         data-backdrop-source
-        alt=""
-        loading={photo ? "lazy" : undefined}
+        muted
+        loop
+        playsinline
+        preload="none"
+        aria-hidden="true"
+        tabindex="-1"
         hidden
       />
+    ) : (
+      !bare && (
+        <img
+          class={photo ? "docs-photo" : "background-media"}
+          data-stage-photo
+          data-light={own("light")}
+          data-dark={own("dark")}
+          data-backdrop-source
+          alt=""
+          loading={photo ? "lazy" : undefined}
+          hidden
+        />
+      )
     )}
     <div
       class:list={[
@@ -60,4 +82,10 @@ const own = (mode: "light" | "dark") => {
       set:html={html}
     />
   </div>
+  {photo && (
+    <button class="docs-drift" type="button" data-docs-drift aria-label="Stop the motion">
+      <Icon name="pause" />
+      <Icon name="play" />
+    </button>
+  )}
 </docs-stage>

@@ -2,6 +2,7 @@ import { demos } from "virtual:abgin/demos";
 import type { Scope } from "@abgin/core/lifecycle";
 import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
+import { mountDrift } from "./drift";
 import { mountKnobs } from "./knobs";
 import { mountPhotos } from "./photos";
 import { mountRows } from "./rows";
@@ -44,6 +45,7 @@ export async function startDemo(from: HTMLElement, place: HTMLElement, scope: Sc
 export async function mountGuide(page: HTMLElement, scope: Scope) {
   keepHere(scope);
   mountPhotos(scope);
+  mountDrift(scope);
   mountKnobs(scope);
   mountTemplates(page.querySelectorAll<HTMLImageElement>("[data-template]"), scope);
   autoInit(scope);

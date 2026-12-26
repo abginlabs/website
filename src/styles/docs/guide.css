@@ -202,6 +202,12 @@
   gap: var(--ab-gap-section);
   min-block-size: 17rem;
 }
+/* On a phone a large piece can't move sideways, so it gets more way up and down. */
+@media (max-width: 40rem) {
+  .docs-stage[data-photo] .docs-pieces {
+    min-block-size: 24rem;
+  }
+}
 .docs-stage[data-photo] .card {
   inline-size: 11rem;
   min-block-size: 8rem;
@@ -232,6 +238,32 @@
   inline-size: 100%;
   block-size: 100%;
   object-fit: cover;
+}
+/* The glass drifts over its picture. This stops it, and starts it again. */
+.docs-drift {
+  position: absolute;
+  z-index: 3;
+  inset-block-end: var(--ab-gap-group);
+  inset-inline-end: var(--ab-gap-group);
+  display: grid;
+  place-items: center;
+  inline-size: 2.25rem;
+  block-size: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--docs-page);
+  color: var(--docs-ink);
+  font-size: 1.125rem;
+  cursor: pointer;
+}
+.docs-drift[data-moving] .icon + .icon,
+.docs-drift:not([data-moving]) .icon:first-child {
+  display: none;
+}
+@media (scripting: none) {
+  .docs-drift {
+    display: none;
+  }
 }
 .docs-stage[data-photo] [data-glass-group] {
   display: flex;

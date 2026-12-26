@@ -91,3 +91,47 @@
   border-radius: var(--ab-radius-container);
   overflow: clip;
 }
+
+/* A card with its gaps drawn on it, each with its name and size beside the card. */
+.docs-measured {
+  position: relative;
+  padding-inline-end: 6.5rem;
+}
+.docs-measured > .card {
+  inline-size: 100%;
+  max-inline-size: 24rem;
+}
+.docs-gap {
+  --docs-gap-color: oklch(62% 0.2 28);
+  position: absolute;
+  background: color-mix(in oklab, var(--docs-gap-color) 28%, transparent);
+  pointer-events: none;
+}
+.docs-gap-related {
+  --docs-gap-color: oklch(66% 0.17 60);
+}
+.docs-gap-tight {
+  --docs-gap-color: oklch(62% 0.17 150);
+}
+.docs-gap-inside {
+  --docs-gap-color: oklch(58% 0.18 265);
+}
+/* A line leads from the gap to its name. */
+.docs-gap::after {
+  content: "";
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 100%;
+  inline-size: var(--ab-gap-group);
+  border-block-start: 1px solid var(--docs-gap-color);
+}
+.docs-gap > span {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: calc(100% + var(--ab-gap-group) + var(--ab-gap-tight));
+  translate: 0 -50%;
+  color: var(--ab-color-base-content);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}

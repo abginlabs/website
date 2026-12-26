@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "@playwright/test";
 
 const engine = "/docs/glass/renderer/";
 const sample = (page: Page, name: string) => page.getByRole("region", { name, exact: true });
@@ -46,6 +46,7 @@ test(
   "the sliders change the glass, its code, and what is copied",
   { tag: "@page" },
   async ({ page, context }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await page.goto(engine, { waitUntil: "networkidle" });
     const own = sample(page, "Make your own");
@@ -67,8 +68,9 @@ test(
   async ({ page }) => {
     await page.goto(`${engine}?renderer=software`, { waitUntil: "networkidle" });
     await expect(drawn(page, "Turn it on")).toHaveCount(1);
-    await sample(page, "Over something that moves").scrollIntoViewIfNeeded();
-    await expect(drawn(page, "Over something that moves")).toHaveCount(1);
+    const water = page.locator("docs-stage", { has: page.locator('[data-demo="rain"]') });
+    await water.scrollIntoViewIfNeeded();
+    await expect(water.locator("canvas[data-abgin-layer]")).toHaveCount(1);
   },
 );
 
@@ -76,11 +78,60 @@ test(
   "the bar closes into a drop, and its buttons can't be reached meanwhile",
   { tag: "@page" },
   async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
     await page.goto(engine, { waitUntil: "networkidle" });
     const grow = sample(page, "Grow from a drop");
     await grow.getByRole("button", { name: "Close" }).click();
     await expect(grow.locator(".toolbar button[inert]")).toHaveCount(4);
     await grow.getByRole("button", { name: "Open" }).click();
     await expect(grow.locator(".toolbar button[inert]")).toHaveCount(0);
+  },
+);
+
+const placeOf = (pieces: Locator) => pieces.evaluate((element) => element.style.translate);
+/** Waits a little and tells whether the pieces went on. */
+const moves = async (pieces: Locator) => {
+  const before = await placeOf(pieces);
+  await pieces.page().waitForTimeout(250);
+  return (await placeOf(pieces)) !== before;
+};
+
+test(
+  "the glass drifts over its picture, rests under the pointer, and stops with the button",
+  { tag: "@page" },
+  async ({ page }) => {
+    await page.goto(engine, { waitUntil: "networkidle" });
+    const stage = page.locator("docs-stage[data-photo]").first();
+    const pieces = stage.locator(".docs-pieces");
+    await expect.poll(() => moves(pieces)).toBe(true);
+    await pieces.locator(".card").hover({ force: true });
+    await expect.poll(() => moves(pieces)).toBe(false);
+    await page.mouse.move(0, 0);
+    await expect.poll(() => moves(pieces)).toBe(true);
+    await stage.getByRole("button", { name: "Stop the motion" }).click();
+    await expect.poll(() => moves(pieces)).toBe(false);
+    await expect(page.getByRole("button", { name: "Stop the motion" })).toHaveCount(0);
+    await stage.getByRole("button", { name: "Start the motion" }).click();
+    await page.mouse.move(0, 0);
+    await expect.poll(() => moves(pieces)).toBe(true);
+  },
+);
+
+test(
+  "with reduced motion everything waits for the button, a film too",
+  { tag: "@page" },
+  async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(engine, { waitUntil: "networkidle" });
+    const pieces = page.locator("docs-stage[data-photo] .docs-pieces").first();
+    expect(await moves(pieces)).toBe(false);
+    const film = page.locator("docs-stage video");
+    // The page of the versions before 0.5.2 has none.
+    if (!(await film.count())) return;
+    await film.scrollIntoViewIfNeeded();
+    await expect(film).toHaveJSProperty("paused", true);
+    await expect(film).toHaveJSProperty("muted", true);
+    await page.getByRole("button", { name: "Start the motion" }).nth(1).click();
+    await expect(film).toHaveJSProperty("paused", false);
   },
 );

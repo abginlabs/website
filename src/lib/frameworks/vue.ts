@@ -36,7 +36,7 @@ export const vue: FrameworkPage = {
       {
         code: `v-else-if="!photos.length"`,
         text: "An empty list says what comes next, not only that it is empty.",
-        live: `<div class="empty-state"><h4 class="empty-state-title">No photos yet</h4><p>The first ones show up here.</p></div>`,
+        live: `<div class="empty-state"><h3 class="empty-state-title">No photos yet</h3><p>The first ones show up here.</p></div>`,
       },
     ],
   },

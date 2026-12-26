@@ -17,12 +17,17 @@
   inset: 0;
   container-type: size;
 }
+/* The picture always covers the room. In a narrower one it goes a little to the side, so the crystal makes way for the
+   words. */
 .fw-room picture,
 .fw-room canvas {
+  --full: max(100cqw, 177.78cqh);
+  --aside: min(var(--full) * 0.075, var(--full) - 100cqw);
+
   position: absolute;
   inset-block-start: 50%;
-  inset-inline-end: 0;
-  inline-size: max(100cqw, 177.78cqh);
+  inset-inline-end: calc(var(--aside) * -1);
+  inline-size: var(--full);
   aspect-ratio: 16 / 9;
   translate: 0 -50%;
 }
@@ -33,12 +38,10 @@
 }
 /* The part of the room the crystal turns in. */
 .fw-room canvas {
-  --full: max(100cqw, 177.78cqh);
-
   inline-size: calc(var(--full) * 0.4);
   aspect-ratio: auto;
   block-size: calc(var(--full) * 9 / 16 * 0.85);
-  inset-inline-end: calc(var(--full) * 0.07);
+  inset-inline-end: calc(var(--full) * 0.07 - var(--aside));
   inset-block-start: calc(50% - var(--full) * 9 / 32 + var(--full) * 9 / 16 * 0.15);
   translate: none;
   mask:

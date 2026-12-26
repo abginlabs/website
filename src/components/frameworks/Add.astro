@@ -29,7 +29,8 @@ const {
       <li>
         <h3>{title}</h3>
         <p>{where}</p>
-        <button type="button" class="add-code" data-copy-line={code} aria-label={`Copy: ${title}`}>
+        <button type="button" class="add-code" data-copy-line={code}>
+          <span class="visually-hidden">Copy: {title}</span>
           <code>{code}</code>
           <span class="add-sign" aria-hidden="true">
             <Icon name="copy" />

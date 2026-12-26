@@ -20,8 +20,18 @@ const times = ["19:00", "20:00", "21:30"];
   </div>
   <div class="pane-bench">
     <div class="pane-file">
-      <pre class="fw-code"><code set:html={paint(file.script)} /></pre>
-      <pre class="fw-code"><code set:html={paint(file.template)} /></pre>
+      <pre
+        class="fw-code"
+        tabindex="0"
+        role="group"
+        aria-label="The script block"
+      ><code set:html={paint(file.script)} /></pre>
+      <pre
+        class="fw-code"
+        tabindex="0"
+        role="group"
+        aria-label="The template block"
+      ><code set:html={paint(file.template)} /></pre>
       <pre class="pane-empty"><code>{file.style}</code></pre>
     </div>
     <div class="pane-side">

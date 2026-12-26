@@ -28,6 +28,7 @@
 .fw-model li {
   display: grid;
   grid-template-rows: auto 3rem auto;
+  align-content: start;
   align-items: center;
   justify-items: start;
   gap: var(--ab-gap-related);

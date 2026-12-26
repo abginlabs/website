@@ -1,4 +1,4 @@
-import { all, clamp, find } from "../home/page";
+import { all, calm, clamp, find } from "../home/page";
 
 /** How far one press of an arrow key moves the glass, in pixels. */
 const step = 24;
@@ -16,6 +16,7 @@ export function pane(section: HTMLElement) {
   const room = () =>
     [stage.clientWidth - hold.offsetWidth, stage.clientHeight - hold.offsetHeight] as const;
   function place() {
+    if (stage.hasAttribute("data-covered")) return;
     const [width, height] = room();
     stage.style.setProperty("--x", `${Math.round(x * width)}px`);
     stage.style.setProperty("--y", `${Math.round(y * height)}px`);
@@ -30,7 +31,7 @@ export function pane(section: HTMLElement) {
     stage.toggleAttribute("data-covered", on);
     whole.setAttribute("aria-pressed", String(on));
     whole.textContent = on ? "Lift the glass again" : "Cover the whole page";
-    if (!on) place();
+    if (calm.matches) place();
   }
 
   hold.addEventListener("pointerdown", (event) => {
@@ -80,4 +81,8 @@ export function pane(section: HTMLElement) {
   const [, height] = room();
   if (height > 0) y = clamp((end - 4 - hold.offsetHeight) / height);
   new ResizeObserver(place).observe(stage);
+  // While the glass gets smaller again, it doesn't know its place yet.
+  hold.addEventListener("transitionend", ({ target }) => {
+    if (target === hold) place();
+  });
 }

@@ -29,7 +29,6 @@
   grid-template-columns: auto auto;
   gap: var(--ab-gap-related);
   line-height: 44px;
-  opacity: 0.86;
 }
 .cut-foot > p span + span::before {
   content: "|";
@@ -61,6 +60,9 @@
 /* The card stands on the finished side of the blade, where people see it first. */
 .cut-app .app-door {
   justify-items: end;
+}
+.cut-app .app-door .card {
+  inline-size: min(43%, 27rem);
 }
 .cut-app {
   box-sizing: border-box;
@@ -185,5 +187,8 @@
   }
   .cut-app {
     padding-inline: var(--ab-gap-group);
+  }
+  .cut-app .app-door .card {
+    inline-size: 100%;
   }
 }

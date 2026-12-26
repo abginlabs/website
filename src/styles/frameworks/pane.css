@@ -63,7 +63,7 @@
   position: relative;
   min-block-size: 33rem;
   overflow: clip;
-  container-type: size;
+  container-type: inline-size;
   border-radius: 20px;
   background: oklch(100% 0 0);
   isolation: isolate;
@@ -73,13 +73,10 @@
   --row: 4.5rem;
 
   position: absolute;
-  inset-block-start: 0;
-  inset-inline-start: 0;
+  inset: 0;
   box-sizing: border-box;
   display: grid;
   place-content: center;
-  inline-size: 100cqi;
-  block-size: 100cqb;
 }
 .pane-raw > div,
 .pane-live .card-body {
@@ -108,15 +105,30 @@
   justify-self: start;
 }
 
+/* How much of the page the glass covers, as numbers that can move. */
+@property --wide {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --high {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
 .pane-hold {
   --edge: 22px;
+  --wide: 0.8;
+  --high: 0.56;
 
   position: absolute;
   inset-block-start: 0;
   inset-inline-start: 0;
-  inline-size: 80cqi;
-  block-size: 56cqb;
-  translate: var(--x, 10cqi) var(--y, 7cqb);
+  inline-size: calc(var(--wide) * 100%);
+  block-size: calc(var(--high) * 100%);
+  translate: var(--x, 10cqi) var(--y, 1.5rem);
+  border-radius: var(--edge);
+  box-shadow: 0 26px 50px -18px oklch(25% 0.06 175 / 0.55);
   cursor: grab;
 }
 .pane-stage[data-held] .pane-hold {
@@ -125,13 +137,14 @@
 .pane-glass {
   position: absolute;
   inset: 0;
-  overflow: clip;
-  border-radius: var(--edge);
-  box-shadow: 0 26px 50px -18px oklch(25% 0.06 175 / 0.55);
+  clip-path: inset(0 round var(--edge));
 }
-/* The page under the glass stands still while the glass moves. */
+/* The page under the glass is as large as the one behind it, and stands still while the glass moves. */
 .pane-live {
-  translate: calc(var(--x, 10cqi) * -1) calc(var(--y, 7cqb) * -1);
+  inset: 0 auto auto 0;
+  inline-size: calc(100% / var(--wide));
+  block-size: calc(100% / var(--high));
+  translate: calc(var(--x, 10cqi) * -1) calc(var(--y, 1.5rem) * -1);
 }
 /* The cut of the pane: a bright edge, and a dark one where it turns away from the light. */
 .pane-hold::after {
@@ -173,7 +186,7 @@
   block-size: 28px;
   border-radius: 14px;
   background:
-    radial-gradient(circle, currentcolor 1.6px, transparent 2px) 50% 50% / 9px 9px content-box,
+    radial-gradient(circle, currentcolor 1.6px, transparent 2px) 0 0 / 9px 9px content-box,
     var(--fw-button);
   padding: 5px 12px;
   box-sizing: border-box;
@@ -192,8 +205,9 @@
   outline-offset: 3px;
 }
 .pane-stage[data-covered] .pane-hold {
-  inline-size: 100cqi;
-  block-size: 100cqb;
+  --wide: 1;
+  --high: 1;
+
   translate: 0 0;
   cursor: auto;
 }
@@ -204,11 +218,14 @@
   visibility: hidden;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .pane-stage:not([data-held]) :is(.pane-hold, .pane-live) {
+  .pane-stage:not([data-held]) .pane-hold {
     transition:
       translate 0.55s var(--home-ease),
-      inline-size 0.55s var(--home-ease),
-      block-size 0.55s var(--home-ease);
+      --wide 0.55s var(--home-ease),
+      --high 0.55s var(--home-ease);
+  }
+  .pane-stage:not([data-held]) .pane-live {
+    transition: translate 0.55s var(--home-ease);
   }
 }
 @media (max-width: 900px) {
@@ -228,6 +245,6 @@
     grid-template-rows: 33rem auto;
   }
   .pane-hold {
-    inline-size: 92cqi;
+    --wide: 0.92;
   }
 }

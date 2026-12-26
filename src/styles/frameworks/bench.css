@@ -22,7 +22,6 @@
   padding: 0;
   margin-inline-end: var(--ab-gap-group);
   line-height: 44px;
-  opacity: 0.86;
 }
 .fw-choice label {
   position: relative;

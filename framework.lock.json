@@ -1,15 +1,15 @@
 {
-  "frameworkVersion": "0.5.1",
-  "frameworkRef": "https://github.com/abginlabs/abgin.git#43900a482e3ccee70c63caa02ccfa5bdbeba914c",
-  "commitSha": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
+  "frameworkVersion": "0.5.2",
+  "frameworkRef": "https://github.com/abginlabs/abgin.git#76fb1a6c60b926caae525ac5d57ca011a01f93e3",
+  "commitSha": "76fb1a6c60b926caae525ac5d57ca011a01f93e3",
   "sourceRepository": "https://github.com/abginlabs/abgin.git",
   "sourceRepositoryId": 1480513076,
-  "sourceTree": "4133273fa6b40334b4eb4aafb3a6078399727d5f",
-  "documentationRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
-  "documentationSourceTree": "4133273fa6b40334b4eb4aafb3a6078399727d5f",
+  "sourceTree": "11d6ba0cf42cca0300126f0f7263dbd6f7090558",
+  "documentationRevision": "76fb1a6c60b926caae525ac5d57ca011a01f93e3",
+  "documentationSourceTree": "11d6ba0cf42cca0300126f0f7263dbd6f7090558",
   "documentationSourceObjects": {
     "CHANGELOG.md": {
-      "gitObject": "0f1279b3753c1c3a4ba6b2412abc2bff7c3a5449",
+      "gitObject": "cf15598f535bf537e95fc8f55192e0ad90547149",
       "kind": "blob"
     },
     "docs/BACKGROUND.md": {
@@ -25,7 +25,7 @@
       "kind": "blob"
     },
     "docs/INSTALLATION.md": {
-      "gitObject": "891ed53505597612c340801b1aec2ce57d3dbf49",
+      "gitObject": "640e964f4aefad301415a091187efa1abfdfb754",
       "kind": "blob"
     },
     "docs/PROSE.md": {
@@ -37,7 +37,7 @@
       "kind": "blob"
     },
     "docs/THEMES.md": {
-      "gitObject": "39ea2349a9d7804b7c41fde9b603d447d2fcc68a",
+      "gitObject": "36a04160f47121fdeb65a2d1f0f948e194a95b05",
       "kind": "blob"
     },
     "docs/TYPE.md": {
@@ -49,7 +49,7 @@
       "kind": "blob"
     },
     "docs/components/": {
-      "gitObject": "fdcd934bbd2a1797d6c3096c6563480d5078bc2e",
+      "gitObject": "393fafa6c1541a9c33c6dd63053d1c69e36483be",
       "kind": "tree"
     },
     "docs/components/README.md": {
@@ -409,7 +409,7 @@
       "kind": "blob"
     },
     "docs/components/tooltip.md": {
-      "gitObject": "533e6b0c86ae689b64b5f904280e947d1089ccc5",
+      "gitObject": "62d8ea17ab000c1f52e01e094e720e0352342e4e",
       "kind": "blob"
     },
     "docs/components/tree.md": {
@@ -421,7 +421,7 @@
       "kind": "blob"
     },
     "examples/documentation/": {
-      "gitObject": "2ed0d88586422e6907609409adad933f60594267",
+      "gitObject": "41ed62910683b2bf58775dc912ba0f93b47665ac",
       "kind": "tree"
     },
     "examples/documentation/README.md": {
@@ -493,7 +493,7 @@
       "kind": "blob"
     },
     "examples/documentation/package.json": {
-      "gitObject": "822f6a38421f22b59b98602a3a6e4846608d5656",
+      "gitObject": "fbd4d7a5d2079e24cbf27c53e8944597f3e13e4f",
       "kind": "blob"
     },
     "examples/documentation/page.html": {
@@ -509,7 +509,7 @@
       "kind": "blob"
     },
     "examples/documentation/quick-start/": {
-      "gitObject": "c1dc518b0fdede2786943cee3680aaedcc8f1930",
+      "gitObject": "be4414ebf4997c830878718ec22b5125e88027f6",
       "kind": "tree"
     },
     "examples/documentation/quick-start/enhanced.html": {
@@ -525,7 +525,7 @@
       "kind": "blob"
     },
     "examples/documentation/quick-start/package.json": {
-      "gitObject": "fdb499994b8a542480e3a729b6f916914c516219",
+      "gitObject": "a59dc2d1a24a5a377c0c39cbac93cf2f2282a8eb",
       "kind": "blob"
     },
     "examples/documentation/quick-start/style.css": {
@@ -737,7 +737,7 @@
       "kind": "blob"
     },
     "packages/glass/README.md": {
-      "gitObject": "5ba817eee577fa3eb3cb7cab332ad66ca96491c7",
+      "gitObject": "873cd107d9a5cfede56699da947040f77abb16ee",
       "kind": "blob"
     },
     "packages/icons/README.md": {
@@ -753,116 +753,88 @@
       "kind": "blob"
     }
   },
-  "generatedAt": "2026-12-25T19:06:09Z",
+  "generatedAt": "2026-12-26T08:58:45Z",
   "releaseStatus": "stable",
   "changelogSourcePath": "CHANGELOG.md",
   "publicApiSourcePath": "docs/public-api.json",
   "registryPublication": {
     "schemaVersion": 1,
-    "tag": "v0.5.1",
-    "receiptSha256": "ee1085c66814c4045e473036fe989cb9aa7918d40731e99b8ae847cb05e25910"
+    "tag": "v0.5.2",
+    "receiptSha256": "01fb7b97fcd14e82d0284273389b94c4c9dd5fc0867c5cf9d438e3072e7281cf"
   },
   "packageTarballs": {
-    "@abgin/abgin": "package-candidates/abgin-abgin-0.5.1.tgz",
-    "@abgin/core": "package-candidates/abgin-core-0.5.1.tgz",
-    "@abgin/create": "package-candidates/abgin-create-0.5.1.tgz",
-    "@abgin/css": "package-candidates/abgin-css-0.5.1.tgz",
-    "@abgin/glass": "package-candidates/abgin-glass-0.5.1.tgz",
-    "@abgin/icons": "package-candidates/abgin-icons-0.5.1.tgz",
-    "@abgin/move": "package-candidates/abgin-move-0.5.1.tgz",
-    "@abgin/styles": "package-candidates/abgin-styles-0.5.1.tgz",
-    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.5.1.tgz",
-    "@abgin/ui": "package-candidates/abgin-ui-0.5.1.tgz",
-    "@abgin/widgets": "package-candidates/abgin-widgets-0.5.1.tgz"
+    "@abgin/core": "package-candidates/abgin-core-0.5.2.tgz",
+    "@abgin/css": "package-candidates/abgin-css-0.5.2.tgz",
+    "@abgin/ui": "package-candidates/abgin-ui-0.5.2.tgz",
+    "@abgin/glass": "package-candidates/abgin-glass-0.5.2.tgz",
+    "@abgin/styles": "package-candidates/abgin-styles-0.5.2.tgz",
+    "@abgin/widgets": "package-candidates/abgin-widgets-0.5.2.tgz",
+    "@abgin/move": "package-candidates/abgin-move-0.5.2.tgz",
+    "@abgin/tailwind": "package-candidates/abgin-tailwind-0.5.2.tgz",
+    "@abgin/icons": "package-candidates/abgin-icons-0.5.2.tgz",
+    "@abgin/abgin": "package-candidates/abgin-abgin-0.5.2.tgz",
+    "@abgin/create": "package-candidates/abgin-create-0.5.2.tgz"
   },
   "packageHashes": {
-    "@abgin/abgin": {
-      "sha512": "4ac6879474026e03a2a64ef952e074f67fcac8a0f66663ce2e6a0ce09010a48027b34ae8a8e43e6f44cd8362512a17f971862937c7716e505c056cfc7f1c32b3",
-      "sha256": "68320a1783421a86da7b6d9439dc71afba696d56752f017045d4ab4a69301141",
-      "integrity": "sha512-SsaHlHQCbgOipk75UuB09n/KyKD2ZmPOLmoM4JAQpIAns0roqOQ+b0TNg2JRKhf5cYYpN8dxblBcBWz8fxwysw=="
-    },
     "@abgin/core": {
-      "sha512": "9376bde4fa6d15516274fda161d76743edcc8033decabbb6cf53886012a16cf4fa27ed2ef59e89253e6752736bbcba806bc45f9e1689af80eab35bf2c7372ba9",
-      "sha256": "7ed5313f332645bbf2f0b87f801d15722974228f04e3ac4f4b759bf7f8fd1051",
-      "integrity": "sha512-k3a95PptFVFidP2hYddnQ+3MgDPeyru2z1OIYBKhbPT6J+0u9Z6JJT5nUnNrvLqAa8RfnhaJr4Dqs1vyxzcrqQ=="
-    },
-    "@abgin/create": {
-      "sha512": "2f7edc91a17db80a1c5ea63e1c1f4f5fd6a20b19f48c43b896e8d9bfb4608dcff5da6da7473d54bedd896376e0351c8514970a13d5b673c446d25cc91c466f87",
-      "sha256": "10d9611f7952a2cb8e598ea21aa37224302bf15c82bf6629117531804238f3cc",
-      "integrity": "sha512-L37ckaF9uAocXqY+HB9PX9aiCxn0jEO4lujZv7Rgjc/12m2nRz1Uvt2JY3bgNRyFFJcKE9W2c8RG0lzJHEZvhw=="
+      "sha512": "0c76e4de5efa65e7cf8302496d77f3b86187270cdf074ac4befec9665702cec1d177abfb25ef61282c92c2470fca6dd21a7fde1c9c36bfdfccc81a0d37ebffa7",
+      "sha256": "49e306491a72dc57ee2f4336f97ae9135ab2bc637174d97b0c67369ff359f7de",
+      "integrity": "sha512-DHbk3l76ZefPgwJJbXfzuGGHJwzfB0rEvv7JZlcCzsHRd6v7Je9hKCySwkcPym3SGn/eHJw2v9/MyBoNN+v/pw=="
     },
     "@abgin/css": {
-      "sha512": "8ef80cd50250e85e19d1a555410e2e426b4a02d4f34be0a3a51665d76b988a9712ed9fe5c6a60165928916a552b4a094bd4229b7eb002c11ec9ed83f9553be17",
-      "sha256": "f37288a87a8710b5e85d9e2efea62aadbb04e337ef3e55cd1eef9a9d2266a95f",
-      "integrity": "sha512-jvgM1QJQ6F4Z0aVVQQ4uQmtKAtTzS+CjpRZl12uYipcS7Z/lxqYBZZKJFqVStKCUvUIpt+sALBHsntg/lVO+Fw=="
-    },
-    "@abgin/glass": {
-      "sha512": "05e5f9427e180ae56aef7fb0b4c12ed311c54607d418394bb292fe0755868dd73fb1f5291f0a49a49d5bbd215f82deddd5829a425defa74d897214d82cb8b139",
-      "sha256": "5daba1d3c06739d4c7842145e807ab8b4a9c6a0dba649ad70372080ddc6910d2",
-      "integrity": "sha512-BeX5Qn4YCuVq73+wtMEu0xHFRgfUGDlLspL+B1WGjdc/sfUpHwpJpJ1bvSFfgt7d1YKaQl3vp02JchTYLLixOQ=="
-    },
-    "@abgin/icons": {
-      "sha512": "0112ea40a10a64805e4f1df217f54315d46a54bcd538c4e159b20356dc40bf9f12df5a4b6fef6512da3668c05aeae187d5b472ef13d39b34a321f5bfd660c1b8",
-      "sha256": "5982a8a415f5ad002e6d64875d6c2c5174dd28887f2827576b20775f9506246f",
-      "integrity": "sha512-ARLqQKEKZIBeTx3yF/VDFdRqVLzVOMThWbIDVtxAv58S31pLb+9lEto2aMBa6uGH1bRy7xPTmzSjIfW/1mDBuA=="
-    },
-    "@abgin/move": {
-      "sha512": "c131d05acedfaa701fda36670e0aadebbc61323c06e59573f221d61c999e87fba6f57c6d1fb6af88cfe5123f2a69f820da1d5908c18287b7085029fdef5dfeb4",
-      "sha256": "1fdb522db85698a3e6e795914355095097d5c9f8f7d4b005b7e216d8b72e4570",
-      "integrity": "sha512-wTHQWs7fqnAf2jZnDgqt67xhMjwG5ZVz8iHWHJmeh/um9XxtH7aviM/lEj8qafgg2h1ZCMGCh7cIUCn9713+tA=="
-    },
-    "@abgin/styles": {
-      "sha512": "b34f8630d45c071e213e2b6ef200b68829b0a4f16ee1d1bea893a7455532e82f6dcde5ca55fa24eef600eb89d80c11f371c6240a8f63ba9b23b5e151a33d6726",
-      "sha256": "864eca378dd4ab3307b9ff108d0e3c0aa4accb7ef2d8dfbe211cf1e21a8c1e0b",
-      "integrity": "sha512-s0+GMNRcBx4hPitu8gC2iCmwpPFu4dG+qJOnRVUy6C9tzeXKVfok7vYA64nYDBHzccYkCo9jupsjteFRoz1nJg=="
-    },
-    "@abgin/tailwind": {
-      "sha512": "1265407fe6a1017bb1ed7834e98be2e23c55577a1091ed5e23004433401b5c7a3a6e35c6366788c9b69f69777b56dd090434d6d2fd63ee11330a6c03763eb44b",
-      "sha256": "333e5bca400620bb21f7c090ad70ac4433539ca8302cc1bba0b614fab985eee9",
-      "integrity": "sha512-EmVAf+ahAXux7Xg06Yvi4jxVV3oQke1eIwBEM0AbXHo6bjXGNmeIybafaXd7Vt0JBDTW0v1j7hEzCmwDdj60Sw=="
+      "sha512": "08ec142f3844b9221c7b6d95056de1cab6b43b091858a50bc3163d80b6f4fa0231cac8787b06fb1993a816c132761d686d6b236e3323a85cd96a7550cefffc06",
+      "sha256": "cbcea6a117f1959004926614c8addc016599d9615a33aef24331157481a9b41c",
+      "integrity": "sha512-COwULzhEuSIce22VBW3hyra0OwkYWKULwxY9gLb0+gIxysh4ewb7GZOoFsEydh1obWsjbjMjqFzZanVQzv/8Bg=="
     },
     "@abgin/ui": {
-      "sha512": "ca73626576e38de6bb3a1b9808574041fff6144b53fe90ec1137c7fa4240bbd6566bc5daa243394242da22f91f2ce41b05581b51837ff92b95cbe023b67bae29",
-      "sha256": "3a9bc70f99169a57c8bf787298eaa0ecfb17228946a29d3c7cee0365defb5dc5",
-      "integrity": "sha512-ynNiZXbjjea7OhuYCFdAQf/2FEtT/pDsETfH+kJAu9ZWa8XaokM5QkLaIvkfLOQbBVgbUYN/+SuVy+AjtnuuKQ=="
+      "sha512": "41d1af9b06957c99231d76f71167c5c3d7f0b152d7b5970934e865fb37ac57f411499e04d365cbd821120f36e2f4230514524a860fb1ffc3850f4f2f768a0250",
+      "sha256": "ebe37ad9bd3ac0173ceef278220d6e41c20fc0228a82c831cde2f2c042fd74d9",
+      "integrity": "sha512-QdGvmwaVfJkjHXb3EWfFw9fwsVLXtZcJNOhl+zesV/QRSZ4E02XL2CESDzbi9CMFFFJKhg+x/8OFD08vdooCUA=="
+    },
+    "@abgin/glass": {
+      "sha512": "3b0592f97776fee4a451a5dd83bc3bb08aca9a9e7f9b1f91081115882447ae4e73e6f7715febc101f1769e76ae5d973648772a63b0e98944043b2ce7031be2aa",
+      "sha256": "fb74ade941fbe9c87895a05f7fce9eb8ebd7cfb3343bc97217818c79de06e3d4",
+      "integrity": "sha512-OwWS+Xd2/uSkUaXdg7w7sIrKmp5/mx+RCBEViCRHrk5z5vdxX+vBAfF2nnauXZc2SHcqY7DpiUQEOyznAxviqg=="
+    },
+    "@abgin/styles": {
+      "sha512": "dafc13be8154a3a0a5ca4ca1ee549e0ee19f96b50fa1bdf5af9ca7089fd294d298ca4f621bd1f0c1b8b885f94f2814c2a72e06076d097fffb51f3287d73b7abb",
+      "sha256": "e0155e7e59a8f40d799666b275c0fa0a2f5f75b39bf4dab248ddc4c05bdacc8a",
+      "integrity": "sha512-2vwTvoFUo6Clykyh7lSeDuGflrUPob31r5ynCJ/SlNKYyk9iG9Hwwbi4hflPKBTCpy4GB20Jf/+1HzKH1zt6uw=="
     },
     "@abgin/widgets": {
-      "sha512": "d66a12a5a92fd9c49f64709fb9ed8a642004f9a2527ceb3bdafbd4037d6d575a12d84b5e4e98c04a5eb5bc02a2a3dcc3dd0957f68265fc5e0bb884165fa0378e",
-      "sha256": "856156b39413276761dc257a45fa96f16d2f6fdceff92ed1d7d4a88761d84e5c",
-      "integrity": "sha512-1moSpakv2cSfZHCfue2KZCAE+aJSfOs72vvUA31tV1oS2EteTpjASl61vAKio9zD3QlX9oJl/F4LuIQWX6A3jg=="
+      "sha512": "72ff3e718ba3161867b60b836a3275c625e867078ca78050ee3420f98e6740684d658b7965255d8e1a9f47d7e6bb781edc9e3b0c9151bd8368b6ed87bc296f35",
+      "sha256": "d4e978e3cbf538b1884a5cf7a041fceb63df92d2dee32a6c6f45da7ddab92e68",
+      "integrity": "sha512-cv8+cYujFhhntguDajJ1xiXoZweMp4BQ7jQg+Y5nQGhNZYt5ZSVdjhqfR9fmu3ge3J47DJFRvYNotu2HvClvNQ=="
+    },
+    "@abgin/move": {
+      "sha512": "474b2110111e4c3709dcd169daf1312301ba12612dff32d0ab0edb9f9d014fccb324fa22f5f508bb4ccf4e980b5f837ab6a88cbaf259363da5b74e34e4cad6f7",
+      "sha256": "f90cdfaff3de42172d2c5acd0f95e3766f911bc00f41929774e19a64f2f9caec",
+      "integrity": "sha512-R0shEBEeTDcJ3NFp2vExIwG6EmEt/zLQqw7bn50BT8yzJPoi9fUIu0zPTpgLX4N6tqiMuvJZNj2lt0405MrW9w=="
+    },
+    "@abgin/tailwind": {
+      "sha512": "c13d346148081fecbe96623e856db1f643346890916f2a32d4f7e8ea9013ce66bf58e6a834993cdd2af1d4c95ba4ff4c17af45ca77a73ad300b891823cc4e5f5",
+      "sha256": "578efe5a9c5608203798bcc539fb7ac224d8d328ca717cd91c29f01d9befe901",
+      "integrity": "sha512-wT00YUgIH+y+lmI+hW2x9kM0aJCRbyoy1Pfo6pATzma/WOaoNJk83Srx1MlbpP9MF69FynenOtMAuJGCPMTl9Q=="
+    },
+    "@abgin/icons": {
+      "sha512": "a10dab2ba80b718629b8d533d19a88467d68b7510aa8ba43086df5f241085e00537a8be13de86a1c5ff924ddbbc3cb5fd29e1afea0e55d5dfd1c1d5db81beeb9",
+      "sha256": "7d5368c5a4a58b805d44b9ed5ab35064ea2a040ac4d20ecfa9649a583b6d0c54",
+      "integrity": "sha512-oQ2rK6gLcYYpuNUz0ZqIRn1ot1EKqLpDCG318kEIXgBTeovhPehqHF/5JN27w8tf0p4a/qDlXV39HB1duBvuuQ=="
+    },
+    "@abgin/abgin": {
+      "sha512": "3f808810f38b5abf43238dd6bc214ccc006e78c9f0f1b6f7f9271966a477aafb2145b5090523c7b7a7793615f81aa8d7119e09288bd0717d2cbbca9ed5e0b815",
+      "sha256": "0a5f8e10a100b5afdbece8e0822d00cd2b2e31b72cfb68b53a99e0d8850f8037",
+      "integrity": "sha512-P4CIEPOLWr9DI43WvCFMzABueMnw8bb3+ScZZqR3qvshRbUJBSPHt6d5NhX4GqjXEZ4JKIvQcX0su8qe1eC4FQ=="
+    },
+    "@abgin/create": {
+      "sha512": "af64cd31206c6e969f338fd699a81f0f1528e79f1533733f9f1b8b644649ce760371fd037ee3207853bbf614855a6b235b84b03b48e76b834c387edd4aab95f1",
+      "sha256": "8fe64f73e1ccf68fd0797bf47f539abc5129be7f5178f8c02dc23b49209d61cc",
+      "integrity": "sha512-r2TNMSBsbpafM4/WmagfDxUo558VM3M/nxuLZEZJznYDcf0DfuMgeFO79hSFWmsjW4SwO0jna4NMOH7dSquV8Q=="
     }
   },
   "packages": {
-    "@abgin/abgin": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 859519,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/abgin.js"
-        },
-        "./abgin.css": "./dist/css/abgin.css",
-        "./standard.css": "./dist/css/standard.css",
-        "./glass.css": "./dist/css/glass.css",
-        "./tokens.css": "./dist/css/tokens.css",
-        "./base.css": "./dist/css/base.css",
-        "./prose.css": "./dist/css/prose.css",
-        "./type.css": "./dist/css/type.css",
-        "./background.css": "./dist/css/background.css",
-        "./utilities.css": "./dist/css/utilities.css",
-        "./layers.css": "./dist/css/layers.css",
-        "./themes/*.css": "./dist/css/themes/*.css",
-        "./components/*.css": "./dist/css/components/*.css",
-        "./glass/*.css": "./dist/css/glass/*.css",
-        "./manifest.json": "./dist/manifest.json",
-        "./package.json": "./package.json"
-      },
-      "dependencies": {},
-      "peerDependencies": {}
-    },
     "@abgin/core": {
-      "version": "0.5.1",
+      "version": "0.5.2",
       "private": false,
       "bytes": 39721,
       "exports": {
@@ -895,30 +867,10 @@
       "dependencies": {},
       "peerDependencies": {}
     },
-    "@abgin/create": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 62687,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/index.js"
-        },
-        "./theme": {
-          "types": "./dist/theme.d.ts",
-          "default": "./dist/theme.js"
-        },
-        "./package.json": "./package.json"
-      },
-      "dependencies": {
-        "@abgin/css": "0.5.1"
-      },
-      "peerDependencies": {}
-    },
     "@abgin/css": {
-      "version": "0.5.1",
+      "version": "0.5.2",
       "private": false,
-      "bytes": 450023,
+      "bytes": 451243,
       "exports": {
         ".": "./dist/standard.css",
         "./standard.css": "./dist/standard.css",
@@ -955,151 +907,8 @@
       "dependencies": {},
       "peerDependencies": {}
     },
-    "@abgin/glass": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 332700,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/index.js"
-        },
-        "./loader": {
-          "types": "./dist/loader.d.ts",
-          "default": "./dist/loader.js"
-        },
-        "./components": {
-          "types": "./dist/components.d.ts",
-          "default": "./dist/components.js"
-        },
-        "./diagnostic": {
-          "types": "./dist/diagnostic.d.ts",
-          "default": "./dist/diagnostic.js"
-        },
-        "./webgl": {
-          "types": "./dist/webgl.d.ts",
-          "default": "./dist/webgl.js"
-        },
-        "./package.json": "./package.json"
-      },
-      "dependencies": {
-        "@abgin/core": "0.5.1"
-      },
-      "peerDependencies": {}
-    },
-    "@abgin/icons": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 15286,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/index.js"
-        },
-        "./element": {
-          "types": "./dist/element.d.ts",
-          "default": "./dist/element.js"
-        },
-        "./package.json": "./package.json"
-      },
-      "dependencies": {},
-      "peerDependencies": {}
-    },
-    "@abgin/move": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 168807,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/index.js"
-        },
-        "./resize": {
-          "types": "./dist/resize.d.ts",
-          "default": "./dist/resize.js"
-        },
-        "./snap": {
-          "types": "./dist/snap.d.ts",
-          "default": "./dist/snap.js"
-        },
-        "./menu": {
-          "types": "./dist/menu.d.ts",
-          "default": "./dist/menu.js"
-        },
-        "./arrange": {
-          "types": "./dist/arrange.d.ts",
-          "default": "./dist/arrange.js"
-        },
-        "./drop": {
-          "types": "./dist/drop.d.ts",
-          "default": "./dist/drop.js"
-        },
-        "./history": {
-          "types": "./dist/history.d.ts",
-          "default": "./dist/history.js"
-        },
-        "./layout": {
-          "types": "./dist/layout.d.ts",
-          "default": "./dist/layout.js"
-        },
-        "./window": {
-          "types": "./dist/window.d.ts",
-          "default": "./dist/window.js"
-        },
-        "./move.css": "./dist/move.css",
-        "./window.css": "./dist/window.css",
-        "./package.json": "./package.json"
-      },
-      "dependencies": {
-        "@abgin/core": "0.5.1",
-        "@abgin/ui": "0.5.1"
-      },
-      "peerDependencies": {}
-    },
-    "@abgin/styles": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 436154,
-      "exports": {
-        "./styles.json": "./dist/styles.json",
-        "./*.css": "./dist/*.css",
-        "./light": {
-          "types": "./dist/shared/light.d.ts",
-          "default": "./dist/shared/light.js"
-        },
-        "./engine": {
-          "types": "./dist/engine.d.ts",
-          "default": "./dist/engine.js"
-        },
-        "./look": {
-          "types": "./dist/look.d.ts",
-          "default": "./dist/look.js"
-        },
-        "./package.json": "./package.json"
-      },
-      "dependencies": {
-        "@abgin/core": "0.5.1"
-      },
-      "peerDependencies": {}
-    },
-    "@abgin/tailwind": {
-      "version": "0.5.1",
-      "private": false,
-      "bytes": 260505,
-      "exports": {
-        ".": {
-          "types": "./dist/index.d.ts",
-          "default": "./dist/index.js"
-        },
-        "./package.json": "./package.json"
-      },
-      "dependencies": {},
-      "peerDependencies": {
-        "tailwindcss": "^4.3.5"
-      }
-    },
     "@abgin/ui": {
-      "version": "0.5.1",
+      "version": "0.5.2",
       "private": false,
       "bytes": 440834,
       "exports": {
@@ -1322,12 +1131,70 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/core": "0.5.1"
+        "@abgin/core": "0.5.2"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/glass": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 333150,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./loader": {
+          "types": "./dist/loader.d.ts",
+          "default": "./dist/loader.js"
+        },
+        "./components": {
+          "types": "./dist/components.d.ts",
+          "default": "./dist/components.js"
+        },
+        "./diagnostic": {
+          "types": "./dist/diagnostic.d.ts",
+          "default": "./dist/diagnostic.js"
+        },
+        "./webgl": {
+          "types": "./dist/webgl.d.ts",
+          "default": "./dist/webgl.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.5.2"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/styles": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 436154,
+      "exports": {
+        "./styles.json": "./dist/styles.json",
+        "./*.css": "./dist/*.css",
+        "./light": {
+          "types": "./dist/shared/light.d.ts",
+          "default": "./dist/shared/light.js"
+        },
+        "./engine": {
+          "types": "./dist/engine.d.ts",
+          "default": "./dist/engine.js"
+        },
+        "./look": {
+          "types": "./dist/look.d.ts",
+          "default": "./dist/look.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.5.2"
       },
       "peerDependencies": {}
     },
     "@abgin/widgets": {
-      "version": "0.5.1",
+      "version": "0.5.2",
       "private": false,
       "bytes": 118361,
       "exports": {
@@ -1363,7 +1230,140 @@
         "./package.json": "./package.json"
       },
       "dependencies": {
-        "@abgin/core": "0.5.1"
+        "@abgin/core": "0.5.2"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/move": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 168807,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./resize": {
+          "types": "./dist/resize.d.ts",
+          "default": "./dist/resize.js"
+        },
+        "./snap": {
+          "types": "./dist/snap.d.ts",
+          "default": "./dist/snap.js"
+        },
+        "./menu": {
+          "types": "./dist/menu.d.ts",
+          "default": "./dist/menu.js"
+        },
+        "./arrange": {
+          "types": "./dist/arrange.d.ts",
+          "default": "./dist/arrange.js"
+        },
+        "./drop": {
+          "types": "./dist/drop.d.ts",
+          "default": "./dist/drop.js"
+        },
+        "./history": {
+          "types": "./dist/history.d.ts",
+          "default": "./dist/history.js"
+        },
+        "./layout": {
+          "types": "./dist/layout.d.ts",
+          "default": "./dist/layout.js"
+        },
+        "./window": {
+          "types": "./dist/window.d.ts",
+          "default": "./dist/window.js"
+        },
+        "./move.css": "./dist/move.css",
+        "./window.css": "./dist/window.css",
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/core": "0.5.2",
+        "@abgin/ui": "0.5.2"
+      },
+      "peerDependencies": {}
+    },
+    "@abgin/tailwind": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 260659,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {
+        "tailwindcss": "^4.3.5"
+      }
+    },
+    "@abgin/icons": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 15286,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./element": {
+          "types": "./dist/element.d.ts",
+          "default": "./dist/element.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/abgin": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 861331,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/abgin.js"
+        },
+        "./abgin.css": "./dist/css/abgin.css",
+        "./standard.css": "./dist/css/standard.css",
+        "./glass.css": "./dist/css/glass.css",
+        "./tokens.css": "./dist/css/tokens.css",
+        "./base.css": "./dist/css/base.css",
+        "./prose.css": "./dist/css/prose.css",
+        "./type.css": "./dist/css/type.css",
+        "./background.css": "./dist/css/background.css",
+        "./utilities.css": "./dist/css/utilities.css",
+        "./layers.css": "./dist/css/layers.css",
+        "./themes/*.css": "./dist/css/themes/*.css",
+        "./components/*.css": "./dist/css/components/*.css",
+        "./glass/*.css": "./dist/css/glass/*.css",
+        "./manifest.json": "./dist/manifest.json",
+        "./package.json": "./package.json"
+      },
+      "dependencies": {},
+      "peerDependencies": {}
+    },
+    "@abgin/create": {
+      "version": "0.5.2",
+      "private": false,
+      "bytes": 62686,
+      "exports": {
+        ".": {
+          "types": "./dist/index.d.ts",
+          "default": "./dist/index.js"
+        },
+        "./theme": {
+          "types": "./dist/theme.d.ts",
+          "default": "./dist/theme.js"
+        },
+        "./package.json": "./package.json"
+      },
+      "dependencies": {
+        "@abgin/css": "0.5.2"
       },
       "peerDependencies": {}
     }

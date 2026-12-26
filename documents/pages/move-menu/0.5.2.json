@@ -1,0 +1,110 @@
+{
+  "since": "0.5.2",
+  "title": "Menus on objects",
+  "route": "/docs/move/menu/",
+  "source": "docs/move/menu.md",
+  "lead": "A right click on an object opens your menu for it. So does a long press.",
+  "tile": {
+    "also": "right click long press context",
+    "size": "small",
+    "html": "<div class=\"move-area\" aria-label=\"Desk\" style=\"inline-size: 14.5rem; block-size: 12.5rem\">\n  <article class=\"card card-sm\" data-move=\"photo\" aria-label=\"Photo\"\n    style=\"--ab-move-x: 0rem; --ab-move-y: 0.5rem; inline-size: 8.5rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Photo</h3>\n      <p>Lake Tekapo</p>\n    </div>\n  </article>\n  <div class=\"context-menu menu\" style=\"position: absolute; --ab-context-menu-min-size: 0; inset: 4.75rem auto auto 5.5rem; inline-size: 9rem\">\n    <button class=\"menu-item\">Bring to front</button>\n    <button class=\"menu-item\">Lock</button>\n    <button class=\"menu-item\">Remove</button>\n  </div>\n</div>"
+  },
+  "sheets": [
+    "move/move",
+    "context-menu"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Right-click a card, or hold it on a phone. You get the name of the chosen item, and the objects it is for.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"desk\" [[data-move-menu-object=\"card-menu\"]] aria-label=\"Desk\" style=\"block-size: 16rem\">\n  <article class=\"card card-sm\" data-move=\"notes\" aria-label=\"Notes\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Notes</h3>\n      <p>Call the printer.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"to-do\" aria-label=\"To do\"\n    style=\"--ab-move-x: 8rem; --ab-move-y: 4rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">To do</h3>\n      <p>Send the invoice.</p>\n    </div>\n  </article>\n</div>\n<div class=\"context-menu\" popover id=\"card-menu\" role=\"menu\" aria-label=\"Card\">\n  <ul class=\"menu\" role=\"none\">\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"front\"]]>Bring to front</button></li>\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"back\"]]>Send to back</button></li>\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"lock\"]]>Lock or unlock</button></li>\n  </ul>\n</div>",
+      "next": [
+        "import { bringToFront, sendToBack, setLocked } from \"@abgin/move/arrange\";\nimport { MENU_EVENT, moveMenu } from \"@abgin/move/menu\";\n\nconst desk = document.getElementById(\"desk\");\nmoveMenu.mount(desk);\n\ndesk.addEventListener([[MENU_EVENT]], ({ detail: { action, objects } }) => {\n  if (action === \"front\") bringToFront(desk, objects);\n  if (action === \"back\") sendToBack(desk, objects);\n  if (action === \"lock\") {\n    const locked = objects.every((object) => object.hasAttribute(\"data-move-locked\"));\n    setLocked(desk, objects, !locked);\n  }\n});"
+      ]
+    },
+    {
+      "title": "For several, and for the empty area",
+      "note": "Right-click the empty area and choose Pick all. Then right-click a card.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"board\" data-move-overlap=\"settle\"\n  [[data-move-menu-group=\"many-menu\"]] [[data-move-menu-area=\"board-menu\"]] aria-label=\"Board\" style=\"block-size: 19rem\">\n  <article class=\"card card-sm\" data-move=\"monday\" aria-label=\"Monday\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Monday</h3>\n      <p>Plan the week.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"tuesday\" aria-label=\"Tuesday\"\n    style=\"--ab-move-x: 11rem; --ab-move-y: 3rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Tuesday</h3>\n      <p>Buy the paint.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"friday\" aria-label=\"Friday\"\n    style=\"--ab-move-x: 2rem; --ab-move-y: 11rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Friday</h3>\n      <p>Send the photos.</p>\n    </div>\n  </article>\n</div>\n<div class=\"context-menu\" popover id=\"many-menu\" role=\"menu\" aria-label=\"Picked cards\">\n  <ul class=\"menu\" role=\"none\">\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"top\"]]>Line up their tops</button></li>\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"left\"]]>Line up their left sides</button></li>\n  </ul>\n</div>\n<div class=\"context-menu\" popover id=\"board-menu\" role=\"menu\" aria-label=\"Board\">\n  <ul class=\"menu\" role=\"none\">\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"tidy\"]]>Tidy up</button></li>\n    <li role=\"none\"><button class=\"menu-item\" role=\"menuitem\" [[data-move-action=\"all\"]]>Pick all</button></li>\n  </ul>\n</div>",
+      "next": [
+        "import { align, pickAll, tidy } from \"@abgin/move/arrange\";\n\nboard.addEventListener(MENU_EVENT, ({ detail: { action, objects } }) => {\n  if (action === \"top\" || action === \"left\") align(board, objects, action);\n  if (action === \"tidy\") tidy(board);\n  if (action === \"all\") pickAll(board);\n});"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "title": "What the items can do",
+      "text": "From @abgin/move/arrange. Each one keeps to the rule of the area and glides there.",
+      "settings": [
+        [
+          "bringToFront(area, objects)",
+          "Above the others."
+        ],
+        [
+          "sendToBack(area, objects)",
+          "Below them."
+        ],
+        [
+          "setLocked(area, objects, locked)",
+          "Locks or unlocks."
+        ],
+        [
+          "align(area, objects, edge)",
+          "Lines up on left, center, right, top, middle or bottom."
+        ],
+        [
+          "spaceEvenly(area, objects)",
+          "The same space between them. It needs three."
+        ],
+        [
+          "tidy(area)",
+          "Everything in clean rows, around what is locked."
+        ],
+        [
+          "pickAll(area)",
+          "Picks every object."
+        ]
+      ]
+    },
+    {
+      "title": "Attributes",
+      "settings": [
+        [
+          "data-move-menu-object",
+          "On the area: the id of the menu for one object."
+        ],
+        [
+          "data-move-menu-group",
+          "The menu for several picked objects."
+        ],
+        [
+          "data-move-menu-area",
+          "The menu for the empty area."
+        ],
+        [
+          "data-move-menu",
+          "On an object: a menu of its own."
+        ],
+        [
+          "data-move-action",
+          "On an item: the name you get."
+        ]
+      ]
+    },
+    {
+      "title": "Before a menu opens",
+      "text": "Change its words here, such as Lock to Unlock.",
+      "code": "import { MENU_OPEN_EVENT } from \"@abgin/move/menu\";\n\ndesk.addEventListener(MENU_OPEN_EVENT, ({ detail: { menu, objects } }) => {\n  // …\n});"
+    },
+    {
+      "title": "Accessibility",
+      "points": [
+        "Shift+F10 or the menu key opens it for the object in focus.",
+        "The focus goes back to the object when it closes."
+      ]
+    }
+  ],
+  "icons": {}
+}

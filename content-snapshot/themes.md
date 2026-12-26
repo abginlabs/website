@@ -7,8 +7,8 @@ kind: "guide"
 category: "Styling and customization"
 order: 4
 sourcePath: "docs/THEMES.md"
-sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
-frameworkVersion: "0.5.1"
+sourceRevision: "76fb1a6c60b926caae525ac5d57ca011a01f93e3"
+frameworkVersion: "0.5.2"
 releaseStatus: "stable"
 ---
 # Make your own theme
@@ -267,10 +267,10 @@ Only the colors you set are moved; the ones you leave out stay exactly as the bu
 `@abgin/css` comes with 19 ready-made themes, each a theme file you can read, use, or start from:
 `@abgin/css/themes/<name>.theme.json`, built as `@abgin/css/themes/<name>.css`.
 
-Themes have Persian names of their own, apart from the styles. The built-in light and dark are Abgineh (آبگینه).
+Most themes have a Persian name of their own, apart from the styles. The built-in light and dark are Abgineh (آبگینه).
 `sadaf` (صدف, mother-of-pearl), `nilufar` (نیلوفر, the water lily), and `simin` (سیمین, silvery) are the colors Clay,
 Jelly, and Skeuo are made in. Ten come from palettes of six colors each: `zomorrod` (زمرد, emerald), `golnar` (گلنار,
-pomegranate blossom), `khazar` (خزر, the Caspian), `lajevard` (لاجورد, lapis), `zarin` (زرین, golden), `golab` (گلاب,
+pomegranate blossom), `caspian` (خزر, the Caspian Sea), `lajevard` (لاجورد, lapis), `zarin` (زرین, golden), `golab` (گلاب,
 rosewater), `sabzeh` (سبزه, the new green of Nowruz), `firuzeh` (فیروزه, turquoise), `banafsheh` (بنفشه, violet), and
 `kavir` (کویر, the desert). Six more cover common needs: `mahtab` (مهتاب, moonlight), near pure white with a soft
 aqua; `abnus` (آبنوس, ebony), black, white, and warm gray; `zaferan` (زعفران, saffron); `pesteh` (پسته, pistachio);
@@ -297,7 +297,7 @@ built-in one, so a Clay region needs no theme file to look like Clay. Each style
 style too: the style tests check the text of each pair, on every surface and small colored piece, in light and dark.
 
 A ready-made theme keeps each color exactly as it is written while the words on it read at 4.5:1 on the plain color,
-as a screen shows it. A color that doesn't reach that moves away from its words by the least that does. Khazar's and
+as a screen shows it. A color that doesn't reach that moves away from its words by the least that does. Caspian's and
 Zarin's light primaries move a little this way; Zomorrod, Golnar, Golab, Sabzeh, Firuzeh, and Kavir keep the very
 colors of their palettes.
 

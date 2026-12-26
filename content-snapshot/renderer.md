@@ -7,8 +7,8 @@ kind: "guide"
 category: "Glass and rendering"
 order: 103
 sourcePath: "packages/glass/README.md"
-sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
-frameworkVersion: "0.5.1"
+sourceRevision: "76fb1a6c60b926caae525ac5d57ca011a01f93e3"
+frameworkVersion: "0.5.2"
 releaseStatus: "stable"
 ---
 # @abgin/glass
@@ -451,6 +451,7 @@ after a second loss the CSS material stays.
 - Geometry changes made through CSSOM rule edits or script-driven Web Animations need `refresh()`, and so does an element
   that starts or stops covering a source through a state of another element, without a change of its own.
 - While a transition or animation can move a surface or its source, the CSS material shows; a change made in an
-  animation frame callback that runs after the engine's can show the CSS material for one frame.
+  animation frame callback that runs after the engine's can show the CSS material for one frame. The engine then lets
+  that callback go first, so glass that a script moves in every frame stays drawn.
 - A video `load()` call in a separate task is seen through the element's queued `emptied` event (see above).
 - Safari and WebKit verification remains outstanding. See the [release-readiness summary](../../docs/RELEASE_READINESS.md).

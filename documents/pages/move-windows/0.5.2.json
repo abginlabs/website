@@ -1,0 +1,83 @@
+{
+  "since": "0.5.2",
+  "title": "Windows",
+  "route": "/docs/move/windows/",
+  "source": "docs/move/windows.md",
+  "lead": "Windows inside your page, with a title bar, three buttons and a dock.",
+  "tile": {
+    "also": "desktop dock title bar minimize maximize close",
+    "size": "small",
+    "html": "<div class=\"move-area\" aria-label=\"Desk\" style=\"inline-size: 14.5rem; block-size: 12.5rem\">\n  <section class=\"card\" data-move=\"notes\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 0rem; --ab-move-y: 0.5rem; min-inline-size: 0; inline-size: 11rem; block-size: 7rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Notes</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>Call the printer.</p>\n    </div>\n  </section>\n  <section class=\"card\" data-move=\"trip\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 3.5rem; --ab-move-y: 5rem; min-inline-size: 0; inline-size: 11rem; block-size: 7rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Trip</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>Friday at 8:40.</p>\n    </div>\n  </section>\n</div>"
+  },
+  "sheets": [
+    "move/move",
+    "move/window"
+  ],
+  "samples": [
+    {
+      "title": "Basic",
+      "note": "Drag one to an edge or a corner for a half or a quarter. A double click on its bar fills the area.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"desk\" aria-label=\"Desk\" style=\"block-size: 26rem\">\n  <section class=\"card\" data-move=\"notes\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 20rem; block-size: 12rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Notes</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>Call the printer about the new cards.</p>\n    </div>\n  </section>\n  <section class=\"card\" data-move=\"trip\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 10rem; --ab-move-y: 7rem; inline-size: 20rem; block-size: 12rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Trip</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>The train leaves on Friday at 8:40.</p>\n    </div>\n  </section>\n</div>",
+      "live": "<div class=\"move-area\" id=\"desk\" aria-label=\"Desk\" style=\"block-size: 26rem\">\n  <section class=\"card\" data-move=\"notes\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 20rem; block-size: 12rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Notes</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>Call the printer about the new cards.</p>\n    </div>\n  </section>\n  <section class=\"card\" data-move=\"trip\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 10rem; --ab-move-y: 7rem; inline-size: 20rem; block-size: 12rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Trip</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>The train leaves on Friday at 8:40.</p>\n    </div>\n  </section>\n</div>\n<template data-draw=\"minus-sign\">{{minus}}</template>\n<template data-draw=\"arrow-expand-01\">{{expand}}</template>\n<template data-draw=\"arrow-shrink-01\">{{shrink}}</template>\n<template data-draw=\"cancel-01\">{{close}}</template>",
+      "next": [
+        "import { moveResize } from \"@abgin/move/resize\";\nimport { moveWindows } from \"@abgin/move/window\";\n\nconst desk = document.getElementById(\"desk\");\nmoveWindows.mount(desk);\nmoveResize.mount(desk);",
+        "// The buttons name their icons. Draw them as you draw your others.\nconst icons = {\n  \"minus-sign\": `{{minus}}`,\n  \"arrow-expand-01\": `{{expand}}`,\n  \"arrow-shrink-01\": `{{shrink}}`,\n  \"cancel-01\": `{{close}}`,\n};\nfor (const place of desk.querySelectorAll(\"[data-icon]\")) {\n  place.innerHTML = icons[place.dataset.icon];\n  place.firstChild.setAttribute(\"class\", place.className);\n  place.replaceWith(place.firstChild);\n}"
+      ]
+    },
+    {
+      "title": "Open and close",
+      "note": "A closed window comes back where it was. Here the buttons stand at the start of the bar.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"studio\" aria-label=\"Studio\" [[data-move-window-buttons=\"start\"]] style=\"block-size: 20rem\">\n  <section class=\"card\" data-move=\"photos\" [[data-move-window]] data-move-resize\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 20rem; block-size: 12rem\">\n    <header class=\"[[move-window-bar]]\" data-move-handle>\n      <h3 class=\"[[move-window-title]]\">Photos</h3>\n    </header>\n    <div class=\"[[move-window-body]] card-body\">\n      <p>Twelve pictures of the lake.</p>\n    </div>\n  </section>\n</div>\n<button class=\"btn\" id=\"open\">Open Photos</button>",
+      "next": [
+        "import { openWindow } from \"@abgin/move/window\";\n\nconst photos = document.querySelector('[data-move=\"photos\"]');\nopen.addEventListener(\"click\", () => [[openWindow(studio, photos)]]);"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "title": "Attributes",
+      "settings": [
+        [
+          "data-move-window",
+          "Makes the object a window. It overlaps the others in every rule."
+        ],
+        [
+          "data-move-window-buttons",
+          "start puts the buttons at the start of the bar."
+        ],
+        [
+          "data-move-zones",
+          "off, on the area, and dragging to an edge does nothing."
+        ],
+        [
+          "data-move-icon-…",
+          "The name of another icon for close, minimize, maximize or restore."
+        ]
+      ]
+    },
+    {
+      "title": "Ask before it closes",
+      "code": "import { CLOSE_EVENT } from \"@abgin/move/window\";\n\ndesk.addEventListener(CLOSE_EVENT, (event) => {\n  if (unsaved) event.preventDefault();\n});"
+    },
+    {
+      "title": "Keyboard",
+      "points": [
+        "Ctrl+Shift with the left or right arrow takes a half.",
+        "With the up arrow it fills the area, with the down arrow it goes back.",
+        "A window opens with the focus in it, and gives it back when it closes."
+      ]
+    },
+    {
+      "title": "On a phone",
+      "text": "In an area narrower than 600 pixels a window opens full size, and the dock changes between them."
+    }
+  ],
+  "icons": {
+    "close": "<path d=\"M18.9991 19L5 5.00098\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 5L5.00092 18.999\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "expand": "<path d=\"M16.4999 3.26621C17.3443 3.25421 20.1408 2.67328 20.7337 3.26621C21.3266 3.85913 20.7457 6.65559 20.7337 7.5M20.5059 3.49097L13.5021 10.4961\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M3.26636 16.5001C3.25436 17.3445 2.67343 20.141 3.26636 20.7339C3.85928 21.3268 6.65574 20.7459 7.50015 20.7339M10.502 13.4976L3.49824 20.5027\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "minus": "<path d=\"M20 12L4 12\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "shrink": "<path d=\"M6.5023 10.7365C7.34671 10.7485 10.1432 11.3294 10.7361 10.7365C11.329 10.1436 10.7481 7.34708 10.7361 6.50267M13.2685 17.5027C13.2565 16.6583 12.6756 13.8618 13.2685 13.2689C13.8614 12.676 16.6579 13.2569 17.5023 13.2689M20.9991 21.001L13.6102 13.6188M10.3691 10.3763L2.99998 2.99902\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "since": "0.5.2",
+  "title": "Folders and other areas",
+  "route": "/docs/move/drop/",
+  "source": "docs/move/drop.md",
+  "lead": "Drop things into a folder, or take them from one area to another.",
+  "tile": {
+    "also": "drag folder files sort list",
+    "size": "small",
+    "html": "<div class=\"move-area\" aria-label=\"Desk\" style=\"inline-size: 14.5rem; block-size: 12.5rem\">\n  <div class=\"tile\" data-move=\"trips\" aria-label=\"Trips\" style=\"--ab-move-x: 0rem; --ab-move-y: 3rem; inline-size: 6.75rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{folder}}</span>\n    <span class=\"tile-label\">Trips</span>\n  </div>\n  <div class=\"tile\" data-move=\"letter\" aria-label=\"Letter\" style=\"--ab-move-x: 7.75rem; --ab-move-y: 3rem; inline-size: 6.75rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{mail}}</span>\n    <span class=\"tile-label\">Letter</span>\n  </div>\n</div>"
+  },
+  "sheets": [
+    "move/move",
+    "tile"
+  ],
+  "samples": [
+    {
+      "title": "Into a folder",
+      "note": "Drop a file on the folder. Move tells you, and what is in the folder is up to you.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"desk\" data-move-overlap=\"settle\" aria-label=\"Desk\" style=\"block-size: 18rem\">\n  <div class=\"tile\" data-move=\"projects\" [[data-move-accepts=\"*\"]] aria-label=\"Projects\" style=\"--ab-move-x: 1rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{folder}}</span>\n    <span class=\"tile-label\">Projects</span>\n  </div>\n  <div class=\"tile\" data-move=\"report\" aria-label=\"Report\" style=\"--ab-move-x: 9.5rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{file}}</span>\n    <span class=\"tile-label\">Report</span>\n  </div>\n  <div class=\"tile\" data-move=\"sunset\" aria-label=\"Sunset\" style=\"--ab-move-x: 1rem; --ab-move-y: 9.5rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{image}}</span>\n    <span class=\"tile-label\">Sunset</span>\n  </div>\n</div>",
+      "next": [
+        "import { DROPPED_EVENT, moveDrop } from \"@abgin/move/drop\";\n\nconst desk = document.getElementById(\"desk\");\nmoveDrop.mount(desk);\n\ndesk.addEventListener([[DROPPED_EVENT]], ({ detail: { target, objects } }) => {\n  for (const object of objects) object.remove();\n});"
+      ]
+    },
+    {
+      "title": "Only some kinds",
+      "note": "This folder takes pictures. The report goes back to its place.",
+      "wide": true,
+      "code": "<div class=\"move-area\" data-move-overlap=\"settle\" aria-label=\"Album\" style=\"block-size: 18rem\">\n  <div class=\"tile\" data-move=\"pictures\" [[data-move-accepts=\"picture\"]] aria-label=\"Pictures\" style=\"--ab-move-x: 1rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{folder}}</span>\n    <span class=\"tile-label\">Pictures</span>\n  </div>\n  <div class=\"tile\" data-move=\"letter\" [[data-move-kind=\"picture\"]] aria-label=\"Letter\" style=\"--ab-move-x: 9.5rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{mail}}</span>\n    <span class=\"tile-label\">Letter</span>\n  </div>\n  <div class=\"tile\" data-move=\"report\" [[data-move-kind=\"file\"]] aria-label=\"Report\" style=\"--ab-move-x: 1rem; --ab-move-y: 9.5rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{file}}</span>\n    <span class=\"tile-label\">Report</span>\n  </div>\n</div>"
+    },
+    {
+      "title": "Into another area",
+      "note": "Each area says what it takes. An area that says nothing takes nothing.",
+      "columns": true,
+      "code": "<div class=\"move-area\" data-move-overlap=\"settle\" [[data-move-accepts=\"*\"]] aria-label=\"To pack\" style=\"block-size: 18rem\">\n  <div class=\"tile\" data-move=\"camera\" aria-label=\"Camera\" style=\"--ab-move-x: 1rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{camera}}</span>\n    <span class=\"tile-label\">Camera</span>\n  </div>\n  <div class=\"tile\" data-move=\"book\" aria-label=\"Book\" style=\"--ab-move-x: 9.5rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{book}}</span>\n    <span class=\"tile-label\">Book</span>\n  </div>\n  <div class=\"tile\" data-move=\"music\" aria-label=\"Music\" style=\"--ab-move-x: 1rem; --ab-move-y: 9.5rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{headphones}}</span>\n    <span class=\"tile-label\">Music</span>\n  </div>\n</div>\n<div class=\"move-area\" data-move-overlap=\"settle\" [[data-move-accepts=\"*\"]] aria-label=\"Packed\" style=\"block-size: 18rem\">\n  <div class=\"tile\" data-move=\"laptop\" aria-label=\"Laptop\" style=\"--ab-move-x: 1rem; --ab-move-y: 1rem\">\n    <span class=\"tile-media\" aria-hidden=\"true\">{{laptop}}</span>\n    <span class=\"tile-label\">Laptop</span>\n  </div>\n</div>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "Attributes",
+      "settings": [
+        [
+          "data-move-accepts",
+          "On an object or an area: the kinds it takes, or * for all."
+        ],
+        [
+          "data-move-kind",
+          "On an object: what it is."
+        ],
+        [
+          "data-move-opens",
+          "On an object: resting on it for a moment asks to open it."
+        ]
+      ]
+    },
+    {
+      "title": "Say no",
+      "text": "Stop this event, and the objects go back.",
+      "code": "import { DROP_EVENT } from \"@abgin/move/drop\";\n\ndesk.addEventListener(DROP_EVENT, (event) => {\n  if (full) event.preventDefault();\n});"
+    },
+    {
+      "title": "Copy",
+      "text": "Ctrl or Alt while dragging copies, shown by a plus. The objects go back, detail.mode says copy, and you make the copies."
+    },
+    {
+      "title": "Open a folder on the way",
+      "text": "With data-move-opens a folder fills up while something rests on it, and then sends OPEN_EVENT. Show what is inside, and the drag goes on."
+    },
+    {
+      "title": "Without dragging",
+      "text": "Put these in a menu, for people who can’t drag.",
+      "settings": [
+        [
+          "targetsFor(objects)",
+          "Everything that takes them."
+        ],
+        [
+          "dropInto(objects, target)",
+          "Puts them there."
+        ],
+        [
+          "moveOut(objects)",
+          "Out of the area they are in, into the one around it."
+        ]
+      ]
+    }
+  ],
+  "icons": {
+    "book": "<path d=\"M7.99978 3.5H6.60021C4.43183 3.5 3.34764 3.5 2.67399 4.17362C2.00034 4.84724 2.00029 5.93144 2.00021 8.09982L2 13.3998C1.99992 15.5684 1.99987 16.6526 2.67353 17.3263C3.34719 18 4.43146 18 6.6 18H8.95042C10.4329 18 11.7092 19.0464 11.9999 20.5V5.5C11.0556 4.24097 9.99989 3.5 7.99978 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16.0001 3.5H17.3997C19.5681 3.5 20.6523 3.5 21.3259 4.17362C21.9996 4.84724 21.9996 5.93144 21.9997 8.09982L21.9999 13.3998C22 15.5684 22 16.6526 21.3264 17.3263C20.6527 18 19.5684 18 17.3999 18H15.0495C13.567 18 12.2907 19.0464 12 20.5V5.5C12.9443 4.24097 14 3.5 16.0001 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "camera": "<path d=\"M12.6974 3.5H11.303C10.5884 3.5 10.2311 3.5 9.91067 3.612C9.71499 3.68039 9.53113 3.77879 9.36568 3.90367C9.09474 4.10816 8.89655 4.40544 8.50018 5L8.50017 5.00001C8.29717 5.30453 7.99794 5.75337 7.87867 5.87871C7.58314 6.18927 7.19563 6.39666 6.77329 6.47029C6.60284 6.5 6.41985 6.5 6.05387 6.5C5.07379 6.5 4.58376 6.5 4.18307 6.61342C3.18074 6.89716 2.39734 7.68055 2.1136 8.68289C2.00018 9.08357 2.00018 9.57361 2.00018 10.5537V14.5C2.00018 17.3284 2.00018 18.7426 2.87886 19.6213C3.75754 20.5 5.17176 20.5 8.00018 20.5H16.0002C18.8286 20.5 20.2428 20.5 21.1215 19.6213C22.0002 18.7426 22.0002 17.3284 22.0002 14.5V10.5537C22.0002 9.57361 22.0002 9.08357 21.8868 8.68289C21.603 7.68055 20.8196 6.89716 19.8173 6.61342C19.4166 6.5 18.9266 6.5 17.9465 6.5C17.5805 6.5 17.3975 6.5 17.2271 6.47029C16.8047 6.39666 16.4172 6.18927 16.1217 5.87871C16.0024 5.75336 15.7032 5.30451 15.5002 5C15.1038 4.40544 14.9056 4.10816 14.6347 3.90367C14.4692 3.77879 14.2854 3.68039 14.0897 3.612C13.7693 3.5 13.412 3.5 12.6974 3.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M16.0002 13C16.0002 15.2091 14.2093 17 12.0002 17C9.79104 17 8.00018 15.2091 8.00018 13C8.00018 10.7909 9.79104 9 12.0002 9C14.2093 9 16.0002 10.7909 16.0002 13Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19.1252 9.5H19.0002M19.2502 9.5C19.2502 9.63807 19.1383 9.75 19.0002 9.75C18.8621 9.75 18.7502 9.63807 18.7502 9.5C18.7502 9.36193 18.8621 9.25 19.0002 9.25C19.1383 9.25 19.2502 9.36193 19.2502 9.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-width=\"1.6\" />",
+    "file": "<path d=\"M8 7L16 7\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M8 11L12 11\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M13 21.5V21C13 18.1716 13 16.7574 13.8787 15.8787C14.7574 15 16.1716 15 19 15H19.5M20 13.3431V10C20 6.22876 20 4.34315 18.8284 3.17157C17.6569 2 15.7712 2 12 2C8.22877 2 6.34315 2 5.17157 3.17157C4 4.34314 4 6.22876 4 10L4 14.5442C4 17.7892 4 19.4117 4.88607 20.5107C5.06508 20.7327 5.26731 20.9349 5.48933 21.1139C6.58831 22 8.21082 22 11.4558 22C12.1614 22 12.5141 22 12.8372 21.886C12.9044 21.8623 12.9702 21.835 13.0345 21.8043C13.3436 21.6564 13.593 21.407 14.0919 20.9081L18.8284 16.1716C19.4065 15.5935 19.6955 15.3045 19.8478 14.9369C20 14.5694 20 14.1606 20 13.3431Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "folder": "<path d=\"M13.6656 6.49446H16C18.8284 6.49446 20.2426 6.49446 21.1213 7.37314C22 8.25182 22 9.66603 22 12.4945V14.5C22 17.3284 22 18.7426 21.1213 19.6213C20.2426 20.5 18.8284 20.5 16 20.5H8C5.17157 20.5 3.75736 20.5 2.87868 19.6213C2 18.7426 2 17.3284 2 14.5V8.99183C2 6.65409 2 5.48521 2.61604 4.67881C2.7778 4.46706 2.96706 4.2778 3.17881 4.11604C3.98521 3.5 5.15409 3.5 7.49183 3.5C8.16633 3.5 8.50358 3.5 8.81392 3.60442C8.8976 3.63257 8.97932 3.66623 9.05854 3.70518C9.35239 3.84965 9.59179 4.08719 10.0706 4.56227L10.8483 5.33389C11.4254 5.9066 11.714 6.19295 12.08 6.3437C12.446 6.49446 12.8525 6.49446 13.6656 6.49446Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "headphones": "<path d=\"M20.0849 17C20.5849 15.5 21 13.4368 21 12C21 7.02944 16.9706 3 12 3C7.02944 3 3 7.02944 3 12C3 13.4368 3.41512 15.5 3.91512 17\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M8.97651 19.6043L7.23857 14.6127C7.05341 14.1466 6.4617 13.9131 5.97493 14.0297C4.46441 14.5333 3.6462 16.1718 4.14742 17.6895L4.58543 19.0158C5.08664 20.5334 6.71747 21.3555 8.22799 20.8519C8.68896 20.6556 9.10449 20.0897 8.97651 19.6043Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M15.0235 19.6043L16.7614 14.6127C16.9466 14.1466 17.5383 13.9131 18.0251 14.0297C19.5356 14.5333 20.3538 16.1718 19.8526 17.6895L19.4146 19.0158C18.9134 20.5334 17.2825 21.3555 15.772 20.8519C15.311 20.6556 14.8955 20.0897 15.0235 19.6043Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "image": "<circle cx=\"7.5\" cy=\"7.5\" r=\"1.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.5 12C2.5 7.52166 2.5 5.28249 3.89124 3.89124C5.28249 2.5 7.52166 2.5 12 2.5C16.4783 2.5 18.7175 2.5 20.1088 3.89124C21.5 5.28249 21.5 7.52166 21.5 12C21.5 16.4783 21.5 18.7175 20.1088 20.1088C18.7175 21.5 16.4783 21.5 12 21.5C7.52166 21.5 5.28249 21.5 3.89124 20.1088C2.5 18.7175 2.5 16.4783 2.5 12Z\" stroke=\"currentColor\" stroke-width=\"1.6\" /><path d=\"M5 21C9.37246 15.775 14.2741 8.88406 21.4975 13.5424\" stroke=\"currentColor\" stroke-width=\"1.6\" />",
+    "laptop": "<path d=\"M20.4999 16.5V8.5C20.4999 6.14298 20.4999 4.96447 19.7676 4.23223C19.0354 3.5 17.8569 3.5 15.4999 3.5H8.49988C6.14286 3.5 4.96434 3.5 4.23211 4.23223C3.49988 4.96447 3.49988 6.14298 3.49988 8.5V16.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M21.9841 20.5H2.01567C1.63273 20.5 1.38367 20.1088 1.55493 19.7764L3.49988 16.5H20.4999L22.4448 19.7764C22.6161 20.1088 22.367 20.5 21.9841 20.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "mail": "<path d=\"M2 6L8.91302 9.91697C11.4616 11.361 12.5384 11.361 15.087 9.91697L22 6\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M2.01577 13.4756C2.08114 16.5412 2.11383 18.0739 3.24496 19.2094C4.37608 20.3448 5.95033 20.3843 9.09883 20.4634C11.0393 20.5122 12.9607 20.5122 14.9012 20.4634C18.0497 20.3843 19.6239 20.3448 20.7551 19.2094C21.8862 18.0739 21.9189 16.5412 21.9842 13.4756C22.0053 12.4899 22.0053 11.5101 21.9842 10.5244C21.9189 7.45886 21.8862 5.92609 20.7551 4.79066C19.6239 3.65523 18.0497 3.61568 14.9012 3.53657C12.9607 3.48781 11.0393 3.48781 9.09882 3.53656C5.95033 3.61566 4.37608 3.65521 3.24495 4.79065C2.11382 5.92608 2.08114 7.45885 2.01576 10.5244C1.99474 11.5101 1.99475 12.4899 2.01577 13.4756Z\" stroke=\"currentColor\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

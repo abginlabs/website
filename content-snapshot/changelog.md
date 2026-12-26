@@ -7,11 +7,30 @@ kind: "changelog"
 category: "Updates"
 order: 108
 sourcePath: "CHANGELOG.md"
-sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
-frameworkVersion: "0.5.1"
+sourceRevision: "76fb1a6c60b926caae525ac5d57ca011a01f93e3"
+frameworkVersion: "0.5.2"
 releaseStatus: "stable"
 ---
 # Changelog
+
+## [0.5.2] - 2026-12-26
+
+A small release: glass that a script moves stays glass, and one theme has a new name. Coming from 0.5.1 you update the
+versions, and search and replace `khazar` with `caspian` if you use that theme.
+
+### Changed
+
+- The theme Khazar is now called Caspian: `data-theme="khazar"` becomes `data-theme="caspian"`, `khazar-dark` becomes
+  `caspian-dark`, and its files are `@abgin/css/themes/caspian.css` and `caspian.theme.json`. Its colors are the same.
+  The old name is gone.
+- The pages for the website say more: [spacing](docs/GROUPING.md) has a card that shows its own gaps while you
+  change them, the glass engine has a lens over a video, and Move stands among the components.
+
+### Fixed
+
+- Glass that a script of your page moves in every frame no longer turns flat and stays flat, which happened on some page
+  loads.
+- `tooltip-open` is in the table of classes of the [tooltip](docs/components/tooltip.md).
 
 ## [0.5.1] - 2026-12-25
 

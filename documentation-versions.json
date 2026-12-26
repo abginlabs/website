@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "default": "v0-5-1",
-  "latestStable": "v0-5-1",
-  "changelog": "v0-5-1",
+  "default": "v0-5-2",
+  "latestStable": "v0-5-2",
+  "changelog": "v0-5-2",
   "versions": [
     {
       "id": "v0-4-1",
@@ -18,16 +18,16 @@
       }
     },
     {
-      "id": "v0-5-1",
-      "label": "0.5.1",
+      "id": "v0-5-2",
+      "label": "0.5.2",
       "status": "stable",
       "root": ".",
       "release": {
-        "tag": "v0.5.1",
-        "url": "https://github.com/abginlabs/abgin/releases/tag/v0.5.1",
+        "tag": "v0.5.2",
+        "url": "https://github.com/abginlabs/abgin/releases/tag/v0.5.2",
         "prerelease": false,
-        "sourceRevision": "43900a482e3ccee70c63caa02ccfa5bdbeba914c",
-        "date": "2026-12-25"
+        "sourceRevision": "76fb1a6c60b926caae525ac5d57ca011a01f93e3",
+        "date": "2026-12-26"
       }
     }
   ]

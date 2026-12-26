@@ -1,11 +1,12 @@
 # Contributing to the Abgin Website
 
-Keep this repository independent of Core. It has its own dependencies, lockfile, tests, and build. Use Abgin's public package exports and follow the four contracts in every phase.
+Keep this repository independent of Core. It has its own dependencies, lockfile, tests, and build. Use Abgin's public package exports and follow the five contracts in every phase.
 
 - [Design](contracts/DESIGN_CONTRACT.md)
 - [Content](contracts/CONTENT_CONTRACT.md)
 - [Architecture](contracts/ARCHITECTURE_CONTRACT.md)
 - [Scope](contracts/SCOPE_CONTRACT.md)
+- [Journey](contracts/JOURNEY_CONTRACT.md)
 
 Build UI with semantic HTML and Abgin components. Limit site CSS to layout, reading widths, site typography, and other Website composition. When Abgin lacks a reusable capability, document the use case and why the current public APIs fall short so it can be evaluated in Core.
 

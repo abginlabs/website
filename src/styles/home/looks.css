@@ -42,7 +42,7 @@
   background: var(--p);
   transition: scale 0.3s var(--home-ease);
 }
-/* Once somebody plays with the wall, each tile gets a layer of its own, and only those that change are painted. Before
+/* Once the wall rests on the screen, each tile gets a layer of its own, and only those that change are painted. Before
    that the wall is one picture, so it scrolls in at once and not tile by tile. */
 .looks-wall[data-awake] .looks-tile {
   will-change: opacity;

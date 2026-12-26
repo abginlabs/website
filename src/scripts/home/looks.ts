@@ -1,5 +1,5 @@
 // One switch in every style and every theme. The wall rests until somebody turns one. That goes around the whole wall like a ring in water.
-import { all, calm, find } from "./page";
+import { all, calm, find, onSeen } from "./page";
 
 const ROWS = 6;
 /** How long the ring takes from one switch to the next, and how many switches change in one frame at most. */
@@ -75,8 +75,17 @@ export function looks(section: HTMLElement) {
     step();
   }
 
-  const wake = () => wall.toggleAttribute("data-awake", true);
-  wall.addEventListener("pointerenter", wake, { once: true });
+  // Half a second after most of the wall has come into view, it gets ready to be played with. Doing that at the first
+  // press would hold the press up, and doing it on the way in would hold the scrolling up.
+  let ready: ReturnType<typeof setTimeout> | undefined;
+  onSeen(
+    wall,
+    (seen) => {
+      clearTimeout(ready);
+      if (seen) ready = setTimeout(() => wall.toggleAttribute("data-awake", true), 500);
+    },
+    { share: 0.6 },
+  );
   wall.addEventListener("click", (event) => {
     const tile = tileOf(event.target);
     if (!tile) return;

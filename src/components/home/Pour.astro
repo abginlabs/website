@@ -1,153 +1,78 @@
 ---
-// Four words as hollow glass moulds. Molten glass falls in from the top and runs on to the next word as you scroll.
+// Twelve crystals on one table, each with the framework it stands for inside. Hot glass is poured into them once, when
+// the scene comes into view, and cools down to what you came for. The scene is rendered with Blender.
 import "../../styles/home/pour.css";
+import wideCold from "../../assets/frameworks/pour-wide-cold.avif?url";
+import wideHot from "../../assets/frameworks/pour-wide-hot.avif?url";
+import widePicture from "../../assets/frameworks/pour-wide.avif?url";
+import tallCold from "../../assets/frameworks/pour-tall-cold.avif?url";
+import tallHot from "../../assets/frameworks/pour-tall-hot.avif?url";
+import tallPicture from "../../assets/frameworks/pour-tall.avif?url";
+import { frameworks } from "../../lib/frameworks/list";
+import { inFront, tall, wide, type Box } from "../../lib/home/pour";
 
-const words = [
-  { word: "React", x: 18, y: 292, stretch: 88, text: "Components for React apps" },
-  { word: "Vue", x: 908, y: 292, stretch: 88, text: "Components for Vue apps" },
-  { word: "Livewire", x: 18, y: 600, stretch: 112, text: "Blade components for Laravel" },
-  { word: "Figma", x: 18, y: 908, stretch: 122, text: "The same parts, ready to draw with" },
-];
+interface Props {
+  docs: string;
+}
 
-/** The surface of the glass in a mould, wide enough to keep moving. */
-function surface(y: number, height: number) {
-  const swell = `q60 ${-height} 120 0t120 0`;
-  return `M-240 ${y}${swell.repeat(8)}V420H-240Z`;
-}
-/** A stream that starts wide and falls thin. */
-function stream(x: number, from: number, to: number, width: number) {
-  const [half, thin] = [width * 0.5, width * 0.42];
-  return {
-    from: `${x}px ${from}px`,
-    path:
-      `M${x - width} ${from}C${x - half} ${from + 60} ${x - thin} ${from + 90} ${x - thin} ${to}` +
-      `H${x + thin}C${x + thin} ${from + 90} ${x + half} ${from + 60} ${x + width} ${from}Z`,
-    core: `M${x - width * 0.14} ${from + 30}V${to}`,
-    coreWidth: width * 0.16,
-  };
-}
-const streams = [
-  stream(752, -520, 84, 22),
-  stream(1376, -520, 130, 20),
-  stream(604, 270, 440, 16),
-  stream(900, 580, 748, 16),
-];
+const { docs } = Astro.props;
+const place = (name: string, [x, y, width, height]: Box) =>
+  `--${name}-x:${x};--${name}-y:${y};--${name}-w:${width};--${name}-h:${height}`;
 ---
 
 <section
   class="home-section home-pour home-night"
   id="frameworks"
   aria-labelledby="pour-title"
-  data-moulds
+  data-pour
 >
   <div class="home-heading">
     <h2 class="home-subtitle" id="pour-title">
       Pour it into any project
     </h2>
     <p class="home-lead">
-      Abgin is plain CSS today, so it already runs wherever HTML does. These four moulds are being
-      filled next.
+      Abgin is CSS and a little script, so it takes the shape of what you already have. Choose
+      yours, and add it in a few minutes.
     </p>
   </div>
-  <div class="pour-art" data-pour aria-hidden="true">
-    <svg viewBox="0 0 1440 960" class="pour-glass">
-      <defs>
-        <linearGradient id="pour-hot" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stop-color="oklch(95% 0.12 98)"></stop>
-          <stop offset="0.1" stop-color="oklch(86% 0.17 78)"></stop>
-          <stop offset="0.32" stop-color="oklch(70% 0.2 45)"></stop>
-          <stop offset="0.56" stop-color="oklch(56% 0.2 12)"></stop>
-          <stop offset="0.8" stop-color="oklch(48% 0.19 320)"></stop>
-        </linearGradient>
-        <linearGradient id="pour-fall" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0" stop-color="oklch(66% 0.2 38)"></stop>
-          <stop offset="0.35" stop-color="oklch(92% 0.14 92)"></stop>
-          <stop offset="1" stop-color="oklch(68% 0.2 42)"></stop>
-        </linearGradient>
-        {words.map(({ word, x, y, stretch }, index) => (
-          <clipPath id={`pour-word-${index}`}>
-            <text {x} {y} style={`font-stretch:${stretch}%`}>
-              {word}
-            </text>
-          </clipPath>
-        ))}
-      </defs>
-      <g class="pour-falls">
-        {streams.map(({ from, path, core, coreWidth }) => (
-          <g class="pour-stream" data-stream style={`transform-origin:${from}`}>
-            <path d={path} fill="url(#pour-fall)" />
-            <path
-              d={core}
-              stroke="oklch(99% 0.05 100)"
-              stroke-width={coreWidth}
-              stroke-linecap="round"
-              opacity="0.85"
-            />
-          </g>
-        ))}
-      </g>
-      <g fill="oklch(24% 0.035 330)">
-        {words.map(({ word, x, y, stretch }) => (
-          <text {x} {y} style={`font-stretch:${stretch}%`}>
-            {word}
-          </text>
-        ))}
-      </g>
-      {words.map(({ y }, index) => (
-        <g clip-path={`url(#pour-word-${index})`}>
-          <g class="pour-pool" data-pool style={`--y:${y}px`}>
-            <path class="pour-wave" d={surface(8, 12)} fill="oklch(66% 0.2 40)" opacity="0.8" />
-            <path class="pour-wave pour-wave-hot" d={surface(16, 9)} fill="url(#pour-hot)" />
-          </g>
-        </g>
+  <div
+    class="pour-scene"
+    data-scene
+    data-wide={[wideCold, wideHot].join(" ")}
+    data-tall={[tallCold, tallHot].join(" ")}
+  >
+    <picture>
+      <source media="(max-width: 900px)" srcset={tallPicture} width="1080" height="1512" />
+      <img src={widePicture} width="2400" height="1200" alt="" loading="lazy" decoding="async" />
+    </picture>
+    <ul>
+      {frameworks.map(({ id, name, href }, index) => (
+        <li
+          data-framework={id}
+          data-front={
+            (["wide", "tall"] as const).filter((scene) => inFront[scene].includes(id)).join(" ") ||
+            undefined
+          }
+          style={`${place("wide", wide[id])};${place("tall", tall[id])};--turn:${(index * 7) % 12}`}
+        >
+          <i class="pour-thread" aria-hidden="true" />
+          <i class="pour-hot" aria-hidden="true" />
+          <i class="pour-cold" aria-hidden="true">
+            <i />
+          </i>
+          <a {href}>
+            <span>{name}</span>
+          </a>
+        </li>
       ))}
-    </svg>
-    <svg viewBox="0 0 1440 960" class="pour-mould">
-      <defs>
-        <filter id="pour-gloss" x="-2%" y="-4%" width="104%" height="108%">
-          <feGaussianBlur in="SourceAlpha" stdDeviation="7" result="soft"></feGaussianBlur>
-          <feSpecularLighting
-            in="soft"
-            surfaceScale="7"
-            specularConstant="1.1"
-            specularExponent="34"
-            lighting-color="oklch(98% 0.02 90)"
-            result="shine"
-          >
-            <feDistantLight azimuth="235" elevation="52"></feDistantLight>
-          </feSpecularLighting>
-          <feComposite in="shine" in2="SourceAlpha" operator="in"></feComposite>
-        </filter>
-        <filter id="pour-edge" x="-2%" y="-4%" width="104%" height="108%">
-          <feMorphology
-            in="SourceAlpha"
-            operator="dilate"
-            radius="1.6"
-            result="wide"
-          ></feMorphology>
-          <feComposite in="wide" in2="SourceAlpha" operator="out" result="edge"></feComposite>
-          <feFlood flood-color="oklch(90% 0.05 60)"></feFlood>
-          <feComposite in2="edge" operator="in"></feComposite>
-        </filter>
-      </defs>
-      {["pour-gloss", "pour-edge"].map((filter) => (
-        <g filter={`url(#${filter})`}>
-          {words.map(({ word, x, y, stretch }) => (
-            <text {x} {y} style={`font-stretch:${stretch}%`}>
-              {word}
-            </text>
-          ))}
-        </g>
-      ))}
-    </svg>
+    </ul>
   </div>
-  <ul class="pour-list">
-    {words.map(({ word, text }) => (
-      <li>
-        <strong>{word}</strong>
-        <span>{text}</span>
-        <em>Coming soon</em>
-      </li>
-    ))}
-  </ul>
+  <div class="pour-end">
+    <p>
+      Coming soon: component packages for React, Vue and Livewire, and the same parts for Figma.
+    </p>
+    <a class="home-action" href={`${docs}installation/`}>
+      All installation guides
+    </a>
+  </div>
 </section>

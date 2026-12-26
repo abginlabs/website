@@ -1,28 +1,44 @@
-// The glass rises as you scroll, one word after another.
-import { all, calm, clamp, find, onScroll, setStyle } from "./page";
+// Hot glass falls into the crystals once, when the scene is in view. Its two pictures load shortly before that, and
+// without them, or for people who want no motion, the finished scene simply stands there.
+import { calm, find, onSeen } from "./page";
 
-/** When each word starts to fill, as a share of the way through the section. */
-const starts = [0.02, 0.14, 0.34, 0.6];
-/** How full each word gets. The last one is still being poured. */
-const full = [1, 1, 1, 0.72];
+const small = matchMedia("(max-width: 900px)");
 
-export function pour(section: HTMLElement) {
-  const art = find(section, "[data-pour]");
-  const pools = all(art, "[data-pool]");
-  const streams = all(art, "[data-stream]");
-  const fill = (element: HTMLElement, amount: number) =>
-    setStyle(element, "--pour-level", amount.toFixed(3));
+async function picture(address: string) {
+  const image = new Image();
+  image.src = address;
+  await image.decode();
+  return `url("${image.src}")`;
+}
 
-  onScroll(art, (box, height) => {
-    const way = calm.matches ? 1.2 : clamp((height * 0.86 - box.top) / (box.height * 0.98), 0, 1.2);
-    return () => {
-      pools.forEach((pool, index) => {
-        const time = clamp((way - (starts[index] ?? 0)) / 0.44);
-        fill(pool, time * (full[index] ?? 1) * (2 - time) * 0.96);
-      });
-      streams.forEach((stream, index) => {
-        fill(stream, clamp((way - (starts[index] ?? 0) + 0.05) / 0.1));
-      });
-    };
-  });
+export async function pour(section: HTMLElement) {
+  const scene = find(section, "[data-scene]");
+  // Somebody who is already here sees the finished scene, and nothing jumps.
+  if (calm.matches || scene.getBoundingClientRect().top < innerHeight) return;
+  const files = (small.matches ? scene.dataset["tall"] : scene.dataset["wide"])?.split(" ") ?? [];
+  const [cold, hot] = await Promise.all(files.map(picture));
+  if (!cold || !hot || scene.getBoundingClientRect().top < innerHeight) return;
+  scene.style.setProperty("--cold", cold);
+  scene.style.setProperty("--hot", hot);
+  scene.toggleAttribute("data-ready", true);
+
+  const done = () => {
+    scene.removeAttribute("data-ready");
+    scene.removeAttribute("data-poured");
+  };
+  // The pictures belong to one shape of the scene.
+  small.addEventListener("change", done, { once: true });
+  let poured = false;
+  onSeen(
+    scene,
+    (seen) => {
+      if (!seen || poured) return;
+      poured = true;
+      scene.toggleAttribute("data-poured", true);
+      void Promise.allSettled(
+        scene.getAnimations({ subtree: true }).map(({ finished }) => finished),
+      ).then(done);
+    },
+    { share: 0.35 },
+  );
 }

@@ -1,0 +1,44 @@
+---
+// Abgin for people who build with Vue, in the green of Vue. The framework's guide says how, this page says why.
+import components from "@abgin/css/components.json";
+import HomeLayout from "../layouts/HomeLayout.astro";
+import HomeFooter from "../components/home/HomeFooter.astro";
+import Add from "../components/frameworks/Add.astro";
+import Pane from "../components/frameworks/vue/Pane.astro";
+import Hero from "../components/frameworks/Hero.astro";
+import Questions from "../components/frameworks/Questions.astro";
+import Says from "../components/frameworks/Says.astro";
+import Model from "../components/frameworks/vue/Model.astro";
+import { vue as page } from "../lib/frameworks/vue";
+import { guideOf } from "../lib/frameworks/list";
+import { documentationVersions } from "../lib/documentation-context";
+import "../styles/frameworks/vue.css";
+
+const { docsNamespace: docs } = documentationVersions.default;
+const guide = guideOf(page.id);
+---
+
+<HomeLayout title={page.title} description={page.description}>
+  <div class="fw" data-framework-page={page.id}>
+    <Hero {page} {guide} />
+    <Pane />
+    <Model />
+    <Says {page} />
+    <Add {page} {guide} />
+    <Questions {page} />
+  </div>
+  <HomeFooter
+    {docs}
+    home={false}
+    next={{
+      lead: `${components.components.length} components are waiting`,
+      title: "Choose one",
+      href: `${docs}components/`,
+    }}
+    slot="footer"
+  />
+</HomeLayout>
+
+<script>
+  import "../scripts/frameworks";
+</script>

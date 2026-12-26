@@ -1,5 +1,6 @@
 ---
 import "../../styles/home/footer.css";
+import { frameworks, type FrameworkId } from "../../lib/frameworks/list";
 import { links } from "../../lib/home/content";
 import Icon from "../site/Icon.astro";
 import Logo from "../site/Logo.astro";
@@ -14,6 +15,7 @@ interface Props {
 
 const { docs, home = true, next } = Astro.props;
 const at = home ? "" : "/";
+const hrefOf = (id: FrameworkId) => frameworks.find((one) => one.id === id)?.href ?? "";
 const columns = [
   {
     title: "Learn",
@@ -31,6 +33,16 @@ const columns = [
       { label: "Widgets", href: "/widgets/" },
       { label: "Occasions", href: `${at}#occasions` },
       { label: "Made with Abgin", href: `${at}#showcase` },
+    ],
+  },
+  {
+    title: "Build with",
+    items: [
+      { label: "Laravel", href: hrefOf("laravel") },
+      { label: "React", href: hrefOf("react") },
+      { label: "Vue", href: hrefOf("vue") },
+      { label: "Livewire", href: hrefOf("livewire") },
+      { label: "All frameworks", href: `${docs}installation/` },
     ],
   },
   {

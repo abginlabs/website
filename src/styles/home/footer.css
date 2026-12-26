@@ -59,7 +59,7 @@
 }
 .home-footer nav {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, auto));
+  grid-template-columns: repeat(5, minmax(0, auto));
   gap: var(--ab-gap-section);
 }
 .home-footer h2 {

@@ -1,0 +1,59 @@
+---
+// Every component by name, and what is left of them when there is no JavaScript. The numbers come from the package.
+import catalog from "@abgin/css/components.json";
+import { guideFor } from "../../../lib/docs/documents";
+
+interface Props {
+  docs: string;
+}
+
+const { docs } = Astro.props;
+const { components } = catalog;
+const count = (kind: string) => components.filter(({ javascript }) => javascript === kind).length;
+const [plain, better, waiting] = [count("none"), count("optional"), count("required")];
+const said = (name: string) => name[0]?.toUpperCase() + name.slice(1).replaceAll("-", " ");
+---
+
+<section
+  class="home-section fw-served home-night"
+  aria-labelledby="served-title"
+  data-served
+  data-all={components.length}
+  data-left={plain + better}
+>
+  <div class="home-heading">
+    <h2 class="home-title" id="served-title">
+      Finished before it hydrates
+    </h2>
+    <p class="home-lead">
+      A class needs no "use client", so Server Components arrive as people should see them. Turn
+      JavaScript off and look at what stays.
+    </p>
+  </div>
+  <div class="served-switch" data-style="standard" data-theme="firuzeh-dark">
+    <label class="field-inline">
+      <input
+        class="toggle toggle-lg toggle-primary"
+        type="checkbox"
+        role="switch"
+        checked
+        data-script
+      />
+      <span class="field-label">JavaScript</span>
+    </label>
+    <p role="status">
+      <strong data-count>{components.length}</strong> of {components.length} components work
+    </p>
+  </div>
+  <ul class="served-names">
+    {components.map(({ name, javascript }) => (
+      <li data-needs={javascript}>
+        {guideFor(name) ? <a href={`${docs}components/${name}/`}>{said(name)}</a> : said(name)}
+      </li>
+    ))}
+  </ul>
+  <p class="served-end">
+    {plain} are only CSS. {better} can do more with JavaScript, and work without it. {waiting} wait
+    until it is there.
+  </p>
+</section>

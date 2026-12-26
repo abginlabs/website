@@ -1,0 +1,24 @@
+---
+// What people ask before they add it, with short answers.
+import type { FrameworkPage } from "../../lib/frameworks/page";
+
+interface Props {
+  page: FrameworkPage;
+}
+
+const { asked, questions } = Astro.props.page;
+---
+
+<section class="home-section fw-questions" aria-labelledby="questions-title">
+  <h2 class="home-subtitle" id="questions-title">
+    {asked}
+  </h2>
+  <dl>
+    {questions.map(([question, answer]) => (
+      <div>
+        <dt>{question}</dt>
+        <dd>{answer}</dd>
+      </div>
+    ))}
+  </dl>
+</section>

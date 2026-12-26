@@ -1,0 +1,189 @@
+/* The bench on the color itself. Both sides lie on top of each other, and the blade says how much of the upper one is
+   left. Moving it is two transforms, so nothing has to be drawn again. */
+.cut-bench {
+  margin-block-start: var(--ab-gap-page);
+}
+.cut-bar,
+.cut-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+}
+.cut-bar {
+  padding-block-end: var(--ab-gap-group);
+}
+.cut-bar code {
+  font-size: 13px;
+}
+.cut-foot {
+  align-items: start;
+  padding-block-start: var(--ab-gap-group);
+}
+.cut-files label span {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+}
+.cut-foot > p {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: var(--ab-gap-related);
+  line-height: 44px;
+  opacity: 0.86;
+}
+.cut-foot > p span + span::before {
+  content: "|";
+  margin-inline-end: var(--ab-gap-related);
+}
+
+.cut-work {
+  /* How much of the code is left, in percent. The thumb of the range is 48px wide, and its middle is the edge. */
+  --at: 52;
+  --edge: calc(24px + (100% - 48px) * var(--at) / 100);
+
+  position: relative;
+  block-size: clamp(30rem, 46vw, 41rem);
+  overflow: clip;
+  border-radius: 20px;
+  background: var(--fw-room);
+  isolation: isolate;
+}
+.cut-live,
+.cut-window,
+.cut-code {
+  position: absolute;
+  inset: 0;
+}
+.cut-live {
+  overflow: auto;
+  scrollbar-width: none;
+}
+/* The card stands on the finished side of the blade, where people see it first. */
+.cut-app .app-door {
+  justify-items: end;
+}
+.cut-app {
+  box-sizing: border-box;
+  display: grid;
+  align-content: center;
+  gap: var(--ab-gap-section);
+  min-block-size: 100%;
+  padding: var(--ab-gap-section) clamp(1.5rem, 5vw, 4.5rem);
+}
+.cut-app[hidden] {
+  display: none;
+}
+.cut-window {
+  overflow: clip;
+  translate: calc(var(--edge) - 100%) 0;
+}
+.cut-code {
+  translate: calc(100% - var(--edge)) 0;
+  background: var(--fw-room);
+}
+.cut-code pre {
+  box-sizing: border-box;
+  block-size: 100%;
+}
+.cut-code pre[hidden] {
+  display: none;
+}
+/* The blade: a thin edge of light, and a grip of glass to hold it by. */
+.cut-edge {
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  z-index: 2;
+  inline-size: 100%;
+  translate: var(--edge) 0;
+  pointer-events: none;
+}
+.cut-edge::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: -1.5px;
+  inline-size: 3px;
+  background: linear-gradient(
+    oklch(100% 0 0 / 0.5),
+    oklch(100% 0 0) 30%,
+    oklch(100% 0 0) 70%,
+    oklch(100% 0 0 / 0.5)
+  );
+  box-shadow:
+    0 0 14px 1px var(--fw-brand),
+    0 0 44px 4px var(--fw-brand);
+}
+.cut-edge i {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: 0;
+  inline-size: 48px;
+  block-size: 48px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background:
+    linear-gradient(currentcolor, currentcolor) 41% 50% / 2px 16px no-repeat,
+    linear-gradient(currentcolor, currentcolor) 59% 50% / 2px 16px no-repeat,
+    radial-gradient(circle at 35% 25%, oklch(100% 0 0), oklch(93% 0.02 28));
+  color: var(--fw-ink);
+  box-shadow:
+    0 0 0 1px oklch(20% 0.05 22 / 0.18),
+    0 6px 18px oklch(15% 0.05 22 / 0.4);
+  transition: scale 0.25s var(--home-ease);
+}
+.cut-work:has(.cut-blade:is(:hover, :active)) .cut-edge i {
+  scale: 1.12;
+}
+.cut-work:has(.cut-blade:focus-visible) .cut-edge i {
+  outline: 3px solid oklch(100% 0 0);
+  outline-offset: 3px;
+}
+.cut-blade {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  appearance: none;
+  background: none;
+  pointer-events: none;
+}
+.home .cut-blade:focus-visible {
+  outline: none;
+}
+.cut-blade::-webkit-slider-runnable-track {
+  block-size: 100%;
+}
+.cut-blade::-webkit-slider-thumb {
+  appearance: none;
+  inline-size: 48px;
+  block-size: 100%;
+  background: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+.cut-blade::-moz-range-track {
+  block-size: 100%;
+  background: none;
+}
+.cut-blade::-moz-range-thumb {
+  inline-size: 48px;
+  block-size: 100%;
+  border: 0;
+  background: none;
+  cursor: ew-resize;
+  pointer-events: auto;
+}
+@media (max-width: 900px) {
+  .cut-work {
+    block-size: 34rem;
+  }
+  .cut-bar > code {
+    overflow-wrap: anywhere;
+  }
+  .cut-app {
+    padding-inline: var(--ab-gap-group);
+  }
+}

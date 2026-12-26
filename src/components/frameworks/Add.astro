@@ -1,0 +1,42 @@
+---
+// The whole installation. Every piece says where it goes, and copies itself.
+import type { FrameworkPage } from "../../lib/frameworks/page";
+import Icon from "../site/Icon.astro";
+
+interface Props {
+  page: FrameworkPage;
+  guide: string;
+}
+
+const {
+  page: { add, name },
+  guide,
+} = Astro.props;
+---
+
+<section class="home-section fw-ground fw-add" id="add" aria-labelledby="add-title">
+  <div class="add-words">
+    <h2 class="home-title" id="add-title">
+      {add.title}
+    </h2>
+    <p class="home-lead">{add.lead}</p>
+    <a class="home-action" href={guide}>
+      Open the {name} guide
+    </a>
+  </div>
+  <ol>
+    {add.steps.map(({ title, where, code }) => (
+      <li>
+        <h3>{title}</h3>
+        <p>{where}</p>
+        <button type="button" class="add-code" data-copy-line={code} aria-label={`Copy: ${title}`}>
+          <code>{code}</code>
+          <span class="add-sign" aria-hidden="true">
+            <Icon name="copy" />
+          </span>
+          <span class="add-said" role="status" />
+        </button>
+      </li>
+    ))}
+  </ol>
+</section>

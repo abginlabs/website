@@ -1,0 +1,8 @@
+/* What every page of a framework has, in one file, so that its parts keep this order in the finished build. */
+@import "./framework.css";
+@import "./colors.css";
+@import "./hero.css";
+@import "./bench.css";
+@import "./says.css";
+@import "./add.css";
+@import "./questions.css";

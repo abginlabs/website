@@ -1,0 +1,155 @@
+/* The room of Livewire, in its own pink. The crystal is the server, the card is the page, and a wire hangs between. */
+.fw-wire {
+  --wire: oklch(78% 0.15 355);
+  --room: oklch(13.5% 0.035 312);
+
+  padding-block: var(--home-room);
+  overflow: clip;
+  isolation: isolate;
+  background: var(--room);
+}
+.fw-wire .home-heading {
+  position: relative;
+  z-index: 2;
+}
+.fw-wire .home-lead {
+  color: oklch(90% 0.03 345);
+}
+.wire-stage {
+  position: relative;
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  box-sizing: border-box;
+  inline-size: 100vw;
+  margin-inline: calc(var(--home-edge) * -1);
+  margin-block: -5vw -9vw;
+  padding-inline: var(--home-edge);
+  aspect-ratio: 16 / 9;
+}
+.wire-room {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  mask: linear-gradient(transparent, black 18%, black 78%, transparent);
+}
+.wire-room img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.wire-line {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  fill: none;
+  stroke: oklch(48% 0.1 345);
+  stroke-width: 5px;
+  stroke-linecap: round;
+}
+.wire-line path {
+  vector-effect: non-scaling-stroke;
+}
+.wire-line [data-light] {
+  stroke: oklch(93% 0.08 350);
+  stroke-width: 4px;
+  stroke-dasharray: 9 200;
+  stroke-dashoffset: 10;
+  filter: drop-shadow(0 0 7px var(--wire)) drop-shadow(0 0 18px var(--wire));
+}
+/* First the press goes to the server, then the answer comes back. */
+.fw-wire[data-way="out"] [data-light] {
+  animation: wire-out 0.36s ease-in both;
+}
+.fw-wire[data-way="back"] [data-light] {
+  animation: wire-back 0.36s ease-out both;
+}
+@keyframes wire-out {
+  from {
+    stroke-dashoffset: -100;
+  }
+  to {
+    stroke-dashoffset: 9;
+  }
+}
+@keyframes wire-back {
+  from {
+    stroke-dashoffset: 9;
+  }
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+.wire-app {
+  position: relative;
+  z-index: 1;
+  inline-size: min(100%, 25rem);
+}
+.wire-app .card-body {
+  gap: var(--ab-gap-group);
+}
+.wire-app .tabs-panel {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-related);
+  min-block-size: 6.25rem;
+}
+.wire-app .tabs-panel[hidden] {
+  display: none;
+}
+.wire-says,
+.wire-saved {
+  color: color-mix(in oklab, var(--ab-color-base-content) 78%, var(--ab-color-base-100));
+}
+.wire-saved {
+  font-size: 15px;
+}
+.wire-says-how {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ab-gap-section);
+}
+.wire-says-how li {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-related);
+  padding-block-start: var(--ab-gap-group);
+  border-block-start: 1px solid oklch(98% 0.01 350 / 0.26);
+  color: oklch(88% 0.03 345);
+  transition: border-color 0.3s;
+}
+.wire-says-how li[data-now] {
+  border-color: var(--wire);
+}
+.home .wire-says-how code {
+  color: oklch(98% 0.01 350);
+  font-size: clamp(13px, 1.12vw, 16px);
+  overflow-wrap: anywhere;
+}
+.wire-says-how b {
+  color: var(--wire);
+  font-weight: 500;
+}
+@media (max-width: 900px) {
+  .wire-stage {
+    aspect-ratio: auto;
+    align-items: start;
+    justify-items: center;
+    margin-block: var(--ab-gap-section) 0;
+    padding-block-end: 92vw;
+  }
+  .wire-room {
+    inset-block-start: auto;
+    aspect-ratio: 5 / 8;
+    mask: linear-gradient(transparent 8%, black 40%, black 86%, transparent);
+  }
+  .wire-line {
+    display: none;
+  }
+  .wire-says-how {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

@@ -1,0 +1,63 @@
+/* Each framework gives its page one color. The room is where its crystal stands, the ground is the color itself with
+   the words that can be read on it, and the paper has a breath of it. */
+.home:has(> main > [data-framework-page]) {
+  --tone-page: var(--fw-room);
+  --tone-ink: oklch(98% 0.006 30);
+}
+.home:has(> main > [data-framework-page="laravel"]) {
+  --fw-brand: oklch(64.6% 0.242 28.6);
+  --fw-room: oklch(14% 0.035 22);
+  --fw-soft: oklch(90% 0.025 30);
+  --fw-ground: oklch(55.5% 0.218 28.4);
+  --fw-on: oklch(99% 0.004 30);
+  --fw-button: oklch(99% 0.004 30);
+  --fw-button-ink: oklch(23% 0.05 22);
+  --fw-paper: oklch(97.4% 0.009 28);
+  --fw-line: oklch(88% 0.035 28);
+  --fw-ink: oklch(23% 0.05 22);
+  --fw-quiet: oklch(44% 0.05 22);
+  --fw-says: oklch(52% 0.21 28.4);
+  --fw-said: oklch(80% 0.035 25);
+  --fw-word: oklch(74% 0.17 30);
+  --fw-light-a: oklch(80% 0.13 45);
+  --fw-light-b: oklch(70% 0.17 15);
+  --fw-light-c: oklch(88% 0.06 30);
+}
+.home:has(> main > [data-framework-page="react"]) {
+  --fw-brand: oklch(83.4% 0.116 211.6);
+  --fw-room: oklch(16% 0.032 226);
+  --fw-soft: oklch(90% 0.028 215);
+  --fw-ground: oklch(83.4% 0.116 211.6);
+  --fw-on: oklch(20% 0.045 228);
+  --fw-button: oklch(20% 0.045 228);
+  --fw-button-ink: oklch(98% 0.012 212);
+  --fw-paper: oklch(97.8% 0.01 212);
+  --fw-line: oklch(87% 0.035 215);
+  --fw-ink: oklch(21% 0.045 228);
+  --fw-quiet: oklch(42% 0.045 225);
+  --fw-says: oklch(47% 0.098 224);
+  --fw-said: oklch(80% 0.032 220);
+  --fw-word: oklch(84% 0.112 211.6);
+  --fw-light-a: oklch(82% 0.12 200);
+  --fw-light-b: oklch(68% 0.14 250);
+  --fw-light-c: oklch(88% 0.06 215);
+}
+.home:has(> main > [data-framework-page="vue"]) {
+  --fw-brand: oklch(70% 0.135 160.8);
+  --fw-room: oklch(16% 0.03 168);
+  --fw-soft: oklch(90% 0.03 160);
+  --fw-ground: oklch(72% 0.142 160.8);
+  --fw-on: oklch(19% 0.035 185);
+  --fw-button: oklch(19% 0.035 185);
+  --fw-button-ink: oklch(98% 0.012 160);
+  --fw-paper: oklch(97.8% 0.011 160);
+  --fw-line: oklch(87% 0.035 162);
+  --fw-ink: oklch(22% 0.04 180);
+  --fw-quiet: oklch(42% 0.04 175);
+  --fw-says: oklch(46% 0.1 160);
+  --fw-said: oklch(80% 0.03 165);
+  --fw-word: oklch(80% 0.145 160.8);
+  --fw-light-a: oklch(86% 0.13 145);
+  --fw-light-b: oklch(68% 0.12 180);
+  --fw-light-c: oklch(90% 0.06 160);
+}

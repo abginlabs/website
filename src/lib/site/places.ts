@@ -1,4 +1,4 @@
-// The places outside the documentation that search leads to: the four pages, both generators, every style, every theme.
+// The places outside the documentation that search leads to: the pages, both generators, every style, every theme.
 import { materials } from "../styles/gallery";
 import { characters } from "../themes/gallery";
 
@@ -32,6 +32,27 @@ export const places: readonly Place[] = [
     href: "/widgets/",
     text: "All widgets on one page, live and in every size.",
     words: "widget gadget dashboard",
+  },
+  {
+    title: "Laravel",
+    category: "Page",
+    href: "/laravel/",
+    text: "Abgin for Blade and Livewire: the view you write beside the page people open.",
+    words: "laravel blade livewire php framework",
+  },
+  {
+    title: "React",
+    category: "Page",
+    href: "/react/",
+    text: "Abgin for React: a component as code and as a screen, both alive.",
+    words: "react jsx classname server components ssr framework",
+  },
+  {
+    title: "Vue",
+    category: "Page",
+    href: "/vue/",
+    text: "Abgin for Vue: plain templates, v-model on every field, an empty style block.",
+    words: "vue sfc v-model template framework",
   },
   {
     title: "Theme generator",

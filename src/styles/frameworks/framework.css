@@ -1,0 +1,26 @@
+/* The parts of Abgin these pages need beside those every page of this kind has. */
+@import "@abgin/css/components/alert.css";
+@import "@abgin/css/components/empty-state.css";
+@import "@abgin/css/components/input.css";
+@import "@abgin/css/components/progress.css";
+@import "@abgin/css/components/select.css";
+@import "@abgin/css/components/skeleton.css";
+@import "@abgin/css/components/table.css";
+@import "@abgin/css/components/tabs.css";
+@import "@abgin/styles/glass/tabs.css";
+@import "@abgin/styles/neumorphism/alert.css";
+@import "@abgin/styles/neumorphism/progress.css";
+@import "@abgin/styles/neumorphism/table.css";
+@import "@abgin/styles/neumorphism/tabs.css";
+@import "@abgin/styles/clay/alert.css";
+@import "@abgin/styles/clay/progress.css";
+@import "@abgin/styles/clay/table.css";
+@import "@abgin/styles/clay/tabs.css";
+@import "@abgin/styles/jelly/alert.css";
+@import "@abgin/styles/jelly/progress.css";
+@import "@abgin/styles/jelly/table.css";
+@import "@abgin/styles/jelly/tabs.css";
+@import "@abgin/styles/skeuo/alert.css";
+@import "@abgin/styles/skeuo/progress.css";
+@import "@abgin/styles/skeuo/table.css";
+@import "@abgin/styles/skeuo/tabs.css";

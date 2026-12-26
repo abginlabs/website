@@ -1,0 +1,57 @@
+/* One sentence as large as the room, and the four fields it is made of. */
+.fw-model {
+  padding-block: var(--home-room);
+  background: radial-gradient(70% 60% at 22% 8%, oklch(33% 0.075 164), transparent), var(--fw-room);
+  color: var(--tone-ink);
+}
+.fw-model .home-lead {
+  color: var(--fw-soft);
+}
+.model-says {
+  min-block-size: 2.2em;
+  margin-block: var(--ab-gap-page);
+  font-size: clamp(2rem, 5.4vw, 5.6rem);
+  font-weight: 560;
+  letter-spacing: -0.045em;
+  line-height: 1.1;
+  text-wrap: balance;
+}
+.model-says b {
+  color: var(--fw-word);
+  font-weight: inherit;
+}
+.fw-model ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ab-gap-section);
+}
+.fw-model li {
+  display: grid;
+  grid-template-rows: auto 3rem auto;
+  align-items: center;
+  justify-items: start;
+  gap: var(--ab-gap-related);
+  padding-block-start: var(--ab-gap-group);
+  border-block-start: 1px solid oklch(98% 0.01 160 / 0.26);
+}
+.fw-model li :is(.range, .input, .select) {
+  inline-size: 100%;
+}
+.fw-model .field-label {
+  color: inherit;
+}
+.home .fw-model code {
+  color: var(--fw-word);
+  font-size: clamp(12px, 0.95vw, 13.5px);
+  font-stretch: 80%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 900px) {
+  .model-says {
+    min-block-size: 4.4em;
+    margin-block: var(--ab-gap-section);
+  }
+  .fw-model ul {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

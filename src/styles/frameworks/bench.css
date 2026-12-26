@@ -1,0 +1,121 @@
+/* What the work benches of these pages share: the ground in the color of the framework, the code, and the screen the
+   code becomes. */
+.fw-ground {
+  padding-block: var(--home-room);
+  background: var(--fw-ground);
+  color: var(--fw-on);
+}
+.fw-ground .home-lead {
+  color: inherit;
+}
+.fw-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--ab-gap-group);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.fw-made legend {
+  float: inline-start;
+  padding: 0;
+  margin-inline-end: var(--ab-gap-group);
+  line-height: 44px;
+  opacity: 0.86;
+}
+.fw-choice label {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  font-weight: 540;
+  cursor: pointer;
+}
+.fw-choice label input {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.fw-choice label span {
+  padding-block: 0.2em;
+  border-block-end: 2px solid transparent;
+}
+.fw-choice input:checked + span {
+  border-color: currentcolor;
+  font-weight: 700;
+}
+.fw-choice label:hover input:not(:checked) + span {
+  border-color: color-mix(in oklab, currentcolor 55%, transparent);
+}
+.fw-choice input:focus-visible + span {
+  outline: 3px solid currentcolor;
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.fw-code {
+  margin: 0;
+  padding: var(--ab-gap-section);
+  overflow: auto;
+  background: var(--fw-room);
+  color: var(--fw-said);
+  font: 400 clamp(11.5px, 0.98vw, 14px) / 1.62 var(--home-font-code);
+  font-stretch: 82%;
+  scrollbar-width: none;
+}
+.home .fw-code code {
+  font: inherit;
+  font-stretch: inherit;
+}
+.fw-code b {
+  color: var(--fw-word);
+  font-weight: 500;
+}
+.fw-code i {
+  color: oklch(98% 0.01 30);
+  font-style: normal;
+  font-weight: 600;
+}
+
+/* A screen has the ground of its theme. Glass needs something behind it, so there the room lights up. */
+.fw-screen {
+  background: var(--ab-color-base-100);
+  color: var(--ab-color-base-content);
+}
+.fw-screen[data-style="glass"] {
+  background:
+    radial-gradient(60% 70% at 82% 20%, var(--fw-light-a), transparent),
+    radial-gradient(60% 80% at 20% 90%, var(--fw-light-b), transparent), var(--fw-light-c);
+}
+.app-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-group);
+}
+.app-head h3 {
+  font-size: clamp(1.75rem, 3vw, 2.6rem);
+  font-weight: 640;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+.app-door {
+  display: grid;
+  justify-items: center;
+}
+.app-door .card {
+  inline-size: min(100%, 27rem);
+}
+.app-door .card-body {
+  gap: var(--ab-gap-group);
+}
+@media (max-width: 900px) {
+  .fw-code {
+    padding: var(--ab-gap-group);
+  }
+}

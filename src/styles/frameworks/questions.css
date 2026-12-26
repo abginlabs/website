@@ -1,0 +1,31 @@
+.fw-questions {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--ab-gap-page);
+  padding-block: var(--home-room);
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+}
+.fw-questions dl {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.fw-questions dl > div {
+  display: grid;
+  gap: var(--ab-gap-tight);
+}
+.fw-questions dt {
+  font-size: 1.25rem;
+  font-weight: 640;
+  letter-spacing: -0.018em;
+}
+.fw-questions dd {
+  max-inline-size: 38em;
+  color: var(--fw-quiet);
+}
+@media (max-width: 900px) {
+  .fw-questions {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--ab-gap-section);
+  }
+}

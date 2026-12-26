@@ -1,0 +1,115 @@
+---
+// Livewire, shown: a piece of an app on the right, the server on the left, and the wire between them. Every press sends
+// a light along the wire and brings the answer back. The server is a sample; the components are real.
+import { paint } from "../../../lib/frameworks/page";
+import { crystalRoom } from "../../../lib/frameworks/crystals";
+
+const lines = [
+  ["switch", `wire:model.live="express"`, "A switch is a checkbox, so Livewire knows it."],
+  [
+    "save",
+    `wire:loading.attr="aria-busy"`,
+    "While the server works, the button shows it by itself.",
+  ],
+  ["tabs", "wire:ignore.self", "The tab people chose stays open when the page updates."],
+] as const;
+---
+
+<section class="home-section fw-wire home-night" aria-labelledby="wire-title" data-wire>
+  <div class="home-heading">
+    <h2 class="home-title" id="wire-title">
+      Livewire moves, nothing flickers
+    </h2>
+    <p class="home-lead">
+      Press something. The server answers, the page changes, and every component keeps its place.
+    </p>
+  </div>
+  <div class="wire-stage">
+    <picture class="wire-room" aria-hidden="true">
+      <source media="(max-width: 900px)" srcset={crystalRoom("livewire", "tall")} />
+      <img
+        src={crystalRoom("livewire", "wide")}
+        alt=""
+        width="1920"
+        height="1080"
+        loading="lazy"
+        decoding="async"
+      />
+    </picture>
+    <svg class="wire-line" viewBox="0 0 1000 562" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M428 300C500 420 610 410 720 290" />
+      <path d="M428 300C500 420 610 410 720 290" pathLength="100" data-light />
+    </svg>
+    <div class="wire-app" data-style="standard" data-theme="golnar-dark">
+      <div class="card">
+        <div class="card-body">
+          <h3 class="card-title">Order 1042</h3>
+          <div class="tabs">
+            <div class="tabs-list" role="tablist" aria-label="Order 1042" data-tabs>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="wire-delivery"
+                aria-controls="wire-delivery-panel"
+                aria-selected="true"
+              >
+                Delivery
+              </button>
+              <button
+                type="button"
+                class="tab"
+                role="tab"
+                id="wire-note"
+                aria-controls="wire-note-panel"
+                aria-selected="false"
+              >
+                Note
+              </button>
+            </div>
+            <div
+              class="tabs-panel"
+              role="tabpanel"
+              id="wire-delivery-panel"
+              aria-labelledby="wire-delivery"
+            >
+              <label class="field-inline">
+                <input class="toggle" type="checkbox" role="switch" data-express />
+                <span class="field-label">Express delivery</span>
+              </label>
+              <p class="wire-says" aria-live="polite" data-says>
+                Arrives on Friday, for $4
+              </p>
+            </div>
+            <div
+              class="tabs-panel"
+              role="tabpanel"
+              id="wire-note-panel"
+              aria-labelledby="wire-note"
+              hidden
+            >
+              <label class="field">
+                <span class="field-label">For the driver</span>
+                <input class="input" value="Ring twice, please" autocomplete="off" />
+              </label>
+            </div>
+          </div>
+          <button type="button" class="btn btn-primary" data-save>
+            Save the order
+          </button>
+          <p class="wire-saved" role="status" data-saved>
+            Not saved yet
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <ul class="wire-says-how">
+    {lines.map(([id, code, text]) => (
+      <li data-line={id}>
+        <code set:html={paint(code)} />
+        <span>{text}</span>
+      </li>
+    ))}
+  </ul>
+</section>

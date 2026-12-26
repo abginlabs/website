@@ -1,0 +1,83 @@
+.fw-add {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--ab-gap-page);
+}
+.add-words {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: var(--ab-gap-section);
+}
+.fw-add .home-action {
+  background: var(--fw-button);
+  color: var(--fw-button-ink);
+}
+.fw-add .home-action:hover {
+  background: color-mix(in oklab, var(--fw-button) 86%, var(--fw-brand));
+}
+.fw-add ol {
+  display: grid;
+  gap: var(--ab-gap-section);
+}
+.fw-add li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: var(--ab-gap-related) var(--ab-gap-group);
+}
+.fw-add h3 {
+  font-size: 1.35rem;
+  font-weight: 640;
+  letter-spacing: -0.02em;
+}
+.fw-add li > p {
+  font: 400 13px/1.4 var(--home-font-code);
+  font-stretch: 87%;
+}
+.add-code {
+  grid-column: 1 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: var(--ab-gap-group);
+  padding: var(--ab-gap-group) calc(var(--ab-gap-group) * 1.25);
+  border: 0;
+  border-radius: 16px;
+  background: var(--fw-room);
+  color: oklch(96% 0.012 30);
+  font: inherit;
+  text-align: start;
+  cursor: copy;
+  transition: background-color 0.2s;
+}
+.add-code:hover {
+  background: color-mix(in oklab, var(--fw-room) 82%, var(--fw-brand));
+}
+.home .add-code:focus-visible {
+  outline-color: var(--fw-on);
+}
+.home .add-code code {
+  font-size: clamp(12px, 1vw, 14.5px);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.add-sign .icon {
+  display: block;
+  inline-size: 20px;
+  block-size: 20px;
+  margin-block-start: 0.15em;
+}
+.add-said {
+  position: absolute;
+  inset: auto calc(var(--ab-gap-group) * 1.25) var(--ab-gap-related) auto;
+  font-size: 13px;
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .fw-add {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

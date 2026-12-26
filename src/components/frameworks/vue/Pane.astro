@@ -1,0 +1,103 @@
+---
+// Vue, shown: a single-file component as three slabs, the last one empty and clear. Beside it the same template twice: as
+// a browser draws it, and finished under a pane of glass that can be moved.
+import { paint } from "../../../lib/frameworks/page";
+import { file, vue } from "../../../lib/frameworks/vue";
+import Made from "../Made.astro";
+
+const times = ["19:00", "20:00", "21:30"];
+---
+
+<section class="home-section fw-ground fw-pane" id="pane" aria-labelledby="pane-title" data-pane>
+  <div class="home-heading">
+    <h2 class="home-title" id="pane-title">
+      Lay the glass over it
+    </h2>
+    <p class="home-lead">
+      This is your template as a browser draws it. Under the glass it has Abgin. Move the glass, and
+      look for a line of CSS in the file.
+    </p>
+  </div>
+  <div class="pane-bench">
+    <div class="pane-file">
+      <pre class="fw-code"><code set:html={paint(file.script)} /></pre>
+      <pre class="fw-code"><code set:html={paint(file.template)} /></pre>
+      <pre class="pane-empty"><code>{file.style}</code></pre>
+    </div>
+    <div class="pane-side">
+      <div class="pane-stage" data-stage>
+        <div class="pane-app pane-raw" aria-hidden="true" inert data-raw>
+          <div>
+            <h3>Book a table</h3>
+            <label>
+              <span>Name</span>
+              <input value="Sara" autocomplete="off" data-same="name" />
+            </label>
+            <label>
+              <span>Time</span>
+              <select data-same="time">
+                {times.map((time) => (
+                  <option selected={time === "20:00"}>{time}</option>
+                ))}
+              </select>
+            </label>
+            <label data-end>
+              <input type="checkbox" checked data-same="quiet" />
+              <span>A quiet corner</span>
+            </label>
+            <button type="button">Book it</button>
+          </div>
+        </div>
+        <div class="pane-hold" data-hold>
+          <div class="pane-glass">
+            <div
+              class="pane-app pane-live fw-screen"
+              data-style="glass"
+              data-theme={vue.theme}
+              data-wears
+            >
+              <div class="card" data-surface="overlay">
+                <div class="card-body">
+                  <h3 class="card-title">Book a table</h3>
+                  <label class="field">
+                    <span class="field-label">Name</span>
+                    <input class="input" value="Sara" autocomplete="off" data-same="name" />
+                  </label>
+                  <label class="field">
+                    <span class="field-label">Time</span>
+                    <select class="select" data-same="time">
+                      {times.map((time) => (
+                        <option selected={time === "20:00"}>{time}</option>
+                      ))}
+                    </select>
+                  </label>
+                  <label class="field-inline">
+                    <input class="toggle" type="checkbox" role="switch" checked data-same="quiet" />
+                    <span class="field-label">A quiet corner</span>
+                  </label>
+                  <button type="button" class="btn btn-primary">
+                    Book it
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <button
+            type="button"
+            class="pane-grip"
+            aria-label="Move the glass with the arrow keys"
+            data-grip
+          >
+            <i aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+      <div class="pane-foot">
+        <button type="button" class="home-action" aria-pressed="false" data-whole>
+          Cover the whole page
+        </button>
+        <Made />
+      </div>
+    </div>
+  </div>
+</section>

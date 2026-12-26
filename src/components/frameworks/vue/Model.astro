@@ -1,0 +1,76 @@
+---
+// v-model on real fields. The sentence is what a template would make of them, and it changes with every touch.
+const rooms = ["garden room", "corner room", "tower room"];
+---
+
+<section class="home-section fw-model home-night" aria-labelledby="model-title" data-model>
+  <div class="home-heading">
+    <h2 class="home-title" id="model-title">
+      v-model, right on the element
+    </h2>
+    <p class="home-lead">
+      Every field is the browser's own, so Vue already knows how to hold it. Change one, and read
+      the sentence again.
+    </p>
+  </div>
+  <p class="model-says" aria-live="polite">
+    <b data-says="nights">3 nights</b> in <b data-says="city">Shiraz</b>,{" "}
+    <b data-says="breakfast">with breakfast</b>, in the <b data-says="room">garden room</b>.
+  </p>
+  <ul data-style="standard" data-theme="zomorrod-dark">
+    <li>
+      <label class="field-label" for="model-nights">
+        Nights
+      </label>
+      <input
+        class="range range-primary"
+        type="range"
+        id="model-nights"
+        min="1"
+        max="9"
+        value="3"
+        data-nights
+      />
+      <code>v-model.number="stay.nights"</code>
+    </li>
+    <li>
+      <label class="field-label" for="model-city">
+        City
+      </label>
+      <input
+        class="input"
+        id="model-city"
+        value="Shiraz"
+        maxlength="14"
+        autocomplete="off"
+        data-city
+      />
+      <code>v-model="stay.city"</code>
+    </li>
+    <li>
+      <label class="field-label" for="model-breakfast">
+        Breakfast
+      </label>
+      <input
+        class="toggle toggle-primary"
+        type="checkbox"
+        role="switch"
+        id="model-breakfast"
+        checked
+        data-breakfast
+      />
+      <code>v-model="stay.breakfast"</code>
+    </li>
+    <li>
+      <label class="field-label" for="model-room">
+        Room
+      </label>
+      <select class="select" id="model-room" data-room>
+        {rooms.map((room) => (
+          <option>{room}</option>
+        ))}
+      </select>
+      <code>v-model="stay.room"</code>
+    </li>
+  </ul>
+</section>

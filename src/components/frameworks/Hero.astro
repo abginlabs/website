@@ -1,0 +1,39 @@
+---
+// The first screen: the logo of the framework in a block of crystal, in a room of its color. It turns with your hand.
+import { crystalRoom, turns } from "../../lib/frameworks/crystals";
+import type { FrameworkPage } from "../../lib/frameworks/page";
+
+interface Props {
+  page: FrameworkPage;
+  guide: string;
+}
+
+const {
+  page: { id, name, headline, lead },
+  guide,
+} = Astro.props;
+---
+
+<section class="fw-hero" aria-labelledby="fw-title" data-crystal data-turns={turns(id).join(" ")}>
+  <div class="fw-room" aria-hidden="true">
+    <picture>
+      <source media="(max-aspect-ratio: 1/1)" srcset={crystalRoom(id, "tall")} />
+      <img src={crystalRoom(id, "wide")} alt="" width="1920" height="1080" fetchpriority="high" />
+    </picture>
+    <canvas data-turn hidden></canvas>
+  </div>
+  <div class="fw-words">
+    <h1 class="home-title" id="fw-title">
+      {headline}
+    </h1>
+    <p class="home-lead">{lead}</p>
+    <p class="fw-ways">
+      <a class="home-action" href="#add">
+        Add it to {name}
+      </a>
+      <a class="home-link" href={guide}>
+        Read the guide
+      </a>
+    </p>
+  </div>
+</section>

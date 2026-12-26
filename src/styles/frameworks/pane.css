@@ -1,0 +1,233 @@
+/* Three slabs for the three blocks of the file. The style block is clear glass: nothing is in it. */
+.pane-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+  gap: var(--ab-gap-section);
+  margin-block-start: var(--ab-gap-page);
+}
+.pane-file {
+  display: grid;
+  align-content: start;
+  gap: var(--ab-gap-related);
+}
+.pane-file pre {
+  margin: 0;
+  border-radius: 20px;
+}
+.pane-file .fw-code {
+  padding-block: calc(var(--ab-gap-group) * 1.25);
+  line-height: 1.5;
+}
+.pane-empty {
+  padding: calc(var(--ab-gap-group) * 1.25) var(--ab-gap-section);
+  background: linear-gradient(
+    115deg,
+    oklch(100% 0 0 / 0.34),
+    oklch(100% 0 0 / 0.08) 32%,
+    oklch(100% 0 0 / 0.2) 58%,
+    oklch(100% 0 0 / 0.06)
+  );
+  box-shadow:
+    inset 0 0 0 1px oklch(100% 0 0 / 0.55),
+    inset 0 -10px 24px -14px oklch(100% 0 0 / 0.9),
+    0 14px 30px -18px oklch(20% 0.05 180 / 0.6);
+  color: var(--fw-on);
+  font: 500 clamp(11.5px, 0.98vw, 14px) / 1.5 var(--home-font-code);
+  font-stretch: 82%;
+}
+.home .pane-empty code {
+  font: inherit;
+  font-stretch: inherit;
+}
+.pane-side {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: var(--ab-gap-group);
+}
+.pane-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+}
+.fw-pane .home-action {
+  border: 0;
+  background: var(--fw-button);
+  color: var(--fw-button-ink);
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.pane-stage {
+  position: relative;
+  min-block-size: 33rem;
+  overflow: clip;
+  container-type: size;
+  border-radius: 20px;
+  background: oklch(100% 0 0);
+  isolation: isolate;
+}
+/* Both pages keep the same rows, so the glass shows the same thing in the same place. */
+.pane-app {
+  --row: 4.5rem;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  box-sizing: border-box;
+  display: grid;
+  place-content: center;
+  inline-size: 100cqi;
+  block-size: 100cqb;
+}
+.pane-raw > div,
+.pane-live .card-body {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: 2rem var(--row) var(--row) 2rem 2.75rem;
+  align-items: center;
+  gap: var(--ab-gap-group);
+  inline-size: min(23rem, 100cqi - 2 * var(--ab-gap-group));
+  padding: var(--ab-gap-section);
+}
+.pane-live .card-body .btn {
+  inline-size: 100%;
+}
+.fw-pane .pane-raw > div * {
+  all: revert;
+}
+.fw-pane .pane-raw :is(label, h3) {
+  display: block;
+  margin: 0;
+}
+.fw-pane .pane-raw label:has(> :is(input:not([type="checkbox"]), select)) > span {
+  display: block;
+}
+.fw-pane .pane-raw button {
+  justify-self: start;
+}
+
+.pane-hold {
+  --edge: 22px;
+
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-start: 0;
+  inline-size: 80cqi;
+  block-size: 56cqb;
+  translate: var(--x, 10cqi) var(--y, 7cqb);
+  cursor: grab;
+}
+.pane-stage[data-held] .pane-hold {
+  cursor: grabbing;
+}
+.pane-glass {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: var(--edge);
+  box-shadow: 0 26px 50px -18px oklch(25% 0.06 175 / 0.55);
+}
+/* The page under the glass stands still while the glass moves. */
+.pane-live {
+  translate: calc(var(--x, 10cqi) * -1) calc(var(--y, 7cqb) * -1);
+}
+/* The cut of the pane: a bright edge, and a dark one where it turns away from the light. */
+.pane-hold::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--edge);
+  background: linear-gradient(
+    118deg,
+    oklch(100% 0 0 / 0.4),
+    transparent 22% 78%,
+    oklch(100% 0 0 / 0.28)
+  );
+  box-shadow:
+    inset 0 0 0 1.5px oklch(100% 0 0 / 0.95),
+    inset 0 0 0 7px oklch(72% 0.142 160.8 / 0.3),
+    inset 0 0 0 8px oklch(100% 0 0 / 0.65),
+    0 0 0 1px oklch(35% 0.07 170 / 0.5);
+  pointer-events: none;
+}
+.pane-grip {
+  position: absolute;
+  inset-block-end: -24px;
+  inset-inline-start: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: 72px;
+  block-size: 48px;
+  padding: 0;
+  translate: -50% 0;
+  border: 0;
+  background: none;
+  cursor: inherit;
+  touch-action: none;
+}
+.pane-grip i {
+  inline-size: 60px;
+  block-size: 28px;
+  border-radius: 14px;
+  background:
+    radial-gradient(circle, currentcolor 1.6px, transparent 2px) 50% 50% / 9px 9px content-box,
+    var(--fw-button);
+  padding: 5px 12px;
+  box-sizing: border-box;
+  color: var(--fw-button-ink);
+  box-shadow: 0 6px 16px oklch(20% 0.05 180 / 0.45);
+  transition: scale 0.25s var(--home-ease);
+}
+.pane-grip:hover i {
+  scale: 1.08;
+}
+.home .pane-grip:focus-visible {
+  outline: none;
+}
+.pane-grip:focus-visible i {
+  outline: 3px solid var(--fw-button);
+  outline-offset: 3px;
+}
+.pane-stage[data-covered] .pane-hold {
+  inline-size: 100cqi;
+  block-size: 100cqb;
+  translate: 0 0;
+  cursor: auto;
+}
+.pane-stage[data-covered] .pane-live {
+  translate: 0 0;
+}
+.pane-stage[data-covered] .pane-grip {
+  visibility: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .pane-stage:not([data-held]) :is(.pane-hold, .pane-live) {
+    transition:
+      translate 0.55s var(--home-ease),
+      inline-size 0.55s var(--home-ease),
+      block-size 0.55s var(--home-ease);
+  }
+}
+@media (max-width: 900px) {
+  .pane-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pane-file {
+    order: 1;
+  }
+  .pane-file .fw-code:nth-child(2) {
+    max-block-size: 18rem;
+  }
+  .pane-empty {
+    padding-inline: var(--ab-gap-group);
+  }
+  .pane-side {
+    grid-template-rows: 33rem auto;
+  }
+  .pane-hold {
+    inline-size: 92cqi;
+  }
+}

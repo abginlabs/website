@@ -1,0 +1,32 @@
+---
+// What the framework already says in code, and the finished thing a visitor sees then.
+import { paint, type FrameworkPage } from "../../lib/frameworks/page";
+
+interface Props {
+  page: FrameworkPage;
+}
+
+const { says, theme } = Astro.props.page;
+---
+
+<section class="home-section fw-says" aria-labelledby="says-title">
+  <div class="home-heading">
+    <h2 class="home-title" id="says-title">
+      {says.title}
+    </h2>
+    <p class="home-lead">{says.lead}</p>
+  </div>
+  <ul>
+    {says.list.map(({ code, text, live }) => (
+      <li>
+        <div class="says-code">
+          <code set:html={paint(code)} />
+          <p>{text}</p>
+        </div>
+        <div class="says-live" data-style="standard" data-theme={theme}>
+          <Fragment set:html={live} />
+        </div>
+      </li>
+    ))}
+  </ul>
+</section>

@@ -1,0 +1,69 @@
+---
+// React, shown: a component as code and as a screen, both alive. A value in the code can be pressed, the screen can be
+// used, and each one follows the other. The code is what people would write; the server that takes the payment is a sample.
+import { paint } from "../../../lib/frameworks/page";
+import { checkout, react } from "../../../lib/frameworks/react";
+
+const states = ["seats", "yearly", "paying"] as const;
+const lines = checkout.split("\n").map((line) => {
+  const own = /\[\[(\w+):/.test(line);
+  const uses = own ? [] : states.filter((name) => new RegExp(`\\b${name}\\b`).test(line));
+  // A value of state is a button in the middle of the code. It is put in after the painting, which would escape it.
+  const html = paint(line).replace(
+    /\[\[(\w+):([^\]]+)\]\]/g,
+    (_, name: string, value: string) =>
+      `<button type="button" class="press-state" data-state="${name}" aria-label="${name}: ${value}. Press to change it.">${value}</button>`,
+  );
+  return { html, uses: uses.join(" ") || undefined };
+});
+---
+
+<section
+  class="home-section fw-ground fw-press"
+  id="press"
+  aria-labelledby="press-title"
+  data-press
+>
+  <div class="home-heading">
+    <h2 class="home-title" id="press-title">
+      Press the code
+    </h2>
+    <p class="home-lead">
+      Every value with a frame is state. Press one and watch the screen, or use the screen and watch
+      the code.
+    </p>
+  </div>
+  <div class="press-bench">
+    <pre
+      class="fw-code press-code"
+      tabindex="0"
+      role="group"
+      aria-label="The component as code"
+    ><code>{lines.map(({ html, uses }) => <span data-uses={uses} set:html={html || " "} />)}</code></pre>
+    <div class="fw-screen press-screen" data-style="glass" data-theme={react.theme} data-screen>
+      <div class="app-door">
+        <div class="card" data-surface="overlay">
+          <div class="card-body">
+            <h3 class="card-title" data-uses="seats">
+              A studio for <span data-seats>4</span>
+            </h3>
+            <label class="field" data-uses="seats">
+              <span class="field-label">Seats</span>
+              <input class="range" type="range" min="1" max="12" value="4" data-range />
+            </label>
+            <label class="field-inline" data-uses="yearly">
+              <input class="toggle" type="checkbox" role="switch" checked data-yearly />
+              <span class="field-label">Pay once a year</span>
+            </label>
+            <p class="press-price" data-uses="seats yearly" aria-live="polite">
+              $<span data-price>36</span> <small>a month</small>
+            </p>
+            <button type="button" class="btn btn-primary" data-uses="paying" data-pay>
+              Pay
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

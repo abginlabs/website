@@ -1,0 +1,14 @@
+---
+// What the finished side is made of: the six styles of Abgin, one press each.
+import { styles } from "../../lib/home/content";
+---
+
+<fieldset class="fw-made fw-choice" data-made>
+  <legend>Made of</legend>
+  {styles.map(({ id, name }) => (
+    <label>
+      <input type="radio" name="made-of" value={id} checked={id === "glass"} />
+      <span>{name}</span>
+    </label>
+  ))}
+</fieldset>

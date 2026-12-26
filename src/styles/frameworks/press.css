@@ -1,0 +1,114 @@
+/* The code and the screen side by side, as high as each other. What has just changed lights up in both. */
+.press-bench {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: var(--ab-gap-group);
+  margin-block-start: var(--ab-gap-page);
+}
+.press-code,
+.press-screen {
+  border-radius: 20px;
+}
+.press-code {
+  line-height: 1.5;
+}
+.press-code code > span {
+  display: block;
+  inline-size: max-content;
+  min-inline-size: 100%;
+  margin-inline: calc(var(--ab-gap-related) * -1);
+  padding-inline: var(--ab-gap-related);
+  border-radius: 6px;
+}
+/* A piece of state: something to press in the middle of the code. */
+.press-state {
+  position: relative;
+  padding: 0.05em 0.5em;
+  border: 1px solid color-mix(in oklab, var(--fw-word) 55%, transparent);
+  border-radius: 6px;
+  background: color-mix(in oklab, var(--fw-word) 14%, transparent);
+  color: oklch(98% 0.012 212);
+  font: inherit;
+  font-stretch: inherit;
+  font-weight: 600;
+  line-height: inherit;
+  cursor: pointer;
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+/* The finger gets more than the eye sees. */
+.press-state::after {
+  content: "";
+  position: absolute;
+  inset: -3px -6px;
+}
+.press-state:hover {
+  background: var(--fw-word);
+  color: var(--fw-room);
+}
+.home .press-state:focus-visible {
+  outline: 2px solid var(--fw-word);
+  outline-offset: 2px;
+}
+.press-code [data-lit] {
+  animation: press-line 0.9s ease-out;
+}
+@keyframes press-line {
+  from {
+    background-color: color-mix(in oklab, var(--fw-word) 42%, transparent);
+  }
+}
+.press-screen {
+  display: grid;
+  align-items: center;
+  padding: var(--ab-gap-section);
+}
+.press-screen [data-uses] {
+  outline: 2px solid transparent;
+  outline-offset: 5px;
+  border-radius: 6px;
+}
+.press-screen .btn[data-uses] {
+  border-radius: revert-layer;
+}
+.press-screen [data-lit] {
+  animation: press-part 0.9s ease-out;
+}
+@keyframes press-part {
+  from {
+    outline-color: var(--fw-brand);
+  }
+}
+.press-price {
+  font-size: 2.75rem;
+  font-weight: 640;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+.press-price small {
+  font-size: 1rem;
+  font-weight: 450;
+  letter-spacing: 0;
+}
+@media (max-width: 900px) {
+  .press-bench {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  /* The state is at the top of the code, so that part stays, and the screen is right below it. */
+  .press-code {
+    max-block-size: 17.5rem;
+    font-stretch: 75%;
+    letter-spacing: -0.02em;
+    line-height: 1.85;
+  }
+  .press-screen {
+    padding: var(--ab-gap-group);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fw-press [data-lit] {
+    animation: none;
+  }
+}

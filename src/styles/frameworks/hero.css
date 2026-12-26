@@ -1,0 +1,103 @@
+/* The first screen. The picture covers the window and keeps the crystal in it, and the words stand in its dark. */
+.fw-hero {
+  position: relative;
+  display: grid;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: 100svh;
+  min-block-size: 38rem;
+  max-block-size: 72rem;
+  padding: calc(4.5rem + var(--ab-gap-group)) var(--home-edge) var(--ab-gap-page);
+  overflow: clip;
+  background: var(--fw-room);
+  color: var(--tone-ink);
+}
+.fw-room {
+  position: absolute;
+  inset: 0;
+  container-type: size;
+}
+.fw-room picture,
+.fw-room canvas {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-end: 0;
+  inline-size: max(100cqw, 177.78cqh);
+  aspect-ratio: 16 / 9;
+  translate: 0 -50%;
+}
+.fw-room img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+}
+/* The part of the room the crystal turns in. */
+.fw-room canvas {
+  --full: max(100cqw, 177.78cqh);
+
+  inline-size: calc(var(--full) * 0.4);
+  aspect-ratio: auto;
+  block-size: calc(var(--full) * 9 / 16 * 0.85);
+  inset-inline-end: calc(var(--full) * 0.07);
+  inset-block-start: calc(50% - var(--full) * 9 / 32 + var(--full) * 9 / 16 * 0.15);
+  translate: none;
+  mask:
+    linear-gradient(90deg, transparent, black 5%, black 95%, transparent),
+    linear-gradient(transparent, black 5%, black 100%);
+  mask-composite: intersect;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+/* The still picture is sharper, so it stays until the hand moves. */
+.fw-room canvas[data-turning] {
+  opacity: 1;
+}
+.fw-room canvas[hidden] {
+  display: none;
+}
+.fw-words {
+  position: relative;
+  display: grid;
+  justify-items: start;
+  gap: var(--ab-gap-section);
+  max-inline-size: min(44rem, 47vw);
+}
+.fw-words .home-title {
+  font-size: clamp(2.75rem, 5.9vw, 6.4rem);
+}
+.fw-words .home-lead {
+  max-inline-size: 29em;
+  color: var(--fw-soft);
+}
+.fw-ways {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ab-gap-related) var(--ab-gap-section);
+}
+.fw-hero .home-action {
+  background: var(--tone-ink);
+  color: var(--fw-room);
+}
+.fw-hero .home-action:hover {
+  background: color-mix(in oklab, var(--tone-ink) 82%, var(--fw-brand));
+}
+@media (max-aspect-ratio: 1/1) {
+  .fw-hero {
+    align-items: start;
+    padding-block-start: calc(4.5rem + var(--ab-gap-section));
+  }
+  .fw-room picture {
+    inset-block: auto 0;
+    inset-inline: 50% auto;
+    inline-size: max(100cqw, 62.5cqh);
+    aspect-ratio: 5 / 8;
+    translate: -50% 0;
+  }
+  .fw-room canvas {
+    display: none;
+  }
+  .fw-words {
+    max-inline-size: none;
+  }
+}

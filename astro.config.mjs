@@ -88,6 +88,9 @@ export default defineConfig({
           });
           injectRoute({ pattern: "/themes", entrypoint: "./src/apps/themes.astro" });
           injectRoute({ pattern: "/styles", entrypoint: "./src/apps/styles.astro" });
+          injectRoute({ pattern: "/laravel", entrypoint: "./src/apps/laravel.astro" });
+          injectRoute({ pattern: "/react", entrypoint: "./src/apps/react.astro" });
+          injectRoute({ pattern: "/vue", entrypoint: "./src/apps/vue.astro" });
           injectRoute({ pattern: "/widgets", entrypoint: "./src/apps/widgets.astro" });
           injectRoute({
             pattern: "/widgets/generator",

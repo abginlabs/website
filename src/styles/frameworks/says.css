@@ -1,0 +1,48 @@
+/* Two columns: the code, and what it becomes. A thin line per row, nothing else. */
+.fw-says {
+  padding-block: var(--home-room);
+  background: var(--fw-paper);
+  color: var(--fw-ink);
+}
+.fw-says .home-lead {
+  color: var(--fw-quiet);
+}
+.fw-says > ul {
+  margin-block-start: var(--ab-gap-page);
+}
+.fw-says > ul > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr);
+  align-items: center;
+  gap: var(--ab-gap-section) var(--ab-gap-page);
+  padding-block: calc(var(--ab-gap-section) * 1.5);
+  border-block-start: 1px solid var(--fw-line);
+}
+.says-code {
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.home .says-code code {
+  font-size: clamp(1.1rem, 2.05vw, 1.9rem);
+  font-stretch: 78%;
+  line-height: 1.3;
+  letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
+}
+.says-code b {
+  color: var(--fw-says);
+  font-weight: 500;
+}
+.says-code p {
+  max-inline-size: 32em;
+  color: var(--fw-quiet);
+}
+.says-live {
+  color: var(--ab-color-base-content);
+}
+@media (max-width: 900px) {
+  .fw-says > ul > li {
+    grid-template-columns: minmax(0, 1fr);
+    padding-block: var(--ab-gap-section);
+  }
+}

@@ -161,3 +161,23 @@ test("the menu leads to the four main pages and to GitHub, on a phone too", asyn
   const last = await bar.getByRole("link", { name: "GitHub", exact: true }).boundingBox();
   expect(last!.x + last!.width).toBeLessThanOrEqual(360 - 12);
 });
+
+test("without a graphics card the page keeps its still pictures and answers at once", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await expect(page.locator("#top")).toHaveAttribute("data-still", "");
+  await page
+    .getByRole("banner")
+    .getByRole("link", { name: "Docs", exact: true })
+    .click({ timeout: 5000 });
+  await expect(page).toHaveURL(/\/docs\//);
+});
+
+test("the pictures are drawn live where the browser can", async ({ page }) => {
+  const seen = watch(page);
+  await page.setViewportSize({ width: 480, height: 400 });
+  await page.goto("/?renderer=software");
+  await expect(page.locator("#top")).toHaveAttribute("data-live", "");
+  expect(seen.problems).toEqual([]);
+});

@@ -45,12 +45,36 @@ async function linked(gl: WebGL2RenderingContext, program: WebGLProgram, shaders
   throw new Error(reasons.filter(Boolean).join("\n"));
 }
 
-/** Nothing when the browser has no WebGL 2 or the shader fails: the page then keeps its still picture. */
+/** The names of the renderers that work without a graphics card; the glass engine passes over the same ones. */
+const SOFTWARE = /swiftshader|llvmpipe|softpipe|microsoft basic render|\bwarp\b/i;
+
+let card: boolean | undefined;
+
+/** Asked once, on a canvas of its own: one that gave up its WebGL covers the still picture with white. */
+function hasGraphicsCard() {
+  if (card !== undefined) return card;
+  if (new URLSearchParams(location.search).get("renderer") === "software") return (card = true);
+  const gl = document
+    .createElement("canvas")
+    .getContext("webgl2", { failIfMajorPerformanceCaveat: true });
+  if (!gl) return (card = false);
+  const info = gl.getExtension("WEBGL_debug_renderer_info");
+  card = !SOFTWARE.test(String(gl.getParameter(info ? info.UNMASKED_RENDERER_WEBGL : gl.RENDERER)));
+  gl.getExtension("WEBGL_lose_context")?.loseContext();
+  return card;
+}
+
+/**
+ * Nothing when the browser has no WebGL 2, the shader fails, or there is no graphics card: the page then keeps its still
+ * picture. Drawn by the processor these pictures reach a few frames a second, and the page hardly answers a click.
+ * `?renderer=software` draws them there too, for tests.
+ */
 export async function createPainter(
   canvas: HTMLCanvasElement,
   fragment: string,
 ): Promise<Painter | undefined> {
   try {
+    if (!hasGraphicsCard()) return undefined;
     const gl = canvas.getContext("webgl2", { antialias: false, alpha: false });
     if (!gl) return undefined;
     const vertex = compile(gl, gl.VERTEX_SHADER, everywhere);

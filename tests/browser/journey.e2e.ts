@@ -119,3 +119,38 @@ test("every page ends with a next step", async ({ page }) => {
   await expect(end.getByRole("link")).toHaveCount(3);
   await expect(end).toContainText("Next in Actions");
 });
+
+for (const [route, thing, reading] of [
+  ["/themes/generator/", "theme", "Themes in the docs"],
+  ["/widgets/generator/", "widget", "Number in the docs"],
+] as const)
+  test(`the ${thing} generator says where the code goes, and leads on`, async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto(route);
+    const parent = route.replace("generator/", "");
+    await expect(page.locator(".desk-ways").getByRole("link")).toHaveCount(2);
+    await expect(page.locator(`.desk-ways a[href="${parent}"]`)).toBeVisible();
+
+    await page.getByRole("button", { name: `Get the ${thing}` }).click();
+    const dialog = page.getByRole("dialog", { name: `Get the ${thing}` });
+    const steps = dialog.getByRole("listitem");
+    await expect(steps).toHaveCount(3);
+    await expect(steps.first()).toContainText(
+      thing === "theme" ? "Save it as my-theme.css" : "Paste it where the widget goes",
+    );
+    for (const kind of await dialog.locator('input[name="as"]:enabled').all()) {
+      await kind.check({ force: true });
+      await expect(steps).toHaveCount(3);
+    }
+    await dialog.getByRole("link", { name: reading }).click();
+    await expect(page.locator("main h1")).toBeVisible();
+
+    // On a phone the same ways wait under "More".
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.goto(route);
+    await page.getByRole("button", { name: "More" }).click();
+    const more = page.getByRole("menu", { name: "More" });
+    await expect(more.getByRole("menuitem", { name: "Docs" })).toBeVisible();
+    await more.locator(`a[href="${parent}"]`).click();
+    await expect(page).toHaveURL(new RegExp(`${parent}$`));
+  });

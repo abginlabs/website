@@ -2,12 +2,20 @@
 // The top of the desk: the name of the theme, what can be done to the whole of it, and the way out with it.
 import Icon from "../../site/Icon.astro";
 import Logo from "../../site/Logo.astro";
+import { docsLink } from "../../../lib/site/docs-links";
+import Ways from "./Ways.astro";
+
+const ways = [
+  { name: "Themes", href: "/themes/" },
+  { name: "Docs", href: docsLink("themes") },
+];
 ---
 
 <header class="desk-plate desk-top">
   <a class="desk-home" href="/" aria-label="Abgin, home page">
     <Logo />
   </a>
+  <Ways {ways} class="desk-wide" />
   <div class="desk-led desk-name">
     <input
       id="theme-name"
@@ -83,6 +91,15 @@ import Logo from "../../site/Logo.astro";
               <Icon name={icon} />
               {label}
             </button>
+          </li>
+        ))}
+        <li role="separator" />
+        {ways.map(({ name, href }) => (
+          <li role="none">
+            <a class="menu-item" role="menuitem" {href}>
+              <Icon name={name === "Docs" ? "book" : "brush"} />
+              {name}
+            </a>
           </li>
         ))}
       </ul>

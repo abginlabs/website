@@ -1,0 +1,17 @@
+---
+// The ways out of a generator: the page it belongs to, and its page in the documentation.
+interface Props {
+  ways: readonly { name: string; href: string }[];
+  class?: string;
+}
+
+const { ways, class: className } = Astro.props;
+---
+
+<nav class:list={["desk-ways", className]} aria-label="Abgin">
+  {ways.map(({ name, href }) => (
+    <a class="btn btn-sm btn-ghost" {href}>
+      {name}
+    </a>
+  ))}
+</nav>

@@ -121,3 +121,9 @@
     clip-path: inset(50%);
   }
 }
+/* The smallest tablets: the name gives its room to the buttons. */
+@media (min-width: 48rem) and (max-width: 59.99rem) {
+  .bench-name {
+    min-inline-size: 6.5rem;
+  }
+}

@@ -6,6 +6,7 @@ import { autoInit } from "@abgin/ui/auto";
 import { mountClipboard } from "@abgin/ui/clipboard";
 import { start } from "@abgin/widgets";
 import { all, chosen, find, isTyping, press } from "../../themes/generator/dom";
+import { tellSteps, type Step } from "../../themes/generator/steps";
 import { SCRIPTS } from "../scripts";
 import { content, fields, rowOf } from "./content";
 import { color, ground, holdMaterial, setMaterial, setSize, style, surprise } from "./dress";
@@ -20,6 +21,8 @@ import { mountShape } from "./shape";
 import { mountShelf } from "./shelf";
 import {
   about,
+  aboutOf,
+  kindOf,
   canRedo,
   canUndo,
   choose,
@@ -103,11 +106,25 @@ function tab(name: string) {
 
 // ---- The code ----
 
-const NOTES: Readonly<Record<string, string>> = {
-  html: "Put it where the widget goes. Only what you changed is in it.",
-  css: "Load these once. Only the files this widget and your page need.",
-  js: "This widget moves by itself, so it needs a script.",
-};
+const install = (text: string): Step => [
+  "Run ",
+  `npm install ${[...new Set(text.match(/@abgin\/[a-z]+/g))].join(" ")}`,
+  " if you don’t have it yet.",
+];
+/** What to do with each kind of code. */
+const steps = (kind: string, text: string, moves: boolean): readonly Step[] =>
+  kind === "html"
+    ? [
+        ["Paste it where the widget goes in your page. Only what you changed is in it."],
+        [`The first time, take ${moves ? "the CSS files and the script" : "the CSS files"} too.`],
+      ]
+    : kind === "css"
+      ? [install(text), ["Paste these lines into your app’s main stylesheet, once."]]
+      : [install(text), ["Paste it into the script your app starts with, once."]];
+const how = find("#get-how");
+const pages = JSON.parse(how.dataset["pages"] ?? "{}") as Readonly<Record<string, string>>;
+const reading = find<HTMLAnchorElement>("a", how);
+
 function drawCode() {
   const live = script();
   const keys = all<HTMLInputElement>('input[name="as"]');
@@ -120,7 +137,12 @@ function drawCode() {
   const kind = chosen("as") || "html";
   const text = kind === "html" ? code() : kind === "css" ? stylesheets() : live;
   find("#code").innerHTML = painted(text, kind);
-  find("#get-how").textContent = NOTES[kind] ?? "";
+  tellSteps(how, steps(kind, text, live !== ""));
+  const page = pages[kindOf(S.name)];
+  if (page) {
+    reading.href = page;
+    reading.textContent = `${aboutOf(kindOf(S.name)).title} in the docs`;
+  }
   find("code", liveCode).innerHTML = painted(code(), "html");
   const lines = code().split("\n").length;
   find("#lines").textContent = `${lines} lines of HTML`;

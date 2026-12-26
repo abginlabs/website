@@ -198,6 +198,10 @@ body {
   display: flex;
   color: var(--sk-ink);
 }
+.desk-ways {
+  display: flex;
+  gap: var(--ab-gap-tight);
+}
 .desk-name {
   display: flex;
   align-items: center;
@@ -338,6 +342,27 @@ body {
 @media (max-width: 90.99rem) {
   .desk-module {
     padding-inline: var(--ab-gap-group);
+  }
+}
+
+/* A tablet has no room for the ways out in the bar. They wait under "More", without what the bar shows already. */
+@media (min-width: 48rem) and (max-width: 83.99rem) {
+  .desk-ways {
+    display: none;
+  }
+  .desk-narrow {
+    display: inline-flex;
+  }
+  #desk-more li:not(:has(a)) {
+    display: none;
+  }
+}
+@media (min-width: 48rem) and (max-width: 67.99rem) {
+  .desk-top {
+    gap: var(--ab-gap-group);
+  }
+  #theme-origin {
+    display: none;
   }
 }
 

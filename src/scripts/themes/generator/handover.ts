@@ -7,6 +7,7 @@ import { formatOklch } from "./color";
 import { all, chosen, fill, find, press } from "./dom";
 import { data, ready, type Mode } from "./draft";
 import { fileOf, type FileKind } from "./export";
+import { tellSteps } from "./steps";
 
 type Shape = "css" | "json" | "js";
 const camel = (name: string) => name.replace(/-(\w)/g, (_, letter: string) => letter.toUpperCase());
@@ -65,18 +66,6 @@ export function mountHandover(bench: Bench) {
     return { text, name: `${name}.js`, shape, theme: name };
   }
 
-  /** Words with code in them: every second piece is code. */
-  function tell(...pieces: string[]) {
-    how.replaceChildren(
-      ...pieces.map((piece, index) => {
-        if (index % 2 === 0) return piece;
-        const element = document.createElement("code");
-        element.textContent = piece;
-        return element;
-      }),
-    );
-  }
-
   function show() {
     const { draft } = bench;
     find("#cartridge-name").textContent = draft.name;
@@ -91,19 +80,25 @@ export function mountHandover(bench: Bench) {
     const { text, name, shape, theme } = write();
     code.textContent = text;
     find("#get-theme .get-much").hidden = shape === "css";
-    if (shape === "css")
-      tell(
-        "Load it after Abgin’s own stylesheets, then write ",
-        `<html data-theme="${theme}">`,
-        ".",
-      );
-    else if (shape === "json")
-      tell(
-        "Turn it into a stylesheet with ",
-        `npx -p @abgin/create abgin-theme ${name} -o ${theme}.css`,
-        ".",
-      );
-    else tell("Makes the theme in the browser, without a stylesheet of its own.");
+    const wear = ["Write ", `<html data-theme="${theme}">`, " in your page."];
+    tellSteps(
+      how,
+      shape === "css"
+        ? [["Save it as ", name, " and load it after Abgin’s own stylesheets."], wear]
+        : shape === "json"
+          ? [
+              ["Save it as ", name, "."],
+              [
+                "Run ",
+                `npx -p @abgin/create abgin-theme ${name} -o ${theme}.css`,
+                " to make a stylesheet of it.",
+              ],
+            ]
+          : [
+              ["Save it as ", name, " next to your other scripts."],
+              ["Import it where your app starts. It puts the theme on the page."],
+            ],
+    );
   }
   bench.onShow(show);
   // The window opens without a word to the page in some browsers, so its attribute is what counts.

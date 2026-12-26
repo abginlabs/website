@@ -2,12 +2,20 @@
 // The top of the workbench: what is being made, what can be done to the whole of it, and the way out with it.
 import Icon from "../../site/Icon.astro";
 import Logo from "../../site/Logo.astro";
+import { docsLink } from "../../../lib/site/docs-links";
+import Ways from "../../themes/generator/Ways.astro";
+
+const ways = [
+  { name: "Widgets", href: "/widgets/" },
+  { name: "Docs", href: docsLink("widgets") },
+];
 ---
 
 <header class="desk-plate desk-top">
   <a class="desk-home" href="/" aria-label="Abgin, home page">
     <Logo />
   </a>
+  <Ways {ways} class="desk-wide" />
   <p class="desk-led desk-name bench-name">
     <b id="name"></b>
     <span id="lines"></span>
@@ -32,18 +40,70 @@ import Logo from "../../site/Logo.astro";
       <Icon name="redo" />
     </button>
     <button
-      class="btn btn-sm"
+      class="btn btn-sm desk-wide"
       type="button"
       data-do="shuffle"
       title="Deal another look (S)"
       aria-keyshortcuts="S"
     >
       <Icon name="shuffle" />
-      <span class="desk-wide bench-word">Shuffle</span>
+      <span class="bench-word">Shuffle</span>
     </button>
     <button class="btn btn-sm desk-wide" type="button" data-do="over">
       Start over
     </button>
+    <button
+      class="btn btn-circle btn-sm desk-narrow"
+      type="button"
+      popovertarget="desk-more"
+      aria-haspopup="menu"
+      aria-label="More"
+    >
+      <Icon name="more" />
+    </button>
+    <div class="dropdown-menu" id="desk-more" popover role="menu" aria-label="More">
+      <ul class="menu" role="none">
+        <li role="none">
+          <button class="menu-item" type="button" role="menuitem" data-do="redo">
+            <Icon name="redo" />
+            Redo
+          </button>
+        </li>
+        <li role="none">
+          <button class="menu-item" type="button" role="menuitem" data-do="shuffle">
+            <Icon name="shuffle" />
+            Shuffle
+          </button>
+        </li>
+        <li role="none">
+          <button class="menu-item" type="button" role="menuitem" data-do="over">
+            <Icon name="again" />
+            Start over
+          </button>
+        </li>
+        <li role="none">
+          <button
+            class="menu-item"
+            type="button"
+            role="menuitem"
+            command="show-modal"
+            commandfor="paste-box"
+          >
+            <Icon name="paste" />
+            Paste a widget
+          </button>
+        </li>
+        <li role="separator" />
+        {ways.map(({ name, href }) => (
+          <li role="none">
+            <a class="menu-item" role="menuitem" {href}>
+              <Icon name={name === "Docs" ? "book" : "grid"} />
+              {name}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   </div>
   <div class="desk-out">
     <button

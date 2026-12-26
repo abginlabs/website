@@ -1,6 +1,7 @@
 ---
 // The window that hands the theme over: a cartridge with its label to fill in, and the code to copy or download.
 import Icon from "../../site/Icon.astro";
+import { docsLink } from "../../../lib/site/docs-links";
 import Keys from "./Keys.astro";
 
 const lines = [
@@ -89,7 +90,14 @@ const lines = [
         role="region"
         aria-label="Code"
       ><code id="theme-code" /></pre>
-      <p class="get-how" id="get-how"></p>
+      <ol class="get-how" id="get-how">
+        <li>
+          More about it:{" "}
+          <a class="link" href={docsLink("themes")}>
+            Themes in the docs
+          </a>
+        </li>
+      </ol>
       <div class="get-do">
         <button class="btn btn-ghost" type="button" command="close" commandfor="get-theme">
           Close

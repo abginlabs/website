@@ -1,6 +1,7 @@
 ---
 // The first screen: one switch as large as the window. It can be flipped, which puts out the light in the room, and it
 // can be made of something else.
+import SeeInDocs from "../../site/SeeInDocs.astro";
 import PageWays from "../../site/PageWays.astro";
 import { materials } from "../../../lib/styles/gallery";
 import { photo } from "../../../lib/styles/photos";
@@ -71,6 +72,7 @@ const pictures = Object.fromEntries(
         <a href={`#${id}`} aria-label={`Read about ${name}`}>
           Read about {name}
         </a>
+        <SeeInDocs {name} look={{ style: id }} />
       </p>
     ))}
   </div>

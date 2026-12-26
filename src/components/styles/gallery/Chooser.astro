@@ -1,6 +1,7 @@
 ---
 // "I'm making ...": one sentence that ends with the style we would start with.
 import { nameOf, plans } from "../../../lib/styles/gallery";
+import SeeInDocs from "../../site/SeeInDocs.astro";
 import { photo } from "../../../lib/styles/photos";
 
 const [first] = plans;
@@ -35,9 +36,12 @@ if (!first) throw new Error("The chooser needs at least one plan.");
         <div>
           <p class="chooser-style">Then start with {nameOf(style)}.</p>
           <p class="home-lead">{why}</p>
-          <a class="home-link" href={`#${style}`}>
-            Back to {nameOf(style)}
-          </a>
+          <p class="chooser-ways">
+            <SeeInDocs class="home-link" name={nameOf(style)} look={{ style }} />
+            <a class="home-link" href={`#${style}`}>
+              Back to {nameOf(style)}
+            </a>
+          </p>
         </div>
       </div>
     ))}

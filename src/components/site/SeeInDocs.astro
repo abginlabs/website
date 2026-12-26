@@ -1,0 +1,23 @@
+---
+// Opens the components of the documentation, dressed in what the visitor is looking at.
+import { documentationVersions } from "../../lib/documentation-context";
+
+interface Props {
+  /** The name people know it by. */
+  name: string;
+  look: { style: string } | { theme: string };
+  class?: string;
+}
+
+const { name, look, class: className } = Astro.props;
+const { docsNamespace } = documentationVersions.default;
+---
+
+<a
+  class={className}
+  href={`${docsNamespace}components/`}
+  data-look={JSON.stringify(look)}
+  aria-label={`See it in the docs: ${name}`}
+>
+  See it in the docs
+</a>

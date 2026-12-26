@@ -4,6 +4,7 @@ import type { Character } from "../../../lib/themes/gallery";
 import { generatorOf, themeOf, wears } from "../../../lib/themes/gallery";
 import { photo } from "../../../lib/themes/photos";
 import Icon from "../../site/Icon.astro";
+import SeeInDocs from "../../site/SeeInDocs.astro";
 import Piece from "./Piece.astro";
 
 interface Props {
@@ -69,11 +70,15 @@ const { id, name, meaning, promise, story, madeFor, card } = character;
       </div>
     </div>
     <div class="room-ways">
-      <a href={generatorOf(character)} aria-label={`Make it yours, starting from ${name}`}>
-        Make it yours
-      </a>
-      <button type="button" data-copy={themeOf(character)} aria-label={`Copy the name of ${name}`}>
+      <button
+        type="button"
+        class="room-use"
+        data-copy={themeOf(character)}
+        aria-label={`Use this theme: ${name}`}
+      >
         <Icon name="copy" />
+        <Icon name="check" />
+        Use this theme
       </button>
       <button
         type="button"
@@ -86,6 +91,10 @@ const { id, name, meaning, promise, story, madeFor, card } = character;
           <Icon name="moon" />
         </span>
       </button>
+      <a href={generatorOf(character)} aria-label={`Make it yours, starting from ${name}`}>
+        Make it yours
+      </a>
+      <SeeInDocs {name} look={{ theme: themeOf(character) }} />
     </div>
   </div>
 </article>

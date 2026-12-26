@@ -2,6 +2,7 @@
 // One style: a close look at its material, what it believes, a piece of an app that is made of it, and where it fits.
 import type { Material } from "../../../lib/styles/gallery";
 import { photo } from "../../../lib/styles/photos";
+import SeeInDocs from "../../site/SeeInDocs.astro";
 import Piece from "./Piece.astro";
 
 interface Props {
@@ -55,6 +56,9 @@ const facts = [
         </div>
       ))}
     </dl>
+    <p>
+      <SeeInDocs class="home-link" {name} look={{ style: id }} />
+    </p>
   </div>
   <div class="chapter-uses">
     <h3>At its best in</h3>

@@ -84,3 +84,8 @@
     max-inline-size: 12rem;
   }
 }
+.chooser-ways {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--ab-gap-section);
+}

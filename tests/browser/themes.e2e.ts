@@ -80,10 +80,12 @@ test("a room turns its card, gives its name and opens the generator", async ({ p
   await expect(card).toHaveAttribute("data-theme", /-light$/);
   await room.getByRole("button", { name: "Caspian in the dark" }).click();
   await expect(card).toHaveAttribute("data-theme", /-dark$/);
-  await room.getByRole("button", { name: "Copy the name of Caspian" }).click();
-  await expect(page.locator("[data-said]")).toContainText("Copied");
+  await room.getByRole("button", { name: "Use this theme: Caspian" }).click();
   const worn = (await card.getAttribute("data-theme"))?.replace("-dark", "");
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(`data-theme="${worn}"`);
+  await expect(page.locator("[data-said]")).toContainText(`<html data-theme="${worn}">`);
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    `@import "@abgin/css/themes/${worn}.css";`,
+  );
   await room.getByRole("link", { name: "Make it yours, starting from Caspian" }).click();
   await expect(page).toHaveURL(/\/themes\/generator\/\?t=/);
 });

@@ -154,3 +154,19 @@ for (const [route, thing, reading] of [
     await more.locator(`a[href="${parent}"]`).click();
     await expect(page).toHaveURL(new RegExp(`${parent}$`));
   });
+
+test("the look somebody picks goes along to the docs", async ({ page }) => {
+  const stage = page.locator("main docs-stage:not([data-as])").first();
+  await page.goto("/styles/#clay");
+  await page.locator("#clay").getByRole("link", { name: "See it in the docs: Clay" }).click();
+  await expect(page).toHaveURL(/\/docs\/components\/$/);
+  await expect(stage).toHaveAttribute("data-style", "clay");
+
+  await page.goto("/themes/#caspian");
+  await page.locator("#caspian").getByRole("link", { name: "See it in the docs: Caspian" }).click();
+  await expect(stage).toHaveAttribute("data-theme", /^caspian/);
+  await expect(stage).toHaveAttribute("data-style", "clay");
+  // It stays on the next page, and after a visit.
+  await page.goto("/docs/components/card/");
+  await expect(stage).toHaveAttribute("data-theme", /^caspian/);
+});

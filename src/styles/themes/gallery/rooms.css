@@ -143,11 +143,12 @@
 }
 .room-ways {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: var(--ab-gap-tight);
+  justify-content: space-between;
+  gap: var(--ab-gap-tight) var(--ab-gap-related);
 }
 .room-ways a {
-  flex: 1;
   color: inherit;
   font-weight: 600;
   line-height: 44px;
@@ -167,6 +168,43 @@
 }
 .room-ways button:hover {
   background: color-mix(in oklab, currentcolor 12%, transparent);
+}
+.room-ways .room-use {
+  display: flex;
+  flex: 1 1 60%;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ab-gap-related);
+  inline-size: auto;
+  padding-inline: var(--ab-gap-group);
+  border: 1px solid color-mix(in oklab, currentcolor 45%, transparent);
+  border-radius: 99px;
+  font: inherit;
+  font-weight: 600;
+}
+.room-use:not([data-copied]) > .icon + .icon,
+.room-use[data-copied] > .icon:first-child {
+  display: none;
+}
+/* What to do with the line that was just copied. It floats at the foot of the window. */
+.room-said:not(:empty) {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 var(--ab-gap-section);
+  box-sizing: border-box;
+  inline-size: fit-content;
+  max-inline-size: min(44rem, 100% - 2 * var(--ab-gap-group));
+  margin-inline: auto;
+  padding: var(--ab-gap-group) var(--ab-gap-section);
+  border-radius: 1.5rem;
+  background: var(--home-ink);
+  color: var(--home-clear);
+  box-shadow: 0 1rem 3rem oklch(0% 0 0 / 0.3);
+  line-height: 1.6;
+}
+.room-said code {
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
 .room-ways button[data-copied] {
   background: var(--ab-color-base-content);

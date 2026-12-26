@@ -181,3 +181,28 @@ test("the pictures are drawn live where the browser can", async ({ page }) => {
   await expect(page.locator("#top")).toHaveAttribute("data-live", "");
   expect(seen.problems).toEqual([]);
 });
+
+test("the dial gives its section a new theme and leaves the rest of the page alone", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const section = page.locator("#color");
+  const dial = section.getByRole("slider", { name: /^Your color/ });
+  const card = section.locator("figure");
+  await dial.scrollIntoViewIfNeeded();
+  await expect(section.locator(".knob")).toHaveAttribute("data-abgin-knob", /dial/);
+  const wide = (await card.boundingBox())!.width;
+  const sheets = () => page.locator("style, link[rel=stylesheet]").count();
+  const before = await sheets();
+
+  // The first color comes with the page; the last one is as far from it as the wheel goes.
+  await expect(section).toHaveCSS("background-color", "oklch(0.975 0.014 28)");
+  await dial.press("End");
+  await expect(section).toHaveCSS("background-color", "oklch(0.975 0.014 0)");
+  await expect(card).toContainText('"secondary": "oklch(74% 0.12 38)"');
+  await dial.press("ArrowLeft");
+  await expect(card).toContainText('"primary": "oklch(60% 0.17 359)"');
+
+  expect(await sheets()).toBe(before);
+  expect((await card.boundingBox())!.width).toBe(wide);
+});

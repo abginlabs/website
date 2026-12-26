@@ -76,7 +76,8 @@
   color: var(--home-clear);
   border-radius: 18px;
   padding: var(--ab-gap-group);
-  min-width: 390px;
+  /* Wide enough for the longest color, so the card keeps still while the dial turns. */
+  min-width: 416px;
 }
 .color-file figcaption {
   font-size: 15px;
@@ -93,7 +94,11 @@
 .color-file code {
   font-size: inherit;
 }
+.color-file b {
+  font-weight: inherit;
+}
 .color-file i {
+  background: var(--swatch);
   display: inline-block;
   width: 12px;
   height: 12px;

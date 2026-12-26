@@ -1,7 +1,18 @@
 ---
 // Drop in one color. The rings are that color and what Abgin works out from it, each with words that still read.
 import "../../styles/home/color.css";
+import { colorsAt, firstHue, themeAt } from "../../lib/home/drop";
 import Knob from "./parts/Knob.astro";
+
+const theme = [...themeAt(firstHue)].map(([name, value]) => `${name}:${value}`).join(";");
+const colors = colorsAt(firstHue);
+const lines = (["primary", "secondary", "accent", "base-100"] as const).map(
+  (name, index, names) => ({
+    name,
+    color: colors[name],
+    end: index < names.length - 1 ? "," : "",
+  }),
+);
 
 const center = { x: 930, y: 520 };
 // From the outside in.
@@ -41,6 +52,7 @@ const line = (r: number) =>
   aria-labelledby="color-title"
   data-color
   data-theme="drop"
+  style={theme}
 >
   <svg
     class="color-art"
@@ -77,7 +89,7 @@ const line = (r: number) =>
   <div class="color-dial" data-style="clay">
     <Knob
       class="knob-xl"
-      value={28}
+      value={firstHue}
       max={360}
       label="Your color, as an angle on the color wheel"
       data-hue
@@ -85,6 +97,6 @@ const line = (r: number) =>
   </div>
   <figure class="color-file">
     <figcaption>my-shop.theme.json</figcaption>
-    <pre><code data-file></code></pre>
+    <pre><code>{"{\n"}  "name": "my-shop",{"\n"}  "light": {"{\n"}{lines.map(({ name, color, end }) => <span data-line={name} style={`--swatch:${color}`}>{"    "}<i></i>"{name}": "<b>{color}</b>"{end}{"\n"}</span>)}{"  }\n}"}</code></pre>
   </figure>
 </section>

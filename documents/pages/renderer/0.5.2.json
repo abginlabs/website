@@ -1,0 +1,272 @@
+{
+  "since": "0.5.2",
+  "title": "Glass engine",
+  "route": "/docs/glass/renderer/",
+  "source": "packages/glass/README.md",
+  "lead": "Glass that bends the picture behind it.",
+  "sheets": [
+    "toolbar"
+  ],
+  "samples": [
+    {
+      "title": "Turn it on",
+      "formerly": [
+        "loader"
+      ],
+      "photo": "window",
+      "code": "<section class=\"background\" data-style=\"glass\">\n  <img class=\"background-media\" src=\"window.jpg\" alt=\"\" [[data-backdrop-source]]>\n  <div class=\"background-content\">\n    <div class=\"card\" [[data-surface=\"overlay\"]]>\n      <div class=\"card-body\">Glass</div>\n    </div>\n  </div>\n</section>\n\n<script type=\"module\">\n  import \"@abgin/css/background.css\";\n  import surfaces from \"@abgin/css/surfaces.json\" with { type: \"json\" };\n  import { createGlassLoader } from \"@abgin/glass/loader\";\n  import { webglBackend } from \"@abgin/glass/webgl\";\n\n  const loader = [[createGlassLoader]]({\n    surfaces: surfaces.surfaces,\n    backends: [webglBackend],\n  });\n</script>",
+      "live": "<div class=\"card\" data-surface=\"overlay\" data-quality=\"ultra\" data-glass-drag data-size=\"large\" style=\"--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5\">\n  <div class=\"card-body\">Drag me</div>\n</div>"
+    },
+    {
+      "title": "Over a video",
+      "note": "It bends every frame, with nothing to set up. Drag the glass, and it springs back.",
+      "photo": "waves",
+      "code": "<div data-style=\"glass\">\n  <video src=\"waves.mp4\" autoplay muted loop playsinline [[data-backdrop-source]]></video>\n  <div class=\"card\" [[data-surface=\"overlay\"]] data-quality=\"ultra\" data-glass-shape=\"circle\" data-glass-drag></div>\n</div>",
+      "live": "<div class=\"card\" data-surface=\"overlay\" data-quality=\"ultra\" data-glass-shape=\"circle\" data-glass-drag style=\"inline-size: 13rem; block-size: 13rem; border-radius: 50%; color: light-dark(oklch(0% 0 0), oklch(100% 0 0)); --ab-material-adaptivity: 0; --ab-material-saturation: 1; --ab-optics-blur: 0px; --ab-optics-tint: 0; --ab-optics-ior: 1.5; --ab-optics-bevel: 64px; --ab-optics-thickness: 30px; --ab-optics-max-shift: 64px; --ab-optics-lens: 0.9; --ab-optics-dispersion: 0.6; --ab-optics-specular: 0.9\"></div>"
+    },
+    {
+      "title": "Lite, balanced, ultra",
+      "note": "Lite only blurs, in plain CSS. Balanced also bends. Ultra splits the light into colors too.",
+      "photo": "garden",
+      "code": "<div class=\"card\" data-surface=\"overlay\" [[data-quality=\"lite\"]]>\n  <div class=\"card-body\">Lite</div>\n</div>\n<div class=\"card\" data-surface=\"overlay\" [[data-quality=\"balanced\"]]>\n  <div class=\"card-body\">Balanced</div>\n</div>\n<div class=\"card\" data-surface=\"overlay\" [[data-quality=\"ultra\"]]>\n  <div class=\"card-body\">Ultra</div>\n</div>",
+      "live": "<div class=\"card\" data-surface=\"overlay\" data-quality=\"lite\" style=\"--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5\"><div class=\"card-body\">Lite</div></div><div class=\"card\" data-surface=\"overlay\" data-quality=\"balanced\" style=\"--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5\"><div class=\"card-body\">Balanced</div></div><div class=\"card\" data-surface=\"overlay\" data-quality=\"ultra\" style=\"--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5\"><div class=\"card-body\">Ultra</div></div>"
+    },
+    {
+      "title": "Clear, regular, frosted",
+      "photo": "window",
+      "code": "<div class=\"card\" data-surface=\"overlay\" [[data-material=\"clear\"]]>\n  <div class=\"card-body\">Clear</div>\n</div>\n<div class=\"card\" data-surface=\"overlay\" [[data-material=\"regular\"]]>\n  <div class=\"card-body\">Regular</div>\n</div>\n<div class=\"card\" data-surface=\"overlay\" [[data-material=\"frosted\"]]>\n  <div class=\"card-body\">Frosted</div>\n</div>"
+    },
+    {
+      "title": "Make your own",
+      "photo": "garden",
+      "code": "<div class=\"card\" data-surface=\"overlay\" style=\"\n  [[--ab-optics-ior: 1.45]];\n  [[--ab-optics-bevel: 28px]];\n  [[--ab-optics-thickness: 32px]];\n  [[--ab-optics-lens: 0.1]];\n  [[--ab-optics-blur: 1px]];\n  [[--ab-optics-tint: 0.3]];\n\">\n  <div class=\"card-body\">Yours</div>\n</div>",
+      "live": "<div class=\"card\" data-surface=\"overlay\" data-tuned data-size=\"large\">\n  <div class=\"card-body\">Yours</div>\n</div>",
+      "knobs": [
+        {
+          "label": "Bend",
+          "property": "--ab-optics-ior",
+          "min": 1,
+          "max": 2,
+          "step": 0.01,
+          "value": 1.45
+        },
+        {
+          "label": "Edge",
+          "property": "--ab-optics-bevel",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "value": 28,
+          "unit": "px"
+        },
+        {
+          "label": "Depth",
+          "property": "--ab-optics-thickness",
+          "min": 0,
+          "max": 64,
+          "step": 1,
+          "value": 32,
+          "unit": "px"
+        },
+        {
+          "label": "Magnify",
+          "property": "--ab-optics-lens",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "value": 0.1
+        },
+        {
+          "label": "Blur",
+          "property": "--ab-optics-blur",
+          "min": 0,
+          "max": 48,
+          "step": 1,
+          "value": 1,
+          "unit": "px"
+        },
+        {
+          "label": "Tint",
+          "property": "--ab-optics-tint",
+          "min": 0,
+          "max": 1,
+          "step": 0.01,
+          "value": 0.3
+        }
+      ]
+    },
+    {
+      "title": "Shapes",
+      "photo": "window",
+      "code": "<button class=\"btn btn-xl btn-square\" [[data-glass-shape=\"circle\"]] aria-label=\"Like\">{{like}}</button>\n<button class=\"btn btn-xl\" [[data-glass-shape=\"capsule\"]]>Capsule</button>\n<button class=\"btn btn-xl\" [[data-glass-shape=\"squircle\"]]>Squircle</button>\n<button class=\"btn btn-xl\" [[data-glass-shape=\"rect\"]]>Rect</button>"
+    },
+    {
+      "title": "Drops that join",
+      "note": "Drag one to the other.",
+      "photo": "garden",
+      "code": "<div [[data-glass-group]]>\n  <button class=\"btn btn-xl btn-circle\" [[data-glass-drag]] aria-label=\"Like\">{{like}}</button>\n  <button class=\"btn btn-xl btn-circle\" [[data-glass-drag]] aria-label=\"Add\">{{plus}}</button>\n</div>"
+    },
+    {
+      "title": "Grow from a drop",
+      "photo": "window",
+      "code": "<div class=\"toolbar toolbar-xl\" [[data-glass-morph=\"circle\"]]>…</div>\n\n<script type=\"module\">\n  // 0 is the drop, 1 is the whole bar.\n  loader.controller.motion.animate(toolbar, { [[morph: 1]] });\n</script>",
+      "live": "<div class=\"toolbar toolbar-xl\" role=\"toolbar\" aria-label=\"Share\" data-glass-morph=\"circle\" data-demo=\"grow\">\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Like\">{{like}}</button>\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Add\">{{plus}}</button>\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Search\">{{search}}</button>\n  <button class=\"btn btn-ghost btn-square\" aria-label=\"Copy\">{{copy}}</button>\n</div>\n<button class=\"btn btn-xl\" data-demo=\"grow-button\">Close</button>"
+    },
+    {
+      "title": "Over a canvas",
+      "formerly": [
+        "over-something-that-moves"
+      ],
+      "note": "After you draw on it, tell the engine.",
+      "photo": "garden",
+      "code": "<div data-style=\"glass\">\n  <canvas width=\"1140\" height=\"420\" [[data-backdrop-source]]></canvas>\n  <div class=\"card\" data-surface=\"overlay\">…</div>\n</div>\n\n<script type=\"module\">\n  draw(canvas);\n  loader.controller.[[invalidateSource(canvas)]];\n</script>",
+      "live": "<div class=\"card\" data-surface=\"overlay\" data-size=\"large\" data-demo=\"rain\" style=\"--ab-optics-blur: 1px; --ab-optics-tint: 0.35; --ab-optics-bevel: 28px; --ab-optics-thickness: 34px; --ab-optics-dispersion: 0.5\">\n  <div class=\"card-body\">Rain</div>\n</div>"
+    }
+  ],
+  "settings": [
+    [
+      "data-quality",
+      "lite, balanced or ultra. Left out, it is balanced, and lighter where a device is slow."
+    ],
+    [
+      "data-material",
+      "regular, clear or frosted"
+    ],
+    [
+      "data-glass-shape",
+      "rect, capsule, circle or squircle. Left out, it follows the corners."
+    ],
+    [
+      "data-glass-group",
+      "On a parent: 2 to 16 pieces flow together."
+    ],
+    [
+      "data-glass-merge",
+      "off keeps one piece out of its group."
+    ],
+    [
+      "data-glass-morph",
+      "The shape it grows from"
+    ],
+    [
+      "data-glass-drag",
+      "x, y or both. It springs back."
+    ],
+    [
+      "data-glass-motion",
+      "snappy, smooth, bouncy or none"
+    ],
+    [
+      "--ab-optics-ior",
+      "How strongly it bends, 1 to 2. Starts at 1.45."
+    ],
+    [
+      "--ab-optics-bevel",
+      "How wide the bent edge is, up to 64px. Starts at 16px."
+    ],
+    [
+      "--ab-optics-thickness",
+      "How deep the glass is, up to 64px. Starts at 12px."
+    ],
+    [
+      "--ab-optics-max-shift",
+      "How far the picture may move, up to 64px. Starts at 24px."
+    ],
+    [
+      "--ab-optics-lens",
+      "How much it magnifies, 0 to 1. Starts at 0.1."
+    ],
+    [
+      "--ab-optics-blur",
+      "How soft it is, up to 48px. Starts at 6px."
+    ],
+    [
+      "--ab-optics-tint",
+      "How much color it carries, 0 to 1. Starts at 1."
+    ],
+    [
+      "--ab-optics-specular",
+      "The bright spot, 0 to 1. Starts at 0.6."
+    ],
+    [
+      "--ab-optics-rim-light",
+      "The light on the rim, 0 to 1. Starts at 0.4."
+    ],
+    [
+      "--ab-optics-dispersion",
+      "The colors at the edge in ultra, 0 to 1. Starts at 0.15."
+    ],
+    [
+      "--ab-light-angle",
+      "Where the light comes from. Starts at -45deg."
+    ],
+    [
+      "--ab-material-saturation",
+      "How strong the colors behind it look, 0 to 4. Starts at 1.8."
+    ],
+    [
+      "--ab-material-brightness",
+      "How bright they look, 0 to 4. Starts at 1."
+    ],
+    [
+      "--ab-material-dim",
+      "Darkens them, 0 to 1. Starts at 0."
+    ],
+    [
+      "--ab-material-edge-width",
+      "The line around the glass, up to 8px. Starts at 1px."
+    ],
+    [
+      "--ab-material-min-contrast",
+      "How clearly text must stand out, 4.5 to 21. Starts at 4.5."
+    ],
+    [
+      "--ab-material-adaptivity",
+      "How much the glass adapts to the picture, 0 to 1. Starts at 1."
+    ],
+    [
+      "--ab-glass-merge-distance",
+      "How close drops come before they join. Starts at 16px."
+    ]
+  ],
+  "rows": [
+    {
+      "title": "When plain CSS takes over",
+      "text": "The glass stays, only the bending goes. Nothing in your page has to change.",
+      "points": [
+        "The browser has no WebGL 2, or no graphics card behind it.",
+        "Someone asked for less transparency, more contrast or their own colors.",
+        "The piece is turned or skewed, or it stays in place while the page scrolls under it.",
+        "The picture comes from another site that doesn’t allow reading it.",
+        "Something else lies between the glass and the picture."
+      ]
+    },
+    {
+      "title": "What it weighs",
+      "settings": [
+        [
+          "2.7 KB",
+          "The loader, the only part on every page"
+        ],
+        [
+          "31 KB",
+          "The engine, fetched when there is glass to draw"
+        ],
+        [
+          "6.1 KB",
+          "The springs, fetched when something can move"
+        ]
+      ]
+    },
+    {
+      "title": "See what it did",
+      "code": "// \"layer\" when the engine draws it. Otherwise the reason is here too.\nloader.controller.[[inspect(card)]];"
+    }
+  ],
+  "icons": {
+    "copy": "<path d=\"M7.5 14.5C7.5 11.2002 7.5 9.55025 8.52513 8.52513C9.55025 7.5 11.2002 7.5 14.5 7.5C17.7998 7.5 19.4497 7.5 20.4749 8.52513C21.5 9.55025 21.5 11.2002 21.5 14.5C21.5 17.7998 21.5 19.4497 20.4749 20.4749C19.4497 21.5 17.7998 21.5 14.5 21.5C11.2002 21.5 9.55025 21.5 8.52513 20.4749C7.5 19.4497 7.5 17.7998 7.5 14.5Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M7.5 16.5C6.10355 16.5 5.40533 16.5 4.84402 16.3036C3.83866 15.9518 3.0482 15.1613 2.69641 14.156C2.5 13.5947 2.5 12.8964 2.5 11.5V9.5C2.5 6.20017 2.5 4.55025 3.52513 3.52513C4.55025 2.5 6.20017 2.5 9.5 2.5H11.5C12.8964 2.5 13.5947 2.5 14.156 2.69641C15.1613 3.0482 15.9518 3.83866 16.3036 4.84402C16.5 5.40533 16.5 6.10355 16.5 7.5\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "like": "<path d=\"M2 8.69444C2 13.0348 7.58942 17.858 10.4107 19.9677C11.3601 20.6776 12.6399 20.6776 13.5893 19.9677C16.4106 17.858 22 13.0348 22 8.69444C22 5.82563 19.8947 3.5 17 3.5C15.5 3.5 14 4 12 6C10 4 8.5 3.5 7 3.5C4.10526 3.5 2 5.82563 2 8.69444Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "plus": "<path d=\"M12 4V20M20 12H4\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />",
+    "search": "<path d=\"M17 17L21 21\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" /><path d=\"M19 11C19 6.58172 15.4183 3 11 3C6.58172 3 3 6.58172 3 11C3 15.4183 6.58172 19 11 19C15.4183 19 19 15.4183 19 11Z\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" />"
+  }
+}

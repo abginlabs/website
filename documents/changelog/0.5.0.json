@@ -3,8 +3,8 @@
   "lead": "Charts, widgets, and things people can move around a page.",
   "added": [
     "chart",
-    "widgets",
-    "move"
+    "move",
+    "widgets"
   ],
   "improved": [
     {

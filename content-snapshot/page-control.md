@@ -8,8 +8,8 @@ category: "Components"
 group: "Navigation"
 order: 74
 sourcePath: "docs/components/page-control.md"
-sourceRevision: "43900a482e3ccee70c63caa02ccfa5bdbeba914c"
-frameworkVersion: "0.5.1"
+sourceRevision: "76fb1a6c60b926caae525ac5d57ca011a01f93e3"
+frameworkVersion: "0.5.2"
 releaseStatus: "stable"
 componentId: "page-control"
 optional: true

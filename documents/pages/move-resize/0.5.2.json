@@ -1,0 +1,95 @@
+{
+  "since": "0.5.2",
+  "title": "Resize and snap",
+  "route": "/docs/move/resize/",
+  "source": "docs/move/resize-and-snap.md",
+  "lead": "Sides and corners to pull, and lines that help to put things in order.",
+  "tile": {
+    "also": "size grow stretch corner grid align guide",
+    "size": "small",
+    "html": "<div class=\"move-area\" aria-label=\"Desk\" style=\"inline-size: 14.5rem; block-size: 12.5rem\">\n  <article class=\"card card-sm\" data-move=\"plan\" data-move-resize aria-label=\"Plan\"\n    style=\"--ab-move-x: 0.5rem; --ab-move-y: 1.5rem; inline-size: 12rem; block-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Plan</h3>\n      <p>Pull a corner.</p>\n    </div>\n  </article>\n</div>"
+  },
+  "sheets": [
+    "move/move"
+  ],
+  "samples": [
+    {
+      "title": "Resize",
+      "note": "Pull a side or a corner. Alt with the arrow keys does the same.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"plan\" aria-label=\"Plan\" style=\"block-size: 18rem\">\n  <article class=\"card card-sm\" data-move=\"kitchen\" [[data-move-resize]] aria-label=\"Kitchen\"\n    style=\"--ab-move-x: 2rem; --ab-move-y: 2rem; inline-size: 12rem; min-block-size: 7rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Kitchen</h3>\n      <p>Pull my corner.</p>\n    </div>\n  </article>\n</div>",
+      "next": [
+        "import { moveResize } from \"@abgin/move/resize\";\n\nmoveResize.mount(document.getElementById(\"plan\"));"
+      ]
+    },
+    {
+      "title": "Only some sides",
+      "wide": true,
+      "code": "<div class=\"move-area\" aria-label=\"Room\" style=\"block-size: 14rem\">\n  <article class=\"card card-sm\" data-move=\"hall\" [[data-move-resize=\"end bottom bottom-end\"]] aria-label=\"Hall\"\n    style=\"--ab-move-x: 2rem; --ab-move-y: 2rem; inline-size: 12rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Hall</h3>\n      <p>Only its end and its bottom.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "How small and how large",
+      "note": "The limits are the ones of CSS.",
+      "wide": true,
+      "code": "<div class=\"move-area\" aria-label=\"Garden\" style=\"block-size: 16rem\">\n  <article class=\"card card-sm\" data-move=\"bed\" data-move-resize aria-label=\"Bed\"\n    style=\"--ab-move-x: 2rem; --ab-move-y: 2rem; inline-size: 12rem; [[min-inline-size: 9rem; max-inline-size: 16rem]]\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Bed</h3>\n      <p>Never narrower than its text.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "Snap to edges",
+      "note": "A line shows what the card lines up with. Hold Ctrl or Cmd to place it freely.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"wall\" [[data-move-snap=\"edges\"]] aria-label=\"Wall\" style=\"block-size: 18rem\">\n  <article class=\"card card-sm\" data-move=\"sunday\" aria-label=\"Sunday\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Sunday</h3>\n      <p>At the lake.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"monday\" aria-label=\"Monday\"\n    style=\"--ab-move-x: 10.5rem; --ab-move-y: 8rem; inline-size: 9rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Monday</h3>\n      <p>Back to work.</p>\n    </div>\n  </article>\n</div>",
+      "next": [
+        "import { moveArea } from \"@abgin/move\";\nimport { moveSnap } from \"@abgin/move/snap\";\n\nconst wall = document.getElementById(\"wall\");\nmoveArea.mount(wall);\nmoveSnap.mount(wall);"
+      ]
+    },
+    {
+      "title": "Snap to steps",
+      "note": "In pixels, from the start and the top of the area.",
+      "wide": true,
+      "code": "<div class=\"move-area\" [[data-move-snap=\"32\"]] aria-label=\"Grid\" style=\"block-size: 16rem\">\n  <article class=\"card card-sm\" data-move=\"lamp\" aria-label=\"Lamp\"\n    style=\"--ab-move-x: 0rem; --ab-move-y: 0rem; inline-size: 8rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Lamp</h3>\n      <p>Moves by 32.</p>\n    </div>\n  </article>\n  <article class=\"card card-sm\" data-move=\"chair\" aria-label=\"Chair\"\n    style=\"--ab-move-x: 10rem; --ab-move-y: 6rem; inline-size: 8rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Chair</h3>\n      <p>Moves by 32 too.</p>\n    </div>\n  </article>\n</div>"
+    },
+    {
+      "title": "With buttons",
+      "note": "They resize the picked cards, for people who can’t drag.",
+      "wide": true,
+      "code": "<div class=\"move-area\" id=\"frame\" aria-label=\"Frame\" style=\"block-size: 15rem\">\n  <article class=\"card card-sm\" data-move=\"picture\" data-move-resize aria-label=\"Picture\"\n    style=\"--ab-move-x: 1rem; --ab-move-y: 1rem; inline-size: 10rem\">\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Picture</h3>\n      <p>Pick it, then press.</p>\n    </div>\n  </article>\n</div>\n<div class=\"join\" role=\"group\" aria-label=\"Size\">\n  <button class=\"btn join-item\" [[data-move-size=\"narrower\" data-move-for=\"frame\"]]>Narrower</button>\n  <button class=\"btn join-item\" [[data-move-size=\"wider\" data-move-for=\"frame\"]]>Wider</button>\n  <button class=\"btn join-item\" [[data-move-size=\"shorter\" data-move-for=\"frame\"]]>Shorter</button>\n  <button class=\"btn join-item\" [[data-move-size=\"taller\" data-move-for=\"frame\"]]>Taller</button>\n</div>"
+    }
+  ],
+  "rows": [
+    {
+      "title": "While you pull",
+      "points": [
+        "Shift keeps the shape.",
+        "Alt moves both sides, from the middle.",
+        "Ctrl or Cmd turns snapping off.",
+        "Escape gives the old size back."
+      ]
+    },
+    {
+      "title": "Attributes",
+      "settings": [
+        [
+          "data-move-resize",
+          "All sides and corners, or a list: start, end, top, bottom, top-start and so on."
+        ],
+        [
+          "data-move-snap",
+          "edges, a number of pixels, or none."
+        ],
+        [
+          "data-move-size",
+          "On a button: wider, narrower, taller or shorter."
+        ],
+        [
+          "data-move-for",
+          "On a button: the id of the area."
+        ]
+      ]
+    },
+    {
+      "title": "Know the new size",
+      "code": "import { RESIZE_EVENT } from \"@abgin/move/resize\";\n\nplan.addEventListener(RESIZE_EVENT, ({ detail }) => {\n  for (const { name, width, height } of detail.resized) console.log(name, width, height);\n});"
+    }
+  ],
+  "icons": {}
+}

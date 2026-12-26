@@ -1,0 +1,169 @@
+{
+  "since": "0.5.2",
+  "title": "Spacing",
+  "route": "/docs/styling/grouping/",
+  "source": "docs/GROUPING.md",
+  "lead": "Abgin works out the space for you. Five gaps have a name, and they all follow when you change the density or the corners.",
+  "sheets": [
+    "stack",
+    "list"
+  ],
+  "samples": [
+    {
+      "title": "How it thinks",
+      "note": "The gaps are no fixed numbers. Move a slider, and each one finds its new place.",
+      "wide": true,
+      "code": "<form class=\"card\" data-density=\"regular\" style=\"\n  [[--ab-density: 0]];\n  [[--ab-gap-scale: 1]];\n  [[--ab-card-radius: 16px]];\n\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Two nights by the lake</h3>\n    <p>Breakfast is on us.</p>\n    <div class=\"field\">\n      <label class=\"field-label\" for=\"guest\">Your name</label>\n      <input class=\"input\" id=\"guest\" autocomplete=\"name\" />\n    </div>\n    <div class=\"card-actions\">\n      <button class=\"btn btn-primary\">Book it</button>\n      <button class=\"btn\">Ask first</button>\n    </div>\n  </div>\n</form>",
+      "live": "<div class=\"docs-measured\">\n  <form class=\"card\" data-density=\"regular\" data-tuned>\n    <div class=\"card-body\">\n      <h3 class=\"card-title\">Two nights by the lake</h3>\n      <p>Breakfast is on us.</p>\n      <div class=\"field\">\n        <label class=\"field-label\" for=\"guest\">Your name</label>\n        <input class=\"input\" id=\"guest\" autocomplete=\"name\" />\n      </div>\n      <div class=\"card-actions\">\n        <button class=\"btn btn-primary\">Book it</button>\n        <button class=\"btn\">Ask first</button>\n      </div>\n    </div>\n  </form>\n</div>",
+      "knobs": [
+        {
+          "label": "Density",
+          "property": "--ab-density",
+          "min": -1,
+          "max": 1,
+          "step": 0.1,
+          "value": 0
+        },
+        {
+          "label": "Gaps",
+          "property": "--ab-gap-scale",
+          "min": 0.5,
+          "max": 2,
+          "step": 0.05,
+          "value": 1
+        },
+        {
+          "label": "Corners",
+          "property": "--ab-card-radius",
+          "min": 0,
+          "max": 40,
+          "step": 1,
+          "value": 16,
+          "unit": "px"
+        }
+      ]
+    },
+    {
+      "title": "Basic",
+      "formerly": [
+        "leave-more-space-between-groups-than-inside-them"
+      ],
+      "note": "Two groups, without a line or a box. A stack sets the space for you.",
+      "more": [
+        "All of the stack",
+        "/docs/components/stack/"
+      ],
+      "wide": true,
+      "code": "<form class=\"[[stack stack-lg]]\">\n  <div class=\"[[stack]]\">\n    <div class=\"field\">\n      <label class=\"field-label\" for=\"email\">Email</label>\n      <input class=\"input\" id=\"email\" type=\"email\" />\n    </div>\n    <div class=\"field\">\n      <label class=\"field-label\" for=\"phone\">Phone</label>\n      <input class=\"input\" id=\"phone\" type=\"tel\" />\n    </div>\n  </div>\n  <div class=\"[[stack]]\">\n    <div class=\"field\">\n      <label class=\"field-label\" for=\"card\">Card number</label>\n      <input class=\"input\" id=\"card\" inputmode=\"numeric\" />\n    </div>\n  </div>\n</form>"
+    },
+    {
+      "title": "The five gaps",
+      "note": "Too close? Take the next name, instead of a few pixels more.",
+      "wide": true,
+      "plain": true,
+      "code": ".price-list {\n  display: grid;\n  gap: [[var(--ab-gap-group)]];\n}",
+      "live": "<div class=\"docs-gaps\"><span>Tight</span><div style=\"gap: var(--ab-gap-tight)\"><i></i><i></i><i></i></div><span>Related</span><div style=\"gap: var(--ab-gap-related)\"><i></i><i></i><i></i></div><span>Group</span><div style=\"gap: var(--ab-gap-group)\"><i></i><i></i><i></i></div><span>Section</span><div style=\"gap: var(--ab-gap-section)\"><i></i><i></i><i></i></div><span>Page</span><div style=\"gap: var(--ab-gap-page)\"><i></i><i></i><i></i></div></div>"
+    },
+    {
+      "title": "Room at the corners",
+      "note": "A round corner cuts into a card. So the rounder it is, the further the words move in, by 65% of the radius.",
+      "columns": true,
+      "code": "<div class=\"card\" style=\"[[--ab-card-radius: 8px]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Lakeside cabin</h3>\n    <p>Two nights for two.</p>\n  </div>\n</div>\n<div class=\"card\" style=\"[[--ab-card-radius: 40px]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Lakeside cabin</h3>\n    <p>Two nights for two.</p>\n  </div>\n</div>"
+    },
+    {
+      "title": "Compact and roomy",
+      "note": "On the page or on a part of it. The gaps, the buttons and the fields follow together.",
+      "columns": true,
+      "code": "<div class=\"stack\" [[data-density=\"compact\"]]>\n  <input class=\"input\" placeholder=\"Your name\" aria-label=\"Your name\" />\n  <button class=\"btn\">Send</button>\n</div>\n<div class=\"stack\" [[data-density=\"regular\"]]>\n  <input class=\"input\" placeholder=\"Your name\" aria-label=\"Your name\" />\n  <button class=\"btn\">Send</button>\n</div>\n<div class=\"stack\" [[data-density=\"roomy\"]]>\n  <input class=\"input\" placeholder=\"Your name\" aria-label=\"Your name\" />\n  <button class=\"btn\">Send</button>\n</div>"
+    },
+    {
+      "title": "When space isn’t enough",
+      "formerly": [
+        "then-a-tint-then-a-line"
+      ],
+      "note": "Rows that belong together go in a list. What stands on its own goes in a card.",
+      "columns": true,
+      "code": "<ul class=\"[[list]]\">\n  <li class=\"list-item\">\n    <span class=\"list-content\"><span class=\"list-title\">Wi-Fi</span></span>\n  </li>\n  <li class=\"list-item\">\n    <span class=\"list-content\"><span class=\"list-title\">Breakfast</span></span>\n  </li>\n</ul>\n<div class=\"[[card]]\">\n  <div class=\"card-body\">\n    <h3 class=\"card-title\">Lakeside cabin</h3>\n    <p>Two nights for two.</p>\n  </div>\n</div>"
+    },
+    {
+      "title": "One main button",
+      "formerly": [
+        "give-each-area-one-main-action"
+      ],
+      "note": "People look first at what is different. One filled button is easy to find, and two compete.",
+      "code": "<button class=\"btn [[btn-primary]]\">Start free</button>\n<button class=\"btn [[btn-ghost]]\">Compare plans</button>"
+    }
+  ],
+  "settings": [
+    [
+      "--ab-gap-tight",
+      "6 px. An icon and its label, a label and its field."
+    ],
+    [
+      "--ab-gap-related",
+      "8 px. Buttons in a row, a title and the text under it."
+    ],
+    [
+      "--ab-gap-group",
+      "16 px. The parts of a card or a form."
+    ],
+    [
+      "--ab-gap-section",
+      "32 px. Two sections of a page."
+    ],
+    [
+      "--ab-gap-page",
+      "64 px. The big blocks of a landing page."
+    ],
+    [
+      "--ab-gap-scale",
+      "Makes all five bigger or smaller, such as 1.25."
+    ],
+    [
+      "--ab-space",
+      "The unit they are made of, 4 px."
+    ],
+    [
+      "data-density",
+      "compact, regular or roomy, on any element."
+    ],
+    [
+      "--ab-density",
+      "The same as a number, from -1 to 1."
+    ],
+    [
+      "--ab-corner-room",
+      "How much of its radius a card keeps free inside, 0.65."
+    ],
+    [
+      "--ab-corner-max",
+      "The roundest a card or a dialog gets, 2.5rem."
+    ]
+  ],
+  "rows": [
+    {
+      "title": "The rules it follows",
+      "points": [
+        "Two groups stand at least twice as far apart as the things inside them.",
+        "A title and the text right under it are one group, so they stand half as far apart as the rest of the card.",
+        "The density moves the gaps, the buttons and the fields together, so a compact page keeps its groups.",
+        "Cards, dialogs, sheets and lists make room for their own corners.",
+        "Menus and small tables do the opposite. Their rows stay where they are, and the corners get less round.",
+        "It is all CSS. No script measures anything, and a value you set yourself always wins."
+      ]
+    },
+    {
+      "title": "Check your page",
+      "points": [
+        "Half close your eyes. You still see where one group ends and the next begins.",
+        "One button in each part stands out.",
+        "Nothing looks chosen when it isn’t."
+      ]
+    },
+    {
+      "title": "Boxes in boxes",
+      "text": "A list in a card is fine. A card in a card in a card is not: inside the second box, go back to space, or use a divider."
+    }
+  ],
+  "icons": {}
+}

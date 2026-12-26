@@ -1070,8 +1070,8 @@
     },
     {
       "path": "examples/documentation/quick-start/package.json",
-      "gitObject": "fdb499994b8a542480e3a729b6f916914c516219",
-      "sha256": "934f931976893490aefa31a0796300908c16ef40a5370f796e330090509b3350",
+      "gitObject": "a59dc2d1a24a5a377c0c39cbac93cf2f2282a8eb",
+      "sha256": "428f45615f1eb2a86f64aa9fb07fa364113448ed717fb1a7db74eb39271129cd",
       "bytes": 279
     },
     {

@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-26",
+  "lead": "Glass that moves stays glass, and the theme Khazar is now called Caspian.",
+  "added": [],
+  "improved": [
+    {
+      "pages": [
+        "grouping"
+      ],
+      "text": "A card shows its own gaps while you change the density and the corners."
+    },
+    {
+      "pages": [
+        "renderer"
+      ],
+      "text": "Glass over a video, and a lens you can drag."
+    }
+  ],
+  "fixed": [
+    {
+      "pages": [
+        "renderer"
+      ],
+      "text": "Glass that a script moves all the time no longer turns flat."
+    }
+  ],
+  "renamed": [
+    [
+      "data-theme=\"khazar\"",
+      "data-theme=\"caspian\""
+    ],
+    [
+      "@abgin/css/themes/khazar.css",
+      "@abgin/css/themes/caspian.css"
+    ]
+  ]
+}

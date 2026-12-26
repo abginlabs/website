@@ -3,6 +3,7 @@
 // its hands and the widgets on it follow the clock of the visitor.
 import PageWays from "../../site/PageWays.astro";
 import { shownHtml, widgetNames, type WidgetSize } from "../../../lib/widgets/gallery";
+import { hourTone } from "../../../scripts/widgets/gallery/hour";
 import type { WidgetName } from "@abgin/widgets/about";
 
 /** The day the agenda has here, so that every hour has something. */
@@ -43,9 +44,23 @@ const hands = [
   { name: "hour", to: 112, wide: 11, back: 20 },
   { name: "minute", to: 182, wide: 8, back: 26 },
 ] as const;
+/* Before the first picture, so that the dial is simply there: in the metal of the hour, with its hands on the time. The
+   script of the page takes over from here. */
+const metal = `document.body.dataset.hour = (${hourTone})(new Date().getHours());`;
+const time = `{
+  const dial = document.currentScript.parentElement;
+  const now = new Date();
+  const second = now.getSeconds() + now.getMilliseconds() / 1000;
+  const minute = now.getMinutes() + second / 60;
+  const turns = { second: second / 60, minute: minute / 60, hour: (now.getHours() % 12 + minute / 60) / 12 };
+  for (const hand of dial.querySelectorAll("[data-hand]"))
+    hand.style.rotate = turns[hand.dataset.hand] * 360 + "deg";
+  dial.querySelector("[data-dial-sheen]").style.setProperty("--hour", turns.hour * 360 + "deg");
+}`;
 ---
 
 <section class="dial" id="dial" aria-labelledby="dial-title" data-dial>
+  <script is:inline set:html={metal} />
   <div class="dial-face" aria-hidden="true">
     <span class="dial-sheen" data-dial-sheen></span>
     <canvas data-dial-brush></canvas>
@@ -78,6 +93,7 @@ const hands = [
       </div>
     ))}
   </div>
+  <script is:inline set:html={time} />
   <p class="dial-now">
     <time data-dial-time></time>
   </p>

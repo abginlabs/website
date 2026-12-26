@@ -5,7 +5,7 @@ import { shownHtml, type WidgetSize } from "../../../lib/widgets/gallery";
 
 const sizes: readonly { size: WidgetSize; name: string; text: string }[] = [
   { size: "s", name: "Small", text: "The one number" },
-  { size: "m", name: "Medium", text: "The number and what comes next" },
+  { size: "m", name: "Medium", text: "The number and where it comes from" },
   { size: "l", name: "Large", text: "The whole story" },
 ];
 ---
@@ -17,15 +17,14 @@ const sizes: readonly { size: WidgetSize; name: string; text: string }[] = [
         A widget is one answer, at a glance
       </h2>
       <p class="home-lead">
-        It shows a single thing: the sales of today, the next meeting, the time in Tokyo. The larger
-        the place you give it, the more it tells. It is plain HTML and CSS, so it goes into any
-        page.
+        It shows a single thing: the sales of today, the next task, who is online. The larger the
+        place you give it, the more it tells. It is plain HTML and CSS, so it goes into any page.
       </p>
     </div>
     <ul class="sizes-row" data-style="standard" data-theme="light" data-wall>
       {sizes.map(({ size, name, text }) => (
         <li data-size={size}>
-          <div class="sizes-live" set:html={shownHtml("weather", { size })} />
+          <div class="sizes-live" set:html={shownHtml("number", { size })} />
           <p>
             <b>{name}</b>
             <span>{text}</span>

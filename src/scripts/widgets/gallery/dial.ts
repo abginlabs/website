@@ -69,6 +69,7 @@ export function dial(section: HTMLElement) {
     const deep = small ? 5 : 7;
     frame.innerHTML = `<path class="rail" d="${rail(0)}${rail(deep)}${minutes.map((angle) => `M${at(meet(angle, 0))}L${at(meet(angle, deep))}`).join("")}"/><g class="batons">${batons}</g>`;
     brush(box.width, box.height, x, y);
+    frame.parentElement?.toggleAttribute("data-drawn", true);
   }
 
   // ---- The metal: thousands of fine strokes from the middle out ----
@@ -105,9 +106,20 @@ export function dial(section: HTMLElement) {
 
   // The light on the metal moves a little with the pointer, as when a wrist turns.
   if (!calm.matches && matchMedia("(hover: hover)").matches)
-    section.addEventListener("pointermove", ({ clientX }) => {
-      sheen.style.setProperty("--tilt", `${((clientX / innerWidth - 0.5) * 34).toFixed(1)}deg`);
-    });
+    section.addEventListener(
+      "pointermove",
+      ({ clientX: from }) => {
+        // Where the pointer comes in, the light stays as it is. It only follows from there.
+        sheen.toggleAttribute("data-follows", true);
+        section.addEventListener("pointermove", ({ clientX }) => {
+          sheen.style.setProperty(
+            "--tilt",
+            `${(((clientX - from) / innerWidth) * 34).toFixed(1)}deg`,
+          );
+        });
+      },
+      { once: true },
+    );
 
   // ---- The hands ----
   /** How long the hand has been on its way round, in the time of the device. */
@@ -123,24 +135,13 @@ export function dial(section: HTMLElement) {
       duration: LENGTH[name],
       iterations: Infinity,
     });
-    return { name, element, turn };
+    return { name, turn };
   });
   const set = () => {
     for (const { name, turn } of hands) turn.currentTime = since(name);
   };
   if (calm.matches) for (const { turn } of hands) turn.pause();
   set();
-  // A watch in a window shows ten past ten. From there the hands go to the time of the visitor.
-  if (!calm.matches)
-    for (const { name, element } of hands) {
-      const shown = { hour: 305, minute: 60, second: 210 }[name];
-      const goal = ((since(name) + 1900) / LENGTH[name]) * 360;
-      const way = ((((shown - goal) % 360) + 540) % 360) - 180;
-      element.animate([{ transform: `rotate(${way}deg)` }, { transform: "rotate(0deg)" }], {
-        duration: 1900,
-        easing: "cubic-bezier(0.3, 0, 0.1, 1)",
-      });
-    }
 
   // ---- What else follows the clock: the color, the time in words, and the widgets ----
   const clock = find<HTMLTimeElement>("time");
@@ -173,6 +174,7 @@ export function dial(section: HTMLElement) {
     countdown.dataset["countdownTo"] = new Date(new Date().getFullYear() + 1, 0, 1).toISOString();
 
   let minuteBefore = "";
+  let toneBefore = "";
   function follow() {
     if (calm.matches || document.hidden) set();
     else
@@ -186,8 +188,8 @@ export function dial(section: HTMLElement) {
     minuteBefore = words;
     const minutes = now.getHours() * 60 + now.getMinutes();
     const tone = hourTone(now.getHours());
-    if (document.body.dataset["hour"] !== tone) {
-      document.body.dataset["hour"] = tone;
+    if (tone !== toneBefore) {
+      toneBefore = document.body.dataset["hour"] = tone;
       for (const wall of document.querySelectorAll<HTMLElement>("[data-wall]"))
         wall.dataset["theme"] = isDark(tone) ? "dark" : "light";
     }

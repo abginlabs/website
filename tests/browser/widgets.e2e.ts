@@ -42,6 +42,10 @@ test.describe("in Tehran", () => {
     test(`every word can be read at ${name}`, async ({ page }) => {
       await open(page, `2026-12-25T${time}:00+03:30`);
       await expect(page.locator("body")).toHaveAttribute("data-hour", name);
+      await expect(page.locator("[data-trays]")).toHaveAttribute(
+        "data-theme",
+        name === "dusk" || name === "night" ? "dark" : "light",
+      );
       const { violations } = await new AxeBuilder({ page })
         .exclude(".tray-live")
         .exclude(".sizes-live")
@@ -73,6 +77,35 @@ test("the first screen leads down to the widgets, to the generator and to the do
   );
   await first.getByRole("link", { name: "See the widgets" }).click();
   await expect(page.locator("#sizes-title")).toBeInViewport();
+});
+
+test("the page opens at rest, with the hands on the time", async ({ page }) => {
+  const hours = async () =>
+    page.locator('.dial-metal [data-hand="hour"]').evaluate((hand) => {
+      const { rotate, transform } = getComputedStyle(hand);
+      return { rotate: parseFloat(rotate), transform };
+    });
+  await page.route("**/*.js", (route) => route.abort());
+  await page.goto("/widgets/");
+  const now = await page.evaluate(
+    () => (new Date().getHours() % 12) + new Date().getMinutes() / 60,
+  );
+  // The page's own script never came, and the dial is right all the same.
+  expect(Math.abs((await hours()).rotate - now * 30)).toBeLessThan(1);
+  await expect(page.locator("body")).toHaveAttribute("data-hour", /./);
+  await page.unrouteAll();
+  await page.goto("/widgets/");
+  await expect(page.locator(".dial-now time")).not.toBeEmpty();
+  expect((await hours()).transform).toBe("none");
+});
+
+test("what most applications need comes first, clocks and weather last", async ({ page }) => {
+  await open(page);
+  const names = await page.locator("[data-trays] h2").allInnerTexts();
+  expect(names.slice(0, 3)).toEqual(["Numbers", "Charts", "Work"]);
+  expect(names.slice(-2)).toEqual(["Time", "Weather"]);
+  await expect(page.locator("#widgets [data-size]")).toHaveCount(3);
+  await expect(page.locator("#widgets")).toContainText("Sales today");
 });
 
 test("every widget has its place, rests in metal and shows its color", async ({ page }) => {

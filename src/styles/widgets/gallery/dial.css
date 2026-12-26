@@ -36,6 +36,17 @@
     var(--tone-low)
   );
 }
+/* The frame and the strokes are drawn by the script. They come in softly, and nothing on the dial moves for it. */
+.dial-face > :is(canvas, svg) {
+  transition: opacity 0.4s;
+}
+.dial-face:not([data-drawn]) > :is(canvas, svg) {
+  opacity: 0;
+}
+/* The bare date field, before the calendar is drawn. */
+.dial .calendar > input:only-child {
+  visibility: hidden;
+}
 /* The light on brushed metal lies in fans around the middle. It is drawn small and made large, which costs less. */
 .dial-sheen {
   --hour: 0deg;
@@ -58,6 +69,9 @@
   );
   mix-blend-mode: soft-light;
   transform: rotate(calc(var(--hour) + var(--tilt))) scale(6);
+}
+/* Nothing turns while the page opens, only once a pointer moves over the dial. */
+.dial-sheen[data-follows] {
   transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 .dial-face .rail {

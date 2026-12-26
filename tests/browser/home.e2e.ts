@@ -114,16 +114,19 @@ test("the keyboard types the way to install that you pick", async ({ page }) => 
   await expect(install).toContainText("your Tailwind stylesheet");
 });
 
-test("one switch turns the whole wall, and the button turns it back", async ({ page }) => {
+test("one switch turns the whole wall, and a link explains what a style is", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const looks = page.locator("#why");
   const night = looks.locator("[data-wall] > [data-theme$='dark']");
   await expect(night).toHaveCount(0);
-  await looks.getByRole("button", { name: "Turn them all off" }).click();
+  const wall = looks.locator("[data-wall] > label");
+  await wall.nth(30).click();
   await expect(night).toHaveCount(120);
-  await looks.getByRole("button", { name: "Turn them all on" }).click();
+  await wall.nth(30).click();
   await expect(night).toHaveCount(0);
+  await looks.getByRole("link", { name: "What is a style?" }).click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("One switch, made six times");
 });
 
 test("below the names of the themes, two buttons lead to their page and to the generator", async ({

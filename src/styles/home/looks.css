@@ -199,19 +199,12 @@
   font-size: clamp(1.05rem, 1.35vw, 1.25rem);
   text-wrap: pretty;
 }
-.looks-all {
+.looks-style {
   margin-top: var(--ab-gap-section);
-  min-height: 48px;
-  padding: 0 var(--ab-gap-group);
-  border-radius: 99px;
-  border: 1.5px solid currentColor;
-  background: none;
-  color: inherit;
-  font: 600 16px/1 var(--home-font);
-  cursor: pointer;
 }
-.looks-all:hover {
-  background: color-mix(in oklab, currentColor 10%, transparent);
+.home-looks[data-off] .looks-style {
+  background: var(--home-clear);
+  color: var(--home-ink);
 }
 .looks-facts {
   display: grid;

@@ -13,6 +13,7 @@ import { pour } from "./pour";
 import { install } from "./install";
 import { sponsors } from "./sponsors";
 import { onSeen } from "./page";
+import { bar } from "./bar";
 
 type Section = (section: HTMLElement, page: HTMLElement) => void | Promise<void>;
 
@@ -56,6 +57,7 @@ function near(name: string, load: () => Promise<Section>) {
 }
 
 if (page) {
+  void run("top", bar);
   void run("hall", hall);
   controls(page);
   void run("looks", looks);

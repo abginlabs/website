@@ -212,3 +212,24 @@ test("nothing leads to a page that isn't ready", async ({ page, request }) => {
   );
   expect(empty.flat()).toEqual([]);
 });
+
+test("the bar of the home page comes back on the way up", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  const bar = page.locator("[data-top]");
+  const find = bar.getByRole("button", { name: "Search" });
+  await expect(find).toBeVisible();
+  await expect(bar).toHaveAttribute("data-returns");
+  await page.mouse.move(700, 450);
+  await page.mouse.wheel(0, 2400);
+  await expect(find).toBeHidden();
+  await page.mouse.wheel(0, -120);
+  await expect(find).toBeInViewport({ ratio: 1 });
+  await expect(bar).toHaveAttribute("data-past");
+  // The keyboard brings it back too.
+  await page.mouse.wheel(0, 600);
+  await expect(find).toBeHidden();
+  await page.keyboard.press("Home");
+  await expect(find).toBeInViewport({ ratio: 1 });
+  await expect(bar).not.toHaveAttribute("data-past");
+});

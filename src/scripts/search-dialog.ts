@@ -10,6 +10,7 @@ import {
   withinSearchTime,
   type PagefindMatch,
 } from "./search-engine";
+import { findPlaces, loadPlaces } from "./search-places";
 import {
   excerptParts,
   normalizeSearchQuery,
@@ -113,6 +114,7 @@ export async function mountSearchDialog(
   scope.onDispose(() => styles.remove());
   const development = dialog.hasAttribute("data-search-development");
   const loader = createSearchLoader(scope.signal);
+  const places = loadPlaces(scope.signal);
   const requests = createSearchRequests();
   const enqueue = createSearchQueue();
   let state: SearchState = "initial";
@@ -166,7 +168,12 @@ export async function mountSearchDialog(
       const results = documents.map((data) =>
         toSearchResult(data, active.query, active.routes, active.scope),
       );
-      if (!active.offset) results.unshift(ownResult(active.query, active.routes, active.scope));
+      if (!active.offset) {
+        const others =
+          active.scope.kind === "documentation" ? findPlaces(active.query, await places) : [];
+        if (!current(active.request)) return;
+        results.unshift(ownResult(active.query, active.routes, active.scope), ...others);
+      }
       active.offset += batch.length;
       for (const result of uniqueSearchResults(results, active.seen))
         list.append(renderResult(result));

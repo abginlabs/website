@@ -25,7 +25,7 @@ const development = import.meta.env.DEV;
     <div class="search-heading">
       <div>
         <h2 class="modal-title" id="site-search-title">
-          Search documentation
+          Search
         </h2>
         <p class="search-version">
           <span class="badge badge-outline">{context.label}</span>
@@ -54,7 +54,7 @@ const development = import.meta.env.DEV;
           spellcheck="false"
           enterkeyhint="search"
           dir="auto"
-          placeholder="Components, classes, and APIs"
+          placeholder="Components, styles, themes, classes"
           data-search-input
           autofocus
         />
@@ -70,7 +70,7 @@ const development = import.meta.env.DEV;
             data-search-scope
             checked
           />{" "}
-          Documentation
+          Pages
         </label>
         <label>
           <input
@@ -88,7 +88,7 @@ const development = import.meta.env.DEV;
     <p class="search-sr-only" role="status" aria-atomic="true" data-search-live></p>
     <div class="search-content">
       <div class="search-message" data-search-state="initial">
-        <p>Try a component name, a class, or a package path.</p>
+        <p>Try a component, a style, a theme, or a class.</p>
       </div>
       <div
         class="search-message search-loading"

@@ -1,8 +1,8 @@
 import { expect, test, type Page } from "@playwright/test";
 
 function controls(page: Page) {
-  const trigger = page.getByRole("button", { name: "Search documentation", exact: true });
-  const dialog = page.getByRole("dialog", { name: "Search documentation" });
+  const trigger = page.getByRole("button", { name: "Search", exact: true });
+  const dialog = page.getByRole("dialog", { name: "Search", exact: true });
   return {
     trigger,
     dialog,

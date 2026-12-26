@@ -49,6 +49,13 @@ export function mountDocumentationSearch(scope: Scope) {
   };
 
   scope.listen(trigger, "click", () => open(trigger));
+  // A pointer on the button is a good sign, so the window is ready by the time it presses.
+  scope.listen(trigger, "pointerenter", () => {
+    if (!loading) {
+      loading = load();
+      loading.catch(() => (loading = undefined));
+    }
+  });
   // Other openers, such as the search button of the tab bar on phones.
   for (const opener of document.querySelectorAll<HTMLElement>("[data-search-open]")) {
     scope.listen(opener, "click", () => open(opener));

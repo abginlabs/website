@@ -2,7 +2,6 @@
 // The sponsors' window: a sun over blue waves in stained glass, one pane for each sponsor. A few are still dark.
 import "../../styles/home/sponsors.css";
 import { arch, cast, count, glass } from "../../lib/home/art/sponsors";
-import { links } from "../../lib/home/content";
 ---
 
 <section
@@ -29,9 +28,6 @@ import { links } from "../../lib/home/content";
       Abgin is free and open source. Sponsors give us the time to keep making it better, and each
       one lights a pane in this window.
     </p>
-    <a class="home-action" href={links.sponsors}>
-      Become a sponsor
-    </a>
     <p class="sponsors-count">
       <strong>{count.lit}</strong> of {count.all} panes are lit
     </p>

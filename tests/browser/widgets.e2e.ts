@@ -26,7 +26,7 @@ test.describe("in Tehran", () => {
     await expect(page.locator("body")).toHaveAttribute("data-hour", "day");
     await expect(page.locator(".dial .widget-goal .widget-value")).toHaveText("42%");
     await expect(page.locator(".dial [aria-current='time']")).toContainText("Design review");
-    await page.clock.runFor(11 * 3_600_000);
+    await page.clock.fastForward(11 * 3_600_000);
     await expect(page.locator(".dial-now")).toContainText("21:10");
     await expect(page.locator("body")).toHaveAttribute("data-hour", "night");
     await expect(page.locator("[data-trays]")).toHaveAttribute("data-theme", "dark");

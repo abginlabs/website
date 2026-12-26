@@ -27,14 +27,12 @@ const path = Astro.url.pathname.replace(/\/?$/, "/");
         aria-haspopup="dialog"
         aria-controls="site-search"
         aria-keyshortcuts="Control+K Meta+K"
-        title="Search documentation (Ctrl+K / Cmd+K)"
+        title="Search (Ctrl+K / Cmd+K)"
         data-search-trigger
         hidden
       >
         <Icon name="search" />
-        <span class="search-trigger-label">
-          Search<span class="sr-only"> documentation</span>
-        </span>
+        <span class="search-trigger-label">Search</span>
         <kbd class="kbd kbd-sm search-trigger-key" data-search-shortcut aria-hidden="true">
           Ctrl K
         </kbd>

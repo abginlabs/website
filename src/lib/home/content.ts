@@ -91,7 +91,6 @@ export const styles: readonly HomeStyle[] = [
 export const links = {
   code: "https://github.com/abginlabs/abgin",
   npm: "https://www.npmjs.com/package/@abgin/css",
-  sponsors: "/sponsors/",
   changelog: "/changelog/",
 } as const;
 

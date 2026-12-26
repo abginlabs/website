@@ -170,3 +170,45 @@ test("the look somebody picks goes along to the docs", async ({ page }) => {
   await page.goto("/docs/components/card/");
   await expect(stage).toHaveAttribute("data-theme", /^caspian/);
 });
+
+test("search finds styles, themes and generators too", async ({ page }) => {
+  await page.goto("/docs/");
+  await page.getByRole("button", { name: "Search", exact: true }).click();
+  const dialog = page.getByRole("dialog", { name: "Search", exact: true });
+  const input = dialog.getByRole("searchbox");
+  const results = dialog.locator("[data-search-results] a");
+  for (const [query, place] of [
+    ["caspian", "/themes/#caspian"],
+    ["glass style", "/styles/#glass"],
+    ["theme generator", "/themes/generator/"],
+    ["widget gen", "/widgets/generator/"],
+  ] as const) {
+    await input.fill(query);
+    await expect(results.first(), query).toHaveAttribute("href", place);
+  }
+  // A component still comes first under its own name.
+  await input.fill("button");
+  await expect(results.first()).toHaveAttribute("href", /^\/docs\/components\/button\//);
+});
+
+test("nothing leads to a page that isn't ready", async ({ page, request }) => {
+  const found = new Map<string, string>();
+  for (const [route] of [...pages, ["/themes/generator/"], ["/widgets/generator/"]] as const) {
+    await page.goto(route, { waitUntil: "domcontentloaded" });
+    const all = await page.locator("a[href]").evaluateAll((links) =>
+      links
+        .map((link) => new URL((link as HTMLAnchorElement).href))
+        .filter(({ origin }) => origin === location.origin)
+        .map(({ pathname }) => pathname),
+    );
+    for (const path of all) if (!found.has(path)) found.set(path, route);
+  }
+  const empty = await Promise.all(
+    [...found].map(async ([path, from]) =>
+      (await (await request.get(path)).text()).includes("Under construction")
+        ? [`${from} leads to ${path}`]
+        : [],
+    ),
+  );
+  expect(empty.flat()).toEqual([]);
+});

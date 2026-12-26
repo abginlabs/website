@@ -12,20 +12,17 @@ const { docs } = Astro.props;
 ---
 
 <header class="home-nav">
-  <a class="home-nav-brand" href="/" aria-current="page">
+  <a class="home-nav-brand" href="/" aria-label="Abgin" aria-current="page">
     <Logo />
     <span>Abgin</span>
   </a>
   <nav class="home-nav-links" aria-label="Main">
-    <a href="#styles">Styles</a>
-    <a href="#themes">Themes</a>
-    <a href="#components">Components</a>
-    <a href="#install">Install</a>
-    <a class="home-nav-docs" href={docs}>
-      Docs
-    </a>
+    <a href={docs}>Docs</a>
+    <a href="/styles/">Styles</a>
+    <a href="/themes/">Themes</a>
+    <a href="/widgets/">Widgets</a>
   </nav>
-  <a class="home-nav-code" href={links.code}>
+  <a class="home-nav-code" href={links.code} aria-label="GitHub">
     <Icon name="github" />
     <span>GitHub</span>
   </a>

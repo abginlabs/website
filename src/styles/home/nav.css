@@ -48,7 +48,25 @@
   .home-nav {
     gap: var(--ab-gap-group);
   }
-  .home-nav-links a:not(.home-nav-docs) {
+  .home-nav-links {
+    gap: var(--ab-gap-group);
+  }
+  .home-nav-code span {
+    display: none;
+  }
+}
+/* All four pages stay in reach on a phone, so the name makes room and the mark stays. */
+@media (max-width: 480px) {
+  .home-nav {
+    gap: var(--ab-gap-related);
+    font-size: 15px;
+  }
+  .home-nav-links {
+    flex: 1;
+    justify-content: space-evenly;
+    gap: var(--ab-gap-related);
+  }
+  .home-nav-brand span {
     display: none;
   }
 }

@@ -195,3 +195,9 @@
     font-size: 16px;
   }
 }
+/* On the smallest phones the button gives some of its room to the link beside it. */
+@media (max-width: 380px) {
+  .hall-actions .home-action {
+    padding-inline: var(--ab-gap-group);
+  }
+}

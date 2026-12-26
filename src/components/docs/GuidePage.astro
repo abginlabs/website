@@ -12,6 +12,7 @@ import Icon from "../site/Icon.astro";
 import CodeCard from "./CodeCard.astro";
 import DeviceTest from "./DeviceTest.astro";
 import Files from "./Files.astro";
+import Frameworks from "./Frameworks.astro";
 import KindMenu from "./KindMenu.astro";
 import Knobs from "./Knobs.astro";
 import Screen from "./Screen.astro";
@@ -107,6 +108,8 @@ const toc = [...guide.samples.map(({ title }) => title), ...(listed ? [last] : [
           </form>
         ) : sample.picture ? (
           <TemplatePicture name={sample.picture[0]} about={sample.picture[1]} />
+        ) : sample.frameworks ? (
+          <Frameworks {documentation} />
         ) : sample.sizes ? (
           <Sizes of={sample.sizes} />
         ) : sample.codeOnly ? null : sample.screen ? (

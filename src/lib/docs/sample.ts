@@ -25,6 +25,8 @@ export interface Sample {
   picks?: "styles" | "themes";
   /** A picture of a template, by the name of the template, and what is on it. */
   picture?: readonly [name: string, about: string];
+  /** A crystal for every framework that has a guide, each a link to it. */
+  frameworks?: boolean;
   /** How much something weighs, measured while the website is built. */
   sizes?: "pages" | "styles" | "scripts";
   /** Under the sample stands a button that measures the speed of its glass. */

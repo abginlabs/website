@@ -253,3 +253,45 @@
   align-items: center;
   gap: var(--ab-gap-related);
 }
+
+/* The frameworks on the page about the installation: their logos in crystal. */
+.docs-frameworks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(40%, 9rem), 1fr));
+  gap: var(--ab-gap-group);
+  margin-block-start: var(--ab-gap-group);
+  padding: 0;
+  list-style: none;
+}
+.docs-frameworks li {
+  position: relative;
+  display: grid;
+  gap: var(--ab-gap-related);
+}
+.docs-frameworks img {
+  inline-size: 100%;
+  block-size: auto;
+  border-radius: var(--docs-corner-large);
+  transition: filter 0.25s;
+}
+.docs-frameworks li:hover img {
+  filter: brightness(1.22);
+}
+.docs-frameworks a {
+  color: var(--docs-ink);
+  font-weight: 560;
+  text-decoration: none;
+}
+.docs-frameworks a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--docs-corner-large);
+}
+.docs-frameworks a:focus-visible {
+  outline: none;
+}
+.docs-frameworks a:focus-visible::after {
+  outline: 2px solid var(--docs-ink);
+  outline-offset: 2px;
+}

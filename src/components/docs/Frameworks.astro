@@ -1,0 +1,32 @@
+---
+// Every framework that has a guide in this version, in the order of the sidebar.
+import type { DocumentationModel } from "../../lib/documentation";
+import { crystal } from "../../lib/frameworks/crystals";
+
+interface Props {
+  documentation: DocumentationModel;
+}
+
+const { documentation } = Astro.props;
+const guides = documentation.map.sections
+  .flatMap(({ places }) => places)
+  .flatMap((place) => {
+    const [id, name] = typeof place === "string" ? [place, place] : place;
+    const entry = [...documentation.entries, ...documentation.pages].find(
+      (entry) => entry.id === id,
+    );
+    if (!id.startsWith("setup-") || !entry) return [];
+    return [{ name, route: entry.route, picture: crystal(id.slice("setup-".length)) }];
+  });
+---
+
+<ul class="docs-frameworks">
+  {guides.map(({ name, route, picture }) => (
+    <li>
+      {picture && (
+        <img src={picture} alt="" width="420" height="420" loading="lazy" decoding="async" />
+      )}
+      <a href={route}>{name}</a>
+    </li>
+  ))}
+</ul>
